@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0}
 .top .in{width:min(1120px,100%);margin:0 auto;padding:0 32px;height:100%;display:flex;align-items:center;gap:16px}
 .top .brand{display:flex;align-items:center;gap:9px;color:var(--c-night-ink)}
 .seal{
-  width:24px;height:24px;display:grid;place-items:center;background:var(--c-seal);color:#FFF6EC;
+  width:24px;height:24px;display:grid;place-items:center;background:var(--c-seal);color:#FBF3EE;
   font-family:var(--f-serif);font-weight:700;font-size:13px;line-height:1;transform:rotate(-1.5deg);
   box-shadow:inset 0 0 0 2px rgba(255,246,236,.3);
 }
@@ -113,7 +113,7 @@ table.bench tr:hover td{background:color-mix(in srgb,var(--c-surface) 70%,transp
 .dir{border:1px solid var(--c-rule);background:var(--c-surface);display:flex;flex-direction:column}
 .dir.pick{border-color:var(--c-ink);box-shadow:var(--sh-2)}
 .dir .cover{position:relative;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;overflow:hidden}
-.dir.a .cover{background:radial-gradient(120% 100% at 80% 20%,#2A241A 0%,#13100B 62%);color:#F2EAD9}
+.dir.a .cover{background:radial-gradient(120% 100% at 80% 20%,#243236 0%,#0F171A 62%);color:#EFF3F0}
 .dir.b .cover{background:#FAFAF7;color:#111315;border-bottom:1px solid #E2E2DD}
 .dir.c .cover{background:radial-gradient(100% 100% at 30% 20%,#122026 0%,#070A0D 70%);color:#EAF3F0}
 .dir .cover .ttl{font-family:var(--f-serif);font-size:26px;font-weight:700;line-height:1.2;letter-spacing:.02em}
@@ -133,7 +133,7 @@ table.bench tr:hover td{background:color-mix(in srgb,var(--c-surface) 70%,transp
 .dir .hex{display:block;font-family:var(--f-mono);font-size:7.5px;letter-spacing:.01em;color:var(--c-ink-3);line-height:1.8;margin-top:3px}
 .dir .foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--c-rule-2);font-family:var(--f-mono);font-size:8px;letter-spacing:.08em;color:var(--c-ink-3);line-height:1.9}
 .dir.pick .pick-tag{
-  position:absolute;right:14px;top:12px;background:var(--c-seal);color:#FFF6EC;
+  position:absolute;right:14px;top:12px;background:var(--c-seal);color:#FBF3EE;
   font-family:var(--f-mono);font-size:7.5px;letter-spacing:.1em;padding:3px 7px;
 }
 
@@ -141,7 +141,7 @@ table.bench tr:hover td{background:color-mix(in srgb,var(--c-surface) 70%,transp
 .brand-row{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;margin-bottom:44px}
 .brand-mark{display:flex;align-items:center;gap:16px}
 .seal-lg{
-  width:66px;height:66px;display:grid;place-items:center;background:var(--c-seal);color:#FFF6EC;
+  width:66px;height:66px;display:grid;place-items:center;background:var(--c-seal);color:#FBF3EE;
   font-family:var(--f-serif);font-weight:700;font-size:38px;line-height:1;transform:rotate(-1.5deg);
   box-shadow:inset 0 0 0 3px rgba(255,246,236,.28);
 }
@@ -161,6 +161,53 @@ table.bench tr:hover td{background:color-mix(in srgb,var(--c-surface) 70%,transp
 .sw .meta b{display:block;font-family:var(--f-sans);font-size:10px;color:var(--c-ink-2);letter-spacing:.02em;margin-bottom:1px}
 .sw .meta .cr{color:var(--c-accent)}
 .sw.dark .chip{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+
+/* 配色章节 */
+.mig{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--c-rule-2);border:1px solid var(--c-rule);margin-top:6px}
+.mig div{background:var(--c-surface);padding:12px 12px 11px}
+.mig .old{font-family:var(--f-mono);font-size:8.5px;color:var(--c-ink-2);text-decoration:line-through;text-decoration-color:var(--c-seal);letter-spacing:.04em}
+.mig .new{display:flex;align-items:center;gap:7px;margin:6px 0 4px;font-family:var(--f-mono);font-size:9.5px;color:var(--c-ink)}
+.mig .new i{width:16px;height:16px;display:block;border:1px solid rgba(0,0,0,.12);flex:none}
+.mig .lbl{font-family:var(--f-sans);font-size:10px;color:var(--c-ink-3)}
+.pal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+.pal{border:1px solid var(--c-rule);background:var(--c-surface);display:flex;flex-direction:column}
+.pal.pick{border-color:var(--c-ink);box-shadow:var(--sh-2)}
+.pal-head{padding:13px 15px 10px;border-bottom:1px solid var(--c-rule-2);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pal-head b{font-family:var(--f-serif);font-size:15.5px}
+.pal-head span{font-family:var(--f-mono);font-size:7.5px;color:var(--c-ink-3);letter-spacing:.08em}
+.tag-rec{background:var(--c-seal);color:#FBF3EE;font-family:var(--f-mono);font-size:7px;padding:2px 5px;letter-spacing:.1em;white-space:nowrap}
+.pstrip{display:flex;height:38px;border-bottom:1px solid var(--c-rule-2)}
+.pstrip i{flex:1;display:block;box-shadow:inset -1px 0 0 rgba(0,0,0,.05)}
+.pal-body{padding:11px 15px 14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.pal dl{margin:0;display:grid;grid-template-columns:44px 1fr;gap:0}
+.pal dt{color:var(--c-ink-3);padding:4.5px 0;border-top:1px solid var(--c-rule-2);font-family:var(--f-mono);font-size:7.5px;letter-spacing:.04em}
+.pal dd{margin:0;padding:4.5px 0;border-top:1px solid var(--c-rule-2);font-family:var(--f-sans);font-size:10px;line-height:1.65;color:var(--c-ink-2)}
+.pal dd code{font-family:var(--f-mono);font-size:9px;color:var(--c-ink)}
+.ratio{display:flex;height:6px;margin-top:4px;outline:1px solid var(--c-rule-2);outline-offset:0}
+.ratio i{display:block;height:100%;box-shadow:inset -1px 0 0 rgba(0,0,0,.05)}
+.ratio-k{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:7px;color:var(--c-ink-3);letter-spacing:.02em;margin-top:3px}
+.pal .note{font-family:var(--f-sans);font-size:10px;line-height:1.75;color:var(--c-ink-3);margin:5px 0 0}
+.pal .note b{color:var(--c-ink);font-weight:600}
+.aa-good{color:var(--c-ok);font-family:var(--f-mono);font-size:9.5px}
+.aa-big{color:var(--c-ink-2);border-bottom:1px dotted var(--c-gold);font-family:var(--f-mono);font-size:9.5px}
+.aa-bad{color:var(--c-seal);font-family:var(--f-mono);font-size:9.5px}
+.fv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.fv > div{border:1px solid var(--c-rule);background:var(--c-surface);padding:14px 16px}
+.fv .k{font-family:var(--f-mono);font-size:7.5px;letter-spacing:.1em;color:var(--c-ink-3);margin-bottom:10px;display:block}
+.fv .eq-demo{border-block:1px solid var(--c-rule-2);padding:14px 0;text-align:center;font-family:var(--f-serif);font-size:17px;position:relative}
+.fv .eq-demo .no{position:absolute;right:0;bottom:5px;font-family:var(--f-mono);font-size:8px;color:var(--c-gold)}
+.fv .eq-demo .tag{position:absolute;left:0;top:6px;font-family:var(--f-mono);font-size:7.5px;color:var(--c-ink-3)}
+.fv ul{margin:10px 0 0;padding-left:1em;font-family:var(--f-sans);font-size:10px;line-height:1.8;color:var(--c-ink-2)}
+.fv li::marker{color:var(--c-accent)}
+.fv svg{width:100%;height:auto;display:block;margin-bottom:4px}
+.forbid-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.forbid{border:1px solid var(--c-rule);padding:10px 12px;background:var(--c-surface);font-family:var(--f-sans);font-size:10.5px;line-height:1.7;color:var(--c-ink-2)}
+.forbid b{display:block;color:var(--c-ink);font-size:11px;margin-bottom:2px}
+.forbid .x{color:var(--c-seal);font-family:var(--f-mono);margin-right:4px}
+.rules{margin:12px 0 0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:24px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--c-rule-2);font-family:var(--f-sans);font-size:11.5px;line-height:1.8;color:var(--c-ink-2)}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--f-mono);font-size:9px;color:var(--c-seal)}
+.rules b{color:var(--c-ink)}
 
 /* 字体样张 */
 .spec{border:1px solid var(--c-rule);background:var(--c-surface);padding:24px 26px}
@@ -205,7 +252,7 @@ table.bench tr:hover td{background:color-mix(in srgb,var(--c-surface) 70%,transp
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--c-rule);border:1px solid var(--c-rule)}
 .modes > div{padding:22px}
 .modes .light{background:var(--c-paper)}
-.modes .night{background:#12100A;color:#EFE7D5}
+.modes .night{background:#0C1214;color:#EFE7D5}
 .modes .mk{font-family:var(--f-mono);font-size:8px;letter-spacing:.12em;opacity:.6;display:block;margin-bottom:10px}
 .modes h4{font-family:var(--f-serif);font-size:19px;margin:0 0 8px}
 .modes p{font-family:var(--f-sans);font-size:11px;line-height:1.85;margin:0;opacity:.8}
@@ -214,25 +261,25 @@ table.bench tr:hover td{background:color-mix(in srgb,var(--c-surface) 70%,transp
 
 /* 影像章节 */
 .cine{background:var(--c-night);color:var(--c-night-ink);border-top:0 !important;padding:72px 0}
-.cine .sec-head .no{color:#E0806B}
+.cine .sec-head .no{color:#E28268}
 .cine .sec-head .meta{color:var(--c-night-ink-2)}
 .cine .lede{color:#C9C2B1}
 .cine .lede b{color:var(--c-night-ink)}
 .cine-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
 .cine-shot{border:1px solid var(--c-night-3);overflow:hidden;position:relative}
 .cine-shot img{width:100%;display:block}
-.cine-shot .lbl{position:absolute;left:12px;top:10px;font-family:var(--f-mono);font-size:8px;letter-spacing:.12em;color:#F2EAD9;background:rgba(6,8,11,.5);padding:3px 7px}
+.cine-shot .lbl{position:absolute;left:12px;top:10px;font-family:var(--f-mono);font-size:8px;letter-spacing:.12em;color:#EFF3F0;background:rgba(6,8,11,.5);padding:3px 7px}
 .cine-copy h3{font-family:var(--f-serif);font-size:22px;margin:0 0 10px}
 .cine-copy p{font-size:13px;line-height:1.9;color:#C9C2B1;margin:0 0 14px}
 .cine-copy ul{margin:0 0 16px;padding-left:1.1em;font-family:var(--f-sans);font-size:11.5px;line-height:1.9;color:#C9C2B1}
-.cine-copy li::marker{color:#E0806B}
+.cine-copy li::marker{color:#E28268}
 .cine-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--c-night-3);margin:22px 0}
-.cine-kpis div{background:#17140D;padding:12px 10px}
-.cine-kpis b{display:block;font-family:var(--f-mono);font-size:16px;color:#F2EAD9;letter-spacing:.02em}
+.cine-kpis div{background:#101A1D;padding:12px 10px}
+.cine-kpis b{display:block;font-family:var(--f-mono);font-size:16px;color:#EFF3F0;letter-spacing:.02em}
 .cine-kpis span{font-family:var(--f-mono);font-size:7.5px;letter-spacing:.1em;color:var(--c-night-ink-2)}
 .cine .btn{
   display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(242,234,217,.4);border-radius:999px;
-  padding:9px 16px;font-family:var(--f-sans);font-size:11.5px;color:#F2EAD9;text-decoration:none;
+  padding:9px 16px;font-family:var(--f-sans);font-size:11.5px;color:#EFF3F0;text-decoration:none;
 }
 .cine .btn:hover{background:rgba(242,234,217,.08);text-decoration:none}
 
@@ -261,8 +308,8 @@ table.tok td{padding:6px 10px 6px 0;border-bottom:1px solid var(--c-rule-2);colo
 table.tok td.t{font-family:var(--f-mono);font-size:9px;color:var(--c-accent);white-space:nowrap}
 table.tok td.v{font-family:var(--f-mono);font-size:9.5px;color:var(--c-ink)}
 .code{
-  background:#13100B;color:#C9C2B1;padding:18px 20px;overflow-x:auto;
-  font-family:var(--f-mono);font-size:10.5px;line-height:1.9;border:1px solid #2A241A;
+  background:#0F171A;color:#C9C2B1;padding:18px 20px;overflow-x:auto;
+  font-family:var(--f-mono);font-size:10.5px;line-height:1.9;border:1px solid #243236;
 }
 .code .c{color:#7C7460}
 .code .k{color:#8FB9C9}
@@ -358,11 +405,24 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
   .modes{grid-template-columns:1fr}
   .sources{columns:1}
   .lede{margin-left:0}
+  .pal-grid{grid-template-columns:1fr}
+  .mig{grid-template-columns:1fr 1fr 1fr}
+  .fv{grid-template-columns:1fr}
+  .forbid-grid{grid-template-columns:1fr}
 }
 @media (max-width:760px){
+  html{scroll-padding-top:98px}
   .wrap{padding:0 20px}
-  .top .in{padding:0 16px}
-  .top nav{display:none}
+  .top{height:auto}
+  .top .in{height:auto;padding:7px 16px 0;flex-wrap:wrap;gap:2px 8px}
+  .top .brand{flex:1}
+  .top nav{
+    display:flex;order:3;width:100%;margin:0;padding:2px 0 7px;
+    overflow-x:auto;gap:0;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);
+            mask-image:linear-gradient(90deg,#000 90%,transparent);
+  }
+  .top nav a{font-size:8px;padding:5px 7px;letter-spacing:.04em}
   .top .ver{display:none}
   .hero{padding:44px 0 34px}
   .hero h1{font-size:clamp(48px,16vw,64px)}
@@ -381,6 +441,11 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
   table.bench{min-width:760px}
   .thesis div{padding:16px}
   .hero-side dd{font-size:9.5px}
+  .mig{grid-template-columns:1fr 1fr}
+  .mig > div:last-child{grid-column:1/-1}
+  .type-scale{font-size:10px}
+  .type-scale th,.type-scale td{padding-right:8px}
+  .ratio-k span{font-size:6.5px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important;animation-duration:.001ms !important}}
 </style>
@@ -398,13 +463,14 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
       <a href="#bench">01 对标</a>
       <a href="#dirs">02 方向</a>
       <a href="#system">03 系统</a>
-      <a href="#cine">04 影像</a>
-      <a href="#concept">05 概念稿</a>
-      <a href="#tokens">06 令牌</a>
-      <a href="#components">07 组件</a>
-      <a href="#diff">08 改动</a>
-      <a href="#feas">09 取舍</a>
-      <a href="#sources">10 来源</a>
+      <a href="#color">04 配色</a>
+      <a href="#cine">05 影像</a>
+      <a href="#concept">06 概念</a>
+      <a href="#tokens">07 令牌</a>
+      <a href="#components">08 组件</a>
+      <a href="#diff">09 改动</a>
+      <a href="#feas">10 取舍</a>
+      <a href="#sources">11 来源</a>
     </nav>
     <span class="ver">v0.9 · 2026-12-15</span>
   </div>
@@ -440,7 +506,7 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
   </div>
 
   <div class="thesis">
-    <div><span class="n">结论 01</span><b>主推墨光，不做第二次换皮</b><p>保留第三版的纸感与宋体阅读传统，补上墨夜骨架、尺度层级与三色语义；不是推翻，是让它长出商业级的骨架。</p></div>
+    <div><span class="n">结论 01</span><b>主推墨光，换色不换骨</b><p>保留长文阅读的纸感与宋体传统，换掉色温与强调色，补上墨夜骨架、尺度层级与三色语义；不是推翻，是让它长出商业级的骨架。</p></div>
     <div><span class="n">结论 02</span><b>影像只在三处出现</b><p>首页首屏、卷册封面、12 个里程碑课节的开场。首屏 245 KB、移动 33 KB，其余页面零视频请求，阅读面保持纸的稳定。</p></div>
     <div><span class="n">结论 03</span><b>可落地优先于炫技</b><p>系统字体 + 本地 KaTeX + 内联 SVG，全部离线成立；代价是字重与字形不可控，靠排版本体而不是特效解决。</p></div>
   </div>
@@ -619,7 +685,7 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
         <span class="badge">A · RECOMMENDED</span>
         <span class="pick-tag">主推</span>
         <svg class="lines" viewBox="0 0 300 225" aria-hidden="true">
-          <g fill="none" stroke="#F2EAD9" stroke-opacity=".18" stroke-width=".8">
+          <g fill="none" stroke="#EFF3F0" stroke-opacity=".18" stroke-width=".8">
             <path d="M-10 190C60 150 90 60 160 44s90 20 150 4"/>
             <path d="M-10 210C70 170 100 90 170 70s86 16 140 0"/>
             <path d="M120-10c-6 70 10 120 60 150"/>
@@ -633,11 +699,11 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
       <div class="body">
         <h3>墨光 <em>A</em></h3>
         <div class="row"><span class="k">气质</span><span>静、准、有分量。刻本的字距 + 场图的线。不热闹，不促销。</span></div>
-        <div class="row"><span class="k">色板</span><div><span class="sw"><i style="background:#F5EFE1"></i><i style="background:#16130E"></i><i style="background:#12595C"></i><i style="background:#AE3A28"></i><i style="background:#98742F"></i></span><span class="hex">宣纸 #F5EFE1 · 墨 #16130E · 石青 #12595C · 朱砂 #AE3A28 · 藤黄 #98742F</span></div></div>
+        <div class="row"><span class="k">色板</span><div><span class="sw"><i style="background:#F2F4F1"></i><i style="background:#121A1D"></i><i style="background:#1B4E63"></i><i style="background:#B84B34"></i><i style="background:#A87B36"></i></span><span class="hex">冷纸 #F2F4F1 · 墨 #121A1D · 靛青 #1B4E63 · 朱砂 #B84B34 · 琥珀 #A87B36</span></div></div>
         <div class="row"><span class="k">字体</span><div>中文：思源宋体 / Noto Serif 读正文，思源黑体做界面。<br>西文：Source Serif 4 → Times New Roman；界面 Inter → system-ui。</div></div>
         <div class="row"><span class="k">栅格</span><span>188 + 684 + 216 三栏；12 列底层，8px 节拍。</span></div>
         <div class="row"><span class="k">插图</span><span>单色线刻：1.5px 墨线、一处 12% 填色、坐标与刻度齐全。</span></div>
-        <div class="foot">明：宣纸 + 墨；暗：暖墨 #12100A + 石青提亮<br>风险：容易做得“雅而弱”，必须靠 50px 标题与墨夜骨架压住</div>
+        <div class="foot">明：冷纸 + 墨；暗：墨夜 #0C1214 + 靛青提亮<br>风险：容易做得“雅而弱”，必须靠 50px 标题与墨夜骨架压住</div>
       </div>
     </article>
 
@@ -726,20 +792,20 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
     </div>
   </div>
 
-  <h3 style="font-family:var(--f-serif);font-size:17px;margin:0 0 10px">色彩：五个色，各有职务</h3>
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:0 0 10px">色彩：冷纸、墨、靛青、朱砂、琥珀</h3>
   <div class="swatches">
-    <div class="sw"><span class="chip" style="background:#F5EFE1"></span><div class="meta"><b>宣纸</b>#F5EFE1<br><span class="cr">页面底色 · 100%</span></div></div>
-    <div class="sw"><span class="chip" style="background:#FFFCF3"></span><div class="meta"><b>纸页</b>#FFFCF3<br><span class="cr">卡片 / 图版底</span></div></div>
-    <div class="sw"><span class="chip" style="background:#16130E"></span><div class="meta"><b>墨</b>#16130E<br><span class="cr">正文 · 16.2:1</span></div></div>
-    <div class="sw"><span class="chip" style="background:#12595C"></span><div class="meta"><b>石青</b>#12595C<br><span class="cr">概念 · 7.0:1</span></div></div>
-    <div class="sw"><span class="chip" style="background:#AE3A28"></span><div class="meta"><b>朱砂</b>#AE3A28<br><span class="cr">定理 / 交互 · 5.3:1</span></div></div>
-    <div class="sw"><span class="chip" style="background:#98742F"></span><div class="meta"><b>藤黄</b>#98742F<br><span class="cr">数值 · 3.8:1（限大字）</span></div></div>
-    <div class="sw"><span class="chip" style="background:#D7CCB6"></span><div class="meta"><b>界行</b>#D7CCB6<br><span class="cr">1px 分隔</span></div></div>
-    <div class="sw"><span class="chip" style="background:#EDE4D2"></span><div class="meta"><b>纸背</b>#EDE4D2<br><span class="cr">内嵌 / 选中</span></div></div>
-    <div class="sw dark"><span class="chip" style="background:#12100A"></span><div class="meta"><b>墨夜</b>#12100A<br><span class="cr">夜读底</span></div></div>
-    <div class="sw dark"><span class="chip" style="background:#1D1912"></span><div class="meta"><b>夜纸</b>#1D1912<br><span class="cr">夜读卡片</span></div></div>
-    <div class="sw dark"><span class="chip" style="background:#7FC3BE"></span><div class="meta"><b>夜石青</b>#7FC3BE<br><span class="cr">9.5:1</span></div></div>
-    <div class="sw dark"><span class="chip" style="background:#E0806B"></span><div class="meta"><b>夜朱砂</b>#E0806B<br><span class="cr">6.8:1</span></div></div>
+    <div class="sw"><span class="chip" style="background:#F2F4F1"></span><div class="meta"><b>冷纸</b>#F2F4F1<br><span class="cr">页面底色 · 58%</span></div></div>
+    <div class="sw"><span class="chip" style="background:#FBFCF9"></span><div class="meta"><b>纸页</b>#FBFCF9<br><span class="cr">卡片 / 图版底</span></div></div>
+    <div class="sw"><span class="chip" style="background:#121A1D"></span><div class="meta"><b>墨</b>#121A1D<br><span class="cr">正文 · 15.9:1</span></div></div>
+    <div class="sw"><span class="chip" style="background:#1B4E63"></span><div class="meta"><b>靛青</b>#1B4E63<br><span class="cr">概念 · 8.2:1</span></div></div>
+    <div class="sw"><span class="chip" style="background:#B84B34"></span><div class="meta"><b>朱砂</b>#B84B34<br><span class="cr">定理 / 交互 · 4.6:1</span></div></div>
+    <div class="sw"><span class="chip" style="background:#A87B36"></span><div class="meta"><b>琥珀</b>#A87B36<br><span class="cr">数值 · 3.4:1（限大字）</span></div></div>
+    <div class="sw"><span class="chip" style="background:#D2DAD7"></span><div class="meta"><b>界行</b>#D2DAD7<br><span class="cr">1px 分隔</span></div></div>
+    <div class="sw"><span class="chip" style="background:#E6EAE4"></span><div class="meta"><b>纸背</b>#E6EAE4<br><span class="cr">内嵌 / 选中</span></div></div>
+    <div class="sw dark"><span class="chip" style="background:#0C1214"></span><div class="meta"><b>墨夜</b>#0C1214<br><span class="cr">夜读底</span></div></div>
+    <div class="sw dark"><span class="chip" style="background:#131C1F"></span><div class="meta"><b>夜纸</b>#131C1F<br><span class="cr">夜读卡片</span></div></div>
+    <div class="sw dark"><span class="chip" style="background:#79B8C9"></span><div class="meta"><b>夜靛青</b>#79B8C9<br><span class="cr">8.6:1</span></div></div>
+    <div class="sw dark"><span class="chip" style="background:#E28268"></span><div class="meta"><b>夜朱砂</b>#E28268<br><span class="cr">6.9:1</span></div></div>
   </div>
 
   <h3 style="font-family:var(--f-serif);font-size:17px;margin:34px 0 10px">字体：宋体读，黑体标，等宽记数</h3>
@@ -809,9 +875,9 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
         <li>图注写“读法”，不写“如图所示”；不依赖颜色单独编码。</li>
       </ul>
       <svg viewBox="0 0 420 90" aria-hidden="true">
-        <g stroke="#D7CCB6" stroke-width="1"><path d="M0 74h420"/><path d="M30 10v64"/></g>
-        <path d="M30 62C90 62 110 24 160 24s70 38 120 38 70-40 110-40" fill="none" stroke="#12595C" stroke-width="2"/>
-        <g fill="#AE3A28"><circle cx="160" cy="24" r="2.5"/><circle cx="280" cy="62" r="2.5"/></g>
+        <g stroke="#D2DAD7" stroke-width="1"><path d="M0 74h420"/><path d="M30 10v64"/></g>
+        <path d="M30 62C90 62 110 24 160 24s70 38 120 38 70-40 110-40" fill="none" stroke="#1B4E63" stroke-width="2"/>
+        <g fill="#B84B34"><circle cx="160" cy="24" r="2.5"/><circle cx="280" cy="62" r="2.5"/></g>
         <text x="32" y="86" font-family="monospace" font-size="8" fill="#6E6453">n →</text>
         <text x="6" y="16" font-family="monospace" font-size="8" fill="#6E6453">aₙ</text>
       </svg>
@@ -821,23 +887,213 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
   <div class="modes" style="margin-top:26px">
     <div class="light">
       <span class="mk">LIGHT · DEFAULT</span>
-      <h4>宣纸日读</h4>
-      <p>底色 #F5EFE1、正文 #16130E，对比 16.2:1。墨夜只用在顶栏、页脚、引文面板与开场影像，形成“书页被深色书壳包住”的关系。</p>
-      <div class="mini"><i style="background:#F5EFE1"></i><i style="background:#16130E"></i><i style="background:#12595C"></i><i style="background:#AE3A28"></i></div>
+      <h4>冷纸日读</h4>
+      <p>底色 #F2F4F1、正文 #121A1D，对比 15.9:1。墨夜只用在顶栏、页脚、引文面板与开场影像，形成“书页被深色书壳包住”的关系。</p>
+      <div class="mini"><i style="background:#F2F4F1"></i><i style="background:#121A1D"></i><i style="background:#1B4E63"></i><i style="background:#B84B34"></i></div>
     </div>
     <div class="night">
       <span class="mk">NIGHT · OPT-IN</span>
       <h4>暖墨夜读</h4>
-      <p>不是简单反色：底 #12100A、字 #EFE7D5，石青提亮到 #7FC3BE（9.5:1），朱砂降饱和到 #E0806B。图版与公式同步换令牌，不出现刺眼白块。</p>
-      <div class="mini"><i style="background:#12100A"></i><i style="background:#EFE7D5"></i><i style="background:#7FC3BE"></i><i style="background:#E0806B"></i></div>
+      <p>不是简单反色：底 #0C1214、字 #E9F0EC，靛青提亮到 #79B8C9（8.6:1），朱砂降饱和到 #E28268。图版与公式同步换令牌，不出现刺眼白块。</p>
+      <div class="mini"><i style="background:#0C1214"></i><i style="background:#EFE7D5"></i><i style="background:#79B8C9"></i><i style="background:#E28268"></i></div>
     </div>
   </div>
+</section>
+
+<!-- ================= 04 配色 ================= -->
+<section id="color">
+  <div class="sec-head">
+    <span class="no">04 / COLOR</span>
+    <h2>配色：先把第三版的颜色放下</h2>
+    <span class="meta">3 ROUTES · WCAG AA<br>INDIGO PAPER</span>
+  </div>
+  <p class="lede">第三版是<b>象牙纸 + 黛青 + 砖红 + 暖金</b>（<code style="font-family:var(--f-mono);font-size:11px">#F7F2E7 / #1E5B5E / #A8432B / #A67C3D</code>）。它像文房四宝，也像内部白皮书：纸偏黄、黛青与砖红都偏灰，五个强调色在同一页抢话。第四版<b>不沿用旧色</b>，改成冷纸与靛青，并给公式和图版分配不同的颜色职责。</p>
+
+  <div class="mig" aria-label="第三版到第四版的色彩迁移">
+    <div><span class="old">#F7F2E7</span><span class="new"><i style="background:#F2F4F1"></i>#F2F4F1</span><span class="lbl">纸：去黄，冷两档</span></div>
+    <div><span class="old">#1E5B5E</span><span class="new"><i style="background:#1B4E63"></i>#1B4E63</span><span class="lbl">主色：青 → 靛</span></div>
+    <div><span class="old">#A8432B</span><span class="new"><i style="background:#B84B34"></i>#B84B34</span><span class="lbl">强调：提纯提亮</span></div>
+    <div><span class="old">#A67C3D</span><span class="new"><i style="background:#A87B36"></i>#A87B36</span><span class="lbl">数值：降饱和</span></div>
+    <div><span class="old">#121417</span><span class="new"><i style="background:#0C1214"></i>#0C1214</span><span class="lbl">夜底：更深更冷</span></div>
+  </div>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:34px 0 4px">三条取色路线</h3>
+  <p class="hint" style="font-family:var(--f-sans);font-size:11px;line-height:1.8;color:var(--c-ink-3);margin:0 0 4px">同一套版式，只换色。每套都给出主色 / 辅色 / 强调 / 语义 / 明暗与面积比；比值按课页可视面积计，不含首屏影像与页脚。</p>
+
+  <div class="pal-grid">
+    <!-- P1 -->
+    <article class="pal pick">
+      <div class="pal-head"><b>靛青纸</b><span class="tag-rec">推荐</span></div>
+      <div class="pstrip" aria-hidden="true">
+        <i style="background:#F2F4F1"></i><i style="background:#121A1D"></i><i style="background:#1B4E63"></i><i style="background:#B84B34"></i><i style="background:#A87B36"></i><i style="background:#0C1214"></i>
+      </div>
+      <div class="pal-body">
+        <dl>
+          <dt>主色</dt><dd>靛青 <code>#1B4E63</code> · 概念 / 链接 / 图版数据</dd>
+          <dt>辅色</dt><dd>青灰 <code>#5E7076</code> · 注释 / 辅助线</dd>
+          <dt>强调</dt><dd>朱砂 <code>#B84B34</code> · 定理 / 阈值</dd>
+          <dt>语义</dt><dd>成功 <code>#2A6350</code> · 警告 <code>#A87B36</code> · 危险 <code>#B84B34</code> · 信息 <code>#1B4E63</code></dd>
+          <dt>明暗</dt><dd>冷纸 <code>#F2F4F1</code> → 墨夜 <code>#0C1214</code>；夜主 <code>#79B8C9</code>（8.6:1）</dd>
+          <dt>公式/图</dt><dd>公式：墨 + 琥珀编号；图版：靛青数据 + 朱砂阈值</dd>
+          <dt>AA</dt><dd>正文 15.9 · 主色 8.2 · 强调 4.6（琥珀 3.4 仅大字）</dd>
+        </dl>
+        <div class="ratio"><i style="background:#F2F4F1;width:58%"></i><i style="background:#121A1D;width:22%"></i><i style="background:#1B4E63;width:9%"></i><i style="background:#B84B34;width:5%"></i><i style="background:#A87B36;width:3%"></i><i style="background:#0C1214;width:3%"></i></div>
+        <div class="ratio-k"><span>纸 58</span><span>墨 22</span><span>靛 9</span><span>朱 5</span><span>琥 3</span><span>夜 3</span></div>
+        <p class="note"><b>与第三版：</b>纸去黄、主色由青转靛、红更纯、夜更深。<b>气质：</b>现代大学出版社 / 实验室笔记；冷静，但不冷冰。</p>
+      </div>
+    </article>
+
+    <!-- P2 -->
+    <article class="pal">
+      <div class="pal-head"><b>青瓷墨</b><span>CELADON INK</span></div>
+      <div class="pstrip" aria-hidden="true">
+        <i style="background:#F1F3EC"></i><i style="background:#16201D"></i><i style="background:#2A6A5F"></i><i style="background:#B84C36"></i><i style="background:#99722E"></i><i style="background:#101614"></i>
+      </div>
+      <div class="pal-body">
+        <dl>
+          <dt>主色</dt><dd>青瓷 <code>#2A6A5F</code> · 概念 / 定义</dd>
+          <dt>辅色</dt><dd>灰绿 <code>#5F6F68</code> · 注释 / 辅助线</dd>
+          <dt>强调</dt><dd>朱砂 <code>#B84C36</code> · 定理 / 交互</dd>
+          <dt>语义</dt><dd>成功 <code>#376B4F</code> · 警告 <code>#99722E</code> · 危险 <code>#B84C36</code> · 信息 <code>#2A6A5F</code></dd>
+          <dt>明暗</dt><dd>灰绿纸 <code>#F1F3EC</code> → 夜 <code>#101614</code>；夜主 <code>#7FC0B2</code>（8.8:1）</dd>
+          <dt>公式/图</dt><dd>公式：墨 + 琥珀编号；图版：青瓷数据 + 朱砂阈值</dd>
+          <dt>AA</dt><dd>正文 14.9 · 主色 5.7 · 强调 4.6（琥珀 3.9 仅大字）</dd>
+        </dl>
+        <div class="ratio"><i style="background:#F1F3EC;width:60%"></i><i style="background:#16201D;width:21%"></i><i style="background:#2A6A5F;width:8%"></i><i style="background:#B84C36;width:4%"></i><i style="background:#99722E;width:4%"></i><i style="background:#101614;width:3%"></i></div>
+        <div class="ratio-k"><span>纸 60</span><span>墨 21</span><span>青 8</span><span>朱 4</span><span>琥 4</span><span>夜 3</span></div>
+        <p class="note"><b>与第三版：</b>最近的一套——仍是青绿系，纸从象牙转灰绿、主色浅一档。<b>气质：</b>书院、茶室、纸本感最强。<b>风险：</b>差异不够，容易被认为没改。</p>
+      </div>
+    </article>
+
+    <!-- P3 -->
+    <article class="pal">
+      <div class="pal-head"><b>赭石谱</b><span>OCHRE ATLAS</span></div>
+      <div class="pstrip" aria-hidden="true">
+        <i style="background:#EFE8DB"></i><i style="background:#1F1A14"></i><i style="background:#8A5526"></i><i style="background:#B23A2A"></i><i style="background:#3F6B57"></i><i style="background:#14100B"></i>
+      </div>
+      <div class="pal-body">
+        <dl>
+          <dt>主色</dt><dd>赭石 <code>#8A5526</code> · 概念 / 链接</dd>
+          <dt>辅色</dt><dd>松绿 <code>#3F6B57</code> · 定义 / 成功</dd>
+          <dt>强调</dt><dd>朱砂 <code>#B23A2A</code> · 定理 / 阈值</dd>
+          <dt>语义</dt><dd>成功 <code>#3F6B57</code> · 警告 <code>#9C7A38</code> · 危险 <code>#B23A2A</code> · 信息 <code>#8A5526</code></dd>
+          <dt>明暗</dt><dd>砂纸 <code>#EFE8DB</code> → 夜 <code>#14100B</code>；夜主 <code>#D9A56B</code>（8.6:1）</dd>
+          <dt>公式/图</dt><dd>公式：墨 + 赭石编号；图版：赭石数据 + 朱砂阈值 + 松绿辅助</dd>
+          <dt>AA</dt><dd>正文 14.2 · 主色 5.1 · 强调 4.9（琥珀 3.3 仅大字）</dd>
+        </dl>
+        <div class="ratio"><i style="background:#EFE8DB;width:58%"></i><i style="background:#1F1A14;width:22%"></i><i style="background:#8A5526;width:8%"></i><i style="background:#B23A2A;width:5%"></i><i style="background:#3F6B57;width:4%"></i><i style="background:#14100B;width:3%"></i></div>
+        <div class="ratio-k"><span>纸 58</span><span>墨 22</span><span>赭 8</span><span>朱 5</span><span>松 4</span><span>夜 3</span></div>
+        <p class="note"><b>与第三版：</b>差异最大——纸更深、主色由青换赭、用松绿做概念。<b>气质：</b>地质图谱 / 考古报告。<b>风险：</b>暖底加暖主色，屏幕久读偏闷。</p>
+      </div>
+    </article>
+  </div>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:34px 0 6px">最终色板：靛青纸的六条规则</h3>
+  <p class="hint" style="font-family:var(--f-sans);font-size:11px;line-height:1.8;color:var(--c-ink-3);margin:0 0 8px">蓝留给“场”，红只留给“阈值”，琥珀只留给“数字”。这不是审美偏好，是让读者在不读字的情况下也能判断信息的性质。</p>
+  <div class="ratio" style="height:12px"><i style="background:#F2F4F1;width:58%"></i><i style="background:#121A1D;width:22%"></i><i style="background:#1B4E63;width:9%"></i><i style="background:#B84B34;width:5%"></i><i style="background:#A87B36;width:3%"></i><i style="background:#0C1214;width:3%"></i></div>
+  <div class="ratio-k" style="margin-bottom:12px"><span>纸与留白 58%</span><span>墨与文字 22%</span><span>靛青 9%</span><span>朱砂 5%</span><span>琥珀 3%</span><span>墨夜 3%</span></div>
+
+  <table class="type-scale" style="margin-top:4px">
+    <thead><tr><th style="width:14%">角色</th><th style="width:18%">色值与占比</th><th>使用规则</th></tr></thead>
+    <tbody>
+      <tr><td>底 / 纸</td><td><code style="font-family:var(--f-mono);font-size:10px">#F2F4F1 · 58%</code></td><td>只做背景；禁止用主色铺大面积底。纸比纯白低 4% 明度，长读不刺眼。</td></tr>
+      <tr><td>文字 / 墨</td><td><code style="font-family:var(--f-mono);font-size:10px">#121A1D · 22%</code></td><td>正文、标题统一用墨；次级正文 #35444A；注释 #5E7076。不用纯黑 #000。</td></tr>
+      <tr><td>概念 / 靛</td><td><code style="font-family:var(--f-mono);font-size:10px">#1B4E63 · 9%</code></td><td>链接、词条下划线、定义卡左条、图版数据线。一个视口内只出现一种蓝。</td></tr>
+      <tr><td>阈值 / 朱砂</td><td><code style="font-family:var(--f-mono);font-size:10px">#B84B34 · 5%</code></td><td>定理、易错、当前态、图版越界与起点线。不写长段正文，不做大面积底。</td></tr>
+      <tr><td>数字 / 琥珀</td><td><code style="font-family:var(--f-mono);font-size:10px">#A87B36 · 3%</code></td><td>公式编号、图内标注、学时。只用于 ≥18.7px 粗体或图形，正文里禁用。</td></tr>
+      <tr><td>骨架 / 墨夜</td><td><code style="font-family:var(--f-mono);font-size:10px">#0F171A · 3%</code></td><td>顶栏、页脚、引文面板、开场影像。它是“书壳”，不是第二个页面底色。</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:32px 0 4px">公式与图版：两套颜色，不打架</h3>
+  <div class="fv">
+    <div>
+      <span class="k">FORMULA · 公式：无色，只有编号有色</span>
+      <p class="eq-demo"><span class="tag">式 1.03</span>lim<sub>n→∞</sub> a<sub>n</sub> = L<span class="no">1-01-03</span></p>
+      <ul>
+        <li>公式主体只用墨色，不加底色、不加渐变。</li>
+        <li>编号与“式 1.03”用琥珀；推导按钮用靛青。</li>
+        <li>夜读只换 <code>--ink</code>，不单独给公式配色。</li>
+        <li>目的：公式在页面里是“安静的”，不与图版争注意力。</li>
+      </ul>
+    </div>
+    <div>
+      <span class="k">FIGURE · 图版：蓝画场，红标阈值，琥珀写数</span>
+      <svg viewBox="0 0 420 96" aria-label="图版配色示例">
+        <line x1="20" y1="78" x2="408" y2="78" stroke="#D2DAD7"/>
+        <rect x="20" y="34" width="388" height="20" fill="#DBE8EC" opacity=".7"/>
+        <path d="M20 70C80 70 96 40 150 40s76 26 128 26 76-22 130-22" fill="none" stroke="#1B4E63" stroke-width="2"/>
+        <line x1="150" y1="16" x2="150" y2="82" stroke="#B84B34" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="150" cy="40" r="2.6" fill="#1B4E63"/>
+        <text x="156" y="24" font-family="monospace" font-size="9" fill="#B84B34">N = 6</text>
+        <text x="342" y="30" font-family="monospace" font-size="9" fill="#1B4E63">L + ε</text>
+        <text x="334" y="48" font-family="monospace" font-size="9" fill="#1B4E63">L − ε</text>
+        <text x="318" y="92" font-family="monospace" font-size="9" fill="#A87B36">1.20</text>
+      </svg>
+      <ul>
+        <li>数据线靛青 2px；辅助线青灰 30%；网格界行 60%。</li>
+        <li>阈值 / 越界 / 起点用朱砂 1.3px 虚线，全图只此一处红。</li>
+        <li>数值标注用琥珀 9.5px 等宽；填色靛青 ≤12%。</li>
+        <li>一张图最多三个色相；超过就说明信息没分层。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:32px 0 6px">明暗映射：换的是令牌，不是第二套样式</h3>
+  <table class="type-scale">
+    <thead><tr><th>角色</th><th>明</th><th>暗</th><th>规则</th></tr></thead>
+    <tbody>
+      <tr><td>底 / 纸</td><td class="tok">#F2F4F1</td><td class="tok">#0C1214</td><td class="use">不用 #000 / #FFF；暗底保留 3% 色相，避免死黑。</td></tr>
+      <tr><td>正文 / 墨</td><td class="tok">#121A1D</td><td class="tok">#E9F0EC</td><td class="use">暗色字不用纯白，降 6% 明度减少眩光。</td></tr>
+      <tr><td>概念 / 靛</td><td class="tok">#1B4E63</td><td class="tok">#79B8C9</td><td class="use">暗色提亮 + 降饱和，而不是加饱和。</td></tr>
+      <tr><td>阈值 / 朱砂</td><td class="tok">#B84B34</td><td class="tok">#E28268</td><td class="use">暗色提亮到 6.9:1，仍只做线与编号。</td></tr>
+      <tr><td>数字 / 琥珀</td><td class="tok">#A87B36</td><td class="tok">#D9B36A</td><td class="use">暗色下反而更清楚，可用于图内读数。</td></tr>
+      <tr><td>卡片</td><td class="tok">#FBFCF9</td><td class="tok">#131C1F</td><td class="use">暗色靠 1px 边界区分，不堆阴影。</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:32px 0 6px">WCAG 核对：正文全部 AA 以上</h3>
+  <table class="type-scale">
+    <thead><tr><th>前景 / 背景</th><th>比值</th><th>等级</th><th>允许用途</th></tr></thead>
+    <tbody>
+      <tr><td>墨 / 纸</td><td class="tok">15.9:1</td><td><span class="aa-good">AAA</span></td><td class="use">正文、标题</td></tr>
+      <tr><td>次级墨 / 纸</td><td class="tok">9.1:1</td><td><span class="aa-good">AAA</span></td><td class="use">导语、卡片正文</td></tr>
+      <tr><td>青灰 / 纸</td><td class="tok">4.7:1</td><td><span class="aa-good">AA</span></td><td class="use">注释、图注、元数据（≥12.5px）</td></tr>
+      <tr><td>靛青 / 纸</td><td class="tok">8.2:1</td><td><span class="aa-good">AAA</span></td><td class="use">链接、词条、定义</td></tr>
+      <tr><td>朱砂 / 纸</td><td class="tok">4.6:1</td><td><span class="aa-good">AA</span></td><td class="use">≥16px 粗体、编号、2px 线、印章</td></tr>
+      <tr><td>琥珀 / 纸</td><td class="tok">3.4:1</td><td><span class="aa-big">AA 大字</span></td><td class="use">≥18.7px 粗体、图内标注；正文禁用</td></tr>
+      <tr><td>纸白 / 朱砂</td><td class="tok">4.7:1</td><td><span class="aa-good">AA</span></td><td class="use">印章字、实心按钮（≥14px 粗体）</td></tr>
+      <tr><td>夜墨 / 夜底</td><td class="tok">16.3:1</td><td><span class="aa-good">AAA</span></td><td class="use">夜读正文</td></tr>
+      <tr><td>夜靛 / 夜底</td><td class="tok">8.6:1</td><td><span class="aa-good">AAA</span></td><td class="use">夜读链接与词条</td></tr>
+      <tr><td>夜朱砂 / 夜底</td><td class="tok">6.9:1</td><td><span class="aa-good">AA</span></td><td class="use">夜读定理、阈值线</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:32px 0 6px">禁用组合</h3>
+  <div class="forbid-grid">
+    <div class="forbid"><b><span class="x">✕</span>朱砂写长段正文</b>虽然 4.6:1 过 AA，但整段红字会疲劳；只做定理标题、编号、线与印章。</div>
+    <div class="forbid"><b><span class="x">✕</span>琥珀写正文</b>3.4:1，仅够大字；18.7px 以下一律换墨色。</div>
+    <div class="forbid"><b><span class="x">✕</span>靛字压朱底 / 朱字压靛底</b>对比 1.8:1；强调色之间不互相叠放。</div>
+    <div class="forbid"><b><span class="x">✕</span>纯黑底 + 纯白字</b>夜间眩光；用 #0C1214 / #E9F0EC。</div>
+    <div class="forbid"><b><span class="x">✕</span>只靠红绿区分对错</b>色觉异常不可辨；必须同时给线型或文字标签。</div>
+    <div class="forbid"><b><span class="x">✕</span>大面积主色底 / 渐变</b>超过一屏 10% 就会压掉纸感；主色只做线、标签、小面积。</div>
+  </div>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:32px 0 4px">六条使用规则</h3>
+  <ol class="rules">
+    <li><b>一屏一强调。</b>朱砂面积不超过 5%；超过就降级为编号或 2px 线。</li>
+    <li><b>颜色必须有第二线索。</b>词条用线型区分，图表用位置与标签区分，不把色相当唯一编码。</li>
+    <li><b>公式无色，图版有色。</b>公式主体永远墨色；一旦公式也用彩色，图版就失去“另一类东西”的辨识度。</li>
+    <li><b>灰度验收。</b>把页面转成灰度，若图版阈值、定理卡、词条仍能分辨，配色才算合格。</li>
+    <li><b>暗色只换令牌。</b>组件不写第二套 hex；SVG 用 <code>currentColor</code> 或 <code>var(--…)</code>。</li>
+    <li><b>新色先进 tokens.css。</b>禁止在页面或组件里写裸 hex；旧色只保留在归档页，不进新模板。</li>
+  </ol>
 </section>
 
 <!-- ================= 04 影像 ================= -->
 <section class="cine" id="cine">
   <div class="sec-head">
-    <span class="no">04 / FIELD LAYER</span>
+    <span class="no">05 / FIELD LAYER</span>
     <h2>影像层：向 Active Theory 借语法，不借成本</h2>
     <span class="meta">3 PLACEMENTS<br>T2 / T1 / T0</span>
   </div>
@@ -867,16 +1123,16 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
     </div>
   </div>
 
-  <div class="constraint" style="background:#17140D;border-color:#2A241A;border-left-color:#E0806B;color:#C9C2B1;margin-top:26px">
-    <b style="color:#F2EAD9">AI 素材的边界：</b>可以生成“场”，不能生成“事实”。AI 只做抽象氛围与纹理；公式、图版、人物、历史影像一律不用生成素材。每张生成图在页脚标注工具、日期与提示词摘要；视频若非 AI 视频模型生成，必须写明真实来源——本概念的视频是 <b style="color:#F2EAD9">AI 静帧 + ffmpeg 程序化运镜</b>，不是文生视频。<br>
-    <b style="color:#F2EAD9">采购文生视频的前提：</b>固定模型版本与种子、保留提示词与生成日期、逐条人工质检（禁止文字/公式/人脸出现）、确认商用授权；无法满足任一条，就退回“静帧 + 程序运镜”，它可复现、可审、体积更小。
+  <div class="constraint" style="background:#101A1D;border-color:#243236;border-left-color:#E28268;color:#C9C2B1;margin-top:26px">
+    <b style="color:#EFF3F0">AI 素材的边界：</b>可以生成“场”，不能生成“事实”。AI 只做抽象氛围与纹理；公式、图版、人物、历史影像一律不用生成素材。每张生成图在页脚标注工具、日期与提示词摘要；视频若非 AI 视频模型生成，必须写明真实来源——本概念的视频是 <b style="color:#EFF3F0">AI 静帧 + ffmpeg 程序化运镜</b>，不是文生视频。<br>
+    <b style="color:#EFF3F0">采购文生视频的前提：</b>固定模型版本与种子、保留提示词与生成日期、逐条人工质检（禁止文字/公式/人脸出现）、确认商用授权；无法满足任一条，就退回“静帧 + 程序运镜”，它可复现、可审、体积更小。
   </div>
 </section>
 
 <!-- ================= 05 概念稿 ================= -->
 <section id="concept">
   <div class="sec-head">
-    <span class="no">05 / CONCEPT</span>
+    <span class="no">06 / CONCEPT</span>
     <h2>课页：桌面 1280 与手机 390</h2>
     <span class="meta">L1-01 · ε-N<br>STATIC HTML</span>
   </div>
@@ -908,6 +1164,8 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
     <a class="btn-line solid" href="lesson.html">打开完整课页 →</a>
     <a class="btn-line" href="shots/lesson-1280-full.png">桌面全页 PNG</a>
     <a class="btn-line" href="shots/lesson-390-full.png">手机全页 PNG</a>
+    <a class="btn-line" href="shots/night-1280.png">夜读模式 PNG</a>
+    <a class="btn-line" href="shots/drawer-1280.png">公式抽屉 PNG</a>
   </div>
 
   <div class="figure-rules" style="margin-top:26px">
@@ -933,7 +1191,7 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
 <!-- ================= 06 令牌 ================= -->
 <section id="tokens">
   <div class="sec-head">
-    <span class="no">06 / TOKENS</span>
+    <span class="no">07 / TOKENS</span>
     <h2>令牌：改一处，全站跟着改</h2>
     <span class="meta">TOKENS.CSS<br>LIGHT + NIGHT</span>
   </div>
@@ -945,14 +1203,15 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
       <table class="tok">
         <thead><tr><th>令牌</th><th>值</th><th>用途</th></tr></thead>
         <tbody>
-          <tr><td class="t">--c-paper</td><td class="v">#F5EFE1</td><td>页面底</td></tr>
-          <tr><td class="t">--c-surface</td><td class="v">#FFFCF3</td><td>卡片 / 图版</td></tr>
-          <tr><td class="t">--c-ink</td><td class="v">#16130E</td><td>正文</td></tr>
-          <tr><td class="t">--c-ink-3</td><td class="v">#6E6453</td><td>注释 / 标签</td></tr>
-          <tr><td class="t">--c-accent</td><td class="v">#12595C</td><td>概念 / 链接</td></tr>
-          <tr><td class="t">--c-seal</td><td class="v">#AE3A28</td><td>定理 / 交互 / 编号</td></tr>
-          <tr><td class="t">--c-gold</td><td class="v">#98742F</td><td>数值 / 提示</td></tr>
-          <tr><td class="t">--c-night</td><td class="v">#13100B</td><td>顶栏 / 页脚</td></tr>
+          <tr><td class="t">--c-paper</td><td class="v">#F2F4F1</td><td>页面底</td></tr>
+          <tr><td class="t">--c-surface</td><td class="v">#FBFCF9</td><td>卡片 / 图版</td></tr>
+          <tr><td class="t">--c-ink</td><td class="v">#121A1D</td><td>正文</td></tr>
+          <tr><td class="t">--c-ink-3</td><td class="v">#5E7076</td><td>注释 / 标签 4.7:1</td></tr>
+          <tr><td class="t">--c-accent</td><td class="v">#1B4E63</td><td>概念 / 链接 8.2:1</td></tr>
+          <tr><td class="t">--c-seal</td><td class="v">#B84B34</td><td>定理 / 交互 4.6:1</td></tr>
+          <tr><td class="t">--c-gold</td><td class="v">#A87B36</td><td>数值 / 图内标注 3.4:1</td></tr>
+          <tr><td class="t">--c-ok</td><td class="v">#2A6350</td><td>已验证 6.3:1</td></tr>
+          <tr><td class="t">--c-night</td><td class="v">#0F171A</td><td>顶栏 / 页脚</td></tr>
         </tbody>
       </table>
     </div>
@@ -1017,49 +1276,49 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
 <!-- ================= 07 组件 ================= -->
 <section id="components">
   <div class="sec-head">
-    <span class="no">07 / COMPONENTS</span>
-    <h2>组件：22 件，够用就好</h2>
+    <span class="no">08 / COMPONENTS</span>
+    <h2>组件：31 件，够用就好</h2>
     <span class="meta">STATES INCLUDED<br>NO JS REQUIRED</span>
   </div>
   <p class="lede">清单按“阅读 — 查证 — 导航 — 反馈”四组排列。每件都给出默认 / 悬停 / 聚焦 / 当前态；没有悬停设备的触屏用 <code style="font-family:var(--f-mono);font-size:11px">:active</code> 与常显按钮替代。</p>
 
   <div class="comp-grid">
     <div class="comp">
-      <div class="ck"><span>BUTTON / 按钮</span><b>04</b></div>
+      <div class="ck"><span>BUTTON / 按钮</span><b>03 STATES</b></div>
       <button class="spec-btn">次要按钮</button>
       <button class="spec-btn solid">主要按钮</button>
       <button class="spec-btn curr">当前态</button>
-      <p class="hint">2px 直角；主按钮墨底纸字，悬停转石青；不使用圆角胶囊（移动端底部栏除外）。</p>
+      <p class="hint">2px 直角；主按钮墨底纸字，悬停转靛青；不使用圆角胶囊（移动端底部栏除外）。</p>
     </div>
     <div class="comp">
-      <div class="ck"><span>TERM / 三类词</span><b>07</b></div>
+      <div class="ck"><span>TERM / 三类词</span><b>03 TYPES</b></div>
       <p style="margin:0 0 6px;font-size:14px"><span class="spec-term">概念：极限</span>　<span class="spec-term t">定理：单调有界</span>　<span class="spec-term p">人物：牛顿</span></p>
       <p class="hint">实线 / 波浪 / 点线三重编码，颜色不是唯一线索；色觉异常与黑白打印仍可分。</p>
     </div>
     <div class="comp">
-      <div class="ck"><span>CARD / 语义卡</span><b>03</b></div>
+      <div class="ck"><span>CARD / 语义卡</span><b>04 TYPES</b></div>
       <div class="mini-card"><span class="k">定义 1.1 · DEFINITION</span><p>若对任意 ε&gt;0，存在 N，使 n&gt;N 时 |aₙ−L|&lt;ε，则称数列收敛于 L。</p></div>
       <div class="mini-card is-seal" style="margin-top:8px"><span class="k">易错 · MISCONCEPTION</span><p>前几项能告诉你“往哪走”，不能告诉你“在哪停”。</p></div>
       <p class="hint">左侧 2px 色条是唯一语义；底色只做 6% 淡染，不使用大面积高饱和。</p>
     </div>
     <div class="comp">
-      <div class="ck"><span>EQUATION / 公式</span><b>05</b></div>
+      <div class="ck"><span>EQUATION / 公式</span><b>03 PARTS</b></div>
       <p class="mini-eq"><span class="tag">式 1.03</span>lim<sub>n→∞</sub> a<sub>n</sub> = L<span class="no">1-01-03</span></p>
       <p class="hint">上下 1px 细线，编号等宽；悬停出现「推导」，点击开公式卡；移动端常显。</p>
     </div>
     <div class="comp">
-      <div class="ck"><span>CHIP / 标签</span><b>06</b></div>
+      <div class="ck"><span>CHIP / 标签</span><b>04 KINDS</b></div>
       <span class="spec-chip">3 学时</span><span class="spec-chip">前置 L0-07</span><span class="spec-chip">ε-N</span><span class="spec-chip">26 词条</span>
       <p class="hint">1px 描边、无底色、10px；用于档案与练习难度，不与按钮混用。</p>
     </div>
     <div class="comp">
-      <div class="ck"><span>CONTROL / 控件</span><b>08</b></div>
+      <div class="ck"><span>CONTROL / 控件</span><b>03 PARTS</b></div>
       <div class="spec-seg"><span class="on">1+(−1)ⁿ/n</span><span>1/n</span><span>(−1)ⁿ</span></div>
       <input class="spec-slider" type="range" min="0" max="100" value="42" aria-label="示例滑块">
       <p class="hint">分段器直角、当前态墨底；滑块 2px 轨 + 朱砂环，触控热区 ≥ 32px。</p>
     </div>
     <div class="comp">
-      <div class="ck"><span>ENTRY / 右轨入口</span><b>09</b></div>
+      <div class="ck"><span>ENTRY / 右轨入口</span><b>02 MODULES</b></div>
       <p style="margin:0;font-family:var(--f-sans);font-size:11.5px;line-height:2.1">
         <span style="display:flex;justify-content:space-between;border-bottom:1px solid var(--c-rule-2)"><span>瞬时速度</span><span class="mono" style="color:var(--c-ink-3)">01</span></span>
         <span style="display:flex;justify-content:space-between;border-bottom:1px solid var(--c-rule-2)"><span>精度</span><span class="mono" style="color:var(--c-ink-3)">04</span></span>
@@ -1068,11 +1327,11 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
       <p class="hint">词条与公式常驻右轨，点击开抽屉；无 JS 时降级为页末 <code>&lt;details&gt;</code>。</p>
     </div>
     <div class="comp">
-      <div class="ck"><span>STATE / 状态</span><b>05</b></div>
+      <div class="ck"><span>STATE / 状态</span><b>05 STATES</b></div>
       <p style="font-family:var(--f-sans);font-size:11.5px;line-height:2;margin:0">
         默认 · <span style="color:var(--c-accent)">悬停/链接</span> · <span style="color:var(--c-seal)">当前/播放</span> · <span style="text-decoration:line-through;color:var(--c-ink-3)">已读/失效</span> · <span style="border-bottom:2px solid var(--c-accent)">键盘焦点</span>
       </p>
-      <p class="hint">焦点环 2px 石青 + 2px 纸色留白；禁用态只降透明度到 45%，不改语义色。</p>
+      <p class="hint">焦点环 2px 靛青 + 2px 纸色留白；禁用态只降透明度到 45%，不改语义色。</p>
     </div>
   </div>
 
@@ -1090,7 +1349,7 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
 <!-- ================= 08 改动 ================= -->
 <section id="diff">
   <div class="sec-head">
-    <span class="no">08 / DIFF</span>
+    <span class="no">09 / DIFF</span>
     <h2>第三版 → 第四版：改什么，不改什么</h2>
     <span class="meta">10 VISUAL MOVES<br>0 CONTENT CHANGES</span>
   </div>
@@ -1100,7 +1359,7 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
   <table class="diff">
     <thead><tr><th style="width:15%">维度</th><th style="width:30%">第三版（实测）</th><th style="width:33%">第四版</th><th>为什么</th></tr></thead>
     <tbody>
-      <tr><td class="d">纸墨对比</td><td class="old"><code>--paper #F7F2E7</code> / <code>--ink #1B1A17</code></td><td class="new"><code>#F5EFE1</code> / <code>#16130E</code>，新增墨夜 <code>#13100B</code></td><td>略降纸面明度、加深墨色，并给品牌一个深色骨架。</td></tr>
+      <tr><td class="d">纸墨对比</td><td class="old"><code>--paper #F7F2E7</code> / <code>--ink #1B1A17</code></td><td class="new"><code>#F2F4F1</code> / <code>#121A1D</code>，新增墨夜 <code>#0F171A</code></td><td>纸从象牙转冷骨白、墨转蓝黑，主色由黛青换靛青；同时给品牌一个更深的墨夜骨架。</td></tr>
       <tr><td class="d">标题尺度</td><td class="old"><code>h1 clamp(30,4.4vw,42)</code></td><td class="new"><code>clamp(32,3.55vw,50)</code>，首页主张 64</td><td>标题/正文比从 2.3 提到 2.7，首屏先声夺人但不臃肿。</td></tr>
       <tr><td class="d">正文栏</td><td class="old">18px / 1.9，43–44rem</td><td class="new">18.5 / 1.92，684px（≈37 字）</td><td>行长稳定在中文最优区间；两侧让出轨道。</td></tr>
       <tr><td class="d">阅读轨道</td><td class="old">边注 float 到负边距</td><td class="new">188 结构 + 684 正文 + 216 入口</td><td>“读、查、走”分开；边注不再挤压正文。</td></tr>
@@ -1108,7 +1367,7 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
       <tr><td class="d">图版</td><td class="old"><code>.lab{margin:2.4em -70px}</code>，图注在图下</td><td class="new">栅格内图版 + 角标 + 编号 + 控制条 + 图注五件套</td><td>图从“插图”升级为“论证单元”，可交互、可引用。</td></tr>
       <tr><td class="d">卡片</td><td class="old">定义 / 易错 / 提示各自一套样式</td><td class="new">统一卡片系统：2px 语义边 + 6% 淡染 + 等宽标签</td><td>读者用颜色与位置就能判断“这是什么”。</td></tr>
       <tr><td class="d">词条与公式</td><td class="old">页末 26 个 details；公式弹层</td><td class="new">右轨常驻入口 + 桌面右抽屉 / 移动底部抽屉</td><td>从“记得去找”变成“随时可取”，不离开正文。</td></tr>
-      <tr><td class="d">夜间模式</td><td class="old"><code>#121417</code> 冷灰反色</td><td class="new">暖墨 <code>#12100A</code>，图版与公式同步换令牌</td><td>夜里读纸书，不是读终端；减少蓝光与白块。</td></tr>
+      <tr><td class="d">夜间模式</td><td class="old"><code>#121417</code> 冷灰反色</td><td class="new">冷墨 <code>#0C1214</code> + 靛青 <code>#79B8C9</code> 提亮，图版与公式同步换令牌</td><td>减少眩光与白块，同时保留纸的层次与靛青的可读性。</td></tr>
       <tr><td class="d">影像</td><td class="old">无（纯静态）</td><td class="new">首屏 / 卷封 / 里程碑课节三处，T2–T0 降级</td><td>给品牌一个“进场时刻”，但不拖慢 178 页正文。</td></tr>
     </tbody>
   </table>
@@ -1119,7 +1378,7 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
 <!-- ================= 09 可行性 ================= -->
 <section id="feas">
   <div class="sec-head">
-    <span class="no">09 / FEASIBILITY</span>
+    <span class="no">10 / FEASIBILITY</span>
     <h2>哪些能真做，哪些必须让步</h2>
     <span class="meta">STATIC · OFFLINE<br>NO EXTERNAL FONTS</span>
   </div>
@@ -1162,7 +1421,7 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
 <!-- ================= 10 来源 ================= -->
 <section id="sources">
   <div class="sec-head">
-    <span class="no">10 / SOURCES</span>
+    <span class="no">11 / SOURCES</span>
     <h2>来源与实测口径</h2>
     <span class="meta">ACCESSED 2026-12-15<br>ALL LINKS VERIFIED</span>
   </div>
@@ -1214,7 +1473,7 @@ table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-a
       if(!e.isIntersecting) return;
       links.forEach(a => a.style.color = '');
       var hit = map.find(x => x[1] === e.target);
-      if(hit) hit[0].style.color = '#F2EAD9';
+      if(hit) hit[0].style.color = '#EFF3F0';
     });
   }, {rootMargin:'-20% 0px -70% 0px'});
   map.forEach(x => io.observe(x[1]));

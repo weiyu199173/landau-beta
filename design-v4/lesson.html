@@ -9,38 +9,38 @@
 <style>
 /* ==========================================================================
    墨光 INK & LIGHT · 课页概念稿
-   方向：宣纸阅读面 + 墨色品牌骨架 + 石青/朱砂/藤黄 三色语义
+   方向：冷纸阅读面 + 墨色品牌骨架 + 靛青/朱砂/琥珀 三色语义
    所有资源本地化：系统字体栈、内联 SVG、本地 KaTeX。
    ========================================================================== */
 
 /* ---------- 1. 令牌 ---------- */
 :root{
-  /* 纸张与墨 */
-  --paper:#F5EFE1;
-  --surface:#FFFCF3;
-  --surface-2:#EDE4D2;
-  --ink:#16130E;
-  --ink-2:#39332A;
-  --ink-3:#6E6453;
-  --ink-4:#928876;
-  --rule:#D7CCB6;
-  --rule-2:#E8DFCB;
+  /* 冷纸与墨：靛青纸（第四版新色） */
+  --paper:#F2F4F1;
+  --surface:#FBFCF9;
+  --surface-2:#E6EAE4;
+  --ink:#121A1D;
+  --ink-2:#35444A;
+  --ink-3:#5E7076;
+  --ink-4:#8B9A9E;
+  --rule:#D2DAD7;
+  --rule-2:#E2E8E4;
 
-  /* 语义色：石青=概念，朱砂=定理/交互，藤黄=数值/提示 */
-  --accent:#12595C;
-  --accent-ink:#0B4144;
-  --accent-soft:#DCE9E5;
-  --seal:#AE3A28;
-  --seal-soft:#F4DDD5;
-  --gold:#98742F;
-  --gold-soft:#EFE4C7;
+  /* 语义色：靛青=概念，朱砂=定理/交互，琥珀=数值/标注 */
+  --accent:#1B4E63;
+  --accent-ink:#123B4C;
+  --accent-soft:#DBE8EC;
+  --seal:#B84B34;
+  --seal-soft:#F6DED7;
+  --gold:#A87B36;
+  --gold-soft:#F1E6CB;
 
   /* 墨夜（品牌骨架 / 图版深底） */
-  --night:#13100B;
-  --night-2:#1C1811;
-  --night-3:#2A241A;
-  --night-ink:#F2EAD9;
-  --night-ink-2:#B9AE97;
+  --night:#0F171A;
+  --night-2:#162125;
+  --night-3:#243236;
+  --night-ink:#EFF3F0;
+  --night-ink-2:#A9B6B4;
 
   /* 字体 */
   --serif:"Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","Songti SC",STSong,SimSun,"Times New Roman",serif;
@@ -70,33 +70,33 @@
   --r1:2px; --r2:6px; --r3:12px;
 
   /* 阴影：接近印刷，只给浮层用 */
-  --sh-1:0 1px 2px rgba(22,19,14,.05);
-  --sh-2:0 10px 30px rgba(22,19,14,.10),0 2px 6px rgba(22,19,14,.06);
-  --sh-3:0 24px 64px rgba(22,19,14,.18),0 4px 12px rgba(22,19,14,.08);
+  --sh-1:0 1px 2px rgba(18,26,29,.05);
+  --sh-2:0 10px 30px rgba(18,26,29,.10),0 2px 6px rgba(18,26,29,.06);
+  --sh-3:0 24px 64px rgba(18,26,29,.18),0 4px 12px rgba(18,26,29,.08);
   --ease:cubic-bezier(.2,.72,.2,1);
 }
 html[data-mode="night"]{
-  --paper:#12100A;
-  --surface:#1D1912;
-  --surface-2:#262117;
-  --ink:#EFE7D5;
-  --ink-2:#CDC3AE;
-  --ink-3:#9A907C;
-  --ink-4:#7B7260;
-  --rule:#332D22;
-  --rule-2:#292419;
-  --accent:#7FC3BE;
-  --accent-ink:#A6D9D4;
-  --accent-soft:#1B302E;
-  --seal:#E0806B;
-  --seal-soft:#37211B;
-  --gold:#D6B06A;
+  --paper:#0C1214;
+  --surface:#131C1F;
+  --surface-2:#1B272A;
+  --ink:#E9F0EC;
+  --ink-2:#C4D0CC;
+  --ink-3:#8FA09D;
+  --ink-4:#71817F;
+  --rule:#2A383B;
+  --rule-2:#223033;
+  --accent:#79B8C9;
+  --accent-ink:#A5D3E0;
+  --accent-soft:#17323A;
+  --seal:#E28268;
+  --seal-soft:#3A211B;
+  --gold:#D9B36A;
   --gold-soft:#332A18;
-  --night:#0C0A07;
-  --night-2:#141110;
-  --night-3:#221E18;
-  --night-ink:#F2EAD9;
-  --night-ink-2:#A89E89;
+  --night:#070C0E;
+  --night-2:#0F1619;
+  --night-3:#1E2A2E;
+  --night-ink:#EFF3F0;
+  --night-ink-2:#9DACA9;
   color-scheme:dark;
 }
 html{color-scheme:light}
@@ -131,7 +131,7 @@ sub,sup{line-height:0}
 .brand{display:flex;align-items:center;gap:11px;color:var(--night-ink);flex:none}
 .seal{
   width:26px;height:26px;flex:none;display:grid;place-items:center;
-  background:var(--seal);color:#FFF6EC;font-family:var(--serif);font-weight:700;font-size:15px;
+  background:var(--seal);color:#FBF3EE;font-family:var(--serif);font-weight:700;font-size:15px;
   line-height:1;letter-spacing:0;border-radius:1px;
   box-shadow:inset 0 0 0 2px rgba(255,246,236,.28);
   transform:rotate(-1.5deg);
@@ -232,12 +232,12 @@ h1{
 .opening video{width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block}
 .opening::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(19,16,11,.36),transparent 34%,transparent 62%,rgba(19,16,11,.82));
+  background:linear-gradient(180deg,rgba(15,23,26,.36),transparent 34%,transparent 62%,rgba(15,23,26,.82));
 }
 .opening .play{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
-  width:56px;height:56px;border-radius:50%;border:1px solid rgba(242,234,217,.5);
-  background:rgba(19,16,11,.28);backdrop-filter:blur(4px);display:grid;place-items:center;
+  width:56px;height:56px;border-radius:50%;border:1px solid rgba(239,243,240,.5);
+  background:rgba(15,23,26,.28);backdrop-filter:blur(4px);display:grid;place-items:center;
   transition:transform .24s var(--ease),border-color .24s var(--ease),opacity .24s var(--ease);
 }
 .opening .play:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--paper)}
@@ -246,11 +246,11 @@ h1{
 .opening .cap{
   position:absolute;left:20px;bottom:14px;right:20px;z-index:2;
   display:flex;justify-content:space-between;gap:16px;align-items:flex-end;
-  font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:rgba(242,234,217,.72);
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:rgba(239,243,240,.72);
 }
 .opening .cap b{display:block;font-family:var(--serif);font-size:14px;letter-spacing:.06em;color:var(--night-ink);margin-bottom:3px}
 .opening .cap .r{text-align:right;line-height:1.9}
-.opening .cap .r i{font-style:normal;color:#D9A78F}
+.opening .cap .r i{font-style:normal;color:#E2A38C}
 
 /* ---------- 4. 三栏阅读栅格 ---------- */.layout{
   display:grid;grid-template-columns:var(--rail-l) minmax(0,var(--measure)) var(--rail-r);
@@ -478,18 +478,18 @@ details.sol .a p{margin:0 0 .55em}
   position:relative;overflow:hidden;
 }
 .creed::before{
-  content:"";position:absolute;inset:8px;border:1px solid rgba(242,234,217,.14);pointer-events:none;
+  content:"";position:absolute;inset:8px;border:1px solid rgba(239,243,240,.14);pointer-events:none;
 }
 .creed .k{
   font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--night-ink-2);
   display:flex;gap:10px;align-items:center;margin:0 0 14px;text-transform:uppercase;
 }
-.creed .k::after{content:"";height:1px;flex:1;background:rgba(242,234,217,.16)}
+.creed .k::after{content:"";height:1px;flex:1;background:rgba(239,243,240,.16)}
 .creed blockquote{
   margin:0;font-family:var(--serif);font-size:23px;line-height:1.72;font-weight:700;
   letter-spacing:.01em;
 }
-.creed blockquote i{font-style:normal;color:#D9A78F}
+.creed blockquote i{font-style:normal;color:#E2A38C}
 .creed .src{
   margin:16px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--night-ink-2);
   display:flex;justify-content:space-between;gap:12px;
@@ -565,7 +565,7 @@ details.sol .a p{margin:0 0 .55em}
 
 /* ---------- 6. 抽屉与浮层 ---------- */
 .scrim{
-  position:fixed;inset:0;background:rgba(19,16,11,.42);backdrop-filter:blur(2px);
+  position:fixed;inset:0;background:rgba(15,23,26,.42);backdrop-filter:blur(2px);
   opacity:0;pointer-events:none;transition:opacity .24s var(--ease);z-index:90;
 }
 .scrim.on{opacity:1;pointer-events:auto}
@@ -934,7 +934,7 @@ details.sol .a p{margin:0 0 .55em}
           <div class="readout" id="epsRead"><span>ε = <b>0.20</b></span><span>N = <b>5</b></span><span>带内 <b>36</b> 项</span></div>
           <figcaption class="plate-foot">
             <div>
-              <p>青带是 \(L\pm\varepsilon\)，朱砂竖线是起点 \(N\)。拖滑块：带子收窄，\(N\) 立刻往右退；切到 \((-1)^{n}\)，无论带子多宽、\(N\) 取多大，线右侧总有点在外面。</p>
+              <p>靛带是 \(L\pm\varepsilon\)，朱砂竖线是起点 \(N\)。拖滑块：带子收窄，\(N\) 立刻往右退；切到 \((-1)^{n}\)，无论带子多宽、\(N\) 取多大，线右侧总有点在外面。</p>
             </div>
             <span class="hint">拖动滑块<br>READOUT →</span>
           </figcaption>
@@ -1258,7 +1258,7 @@ details.sol .a p{margin:0 0 .55em}
       el('text',{x:R-4,y:bot+12,class:'lbl blab','text-anchor':'end'},svg).textContent = 'L − ε';
     }
     // 点与 N
-    var N = S.L === null ? null : Math.floor(1/eps) + 1;
+    var N = S.L === null ? null : Math.floor(1/eps + 1e-9);
     var inside = 0;
     for(var n=1;n<=NMAX;n++){
       var v = S.f(n);

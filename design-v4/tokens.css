@@ -1,6 +1,7 @@
 /* ==========================================================================
    数理炼气篇 · 第四版 · 墨光 INK & LIGHT
    tokens.css — 设计令牌（唯一权威）
+   配色：靛青纸 INDIGO PAPER（第四版新色，不沿用第三版象牙/黛青/砖红）
    --------------------------------------------------------------------------
    使用方式：
      1. 课页 <link rel="stylesheet" href="../assets/tokens.css">
@@ -10,32 +11,38 @@
    ========================================================================== */
 
 :root{
-  /* ---------- 1. 色 · 纸与墨 ---------- */
-  --c-paper:#F5EFE1;        /* 页面底色：宣纸 */
-  --c-surface:#FFFCF3;      /* 卡片 / 图版底 */
-  --c-surface-2:#EDE4D2;    /* 内嵌 / 选中底 */
-  --c-ink:#16130E;          /* 正文墨色 */
-  --c-ink-2:#39332A;        /* 次级正文 */
-  --c-ink-3:#6E6453;        /* 注释 / 标签（AA 5.07:1） */
-  --c-ink-4:#928876;        /* 极弱信息（仅装饰） */
-  --c-rule:#D7CCB6;         /* 主分隔线 */
-  --c-rule-2:#E8DFCB;       /* 次分隔线 */
+  /* ---------- 1. 色 · 冷纸与墨 ---------- */
+  --c-paper:#F2F4F1;        /* 冷骨白：比第三版象牙纸冷 2 档 */
+  --c-surface:#FBFCF9;      /* 卡片 / 图版底 */
+  --c-surface-2:#E6EAE4;    /* 内嵌 / 选中底 */
+  --c-ink:#121A1D;          /* 正文墨（蓝黑）15.9:1 */
+  --c-ink-2:#35444A;        /* 次级正文 9.1:1 */
+  --c-ink-3:#5E7076;        /* 注释 / 标签 4.7:1（AA） */
+  --c-ink-4:#8B9A9E;        /* 极弱信息（仅装饰） */
+  --c-rule:#D2DAD7;         /* 主分隔线 */
+  --c-rule-2:#E2E8E4;       /* 次分隔线 */
 
   /* ---------- 2. 色 · 语义 ---------- */
-  --c-accent:#12595C;       /* 石青：概念 / 链接 / 定义（7.02:1） */
-  --c-accent-ink:#0B4144;   /* 石青按压 */
-  --c-accent-soft:#DCE9E5;  /* 石青 8% 底 */
-  --c-seal:#AE3A28;         /* 朱砂：定理 / 交互 / 编号（5.33:1） */
-  --c-seal-soft:#F4DDD5;
-  --c-gold:#98742F;         /* 藤黄：数值 / 提示（3.76:1，仅 ≥16px 粗体或装饰） */
-  --c-gold-soft:#EFE4C7;
+  --c-accent:#1B4E63;       /* 靛青：概念 / 链接 / 定义 8.2:1 */
+  --c-accent-ink:#123B4C;   /* 靛青按压 */
+  --c-accent-soft:#DBE8EC;  /* 靛青 10% 底 */
+  --c-seal:#B84B34;         /* 朱砂：定理 / 交互 / 编号 4.6:1 */
+  --c-seal-soft:#F6DED7;
+  --c-gold:#A87B36;         /* 琥珀：数值 / 图内标注 3.4:1（仅大字与图形） */
+  --c-gold-soft:#F1E6CB;
+
+  /* 语义四态：危险复用朱砂，信息复用靛青，避免增色 */
+  --c-ok:#2A6350;           /* 已验证 6.3:1 */
+  --c-warn:#A87B36;         /* 注意 3.4:1（限大字） */
+  --c-danger:var(--c-seal);
+  --c-info:var(--c-accent);
 
   /* ---------- 3. 色 · 墨夜骨架 ---------- */
-  --c-night:#13100B;        /* 顶栏 / 页脚 / 印章底 */
-  --c-night-2:#1C1811;
-  --c-night-3:#2A241A;
-  --c-night-ink:#F2EAD9;
-  --c-night-ink-2:#B9AE97;
+  --c-night:#0F171A;        /* 顶栏 / 页脚 / 印章底 */
+  --c-night-2:#162125;
+  --c-night-3:#243236;
+  --c-night-ink:#EFF3F0;
+  --c-night-ink-2:#A9B6B4;
 
   /* ---------- 4. 字体 ---------- */
   --f-serif:"Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","Songti SC",STSong,SimSun,"Times New Roman",serif;
@@ -91,9 +98,9 @@
   --bw-2:2px;     /* 卡片语义左侧色条 */
 
   /* ---------- 9. 阴影（接近印刷，只给浮层） ---------- */
-  --sh-1:0 1px 2px rgba(22,19,14,.05);
-  --sh-2:0 10px 30px rgba(22,19,14,.10),0 2px 6px rgba(22,19,14,.06);
-  --sh-3:0 24px 64px rgba(22,19,14,.18),0 4px 12px rgba(22,19,14,.08);
+  --sh-1:0 1px 2px rgba(18,26,29,.05);
+  --sh-2:0 10px 30px rgba(18,26,29,.10),0 2px 6px rgba(18,26,29,.06);
+  --sh-3:0 24px 64px rgba(18,26,29,.18),0 4px 12px rgba(18,26,29,.08);
 
   /* ---------- 10. 动效 ---------- */
   --d-1:140ms;    /* hover / 按下 */
@@ -116,29 +123,34 @@
    夜读：暖墨底，不是简单反色
    ========================================================================== */
 html[data-mode="night"]{
-  --c-paper:#12100A;
-  --c-surface:#1D1912;
-  --c-surface-2:#262117;
-  --c-ink:#EFE7D5;
-  --c-ink-2:#CDC3AE;
-  --c-ink-3:#9A907C;
-  --c-ink-4:#7B7260;
-  --c-rule:#332D22;
-  --c-rule-2:#292419;
+  --c-paper:#0C1214;
+  --c-surface:#131C1F;
+  --c-surface-2:#1B272A;
+  --c-ink:#E9F0EC;
+  --c-ink-2:#C4D0CC;
+  --c-ink-3:#8FA09D;
+  --c-ink-4:#71817F;
+  --c-rule:#2A383B;
+  --c-rule-2:#223033;
 
-  --c-accent:#7FC3BE;
-  --c-accent-ink:#A6D9D4;
-  --c-accent-soft:#1B302E;
-  --c-seal:#E0806B;
-  --c-seal-soft:#37211B;
-  --c-gold:#D6B06A;
+  --c-accent:#79B8C9;
+  --c-accent-ink:#A5D3E0;
+  --c-accent-soft:#17323A;
+  --c-seal:#E28268;
+  --c-seal-soft:#3A211B;
+  --c-gold:#D9B36A;
   --c-gold-soft:#332A18;
 
-  --c-night:#0C0A07;
-  --c-night-2:#141110;
-  --c-night-3:#221E18;
-  --c-night-ink:#F2EAD9;
-  --c-night-ink-2:#A89E89;
+  --c-ok:#7FC0A2;
+  --c-warn:#D9B36A;
+  --c-danger:var(--c-seal);
+  --c-info:var(--c-accent);
+
+  --c-night:#070C0E;
+  --c-night-2:#0F1619;
+  --c-night-3:#1E2A2E;
+  --c-night-ink:#EFF3F0;
+  --c-night-ink-2:#9DACA9;
 
   --sh-2:0 10px 30px rgba(0,0,0,.4);
   --sh-3:0 24px 64px rgba(0,0,0,.55);
