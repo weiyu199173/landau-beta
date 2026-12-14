@@ -20,15 +20,17 @@ const jobs = [
   },
   {
     src: 'vol7/L6-13.html', out: `${OUT}/L6-13.html`, dir: 'vol7',
-    demos: ['precession', 'light-deflection', 'radar-delay'],
+    demos: ['precession', 'light-deflection', 'radar-delay', 'redshift'],
     quiz: 'vol07/L6-13',
-    figDemo: { 'fig-mercury': 'precession', 'fig-deflect': 'light-deflection', 'fig-shapiro': 'radar-delay' }
+    figDemo: { 'fig-mercury': 'precession', 'fig-deflect': 'light-deflection', 'fig-shapiro': 'radar-delay', 'fig-redshift': 'redshift' },
+    captionFix: { '0.42\\times10^{-6}': '0.21\\times10^{-6}' }
   },
   {
     src: 'vol8/L7-03.html', out: `${OUT}/L7-03.html`, dir: 'vol8',
     demos: ['kg-dispersion', 'kg-wavepacket', 'kg-energy'],
     quiz: 'vol08/L7-03',
-    figDemo: { 'fig-kg': 'kg-dispersion', 'fig-prof': 'kg-wavepacket', 'fig-imp': 'kg-energy' }
+    figDemo: { 'fig-kg': 'kg-dispersion', 'fig-prof': 'kg-wavepacket', 'fig-imp': 'kg-energy' },
+    captionFix: { '峰高 \\(0.723\\)': '峰高 \\(0.732\\)' }
   }
 ];
 
@@ -51,6 +53,8 @@ for (const job of jobs) {
 
   /* 2. 删旧内联演示脚本（同一套图改由 assets/v4/demos 接管，避免双份监听） */
   s = s.replace(/<script>\s*\n\(function\(\)\{[\s\S]*?<\/script>\n/g, '');
+
+  for (const [a, b] of Object.entries(job.captionFix || {})) s = s.split(a).join(b);
 
   /* 3. demo 挂载 */
   for (const [id, name] of Object.entries(job.figDemo)) {

@@ -177,7 +177,7 @@
       {
         "name": "N1-08 离屏 rAF 归零",
         "pass": true,
-        "detail": "{\"before\":55,\"a\":67,\"b\":67,\"rafDelta\":0,\"tBefore\":0.39999999999999997,\"tAway\":0.5499999999999999}"
+        "detail": "{\"before\":55,\"a\":67,\"b\":67,\"rafDelta\":0,\"tBefore\":0.35,\"tAway\":0.5499999999999999}"
       },
       {
         "name": "N1-12 诊断题",
@@ -259,7 +259,7 @@
       {
         "name": "N1-08 离屏 rAF 归零",
         "pass": true,
-        "detail": "{\"before\":55,\"a\":67,\"b\":67,\"rafDelta\":0,\"tBefore\":0.39999999999999997,\"tAway\":0.5499999999999999}"
+        "detail": "{\"before\":55,\"a\":67,\"b\":67,\"rafDelta\":0,\"tBefore\":0.35,\"tAway\":0.5499999999999999}"
       },
       {
         "name": "N1-12 诊断题",
@@ -794,6 +794,942 @@
     "golden": {}
   },
   {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-07.html",
+    "width": 390,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":7,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":390,\"innerWidth\":390}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-7-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"上抛公式：为什么 t 的平方项系数是 5\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":31,\"sample\":[\"重力\",\"加速度\",\"函数\",\"区间\",\"位置\",\"对数\"],\"on\":true,\"bodyLen\":61,\"off\":true,\"barHit\":[95,50],\"railHit\":[0,0]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=95,50 rail=0,0"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"translation-shift\"],\"bars\":[true],\"inst\":[{\"name\":\"translation-shift\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.3,\"t1\":0.3,\"t2\":0.3,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.3,\"t1\":0.35,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":44,\"a\":58,\"b\":58,\"rafDelta\":0,\"tBefore\":0.7000000000000001,\"tAway\":0.9500000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":122,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-07-01\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-07\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。把 x=−2x=-2x=−2 也挖掉了\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-07.html",
+    "width": 1280,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":7,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":1280,\"innerWidth\":1280}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-7-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"上抛公式：为什么 t 的平方项系数是 5\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":31,\"sample\":[\"重力\",\"加速度\",\"函数\",\"区间\",\"位置\",\"对数\"],\"on\":true,\"bodyLen\":61,\"off\":true,\"barHit\":[0,0],\"railHit\":[38,38]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=0,0 rail=38,38"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"translation-shift\"],\"bars\":[true],\"inst\":[{\"name\":\"translation-shift\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.3,\"t1\":0.3,\"t2\":0.3,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.3,\"t1\":0.35,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":46,\"a\":59,\"b\":59,\"rafDelta\":0,\"tBefore\":0.7000000000000001,\"tAway\":0.9500000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":122,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-07-01\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-07\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。把 x=−2x=-2x=−2 也挖掉了\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-08.html",
+    "width": 390,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":390,\"innerWidth\":390}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-8-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"起步价买下的三公里：为什么要先减 3\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":16,\"sample\":[\"一次函数\",\"加速度\",\"斜率\",\"正比例函数\",\"函数\",\"斜率\"],\"on\":true,\"bodyLen\":75,\"off\":true,\"barHit\":[95,50],\"railHit\":[0,0]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=95,50 rail=0,0"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"line-slope\"],\"bars\":[true],\"inst\":[{\"name\":\"line-slope\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.44999999999999996,\"t1\":0.44999999999999996,\"t2\":0.44999999999999996,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.44999999999999996,\"t1\":0.49999999999999994,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.9000000000000002,\"tAway\":1.1000000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":144,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-08-03\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-08\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。斜率大只保证“从同一点出发涨得更快”。\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-08.html",
+    "width": 1280,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":1280,\"innerWidth\":1280}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-8-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"起步价买下的三公里：为什么要先减 3\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":16,\"sample\":[\"一次函数\",\"加速度\",\"斜率\",\"正比例函数\",\"函数\",\"斜率\"],\"on\":true,\"bodyLen\":75,\"off\":true,\"barHit\":[0,0],\"railHit\":[38,38]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=0,0 rail=38,38"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"line-slope\"],\"bars\":[true],\"inst\":[{\"name\":\"line-slope\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.44999999999999996,\"t1\":0.44999999999999996,\"t2\":0.44999999999999996,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.44999999999999996,\"t1\":0.49999999999999994,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.1000000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":144,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-08-03\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-08\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。斜率大只保证“从同一点出发涨得更快”。\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-09.html",
+    "width": 390,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":390,\"innerWidth\":390}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-9-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"配方只做一件事：把一个二次式塞进平方里\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":24,\"sample\":[\"顶点\",\"重力\",\"抛物线\",\"对称轴\",\"坐标\",\"配方\"],\"on\":true,\"bodyLen\":59,\"off\":true,\"barHit\":[95,50],\"railHit\":[0,0]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=95,50 rail=0,0"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"window-extreme\"],\"bars\":[true],\"inst\":[{\"name\":\"window-extreme\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.44999999999999996,\"t1\":0.44999999999999996,\"t2\":0.44999999999999996,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.44999999999999996,\"t1\":0.49999999999999994,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":54,\"a\":67,\"b\":67,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.1000000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":114,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-09-03\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-09\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。顶点 t=2t=2t=2 不在 [3,\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-09.html",
+    "width": 1280,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":1280,\"innerWidth\":1280}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-9-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"配方只做一件事：把一个二次式塞进平方里\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":24,\"sample\":[\"顶点\",\"重力\",\"抛物线\",\"对称轴\",\"坐标\",\"配方\"],\"on\":true,\"bodyLen\":59,\"off\":true,\"barHit\":[0,0],\"railHit\":[38,38]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=0,0 rail=38,38"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"window-extreme\"],\"bars\":[true],\"inst\":[{\"name\":\"window-extreme\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.44999999999999996,\"t1\":0.44999999999999996,\"t2\":0.44999999999999996,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.44999999999999996,\"t1\":0.49999999999999994,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.1000000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":114,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-09-03\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-09\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。顶点 t=2t=2t=2 不在 [3,\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-10.html",
+    "width": 390,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":390,\"innerWidth\":390}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-10-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"照度为什么按距离平方衰减\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":27,\"sample\":[\"照度\",\"光通量\",\"量纲\",\"点光源\",\"反比例函数\",\"双曲线\"],\"on\":true,\"bodyLen\":75,\"off\":true,\"barHit\":[95,50],\"railHit\":[0,0]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=95,50 rail=0,0"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"loglog-slope\"],\"bars\":[true],\"inst\":[{\"name\":\"loglog-slope\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.39999999999999997,\"t1\":0.39999999999999997,\"t2\":0.39999999999999997,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.39999999999999997,\"t1\":0.44999999999999996,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":53,\"a\":66,\"b\":66,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.0500000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":57,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-10-04\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-10\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。符号反了。横轴变大时纵轴在下掉，指数必\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-10.html",
+    "width": 1280,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":1280,\"innerWidth\":1280}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-10-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"照度为什么按距离平方衰减\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":27,\"sample\":[\"照度\",\"光通量\",\"量纲\",\"点光源\",\"反比例函数\",\"双曲线\"],\"on\":true,\"bodyLen\":75,\"off\":true,\"barHit\":[0,0],\"railHit\":[38,38]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=0,0 rail=38,38"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"loglog-slope\"],\"bars\":[true],\"inst\":[{\"name\":\"loglog-slope\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.44999999999999996,\"t1\":0.44999999999999996,\"t2\":0.44999999999999996,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.44999999999999996,\"t1\":0.49999999999999994,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":54,\"a\":67,\"b\":67,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.1000000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":57,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-10-04\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-10\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。符号反了。横轴变大时纵轴在下掉，指数必\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-11.html",
+    "width": 390,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":390,\"innerWidth\":390}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-11-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"翻倍生长：每过一个周期乘 2\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":37,\"sample\":[\"幂函数\",\"底数\",\"指数\",\"位置\",\"极限\",\"底数\"],\"on\":true,\"bodyLen\":72,\"off\":true,\"barHit\":[95,50],\"railHit\":[0,0]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=95,50 rail=0,0"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"log-ruler\"],\"bars\":[true],\"inst\":[{\"name\":\"log-ruler\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.44999999999999996,\"t1\":0.44999999999999996,\"t2\":0.44999999999999996,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.44999999999999996,\"t1\":0.49999999999999994,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.1000000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":135,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-11-04\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-11\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。幅度用 20log⁡1020\\\\log_\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-11.html",
+    "width": 1280,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":1280,\"innerWidth\":1280}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-2-11-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"翻倍生长：每过一个周期乘 2\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":37,\"sample\":[\"幂函数\",\"底数\",\"指数\",\"位置\",\"极限\",\"底数\"],\"on\":true,\"bodyLen\":72,\"off\":true,\"barHit\":[0,0],\"railHit\":[38,38]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=0,0 rail=38,38"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"log-ruler\"],\"bars\":[true],\"inst\":[{\"name\":\"log-ruler\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.44999999999999996,\"t1\":0.44999999999999996,\"t2\":0.44999999999999996,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.44999999999999996,\"t1\":0.49999999999999994,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.1000000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":135,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-11-04\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-11\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。幅度用 20log⁡1020\\\\log_\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-12.html",
+    "width": 390,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":390,\"innerWidth\":390}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-3-12-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"影长成比例：不爬树也能量高度\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":33,\"sample\":[\"相似的三角形\",\"斜边\",\"逆定理\",\"勾股定理\",\"对边\",\"斜边\"],\"on\":true,\"bodyLen\":82,\"off\":true,\"barHit\":[95,50],\"railHit\":[0,0]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=95,50 rail=0,0"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"ratio-scale\"],\"bars\":[true],\"inst\":[{\"name\":\"ratio-scale\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.3,\"t1\":0.3,\"t2\":0.3,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.3,\"t1\":0.35,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":44,\"a\":58,\"b\":58,\"rafDelta\":0,\"tBefore\":0.7000000000000001,\"tAway\":0.9500000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":114,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-12-03\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-12\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。放大后三条边是 6、8、10，sin⁡\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
+    "url": "file:///workspace/landau-v3-a5ix39hz/sample/L0-12.html",
+    "width": 1280,
+    "checks": [
+      {
+        "name": "N1-01 壳就绪",
+        "pass": true,
+        "detail": "{\"ready\":true,\"mode\":\"night\",\"bench\":true,\"toc\":6,\"insp\":true,\"status\":true,\"body\":true,\"legacyBar\":\"\"}"
+      },
+      {
+        "name": "N1-01 左栏收起",
+        "pass": true,
+        "detail": "{\"collapsed\":\"collapsed\",\"expanded\":\"expanded\"}"
+      },
+      {
+        "name": "N1-10 无横向滚动",
+        "pass": true,
+        "detail": "{\"scrollWidth\":1280,\"innerWidth\":1280}"
+      },
+      {
+        "name": "N1-03 公式卡",
+        "pass": true,
+        "detail": "{\"id\":\"eq-1-3-12-01\",\"hasCard\":true,\"opened\":true,\"expanded\":\"true\",\"closed\":true,\"focusBack\":true,\"title\":\"影长成比例：不爬树也能量高度\",\"secs\":6,\"hint\":true}"
+      },
+      {
+        "name": "N1-04 词条卡",
+        "pass": true,
+        "detail": "{\"count\":33,\"sample\":[\"相似的三角形\",\"斜边\",\"逆定理\",\"勾股定理\",\"对边\",\"斜边\"],\"on\":true,\"bodyLen\":82,\"off\":true,\"barHit\":[0,0],\"railHit\":[38,38]}"
+      },
+      {
+        "name": "N1-04 热区",
+        "pass": true,
+        "detail": "bar=0,0 rail=38,38"
+      },
+      {
+        "name": "N1-05 demo 挂载",
+        "pass": true,
+        "detail": "{\"names\":[\"ratio-scale\"],\"bars\":[true],\"inst\":[{\"name\":\"ratio-scale\",\"t\":0}]}"
+      },
+      {
+        "name": "N1-06 暂停后 t 不变",
+        "pass": true,
+        "detail": "{\"moved\":0.3,\"t1\":0.3,\"t2\":0.3,\"delta\":0}"
+      },
+      {
+        "name": "N1-07 单步 0.05",
+        "pass": true,
+        "detail": "{\"t0\":0.3,\"t1\":0.35,\"d\":0.04999999999999999}"
+      },
+      {
+        "name": "N1-08 离屏 rAF 归零",
+        "pass": true,
+        "detail": "{\"before\":46,\"a\":60,\"b\":60,\"rafDelta\":0,\"tBefore\":0.7000000000000001,\"tAway\":0.9500000000000003}"
+      },
+      {
+        "name": "N1-12 诊断题",
+        "pass": true,
+        "detail": "{\"opts\":4,\"hints\":2,\"whyLen\":114,\"whyHidden\":false,\"lines\":1,\"lines2\":2,\"ref\":\"#s-L0-12-03\",\"stored\":1}"
+      },
+      {
+        "name": "N1-12 进度落盘",
+        "pass": true,
+        "detail": "{\"key\":\"L0-12\",\"raw\":49}"
+      },
+      {
+        "name": "N1-12 刷新后进度在",
+        "pass": true,
+        "detail": "{\"right\":true,\"whyShown\":true,\"hints\":2,\"whyText\":\"再看一眼。放大后三条边是 6、8、10，sin⁡\"}"
+      },
+      {
+        "name": "N1-13 基准",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "golden": {}
+  },
+  {
     "url": "file:///workspace/landau-v3-a5ix39hz/proposal-v4/prototype/lessons/L1-01.html",
     "width": 390,
     "checks": [
@@ -944,7 +1880,7 @@
       {
         "name": "N1-08 离屏 rAF 归零",
         "pass": true,
-        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.1000000000000003}"
+        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.9000000000000002,\"tAway\":1.1000000000000003}"
       },
       {
         "name": "N1-12 诊断题",
@@ -1028,7 +1964,7 @@
       {
         "name": "N1-05 demo 挂载",
         "pass": true,
-        "detail": "{\"names\":[\"precession\",\"light-deflection\",\"radar-delay\"],\"bars\":[true,true,true],\"inst\":[{\"name\":\"precession\",\"t\":0},{\"name\":\"light-deflection\",\"t\":0},{\"name\":\"radar-delay\",\"t\":0}]}"
+        "detail": "{\"names\":[\"precession\",\"light-deflection\",\"redshift\",\"radar-delay\"],\"bars\":[true,true,true,true],\"inst\":[{\"name\":\"precession\",\"t\":0},{\"name\":\"light-deflection\",\"t\":0},{\"name\":\"redshift\",\"t\":0},{\"name\":\"radar-delay\",\"t\":0}]}"
       },
       {
         "name": "N1-06 暂停后 t 不变",
@@ -1043,7 +1979,7 @@
       {
         "name": "N1-08 离屏 rAF 归零",
         "pass": true,
-        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.1000000000000003}"
+        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.9000000000000002,\"tAway\":1.1000000000000003}"
       },
       {
         "name": "N1-12 诊断题",
@@ -1123,7 +2059,7 @@
       {
         "name": "N1-05 demo 挂载",
         "pass": true,
-        "detail": "{\"names\":[\"precession\",\"light-deflection\",\"radar-delay\"],\"bars\":[true,true,true],\"inst\":[{\"name\":\"precession\",\"t\":0},{\"name\":\"light-deflection\",\"t\":0},{\"name\":\"radar-delay\",\"t\":0}]}"
+        "detail": "{\"names\":[\"precession\",\"light-deflection\",\"redshift\",\"radar-delay\"],\"bars\":[true,true,true,true],\"inst\":[{\"name\":\"precession\",\"t\":0},{\"name\":\"light-deflection\",\"t\":0},{\"name\":\"redshift\",\"t\":0},{\"name\":\"radar-delay\",\"t\":0}]}"
       },
       {
         "name": "N1-06 暂停后 t 不变",
@@ -1138,7 +2074,7 @@
       {
         "name": "N1-08 离屏 rAF 归零",
         "pass": true,
-        "detail": "{\"before\":54,\"a\":67,\"b\":67,\"rafDelta\":0,\"tBefore\":0.8500000000000002,\"tAway\":1.1000000000000003}"
+        "detail": "{\"before\":55,\"a\":68,\"b\":68,\"rafDelta\":0,\"tBefore\":0.9000000000000002,\"tAway\":1.1000000000000003}"
       },
       {
         "name": "N1-12 诊断题",
@@ -1233,7 +2169,7 @@
       {
         "name": "N1-08 离屏 rAF 归零",
         "pass": true,
-        "detail": "{\"before\":31,\"a\":46,\"b\":46,\"rafDelta\":0,\"tBefore\":0.44999999999999996,\"tAway\":0.7000000000000001}"
+        "detail": "{\"before\":31,\"a\":46,\"b\":46,\"rafDelta\":0,\"tBefore\":0.49999999999999994,\"tAway\":0.7500000000000001}"
       },
       {
         "name": "N1-12 诊断题",
@@ -1328,7 +2264,7 @@
       {
         "name": "N1-08 离屏 rAF 归零",
         "pass": true,
-        "detail": "{\"before\":39,\"a\":53,\"b\":53,\"rafDelta\":0,\"tBefore\":0.6,\"tAway\":0.8500000000000002}"
+        "detail": "{\"before\":40,\"a\":54,\"b\":54,\"rafDelta\":0,\"tBefore\":0.6,\"tAway\":0.8500000000000002}"
       },
       {
         "name": "N1-12 诊断题",
