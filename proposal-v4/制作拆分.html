@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>landau-v3 第四版制作拆分</title><meta name="author" content="致雨工作室 · 方案架构"><style>
+:root{--paper:#F2F4F1;--page:#FBFCFA;--ink:#121A1D;--ink2:#2C3A3F;--muted:#5F6E72;--rule:#D8DED9;--soft:#E7ECE7;--indigo:#1B4E63;--indigo-soft:#DDE8EB;--cinnabar:#B84B34;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Noto Serif SC","Songti SC",STSong,SimSun,Georgia,serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.85}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--indigo) 35%,transparent)}a:hover{background:var(--indigo-soft)}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:34px;max-width:1180px;margin:0 auto;padding:26px 28px 70px}
+nav.toc{position:sticky;top:22px;align-self:start;max-height:calc(100vh - 44px);overflow:auto;background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:14px}
+nav.toc .t{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:0 0 8px}
+nav.toc a{display:block;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--ink2);border:0;padding:4px 2px;border-radius:3px}nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+details.toc-mobile{display:none;background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-family:var(--sans)}
+details.toc-mobile summary{cursor:pointer;font-size:13px;color:var(--indigo);font-weight:600}details.toc-mobile a{display:block;font-size:13px;line-height:1.6;color:var(--ink2);border:0;padding:3px 0}
+main{min-width:0;background:var(--page);border:1px solid var(--rule);border-radius:8px;padding:36px 42px 50px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+h1.doc-title{font-size:31px;line-height:1.35;margin:0 0 8px}h2{font-size:22px;margin:2.1em 0 .7em;padding-top:.55em;border-top:1px solid var(--soft)}h3{font-size:17.5px;margin:1.55em 0 .5em}h4{font-size:16px;margin:1.2em 0 .4em;color:var(--ink2)}
+p{margin:.75em 0}ul,ol{margin:.6em 0 .9em;padding-left:1.55em}li{margin:.32em 0}strong{font-weight:600}
+code{font-family:var(--mono);font-size:.86em;background:#EEF1EC;padding:.12em .34em;border-radius:3px;overflow-wrap:anywhere}
+pre.code{background:#EFF2ED;border:1px solid var(--rule);border-left:3px solid var(--indigo);border-radius:4px;padding:14px 16px;overflow-x:auto;margin:1em 0;line-height:1.6}pre.code code{background:none;padding:0;font-size:12.5px;white-space:pre}
+blockquote.note{margin:1em 0;padding:.7em 1em;background:var(--indigo-soft);border-left:3px solid var(--indigo);border-radius:3px;color:var(--ink2);font-size:15px}
+hr.rule{border:0;border-top:1px solid var(--rule);margin:2.2em 0}.math{font-family:var(--mono);font-size:.9em;color:var(--ink2)}
+.tablewrap{overflow-x:auto;margin:1em 0;border:1px solid var(--rule);border-radius:5px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-family:var(--sans);font-size:13px;line-height:1.65;background:var(--page)}
+th,td{border-bottom:1px solid var(--soft);border-right:1px solid var(--soft);padding:8px 10px;text-align:left;vertical-align:top}th:first-child,td:first-child{min-width:5.5em}
+th{background:#E9EEE8;font-weight:600;white-space:nowrap}tr:last-child td{border-bottom:0}th:last-child,td:last-child{border-right:0}tbody tr:nth-child(even){background:#F6F8F4}
+@media (max-width:900px){.layout{grid-template-columns:1fr;padding:14px 14px 50px;gap:14px}nav.toc{display:none}details.toc-mobile{display:block}main{padding:22px 18px 36px}h1.doc-title{font-size:25px}h2{font-size:19.5px}body{font-size:16px}table{min-width:480px}}
+@media print{nav.toc,details.toc-mobile{display:none}.layout{display:block;max-width:none;padding:0}main{border:0;box-shadow:none;padding:0}body{background:#fff;font-size:11pt}a{color:inherit;border:0}pre.code,.tablewrap{break-inside:avoid}}
+</style></head>
+<body><div class="layout"><nav class="toc" aria-label="目录"><p class="t">目录</p><a href="#sec-1">0. 执行口径</a><a href="#sec-6">1. 角色与责任</a><a href="#sec-7">2. 目录与文件落点</a><a href="#sec-11">3. 节点 0–5</a><a href="#sec-18">4. 每卷推进顺序</a><a href="#sec-19">5. 每卷验收门禁</a><a href="#sec-22">6. 依赖关系</a><a href="#sec-23">7. 第一批要落的文件</a><a href="#sec-24">8. 回滚与例外</a></nav><main><details class="toc-mobile"><summary>目录（9 节）</summary><a href="#sec-1">0. 执行口径</a><a href="#sec-6">1. 角色与责任</a><a href="#sec-7">2. 目录与文件落点</a><a href="#sec-11">3. 节点 0–5</a><a href="#sec-18">4. 每卷推进顺序</a><a href="#sec-19">5. 每卷验收门禁</a><a href="#sec-22">6. 依赖关系</a><a href="#sec-23">7. 第一批要落的文件</a><a href="#sec-24">8. 回滚与例外</a></details><h1 class="doc-title">landau-v3 第四版制作拆分（执行版）</h1>
+<p><strong>方案与三样例已确认；本文只解决"谁在什么时候、改哪些文件、过哪些门"。</strong></p>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>版本</td><td>执行版 v1.0</td></tr><tr><td>日期</td><td>2026-12-15</td></tr><tr><td>依据</td><td>《第四版总体方案》v2.0（已确认）+ 三样例（已确认）</td></tr><tr><td>唯一变更</td><td>桌面左侧栏可收起</td></tr><tr><td>范围</td><td>节点 0–5、八卷推进、每卷门禁、依赖、首批文件</td></tr><tr><td>不在本文</td><td>不重写定位/VI/动效原则；不做代码实现；不改仓库业务文件</td></tr></tbody></table></div>
+<hr class="rule">
+<h2 id="sec-1">0. 执行口径</h2>
+<h3 id="sec-2">0.1 已确认变更：左栏可收起</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>触发</td><td>桌面 ≥1200 px；900–1199 px 默认折叠为图标列；&lt;900 px 不显示左栏</td></tr><tr><td>展开</td><td>188 px，显示卷/章/节三级目录与当前节高亮</td></tr><tr><td>收起</td><td>56 px 图标列：目录、搜索、进度；悬停显示名称</td></tr><tr><td>切换</td><td>顶栏按钮 + 快捷键 <code>[</code>；<code>aria-expanded</code>、<code>aria-controls</code> 同步</td></tr><tr><td>记忆</td><td><code>localStorage["ld-rail"] = "collapsed"</code>；刷新恢复</td></tr><tr><td>动效</td><td>240 ms（T4）；只改变左栏宽度，正文 684 px 不变，不触发文字重排</td></tr><tr><td>焦点</td><td>收起后焦点回到切换按钮；再次展开回到原目录项</td></tr><tr><td>验收</td><td>1280 截图；连按 3 次不漂移；当前节顶部位置 ±8 px；正文行宽不变</td></tr></tbody></table></div>
+<p><strong>实现落点</strong>：<code>assets/v4/shell.css</code>（栅格与图标列）、<code>assets/v4/shell.js</code>（状态与键盘）、<code>assets/v4/toc.js</code>（当前节与焦点）。不改手机底栏。</p>
+<h3 id="sec-3">0.2 设计约定（执行时按此验收）</h3>
+<div class="tablewrap"><table><thead><tr><th>约定</th><th>执行要求</th></tr></thead><tbody><tr><td>视觉基线</td><td>层级、布局、功能区、阴影、质感、倒角、边框、间距按 Trae CN 界面语言；间距 8/12/16/24，圆角 6，边框 1 px，阴影只两级</td></tr><tr><td>毛玻璃</td><td>只用于卡片（半透明 + <code>backdrop-filter: blur</code> + 细边框 + 柔和阴影）；正文、公式、数据表保持不透明</td></tr><tr><td>公式</td><td>所有显示公式可点击；桌面右侧 360 px 浮层/侧栏，手机底部 60% sheet；Enter/Space 打开，Esc/遮罩关闭，焦点回公式；内容=推导+算例</td></tr><tr><td>样例</td><td>L1-01 全节/公式密度；L6-13 静态图注转交互；L7-03 波包/片头；三样例过门后才铺量</td></tr><tr><td>影视</td><td>只做入场/换场/点睛三镜头；AI 视频 720p/24fps/4–6 s/H.264 CRF26；四层留痕</td></tr><tr><td>性能</td><td>0 外部请求；运行时 ≤9 KB；单 demo ≤18 KB；单页新增 ≤30 KB gzip；默认不自动播放；reduced-motion 降级</td></tr></tbody></table></div>
+<h3 id="sec-4">0.3 预算口径（避免各卷各算）</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>上限</th><th>计入方式</th></tr></thead><tbody><tr><td><code>lab.js</code> 运行时</td><td>9 KB</td><td>所有页共享，gzip</td></tr><tr><td>单个 demo</td><td>18 KB</td><td>独立 lazy chunk，gzip</td></tr><tr><td>单页新增（外壳/样式/内联）</td><td>30 KB</td><td>不含 KaTeX、不含 demo chunk</td></tr><tr><td>一课 3 demo</td><td>54 KB</td><td>3×18，仍在 70 KB 总上限内</td></tr><tr><td>HTML 本体</td><td>120 KB</td><td>迁移后不得因外壳超线</td></tr><tr><td>首屏增量</td><td>100 KB</td><td>不含 KaTeX；KaTeX 936 KB gzip 单列</td></tr></tbody></table></div>
+<h3 id="sec-5">0.4 现状约束（迁移前必须知道）</h3>
+<div class="tablewrap"><table><thead><tr><th>事实</th><th>影响</th><th>对策</th></tr></thead><tbody><tr><td><code>paper.js</code> 只覆盖 138/178 页；卷六仅 1/23</td><td>不能把它当统一入口</td><td>每页加 <code>assets/v4/boot.js</code> 一行；不依赖 paper.js</td></tr><tr><td>各卷有本地 <code>assets/</code> 副本（KaTeX/base/core）</td><td>不能改 8 份 base.css</td><td>v4 样式全部放根 <code>assets/v4/</code>，页面引用 <code>../assets/v4/</code></td></tr><tr><td>正文资源引用混用 <code>assets/</code> 与 <code>../assets/</code></td><td>迁移脚本必须按页面深度算根路径</td><td><code>v4-migrate.mjs</code> 用 <code>data-root</code> 或路径计算</td></tr><tr><td>页面自称"第二版"</td><td>版本口径混乱</td><td>迁移时统一文案，保留旧 URL</td></tr><tr><td>索引 536 图 vs 页面 509 图</td><td>排产会虚高</td><td>每卷门禁要求差异清单</td></tr><tr><td>图注承诺但无控件约 62 幅/36 页</td><td>信任问题</td><td>每卷"假交互清零"门禁</td></tr></tbody></table></div>
+<hr class="rule">
+<h2 id="sec-6">1. 角色与责任</h2>
+<div class="tablewrap"><table><thead><tr><th>角色</th><th>代码</th><th>负责</th><th>不负责</th></tr></thead><tbody><tr><td>用户/产品主人</td><td>U</td><td>批准视觉方向、发布、例外</td><td>不写代码</td></tr><tr><td>方案架构</td><td>A</td><td>拆分、门禁、跨卷一致性、评审</td><td>不做批量实现</td></tr><tr><td>基座维护者</td><td>B</td><td><code>assets/v4/**</code>、<code>index.html</code>、<code>spec.html</code>、<code>docs/**</code>、<code>tools/**</code>、<code>data/</code> 生成物</td><td>不改各卷正文</td></tr><tr><td>视觉设计</td><td>V</td><td>令牌、组件、毛玻璃、公式面板、双宽稿</td><td>不写业务逻辑</td></tr><tr><td>交互/动效</td><td>I</td><td><code>lab.js</code>、demos、五拍编排、reduced-motion</td><td>不改正文</td></tr><tr><td>影视</td><td>F</td><td>三镜头、AI 视频、poster、台账</td><td>不做讲解视频</td></tr><tr><td>写作线（8 卷）</td><td>W1–W8</td><td>本卷 HTML 迁移、demo 参数/图注、诊断题、词条来源</td><td>不改共享资源</td></tr><tr><td>物理教研</td><td>P</td><td>公式、基准值、误解选项、反例</td><td>不改版式</td></tr><tr><td>QA/发布</td><td>Q</td><td>48 条、双宽/夜读/打印/断网、报告</td><td>不做内容改写</td></tr></tbody></table></div>
+<p><strong>RACI 简表</strong></p>
+<div class="tablewrap"><table><thead><tr><th>事项</th><th>R</th><th>A</th><th>C</th><th>I</th></tr></thead><tbody><tr><td>设计系统</td><td>V</td><td>U</td><td>A/I</td><td>W/Q</td></tr><tr><td>外壳与路由</td><td>B</td><td>A</td><td>V/Q</td><td>W</td></tr><tr><td>demo</td><td>I</td><td>A</td><td>P/V</td><td>W</td></tr><tr><td>诊断题</td><td>W</td><td>A</td><td>P</td><td>Q</td></tr><tr><td>影视</td><td>F</td><td>U</td><td>V/B</td><td>A/Q</td></tr><tr><td>发布</td><td>Q</td><td>U</td><td>B</td><td>全体</td></tr></tbody></table></div>
+<hr class="rule">
+<h2 id="sec-7">2. 目录与文件落点</h2>
+<h3 id="sec-8">2.1 新增</h3>
+<pre class="code"><code>assets/v4/
+├── tokens.css                 # 颜色/字号/间距/圆角/阴影/暗色
+├── shell.css                  # 三栏/图标列/毛玻璃卡片/公式面板/手机 sheet
+├── print.css                  # 打印冻结、隐藏控件
+├── boot.js                    # 统一入口：class、按需注入、路由
+├── shell.js                   # 顶栏/左栏/收起/面包屑
+├── toc.js                     # 本节目录、当前节、焦点
+├── term.js                    # 术语 popover/sheet
+├── formula.js                 # 公式浮层/侧栏 + 推导/算例
+├── search.js                  # 五类搜索
+├── progress.js                # 继续/已学/错题/复习
+├── quiz.js                    # 诊断题引擎
+├── lab.js                     # 演示运行时
+├── film.js                    # 三镜头调度与降级
+├── data/
+│   ├── search-index.js        # 全局变量，不用 fetch（file:// 兼容）
+│   ├── glossary-index.js
+│   └── formula-index.js
+├── demos/
+│   ├── limit-epsilon.js
+│   ├── limit-table.js
+│   ├── limit-counterexample.js
+│   ├── precession.js
+│   ├── light-deflection.js
+│   ├── radar-delay.js
+│   ├── kg-dispersion.js
+│   ├── kg-wavepacket.js
+│   └── kg-energy.js
+└── film/
+    ├── intro-desktop.mp4
+    ├── intro-mobile.mp4
+    ├── poster.avif
+    ├── paper.svg
+    └── ledger.json</code></pre>
+<pre class="code"><code>data/quiz/vol01.js … vol08.js     # 诊断题数据，JS 全局变量，不用 JSON fetch
+tools/v4-migrate.mjs              # 插 3 行 + html class；支持 --dry-run/--rollback
+tools/v4-build-search.mjs         # 构建五类索引
+tools/v4-check.mjs                # 48 条机检；退出码阻断
+probe/v4/shell.spec.mjs           # 390/1280/打印/断网巡检
+probe/v4/demos.spec.mjs           # 播放/暂停/单步/离屏
+proposal-v4/prototype/
+├── home.html
+├── lesson.html
+├── search.html
+└── glossary.html</code></pre>
+<h3 id="sec-9">2.2 修改</h3>
+<div class="tablewrap"><table><thead><tr><th>路径</th><th>改什么</th><th>谁</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>新首页：定位、CTA、八卷路线、样例入口</td><td>B</td></tr><tr><td><code>course/index.html</code></td><td>新课程总览（8 卷/32 章）</td><td>B</td></tr><tr><td><code>search/index.html</code></td><td>搜索页</td><td>B</td></tr><tr><td><code>glossary/index.html</code></td><td>词条库页（与现有 <code>glossary/*.json</code> 共存）</td><td>B</td></tr><tr><td><code>progress/index.html</code></td><td>我的进度</td><td>B</td></tr><tr><td><code>about/index.html</code></td><td>版本/许可/来源说明</td><td>B</td></tr><tr><td><code>sample/index.html</code>、<code>vol2/index.html</code> …</td><td>卷落地页：首屏前 3 节、进度、继续</td><td>B/W</td></tr><tr><td><code>sample/L*.html</code>、<code>vol2/L*.html</code> …</td><td>每页加 3 行：tokens.css、shell.css、boot.js；<code>&lt;html class="ld-v4"&gt;</code></td><td>W1–W8</td></tr><tr><td><code>spec.html</code></td><td>增补"外壳/公式/演示/影视"四条规范</td><td>B</td></tr><tr><td><code>docs/versions.md</code></td><td>版本与回滚点</td><td>B</td></tr></tbody></table></div>
+<h3 id="sec-10">2.3 只读</h3>
+<p><code>docs/FOUNDATION.md</code>、<code>docs/第三版需求文档.md</code>、<code>data/curriculum.json</code>、<code>data/formulas/**</code>、<code>assets/katex*</code>、各卷 <code>assets/**</code>、<code>tools/publish.sh</code>。</p>
+<hr class="rule">
+<h2 id="sec-11">3. 节点 0–5</h2>
+<h3 id="sec-12">N0 设计冻结与外骨骼</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>目标</td><td>冻结令牌、三栏/图标列、毛玻璃卡片、公式面板、手机 sheet；48 条验收项可机检</td></tr><tr><td>输入</td><td>已确认方案；UX 审计；Trae CN 界面语言；三样例内容清单</td></tr><tr><td>输出</td><td><code>tokens.css</code>、<code>shell.css</code>、<code>print.css</code>、<code>boot.js</code>、<code>shell.js</code>、<code>toc.js</code>、<code>formula.js</code>、<code>term.js</code>；四张原型页；48 条脚本草案</td></tr><tr><td>涉及文件</td><td><code>assets/v4/{tokens,shell,print}.css</code>、<code>assets/v4/{boot,shell,toc,formula,term}.js</code>、<code>proposal-v4/prototype/{home,lesson,search,glossary}.html</code></td></tr><tr><td>角色</td><td>V 主做；B 写外壳；A 评审；Q 双宽/断网</td></tr><tr><td>门禁</td><td>390/1280/打印；左栏收起 3 连击；公式 Enter/Esc 焦点回位；0 外部请求；LCP 桌面 ≤1.0 s</td></tr><tr><td>依赖</td><td>无；阻塞 N1/N2</td></tr></tbody></table></div>
+<p><strong>N0 必须先定的三张契约</strong></p>
+<ol><li>DOM 契约：<code>body &gt; header.ld-top</code>、<code>nav.ld-rail</code>、<code>main.ld-main</code>、<code>aside.ld-context</code>、<code>footer.ld-bottom</code>（手机）。</li><li>路由契约：旧 <code>volN/Lx-xx.html</code> 不改；新页 <code>/course/</code>、<code>/search/</code>、<code>/glossary/</code>、<code>/progress/</code>、<code>/about/</code>。</li><li>注入契约：<code>boot.js</code> 只做四件事——加 <code>ld-ready</code>、建外壳、按 <code>data-demo</code> 懒加载、按 <code>data-formula</code> 绑定公式。</li></ol>
+<h3 id="sec-13">N1 三样例</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>目标</td><td>用 L1-01/L6-13/L7-03 打通"节拍屏 + demo + 公式 + 诊断题 + 影视"全链路</td></tr><tr><td>输入</td><td>N0 冻结件；三节正文；基准值；L6-13 的 43.0″/1.75″；L7-03 的 vg=dω/dk</td></tr><tr><td>输出</td><td>9 个 demo；9 道诊断题；3 张样例课页；1 张片头 poster；样例报告（截图+预算+基准）</td></tr><tr><td>涉及文件</td><td><code>assets/v4/demos/*.js</code>（9 个）、<code>data/quiz/vol02.js</code>、<code>vol07.js</code>、<code>vol08.js</code>（种子）、<code>proposal-v4/prototype/lessons/*.html</code>、<code>probe/v4/demos.spec.mjs</code></td></tr><tr><td>角色</td><td>I 做 demo；P 校基准；W2/W7/W8 写题与图注；V 校视觉；Q 验收</td></tr><tr><td>门禁</td><td>每节 ≥3 demo；3 demo ≤54 KB；暂停 1 s 不变；单步 0.05 s；reduced-motion 静态；390 无溢出；LCP 4G ≤2.5 s；0 NaN</td></tr><tr><td>依赖</td><td>N0；阻塞 N2/N3</td></tr></tbody></table></div>
+<p><strong>样例内容边界</strong></p>
+<div class="tablewrap"><table><thead><tr><th>样例</th><th>屏数</th><th>demo</th><th>题</th><th>必须验证</th></tr></thead><tbody><tr><td>L1-01</td><td>6</td><td>ε 带、N 跟随、跳跃反例</td><td>2</td><td>ε 变小 N 增大；误差 &lt;ε；反例永不收敛</td></tr><tr><td>L6-13</td><td>5</td><td>进动、偏折、雷达延迟</td><td>4</td><td>43.0″±0.1；1.75″±0.01；b 增大偏折下降</td></tr><tr><td>L7-03</td><td>6</td><td>色散、波包、能量密度</td><td>3</td><td>vg=dω/dk；自由场形状保持；能量 ≥0</td></tr></tbody></table></div>
+<h3 id="sec-14">N2 全站换壳</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>目标</td><td>178 页统一外壳；五个一级入口可用；旧 URL/锚点不断</td></tr><tr><td>输入</td><td>N1 通过；<code>v4-migrate.mjs</code>；<code>v4-build-search.mjs</code>；现有 178 页</td></tr><tr><td>输出</td><td>178 页外壳；新首页/课程/搜索/词条库/进度/关于；五类搜索索引；旧 URL 301 映射</td></tr><tr><td>涉及文件</td><td>178 个 <code>L*.html</code>（每页 3 行）、<code>sample/index.html</code>、<code>vol2–vol8/index.html</code>、<code>index.html</code>、<code>course/index.html</code>、<code>search/index.html</code>、<code>glossary/index.html</code>、<code>progress/index.html</code>、<code>about/index.html</code>、<code>assets/v4/{search,progress}.js</code>、<code>assets/v4/data/*.js</code>、<code>tools/v4-migrate.mjs</code>、<code>tools/v4-build-search.mjs</code></td></tr><tr><td>角色</td><td>B 写脚本/路由；W1–W8 逐卷执行与校对；V 抽检；Q 巡检</td></tr><tr><td>门禁</td><td>178/178 有外壳；0 断链；<code>#s-…</code>/<code>#eq-…</code> 100% 可达；0 外部请求；390 无横滚；48 条 A/B/C/F 组全过</td></tr><tr><td>依赖</td><td>N0、N1；阻塞 N3/N4</td></tr></tbody></table></div>
+<p><strong>迁移脚本规格</strong></p>
+<pre class="code"><code>v4-migrate.mjs --vol=vol2 --dry-run
+v4-migrate.mjs --vol=vol2 --write
+v4-migrate.mjs --vol=vol2 --rollback</code></pre>
+<ul><li>只在 <code>&lt;/head&gt;</code> 前插 2 个 <code>&lt;link&gt;</code>，在 <code>&lt;/body&gt;</code> 前插 1 个 <code>&lt;script defer&gt;</code>；给 <code>&lt;html&gt;</code> 加 <code>class="ld-v4"</code>。</li><li>幂等：已存在标记则跳过；每页输出 diff 摘要；每卷一个提交，回滚用 <code>git revert</code>。</li><li>不碰正文、不改脚本顺序、不动 KaTeX、不合并 id。</li><li>迁移后运行 <code>v4-check.mjs --vol=vol2</code>，失败即停。</li></ul>
+<h3 id="sec-15">N3 交互铺开与练习</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>目标</td><td>48 个唯一课节（49 个交互单元，L7-07 双形态）+ 178 节诊断题 + 复习队列</td></tr><tr><td>输入</td><td>N2 外壳；N1 demo 范式；P0/P1 清单；571 道原练习</td></tr><tr><td>输出</td><td>48 节 demo；178 个 quiz 数据文件；复习队列；错题回链</td></tr><tr><td>涉及文件</td><td><code>assets/v4/demos/*.js</code>、<code>data/quiz/vol01–vol08.js</code>、<code>assets/v4/{quiz,progress}.js</code>、各卷 <code>L*.html</code> 的 <code>data-demo</code>/<code>data-quiz</code> 挂载</td></tr><tr><td>角色</td><td>I 做 demo；W1–W8 写题/挂载；P 审题；Q 抽检</td></tr><tr><td>门禁</td><td>每节 ≥1 demo（P0/P1）；每节 ≥1 题；4 选项/3 提示/回链 100%；demo 预算；0 NaN；0 假交互</td></tr><tr><td>依赖</td><td>N2；与 N4 可并行（但 N4 集成需 N2）</td></tr></tbody></table></div>
+<p><strong>每卷交互单元</strong></p>
+<div class="tablewrap"><table><thead><tr><th>卷</th><th>唯一课节</th><th>交互单元</th><th>诊断题</th></tr></thead><tbody><tr><td>卷一</td><td>30</td><td>6</td><td>30</td></tr><tr><td>卷二</td><td>28</td><td>7</td><td>28</td></tr><tr><td>卷三</td><td>19</td><td>6</td><td>19</td></tr><tr><td>卷四</td><td>23</td><td>6</td><td>23</td></tr><tr><td>卷五</td><td>23</td><td>6</td><td>23</td></tr><tr><td>卷六</td><td>23</td><td>6</td><td>23</td></tr><tr><td>卷七</td><td>22</td><td>6</td><td>22</td></tr><tr><td>卷八</td><td>10</td><td>5（L7-07 计 2 形态）</td><td>10</td></tr><tr><td>合计</td><td>178</td><td>48 节 / 49 单元</td><td>178</td></tr></tbody></table></div>
+<h3 id="sec-16">N4 影视层</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>目标</td><td>入场/换场/点睛三镜头；AI 视频四层留痕；慢网 0 请求</td></tr><tr><td>输入</td><td>N0 令牌；N2 外壳；片头素材与 ledger</td></tr><tr><td>输出</td><td>三镜头；poster；<code>film.js</code>；<code>ledger.json</code>；"永久关闭片头"开关</td></tr><tr><td>涉及文件</td><td><code>assets/v4/film/{intro-desktop.mp4,intro-mobile.mp4,poster.avif,paper.svg,ledger.json}</code>、<code>assets/v4/film.js</code>、<code>index.html</code>、<code>shell.css</code> 动效段</td></tr><tr><td>角色</td><td>F 做资产；V 审镜头；B 接调度；Q 性能</td></tr><tr><td>门禁</td><td>桌面 ≤100 KB；4G LCP ≤2.5 s；慢 3G 0 视频请求；reduced-motion 0 s；角标/alt/sidecar/台账 4/4</td></tr><tr><td>依赖</td><td>N2；素材可在 N0 后并行，集成在 N4</td></tr></tbody></table></div>
+<h3 id="sec-17">N5 发布闸门</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>目标</td><td>全站验收、版本记录、回滚点、按卷发布</td></tr><tr><td>输入</td><td>N3、N4 完成；48 条报告；八卷门禁</td></tr><tr><td>输出</td><td><code>probe/v4/report.json</code>；版本记录；发布批次；回滚标签</td></tr><tr><td>涉及文件</td><td><code>probe/v4/*.mjs</code>、<code>tools/v4-check.mjs</code>、<code>docs/versions.md</code>、<code>tools/publish.sh</code>（仅维护者执行）</td></tr><tr><td>角色</td><td>Q 出报告；B 发布；U 签字；A 复核</td></tr><tr><td>门禁</td><td>48 条全绿；八卷门禁全过；断网/打印/夜读；0 外部请求；无阻断例外</td></tr><tr><td>依赖</td><td>N3、N4；发布环境需 macOS 钥匙串（本沙箱只出报告）</td></tr></tbody></table></div>
+<hr class="rule">
+<h2 id="sec-18">4. 每卷推进顺序</h2>
+<p><strong>总顺序按读者路径 1→8</strong>；卷七/卷八的难点已由 N1 样例前置验证。每卷内部固定"探针 2 节 → 4–6 节/批 → 卷门禁"。</p>
+<div class="tablewrap"><table><thead><tr><th>顺序</th><th>卷</th><th>节数</th><th>探针课节</th><th>批次数</th><th>主要风险</th></tr></thead><tbody><tr><td>1</td><td>卷一 <code>sample/</code></td><td>30</td><td>L0-01、L0-02</td><td>7</td><td>入口与 301 条词条来源</td></tr><tr><td>2</td><td>卷二 <code>vol2/</code></td><td>28</td><td>L1-01、L1-12</td><td>6</td><td>公式密度；16 页缺 <code>paper.js</code></td></tr><tr><td>3</td><td>卷三 <code>vol3/</code></td><td>19</td><td>L2-05、L2-18</td><td>4</td><td>98 个滑块、双摆接入</td></tr><tr><td>4</td><td>卷四 <code>vol4/</code></td><td>23</td><td>L3-07、L3-20</td><td>5</td><td>51 图、21 图索引差异、复变/3D</td></tr><tr><td>5</td><td>卷五 <code>vol5/</code></td><td>23</td><td>L4-02、L4-07</td><td>5</td><td>光锥 3 页、时空图</td></tr><tr><td>6</td><td>卷六 <code>vol6/</code></td><td>23</td><td>L5-07、L5-18</td><td>5</td><td>113 个滑块、场图性能、<code>paper.js</code> 仅 1/23</td></tr><tr><td>7</td><td>卷七 <code>vol7/</code></td><td>22</td><td>L6-13、L6-06</td><td>5</td><td>全静态转交互、GR 视觉</td></tr><tr><td>8</td><td>卷八 <code>vol8/</code></td><td>10</td><td>L7-03、L7-05</td><td>2</td><td>290 KB 长页、波包、懒加载</td></tr></tbody></table></div>
+<p><strong>每卷节奏（不写工期，只写批次）</strong></p>
+<ol><li>探针 2 节：首节 + 最难节；由 B/W/I/Q 四人同场，跑通全链路。</li><li>批量：每批 4–6 节；写作线自检，Q 抽 1 节。</li><li>卷收口：全卷门禁 + 全卷截图 + 数据清单。</li><li>发布：按卷发布；未过门禁不发布，不用"先上线后修"。</li></ol>
+<hr class="rule">
+<h2 id="sec-19">5. 每卷验收门禁</h2>
+<h3 id="sec-20">5.1 通用门禁 G1–G8（每卷必须全过）</h3>
+<div class="tablewrap"><table><thead><tr><th>编号</th><th>门禁</th><th>判据</th></tr></thead><tbody><tr><td>G1</td><td>外壳与导航</td><td>100% 页有 <code>boot</code>、左栏/图标列、本节目录、面包屑、上一节/下一节；左栏收起可用</td></tr><tr><td>G2</td><td>视觉</td><td>令牌 100%；毛玻璃只在卡片；正文/公式不透明；亮/暗对比度实测；Trae CN 间距/圆角/阴影</td></tr><tr><td>G3</td><td>交互</td><td>本卷交互单元达标；每 demo 五拍完整；默认不播；暂停/单步/重置；无假交互</td></tr><tr><td>G4</td><td>练习</td><td>每节 ≥1 题；4 选项各带误解；3 级提示；回链 100%；复习队列可写</td></tr><tr><td>G5</td><td>性能</td><td>HTML ≤120 KB；单页新增 ≤30 KB gzip；demo ≤18 KB；LCP 达标；离屏 rAF=0</td></tr><tr><td>G6</td><td>移动</td><td>390 无整页横滚；插图 0 溢出；触控 100% ≥44；sheet ≤60%</td></tr><tr><td>G7</td><td>内容</td><td>图数差异有清单；假图注 0；无源词条 100% 标"来源待考"；版本统一"第四版"</td></tr><tr><td>G8</td><td>回归</td><td>旧链接/锚点 100%；KaTeX 0 错误；打印可读；0 外部请求</td></tr></tbody></table></div>
+<h3 id="sec-21">5.2 分卷附加门禁</h3>
+<div class="tablewrap"><table><thead><tr><th>卷</th><th>交互单元</th><th>附加门禁</th></tr></thead><tbody><tr><td>卷一</td><td>6</td><td>首页→L0-01 ≤2 步；30 页分节卡；301 条词条来源逐条有字段；手机首目录 y≤780</td></tr><tr><td>卷二</td><td>7</td><td>公式点击 100%；10 式/节页推导首屏；L1-01 样例冻结；16 页补 <code>boot</code> 后 0 断链</td></tr><tr><td>卷三</td><td>6</td><td>98 个滑块 21 点扫描 0 NaN；L2-05 双摆接入统一时钟；57 个控件全部可键盘</td></tr><tr><td>卷四</td><td>6</td><td>21 图索引差异清零；51 图全部有图注"看哪里"；复平面/球谐 3D 无翻转</td></tr><tr><td>卷五</td><td>6</td><td>3 页光锥组件保留且可键盘；时空图 390 不溢出；β=0.6 基准 0.600 μs</td></tr><tr><td>卷六</td><td>6</td><td>113 个滑块分批扫描；场图 canvas 帧预算 &lt;8 ms；22 页补 <code>boot</code>；<code>paper.js</code> 缺口不影响</td></tr><tr><td>卷七</td><td>6</td><td>L6-13 从 0 控件到 3 demo；43.0″/1.75″ 基准；0 静态-only</td></tr><tr><td>卷八</td><td>5</td><td>L7-05 290 KB 拆/懒加载后 ≤120 KB；L7-03 vg 基准；长页首屏 ≤2.5 s</td></tr></tbody></table></div>
+<hr class="rule">
+<h2 id="sec-22">6. 依赖关系</h2>
+<div class="tablewrap"><table><thead><tr><th>关系</th><th>前置</th><th>后继</th><th>说明</th></tr></thead><tbody><tr><td>串行</td><td>N0</td><td>N1</td><td>令牌/外壳未冻结不做样例</td></tr><tr><td>串行</td><td>N1</td><td>N2</td><td>样例未过不做全站迁移</td></tr><tr><td>串行</td><td>N2</td><td>N3</td><td>没有挂载点不铺 demo</td></tr><tr><td>串行</td><td>N2</td><td>N4</td><td>外壳不稳不接影视</td></tr><tr><td>汇总</td><td>N3、N4</td><td>N5</td><td>交互与影视都完成才发布</td></tr><tr><td>并行</td><td>内容信任修复（词条来源/图数）</td><td>N2、N5</td><td>从 N0 起可做，N5 前必须闭环</td></tr><tr><td>并行</td><td>搜索索引构建</td><td>N2</td><td>依赖最终 URL/锚点；可在 N2 后段做</td></tr><tr><td>并行</td><td>诊断题内容</td><td>N2、N3</td><td>N1 后开写，N3 集成</td></tr><tr><td>并行</td><td>影视素材</td><td>N0 后</td><td>资产先做，N4 集成</td></tr><tr><td>外部</td><td>发布环境</td><td>N5</td><td><code>publish.sh</code> 需 macOS 钥匙串；本沙箱只出报告</td></tr></tbody></table></div>
+<p><strong>阻断规则</strong></p>
+<ul><li>N0 门禁不过：不进入 N1；不允许"边做边改令牌"。</li><li>N1 门禁不过：不进入 N2；三样例必须同时过。</li><li>任一卷 G1–G8 有红：该卷不发布；不跨卷豁免。</li><li>0 外部请求、390 横滚、假交互、来源编造：任一出现即阻断。</li><li>48 条中 A/B/C/F 组任一红：阻断；D/E/G/H 组允许带 3 条书面例外。</li></ul>
+<hr class="rule">
+<h2 id="sec-23">7. 第一批要落的文件</h2>
+<p><strong>顺序即落地顺序</strong>；前 8 个属 N0，后 6 个属 N1。</p>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>文件</th><th>节点</th><th>角色</th><th>内容</th><th>通过判据</th></tr></thead><tbody><tr><td>1</td><td><code>assets/v4/tokens.css</code></td><td>N0</td><td>V</td><td>靛青纸令牌、Trae CN 间距/圆角/阴影、暗色映射</td><td>亮/暗对比度实测；0 外部字体</td></tr><tr><td>2</td><td><code>assets/v4/shell.css</code></td><td>N0</td><td>V</td><td>188+684+216、56 图标列、毛玻璃卡片、公式面板、手机底栏/sheet</td><td>1280/390 截图；正文 37±3 字</td></tr><tr><td>3</td><td><code>assets/v4/boot.js</code></td><td>N0</td><td>B</td><td>加 <code>ld-ready</code>、建外壳、懒加载、<code>?v4=0</code> 回退</td><td>178 页可注入；失败回旧版</td></tr><tr><td>4</td><td><code>assets/v4/shell.js</code></td><td>N0</td><td>B</td><td>顶栏、左栏收起、<code>[</code> 快捷键、<code>ld-rail</code> 记忆</td><td>3 连击不漂移；焦点回位</td></tr><tr><td>5</td><td><code>assets/v4/toc.js</code></td><td>N0</td><td>B</td><td>本节目录、当前节、锚点滚动</td><td>11 个 h2 100% 可达</td></tr><tr><td>6</td><td><code>assets/v4/formula.js</code></td><td>N0</td><td>B</td><td>公式点击、360 侧栏/60% sheet、Enter/Esc、焦点回</td><td>0 遮正文；焦点回原式</td></tr><tr><td>7</td><td><code>assets/v4/term.js</code></td><td>N0</td><td>B</td><td>术语 popover/sheet、44 px、0 位移</td><td>CLS=0；109/136 全部修到 ≥44</td></tr><tr><td>8</td><td><code>proposal-v4/prototype/lesson.html</code></td><td>N0</td><td>V/B</td><td>冻结课页原型（含收起/公式/术语）</td><td>评审签字</td></tr><tr><td>9</td><td><code>assets/v4/lab.js</code></td><td>N1</td><td>I</td><td>共享时钟、IntersectionObserver、单步、reduced-motion</td><td>≤9 KB；离屏 0 rAF</td></tr><tr><td>10</td><td><code>assets/v4/demos/limit-epsilon.js</code></td><td>N1</td><td>I</td><td>L1-01 ε 带 + N 跟随</td><td>≤18 KB；ε-N 单调</td></tr><tr><td>11</td><td><code>assets/v4/demos/precession.js</code></td><td>N1</td><td>I</td><td>L6-13 进动</td><td>43.0″±0.1</td></tr><tr><td>12</td><td><code>assets/v4/demos/kg-wavepacket.js</code></td><td>N1</td><td>I</td><td>L7-03 波包</td><td>vg=dω/dk；形状保持</td></tr><tr><td>13</td><td><code>assets/v4/quiz.js</code></td><td>N1</td><td>B</td><td>诊断题引擎、三级提示、复习</td><td>4 选项/3 提示/回链</td></tr><tr><td>14</td><td><code>tools/v4-migrate.mjs</code></td><td>N2（可先在 N0 起草）</td><td>B</td><td>3 行注入、<code>--dry-run/--rollback</code>、幂等</td><td>每卷 diff 可读；失败即停</td></tr><tr><td>15</td><td><code>tools/v4-check.mjs</code></td><td>N0 起草，N2 启用</td><td>Q</td><td>48 条机检 + 分卷门禁</td><td>退出码阻断</td></tr><tr><td>16</td><td><code>probe/v4/shell.spec.mjs</code></td><td>N0</td><td>Q</td><td>390/1280/打印/断网截图与断言</td><td>生成报告与截图</td></tr></tbody></table></div>
+<p><strong>第一天只做 1–8 + 14–16 的骨架</strong>；9–13 等 N0 评审通过后再动。这样即使视觉返工，也不会浪费 demo 工作量。</p>
+<hr class="rule">
+<h2 id="sec-24">8. 回滚与例外</h2>
+<div class="tablewrap"><table><thead><tr><th>场景</th><th>动作</th><th>责任人</th></tr></thead><tbody><tr><td>视觉方向返工</td><td>只回滚 <code>tokens.css</code> 与 <code>shell.css</code>；demo 不动</td><td>V/B</td></tr><tr><td>外壳注入导致破版</td><td>页面加 <code>?v4=0</code> 或移除 3 行注入；git revert 单卷提交</td><td>B</td></tr><tr><td>demo 不过门禁</td><td>删除该 demo，保留静态图；不降级成假交互</td><td>I/A</td></tr><tr><td>某卷延期</td><td>该卷保持旧版，不阻塞其他卷发布</td><td>A/U</td></tr><tr><td>发布环境不可用</td><td>出 <code>report.json</code> 与截图包，交维护者在 macOS 发布</td><td>Q/B</td></tr></tbody></table></div>
+<hr class="rule">
+<p><strong>执行收口</strong>：先把 N0 的八件外壳文件和两条闸门脚本落地；三样例只在冻结件上做。外壳一改，全站返工；外壳冻结，后面只是按卷填内容。</p></main></div></body></html>
