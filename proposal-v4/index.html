@@ -3,338 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>landau-v3 第四版提升方案</title>
+<title>landau-v3 第四版总体方案</title>
 <meta name="author" content="致雨工作室 · 方案架构">
 <style>
-:root{
-  --paper:#F7F2E7; --page:#FFFDF7; --ink:#1B1A17; --ink-2:#3E3A33; --muted:#736C5E;
-  --rule:#DCD3C1; --rule-soft:#EBE4D6; --accent:#1E5B5E; --accent-2:#2C7A7D;
-  --accent-soft:#DCE9E7; --warm:#A67C3D; --warm-soft:#F2E8D2; --red:#A8432B;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  --serif:"Noto Serif SC","Songti SC",STSong,SimSun,Georgia,serif;
-  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-}
+:root{--paper:#F2F4F1;--page:#FBFCFA;--ink:#121A1D;--ink2:#2C3A3F;--muted:#5F6E72;
+--rule:#D8DED9;--soft:#E7ECE7;--indigo:#1B4E63;--indigo-soft:#DDE8EB;
+--cinnabar:#B84B34;--amber:#A87B36;--night:#0F171A;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+--serif:"Noto Serif SC","Songti SC",STSong,SimSun,Georgia,serif;
+--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:18px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
-  font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
-a:hover{background:var(--accent-soft)}
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:34px;
-  max-width:1180px;margin:0 auto;padding:26px 28px 70px}
-nav.toc{position:sticky;top:22px;align-self:start;max-height:calc(100vh - 44px);overflow:auto;
-  background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:14px 14px 16px}
-nav.toc .t{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--muted);
-  text-transform:uppercase;margin:0 0 8px}
-nav.toc a{display:block;font-family:var(--sans);font-size:12.5px;line-height:1.5;
-  color:var(--ink-2);border:0;padding:4px 2px;border-radius:3px}
-nav.toc a:hover{background:var(--accent-soft);color:var(--accent)}
-details.toc-mobile{display:none;background:var(--page);border:1px solid var(--rule);
-  border-radius:6px;padding:10px 14px;margin-bottom:12px;font-family:var(--sans)}
-details.toc-mobile summary{cursor:pointer;font-size:13px;color:var(--accent);font-weight:600}
-details.toc-mobile a{display:block;font-size:13px;line-height:1.6;color:var(--ink-2);
-  border:0;padding:3px 0}
-main{min-width:0;background:var(--page);border:1px solid var(--rule);border-radius:8px;
-  padding:34px 40px 48px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
-h1.doc-title{font-size:31px;line-height:1.35;margin:0 0 8px;letter-spacing:.01em}
-h2{font-size:22px;margin:2.1em 0 .7em;padding-top:.55em;border-top:1px solid var(--rule-soft)}
-h3{font-size:17.5px;margin:1.6em 0 .5em;color:var(--ink)}
-h4{font-size:16px;margin:1.3em 0 .4em;color:var(--ink-2)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--indigo) 35%,transparent)}
+a:hover{background:var(--indigo-soft)}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:34px;max-width:1180px;margin:0 auto;padding:26px 28px 70px}
+nav.toc{position:sticky;top:22px;align-self:start;max-height:calc(100vh - 44px);overflow:auto;background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:14px}
+nav.toc .t{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:0 0 8px}
+nav.toc a{display:block;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--ink2);border:0;padding:4px 2px;border-radius:3px}
+nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+details.toc-mobile{display:none;background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-family:var(--sans)}
+details.toc-mobile summary{cursor:pointer;font-size:13px;color:var(--indigo);font-weight:600}
+details.toc-mobile a{display:block;font-size:13px;line-height:1.6;color:var(--ink2);border:0;padding:3px 0}
+main{min-width:0;background:var(--page);border:1px solid var(--rule);border-radius:8px;padding:36px 42px 50px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+h1.doc-title{font-size:31px;line-height:1.35;margin:0 0 8px}
+h2{font-size:22px;margin:2.1em 0 .7em;padding-top:.55em;border-top:1px solid var(--soft)}
+h3{font-size:17.5px;margin:1.55em 0 .5em}
+h4{font-size:16px;margin:1.2em 0 .4em;color:var(--ink2)}
 p{margin:.75em 0}
 ul,ol{margin:.6em 0 .9em;padding-left:1.55em}
 li{margin:.32em 0}
 strong{font-weight:600}
-code{font-family:var(--mono);font-size:.86em;background:var(--warm-soft);
-  padding:.12em .34em;border-radius:3px;overflow-wrap:anywhere}
-pre.code{background:#F3EDE0;border:1px solid var(--rule);border-left:3px solid var(--accent);
-  border-radius:4px;padding:14px 16px;overflow-x:auto;margin:1em 0;line-height:1.6}
-pre.code code{background:none;padding:0;font-size:12.5px;color:#2A2722;white-space:pre}
-blockquote.note{margin:1em 0;padding:.7em 1em;background:var(--accent-soft);
-  border-left:3px solid var(--accent);border-radius:3px;color:var(--ink-2);font-size:15px}
+code{font-family:var(--mono);font-size:.86em;background:#EEF1EC;padding:.12em .34em;border-radius:3px;overflow-wrap:anywhere}
+pre.code{background:#EFF2ED;border:1px solid var(--rule);border-left:3px solid var(--indigo);border-radius:4px;padding:14px 16px;overflow-x:auto;margin:1em 0;line-height:1.6}
+pre.code code{background:none;padding:0;font-size:12.5px;white-space:pre}
+blockquote.note{margin:1em 0;padding:.7em 1em;background:var(--indigo-soft);border-left:3px solid var(--indigo);border-radius:3px;color:var(--ink2);font-size:15px}
 hr.rule{border:0;border-top:1px solid var(--rule);margin:2.2em 0}
-.math{font-family:var(--mono);font-size:.9em;color:var(--ink-2)}
+.math{font-family:var(--mono);font-size:.9em;color:var(--ink2)}
 .tablewrap{overflow-x:auto;margin:1em 0;border:1px solid var(--rule);border-radius:5px}
-table{border-collapse:collapse;width:100%;min-width:520px;font-family:var(--sans);
-  font-size:13px;line-height:1.65;background:var(--page)}
-th,td{border-bottom:1px solid var(--rule-soft);border-right:1px solid var(--rule-soft);
-  padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#F1EBDD;font-weight:600;color:var(--ink);white-space:nowrap}
+table{border-collapse:collapse;width:100%;min-width:520px;font-family:var(--sans);font-size:13px;line-height:1.65;background:var(--page)}
+th,td{border-bottom:1px solid var(--soft);border-right:1px solid var(--soft);padding:8px 10px;text-align:left;vertical-align:top}
+th:first-child,td:first-child{min-width:5.5em}
+th{background:#E9EEE8;font-weight:600;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 th:last-child,td:last-child{border-right:0}
-tbody tr:nth-child(even){background:#FBF7ED}
-.math code{font-size:1em}
+tbody tr:nth-child(even){background:#F6F8F4}
 @media (max-width:900px){
-  .layout{grid-template-columns:1fr;padding:14px 14px 50px;gap:14px}
-  nav.toc{display:none}
-  details.toc-mobile{display:block}
-  main{padding:22px 18px 36px}
-  h1.doc-title{font-size:25px}
-  h2{font-size:19.5px}
-  body{font-size:16px}
-  table{min-width:480px}
+.layout{grid-template-columns:1fr;padding:14px 14px 50px;gap:14px}
+nav.toc{display:none}
+details.toc-mobile{display:block}
+main{padding:22px 18px 36px}
+h1.doc-title{font-size:25px}
+h2{font-size:19.5px}
+body{font-size:16px}
+table{min-width:480px}
 }
 @media print{
-  nav.toc{display:none}
-  .layout{display:block;max-width:none;padding:0}
-  main{border:0;box-shadow:none;padding:0}
-  body{background:#fff;font-size:11pt}
-  a{color:inherit;border:0}
-  pre.code,.tablewrap{break-inside:avoid}
+nav.toc,details.toc-mobile{display:none}
+.layout{display:block;max-width:none;padding:0}
+main{border:0;box-shadow:none;padding:0}
+body{background:#fff;font-size:11pt}
+a{color:inherit;border:0}
+pre.code,.tablewrap{break-inside:avoid}
 }
 </style>
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="目录"><p class="t">目录</p><a href="#sec-1">0. 一页结论</a><a href="#sec-2">1. 基线核对（只读盘点）</a><a href="#sec-9">2. 调研：15 个案例的可迁移做法</a><a href="#sec-31">3. 第四版目标：把"多媒体"拆成四个可验收维度</a><a href="#sec-35">4. 多媒体形态清单（M1–M8）</a><a href="#sec-44">5. 适用课节与优先级</a><a href="#sec-50">6. 技术路线</a><a href="#sec-60">7. 分阶段实施路线</a><a href="#sec-61">8. 验收标准</a><a href="#sec-66">9. 风险与缓解</a><a href="#sec-67">10. 待用户决策（只有用户能拍板）</a><a href="#sec-68">附录 A：抽样记录（只读）</a><a href="#sec-69">附录 B：调研来源（访问日期 2026-12-15）</a><a href="#sec-70">附录 C：仓库内依据文件</a></nav>
+<nav class="toc" aria-label="目录"><p class="t">目录</p><a href="#sec-1">0. 执行摘要</a><a href="#sec-7">1. 定位与目标</a><a href="#sec-13">2. 对标与差距</a><a href="#sec-17">3. VI / 设计系统</a><a href="#sec-25">4. IA / UX 与关键流程</a><a href="#sec-31">5. 交互 / 动效系统</a><a href="#sec-39">6. 影视层与 AI 视频规范</a><a href="#sec-43">7. 内容与练习</a><a href="#sec-48">8. 三个样例课节：范围与验证点</a><a href="#sec-53">9. 分阶段路线</a><a href="#sec-54">10. 验收标准</a><a href="#sec-59">11. 风险与待用户决策</a><a href="#sec-62">附录 A：数据口径</a><a href="#sec-63">附录 B：设计令牌速查</a><a href="#sec-64">附录 C：契约草案</a><a href="#sec-65">附录 D：对标来源</a></nav>
 <main>
-<details class="toc-mobile"><summary>目录（14 节）</summary><a href="#sec-1">0. 一页结论</a><a href="#sec-2">1. 基线核对（只读盘点）</a><a href="#sec-9">2. 调研：15 个案例的可迁移做法</a><a href="#sec-31">3. 第四版目标：把"多媒体"拆成四个可验收维度</a><a href="#sec-35">4. 多媒体形态清单（M1–M8）</a><a href="#sec-44">5. 适用课节与优先级</a><a href="#sec-50">6. 技术路线</a><a href="#sec-60">7. 分阶段实施路线</a><a href="#sec-61">8. 验收标准</a><a href="#sec-66">9. 风险与缓解</a><a href="#sec-67">10. 待用户决策（只有用户能拍板）</a><a href="#sec-68">附录 A：抽样记录（只读）</a><a href="#sec-69">附录 B：调研来源（访问日期 2026-12-15）</a><a href="#sec-70">附录 C：仓库内依据文件</a></details>
-<h1 class="doc-title">landau-v3 第四版提升方案</h1>
-<p><strong>副题：把"读得懂"升级为"看得见、摸得着、错得明白"</strong></p>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>版本</td><td>v1.0（方案稿，未实施）</td></tr><tr><td>日期</td><td>2026-12-15</td></tr><tr><td>范围</td><td>landau-v3 全八卷 178 课节</td></tr><tr><td>依据</td><td>仓库只读盘点（2026-12-15）+ 公开案例调研（来源见附录 B）</td></tr><tr><td>仓库状态</td><td>分支 <code>trae/agent-93d3293353e5201f</code>，HEAD <code>9c56eb0</code>；追踪文件无改动，仅新增未跟踪的 <code>proposal-v4/</code> 交付目录</td></tr><tr><td>交付物</td><td>本文件；配套可预览版 <code>proposal-v4/index.html</code></td></tr></tbody></table></div>
-<blockquote class="note">阅读方式：第 0 节是一页结论；第 1 节是事实盘点；第 2 节是外部案例；第 3–8 节是方案主体；第 9 节是风险；第 10 节是只有用户能拍板的事项。所有数字都标了口径，未复算的沿用发布记录并注明。</blockquote>
+<details class="toc-mobile"><summary>目录（16 节）</summary><a href="#sec-1">0. 执行摘要</a><a href="#sec-7">1. 定位与目标</a><a href="#sec-13">2. 对标与差距</a><a href="#sec-17">3. VI / 设计系统</a><a href="#sec-25">4. IA / UX 与关键流程</a><a href="#sec-31">5. 交互 / 动效系统</a><a href="#sec-39">6. 影视层与 AI 视频规范</a><a href="#sec-43">7. 内容与练习</a><a href="#sec-48">8. 三个样例课节：范围与验证点</a><a href="#sec-53">9. 分阶段路线</a><a href="#sec-54">10. 验收标准</a><a href="#sec-59">11. 风险与待用户决策</a><a href="#sec-62">附录 A：数据口径</a><a href="#sec-63">附录 B：设计令牌速查</a><a href="#sec-64">附录 C：契约草案</a><a href="#sec-65">附录 D：对标来源</a></details>
+<h1 class="doc-title">landau-v3 第四版总体方案</h1>
+<p><strong>开源、商业级、精品课程站：影视级第一眼，教材级正文，实验级交互。</strong></p>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>值</th></tr></thead><tbody><tr><td>版本</td><td>v2.0（最终合成，替代 v1.0）</td></tr><tr><td>日期</td><td>2026-12-15</td></tr><tr><td>范围</td><td>全八卷 178 课节；外壳、VI、IA、交互、动效、影视层、内容与练习</td></tr><tr><td>性质</td><td>只做方案；不改仓库；不接 AI API；不发布</td></tr><tr><td>交付</td><td>本文件 + <code>proposal-v4/index.html</code> 可预览版</td></tr><tr><td>依据</td><td>仓库只读盘点（2026-12-15）+ UX 审计结论 + 视觉/动效/影视对标结论（均由本任务输入）</td></tr><tr><td>结论</td><td>先冻结设计系统与三样例，再全站换壳，最后铺交互与影视层；不以视频替代教学</td></tr></tbody></table></div>
 <hr class="rule">
-<h2 id="sec-1">0. 一页结论</h2>
-<p><strong>第三版的问题不是"字不够多"，而是"过程看不见、数据摸不到、错了没人管"。</strong></p>
-<p>盘点结果（详见 §1）：</p>
-<ul><li>全书 178 节、1,280 小节、2,051 式、509 幅图（索引登记 536，差 27 幅，见 §1.3）。</li><li>图版已有"参数可调"的底子：207 个图版带控件、308 个滑块、207 个读数区；但<strong>没有时间维度</strong>——全书 0 个 <code>&lt;animate&gt;</code> 元素，课页内联脚本 0 处 <code>requestAnimationFrame</code>，唯一的动画循环只在共享 <code>widgets.js</code> 的双摆里，全站只有 4 页挂了时间型组件（双摆 1 页、光锥 3 页）。</li><li><strong>没有实验维度</strong>：76 页正文提到"实验"、94 页提到"误差"，但没有一处可测量、可记数、可拟合、可看误差的虚拟实验台。</li><li><strong>没有反馈维度</strong>：571 道练习全部是"题目 + <code>&lt;details&gt;</code> 看解答"，没有判分、没有提示、没有针对误解的反馈。</li><li>还有一类"承诺落空"：约 62 幅图的图注写着"把参数拖大/取到 0"，但该图没有控件（启发式检索，涉及 36 页；典型是 L6-13 的 4 幅图全静态，0 个滑块）。这比"没有交互"更伤信任。</li><li>体积已经吃紧：单页中位 108 KB、均值 112 KB、最大 290 KB（<code>vol8/L7-05.html</code>），66 页超过 <code>spec.html</code> 自定的 120 KB 预算；178 页内联脚本合计约 965 KB。<strong>第四版不能再往 HTML 里塞代码，必须外置共享运行时、按需加载。</strong></li></ul>
-<p><strong>方案主张：不买视频、不嵌外链、不引第三方库，用"一套离线演示运行时 + 四种多媒体形态"补齐。</strong></p>
-<ol><li><strong>时间</strong>（M1）：任何"过程"都能播放/暂停/拖动/单步，默认不自动播放。</li><li><strong>测量</strong>（M3）：虚拟实验台给尺、秒表、电压表、数据表、拟合与误差条，训练"取数—判读"。</li><li><strong>讲解</strong>（M4）：把关键推导/算法拆成可前进、可回退的步骤，配一行"为什么"。</li><li><strong>反馈</strong>（M5）：四选项各对应一个典型误解，选错给针对性提示，并回链到小节或公式锚点。</li></ol>
-<p><strong>落地节奏（按节点，不按工期）</strong>：阶段 0 做运行时与 2 个参考演示 → 阶段 1 做 9 节 P0 试点（覆盖八卷）→ 阶段 2 按卷铺 40 节 → 阶段 3 全站补诊断题与复习队列 → 阶段 4 全站巡检与版本收口。</p>
-<p><strong>必须先拍板的事</strong>：正文冻结边界（能否在图版里加操作说明与反馈文字）、是否允许"练习/反馈"新内容、是否保留"每节最多一个重组件"、体积预算、P0 清单。见 §10。</p>
+<h2 id="sec-1">0. 执行摘要</h2>
+<h3 id="sec-2">0.1 一句话</h3>
+<p>第三版是"内容已经够多、但读者找不到、看不清、动不了"的教材站；第四版把它重做成一个<strong>开源但商业级的精品课程站</strong>：不接 AI API，不卖聊天，用 VI/UI/UX、OpenMAIC 式交互和克制的影视层，把 178 节内容变成可导航、可操作、可验证的课程。</p>
+<h3 id="sec-3">0.2 五个判断</h3>
+<div class="tablewrap"><table><thead><tr><th>判断</th><th>依据</th><th>第四版动作</th></tr></thead><tbody><tr><td>内容不是瓶颈，入口和节奏才是</td><td>首页进第一课要 3 步；手机卷页首个目录项 y=2,603；单课 9,456px、11 个 h2、无本节目录</td><td>新 IA 三层、桌面三栏、手机双栏 shell、分节卡片流</td></tr><tr><td>已有交互是"半成品"</td><td>308 个滑块、207 个带控件图版，但 0 个 <code>&lt;animate&gt;</code>、0 处页面内 rAF、仅 4 页时间型组件</td><td>建统一演示运行时，用 8 条交互原则重做"时间、测量、反馈"</td></tr><tr><td>视觉必须换，但不能变重</td><td>现有单页中位 108 KB、66 页超 120 KB；KaTeX 字体 1.46 MB（gzip 936 KB）</td><td>靛青纸设计系统 + 系统字体 + 本地 KaTeX；影视层独立预算，不挤占公式</td></tr><tr><td>影视级不是"每课一段视频"</td><td>Active Theory 的有效部分只有三镜头；原型实测桌面 90.2 KB、LCP 248 ms</td><td>只做入场、换场、点睛三镜头；正文演示仍默认不自动播放</td></tr><tr><td>反馈比动画更值钱</td><td>571 道练习只有"看解答"；0 虚拟实验台；109/136 个可交互目标 &lt;44px</td><td>诊断题 + 三级提示 + 回链；实验台练"取数—拟合—误差"</td></tr></tbody></table></div>
+<h3 id="sec-4">0.3 三个赌注</h3>
+<ol><li><strong>把"读"变成"走"</strong>：每课 6–8 个节拍屏，每屏一个动作，节末"继续"，长课不再是一条 9,456px 的长文。</li><li><strong>把"图"变成"台"</strong>：每节至少一个可操作对象；重点节做到"参数—画面—数据—公式"四处同源。</li><li><strong>把"影视"变成"标点"</strong>：只在入场、换场、点睛三处出现，单次 0.22–5.2 s，可跳过、可永久关闭。</li></ol>
+<h3 id="sec-5">0.4 关键数字（验收线）</h3>
+<div class="tablewrap"><table><thead><tr><th>维度</th><th>目标</th></tr></thead><tbody><tr><td>首页到第一课</td><td>≤2 次点击，≤1.2 s 可见正文</td></tr><tr><td>手机卷页首个目录项</td><td>y ≤780 px（当前 2,603 px）</td></tr><tr><td>单课首屏</td><td>1 个主 CTA、1 个本节目录入口、1 个"继续"锚点</td></tr><tr><td>正文行宽</td><td>桌面 37±3 字/行；手机 28–32 字/行</td></tr><tr><td>触控目标</td><td>100% ≥44×44 px</td></tr><tr><td>术语/公式卡</td><td>0 布局位移；桌面侧栏，手机半屏 sheet</td></tr><tr><td>插图</td><td>390 宽下 0 溢出（当前 748 px 塞进 332 px，溢出 416 px）</td></tr><tr><td>演示运行时</td><td>≤9 KB；单 demo ≤18 KB；一课 3 demo ≤70 KB gzip</td></tr><tr><td>首屏增量</td><td>桌面 ≤100 KB；4G ≤2.5 s LCP；慢 3G ≤4 s 且视频 0 请求</td></tr><tr><td>内容信任</td><td>2,566 条去重词条；295 条无源全部标"来源待考"；图注承诺=控件存在 100%</td></tr></tbody></table></div>
+<h3 id="sec-6">0.5 路线与拍板</h3>
+<ul><li><strong>节点 0</strong>：冻结靛青纸 VI、三栏/双栏 shell、48 条验收项（1 套原型，3 个断点）。</li><li><strong>节点 1</strong>：三样例 L1-01（基础/公式密度）、L6-13（全静态转交互）、L7-03（波包/现代物理）。</li><li><strong>节点 2</strong>：178 页换壳 + 搜索/词条/公式/进度四条主流程。</li><li><strong>节点 3</strong>：49 节交互铺开 + 178 节诊断题；<strong>节点 4</strong>：影视三镜头；<strong>节点 5</strong>：发布闸门。</li><li>需要拍板：视觉方向、片头永久关闭、正文冻结边界、AI 视频是否启用、295 条无源词条处理、48 条是否全阻断、体积预算（见 §11）。</li></ul>
 <hr class="rule">
-<h2 id="sec-2">1. 基线核对（只读盘点）</h2>
-<h3 id="sec-3">1.1 版本与分支</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>事实</th><th>说明</th></tr></thead><tbody><tr><td>仓库</td><td><code>weiyu199173/landau-v3</code>（origin）</td><td><code>git remote -v</code></td></tr><tr><td>当前分支</td><td><code>trae/agent-93d3293353e5201f</code></td><td>非 <code>main</code>，工作区干净</td></tr><tr><td>HEAD</td><td><code>9c56eb0</code> <code>docs: 记录 n5-extras-1（拓展 2,566 条、新首页）与读者路径走查问题记录</code></td><td>本地只有 1 条提交（历史被压缩）</td></tr><tr><td>标签</td><td>本地 <code>git tag</code> 为空</td><td><code>docs/versions.md</code> 记录的 <code>n5-extras-1</code> / <code>n5-fixes-1</code> / <code>n5-baseline</code> 在本沙箱不存在</td></tr><tr><td>线上版本</td><td><code>n5-extras-1</code>（2026-12-02）</td><td>依据 <code>docs/versions.md</code>；本沙箱无法复核 Pages 状态</td></tr><tr><td>版本自称</td><td>页面 <code>&lt;title&gt;</code> 仍写"第二版"</td><td>仓库名 <code>landau-v3</code>、文档称"第三版"，三处口径不一致，第四版立项时应统一</td></tr></tbody></table></div>
-<p><strong>结论</strong>：本轮所有"与上一版逐图比对"的工作都缺少基线标签，只能以当前工作区为基线。第四版开工前需要拿到带标签的完整历史或一份基线快照，否则 1.2 节的"图、动画、交互必须保留"无法机器校验。</p>
-<h3 id="sec-4">1.2 规模（以 <code>data/curriculum.json</code> 与页面实际为准）</h3>
-<div class="tablewrap"><table><thead><tr><th>指标</th><th>数值</th><th>口径</th></tr></thead><tbody><tr><td>卷</td><td>8</td><td><code>curriculum.json</code></td></tr><tr><td>章</td><td>32</td><td>同上</td></tr><tr><td>课节</td><td>178</td><td>30 / 28 / 19 / 23 / 23 / 23 / 22 / 10</td></tr><tr><td>小节</td><td>1,280</td><td>同上</td></tr><tr><td>编号公式</td><td>2,051</td><td>同上</td></tr><tr><td>图（索引）</td><td>536</td><td>同上</td></tr><tr><td>图（页面实际）</td><td><strong>509</strong></td><td>正则 <code>figure class="lab"</code> 逐页计数</td></tr><tr><td>课页中位体积</td><td>108 KB</td><td>178 页 HTML</td></tr><tr><td>课页最大体积</td><td>290 KB</td><td><code>vol8/L7-05.html</code></td></tr><tr><td>超过 120 KB 的课页</td><td>66 页</td><td><code>spec.html</code> 的预算线</td></tr><tr><td>词条标注</td><td>14,540</td><td><code>docs/versions.md</code> 发布记录（本轮未复算）</td></tr><tr><td>公式卡</td><td>2,104</td><td>同上</td></tr><tr><td>练习</td><td>571</td><td><code>class="ex"</code> 计数</td></tr><tr><td>可展开块</td><td>7,478</td><td><code>&lt;details&gt;</code> 计数</td></tr><tr><td>内联脚本</td><td>129 块 / 126 页 / 约 965 KB</td><td>课页内 <code>&lt;script&gt;</code> 块</td></tr></tbody></table></div>
-<p>分卷盘点：</p>
-<div class="tablewrap"><table><thead><tr><th>卷</th><th>课页</th><th>图</th><th>带控件图</th><th>滑块</th><th>时间型组件页</th><th>有内联脚本页</th></tr></thead><tbody><tr><td>1 sample</td><td>30</td><td>66</td><td>4</td><td>5</td><td>0</td><td>4</td></tr><tr><td>2 vol2</td><td>28</td><td>80</td><td>40</td><td>41</td><td>0</td><td>25</td></tr><tr><td>3 vol3</td><td>19</td><td>58</td><td>57</td><td>98</td><td>1</td><td>19</td></tr><tr><td>4 vol4</td><td>23</td><td>51</td><td>18</td><td>25</td><td>0</td><td>22</td></tr><tr><td>5 vol5</td><td>23</td><td>72</td><td>6</td><td>9</td><td>1</td><td>23</td></tr><tr><td>6 vol6</td><td>23</td><td>72</td><td>69</td><td>113</td><td>0</td><td>22</td></tr><tr><td>7 vol7</td><td>22</td><td>72</td><td>9</td><td>12</td><td>1</td><td>6</td></tr><tr><td>8 vol8</td><td>10</td><td>38</td><td>4</td><td>5</td><td>1</td><td>5</td></tr><tr><td>合计</td><td><strong>178</strong></td><td><strong>509</strong></td><td><strong>207</strong></td><td><strong>308</strong></td><td><strong>4</strong></td><td><strong>126</strong></td></tr></tbody></table></div>
-<h3 id="sec-5">1.3 索引与页面不一致（27 幅 / 21 节）</h3>
-<p><code>curriculum.json</code> 逐节登记图数合计 536，页面实际 509，差 27 幅，涉及 21 节。差额集中在卷一 6 幅（L0-01/02/03/04/05/07）与卷四 21 幅（L3-02 至 L3-23 中的 15 节）。图号本身连续（如 L3-04 只有图 1-08、1-09），看不出"断号"，更像索引登记偏多或页面重构时合并了图。</p>
-<p><strong>影响</strong>：第四版排产若按索引 536 幅估算工作量，会虚高约 5%；按节验收时应以页面实际图为准，并要求维护者先解释这 27 幅是什么。本轮只读，不追改。</p>
-<h3 id="sec-6">1.4 页面骨架与已有交互</h3>
-<p>页面骨架稳定：<code>topbar</code> → <code>article.lesson</code> → <code>lesson-head</code> → <code>h2</code> → <code>.eq</code> → <code>figure.lab</code> → <code>.ex</code> → <code>lesson-nav</code>；脚本顺序为 KaTeX → <code>core.js</code> → <code>widgets.js</code> → <code>symbols-*</code>（<code>docs/FOUNDATION.md</code> §2）。</p>
-<p>已有交互能力矩阵：</p>
-<div class="tablewrap"><table><thead><tr><th>能力</th><th>现有实现</th><th>覆盖</th><th>判定</th></tr></thead><tbody><tr><td>参数调节</td><td><code>Lab.bind</code> + 原生 <code>range</code>，自动写 <code>output</code> 与 <code>.readout</code></td><td>207 图 / 308 滑块</td><td>有底子；缺预设、缺边界与"失效"提示</td></tr><tr><td>时间演化</td><td><code>Lab.widgets.doublePendulum</code> 内部 rAF + RK4</td><td>1 页</td><td>孤例，未沉淀为通用能力</td></tr><tr><td>拖动几何对象</td><td><code>Lab.widgets.lightCone</code> 拖事件点、方向键微调</td><td>3 页</td><td>可用，但只服务一个概念</td></tr><tr><td>分步讲解</td><td><code>&lt;details&gt;</code> 展开解答/词条</td><td>7,478 处</td><td>只有"开/关"，没有"下一步"</td></tr><tr><td>即时反馈</td><td>无判分、无提示</td><td>0</td><td>缺</td></tr><tr><td>虚拟实验</td><td>无测量、无数据表、无拟合</td><td>0</td><td>缺</td></tr><tr><td>音视频</td><td>无（规范也禁止）</td><td>0</td><td>不补</td></tr><tr><td>动画元素</td><td><code>&lt;animate&gt;</code>/<code>&lt;animateTransform&gt;</code></td><td>0</td><td>缺</td></tr><tr><td>页面级动画循环</td><td>课页内联脚本中 <code>requestAnimationFrame</code></td><td>0 处</td><td>缺</td></tr></tbody></table></div>
-<p><strong>"承诺落空"的证据</strong>：<code>vol7/L6-13.html</code> 图 3-04 的图注写"把 <span class="math">a</span> 取大，进动按 <span class="math">1/a</span> 掉；把 <span class="math">e</span> 取到 0……"，但该页 4 幅图、0 个控件、0 个内联脚本——读者按图注去拖，什么也拖不动。启发式扫描（无控件且图注含"拖/推/取大/调到"）命中约 62 幅、36 页，需人工复核后逐条修。</p>
-<h3 id="sec-7">1.5 性能与双宽基线</h3>
-<ul><li><code>spec.html</code> 自定预算：单课 HTML ≤ 120 KB、共享 CSS ≤ 30 KB、单课脚本 ≤ 15 KB、首屏 &lt; 1 s。</li><li>实际：66 页已超 120 KB，最大 290 KB；单页内联脚本最大 16.4 KB（<code>vol3/L2-14.html</code>）。再加动画若继续内联，会直接击穿预算。</li><li>窄屏（≤560 px）现行策略是"图不缩放、容器内横滚"：<code>assets/base.css</code> 第 455–458 行 <code>.lab-stage&gt;svg{min-width:720px}</code> + <code>overflow-x:auto</code>。这对静态图可接受，但<strong>边播放边横滚不可接受</strong>；390 px 下动画必须另做窄屏布局。</li><li><code>docs/FOUNDATION.md</code> §11 仍要求 390 px 下 <code>scrollWidth &lt;= innerWidth + 1</code>，即整页不许横滚。</li></ul>
-<h3 id="sec-8">1.6 第四版不能违背的现行硬约束</h3>
-<p>来自 <code>docs/FOUNDATION.md</code>、<code>docs/第三版需求文档.md</code>、<code>spec.html</code>：</p>
-<ol><li>正文一字不改；只允许插入不改变文字的包装标签（H3）。</li><li>2.1 的图、动画、交互原样保留（H2）。</li><li>禁外网请求、禁外部图片/素材库、禁 CDN；断网双击必须完整可读。</li><li>禁音视频自动播放；动画必须由读者触发且可暂停。</li><li>只允许四种控件：滑块、互斥按钮、播放/暂停、分步；参数超过三个必须给预设。</li><li>禁"假交互"：控件必须改变数学结果，不能只改外观。</li><li>禁只用颜色编码；触屏不得依赖 hover。</li><li>图形默认内联 SVG，密集连续场才用 canvas（&gt;2000 点）。</li><li>公式必须 KaTeX 文本，不得截成图片。</li></ol>
-<p><strong>推论</strong>：嵌入 PhET、YouTube、Pivot 视频、在线 AI 对话都违反第 3、4 条；第四版只能"学做法、自绘实现"。</p>
+<h2 id="sec-7">1. 定位与目标</h2>
+<h3 id="sec-8">1.1 定位</h3>
+<p><strong>一句话</strong>：给愿意自学的读者一条从初中数学走到朗道场论的连续路径，用商业级课程站的工艺呈现，但保持开源、离线可读、无账号依赖。</p>
+<div class="tablewrap"><table><thead><tr><th>维度</th><th>第三版</th><th>第四版</th></tr></thead><tbody><tr><td>产品形态</td><td>静态教材站 + 词典 + 公式卡</td><td>课程站：课程 / 搜索 / 词条库 / 我的进度 / 关于</td></tr><tr><td>阅读单位</td><td>单页长文</td><td>节拍屏 + 分节卡片 + 节末继续</td></tr><tr><td>交互单位</td><td>图上的滑块</td><td>场景化 demo：时间、测量、分步、诊断</td></tr><tr><td>视觉语言</td><td>象牙纸 + 黛青</td><td>靛青纸系统（纸/墨/靛青/朱砂/琥珀/墨夜）</td></tr><tr><td>动效</td><td>几乎没有</td><td>六级时长令牌 + 五拍编排 + 三镜头</td></tr><tr><td>商业模式</td><td>无</td><td>开源；商业级工艺；不接 AI API、不卖订阅</td></tr></tbody></table></div>
+<h3 id="sec-9">1.2 三类读者与首要任务</h3>
+<div class="tablewrap"><table><thead><tr><th>读者</th><th>首要任务</th><th>第四版必须给</th><th>不做什么</th></tr></thead><tbody><tr><td>自学者（主）</td><td>从首页开始，连续学 20–40 分钟不迷路</td><td>明确入口、节拍、进度、可回退</td><td>不要求注册、不弹窗、不推课</td></tr><tr><td>教师（次）</td><td>找到某一节、某个图、某个公式，投屏讲解</td><td>深链接、图/式独立锚点、打印、字号可读</td><td>不做班级管理、不留作业系统</td></tr><tr><td>回访/复习者</td><td>回到上次位置，复习错题</td><td>"继续"、复习队列、错题回链</td><td>不做社交、不做排行榜</td></tr></tbody></table></div>
+<h3 id="sec-10">1.3 可量化目标</h3>
+<div class="tablewrap"><table><thead><tr><th>编号</th><th>目标</th><th>判据</th></tr></thead><tbody><tr><td>G1</td><td>入口短</td><td>首页→L1-01 ≤2 步；任一课 ≤3 步</td></tr><tr><td>G2</td><td>课内可定位</td><td>每个 h2 可从本节目录直达；当前节高亮</td></tr><tr><td>G3</td><td>抽象可视</td><td>49 节重点课每节 ≥1 个可操作 demo；3 个样例每节 ≥3 个</td></tr><tr><td>G4</td><td>错误可解</td><td>571 道练习 100% 有反馈层；每道 4 选项各带误解标签</td></tr><tr><td>G5</td><td>移动可用</td><td>390 宽 0 整页横滚、0 插图溢出、触控 100% ≥44 px</td></tr><tr><td>G6</td><td>离线可用</td><td>0 外部请求；断网打开正文、公式、图、demo 全可读</td></tr><tr><td>G7</td><td>性能达标</td><td>桌面 LCP ≤1.0 s；4G ≤2.5 s；慢 3G ≤4 s</td></tr><tr><td>G8</td><td>信任可查</td><td>词条来源 100% 有字段；无源写"来源待考"，不编造</td></tr></tbody></table></div>
+<h3 id="sec-11">1.4 非目标（明确写死）</h3>
+<ul><li>不接任何在线 AI API；不做聊天式 tutor；不做语音对话。</li><li>不做视频课程；视频只做氛围/隐喻，不承载公式、数据与讲解。</li><li>不做 WebGL 三维场景、正文背景视频、滚动劫持、每课片头、替换光标。</li><li>不做账号、支付、班级、作业、排行榜。</li><li>不重写 178 节正文的物理内容；只做外壳、结构、交互与信任修复。</li></ul>
+<h3 id="sec-12">1.5 与第三版的关系</h3>
+<p><strong>保留</strong>：178 节正文、1,280 小节、2,051 式、509 幅图、14,540 处词条标注、2,104 张公式卡、571 道练习、离线 KaTeX、内联 SVG。</p>
+<p><strong>重构</strong>：页面外壳、导航、搜索、词条/公式触达、移动端、视觉令牌、动效、演示运行时。</p>
+<p><strong>新增</strong>：三样例的 9 个 demo、178 道诊断题、我的进度、影视三镜头、资产台账。</p>
+<p><strong>不破</strong>：编号契约（<code>L{卷-1}-{课次}</code>、<code>s-…</code>、<code>eq-…</code>、<code>fig-…</code>）；断网可读；颜色非唯一编码；公式为 KaTeX 文本。</p>
 <hr class="rule">
-<h2 id="sec-9">2. 调研：15 个案例的可迁移做法</h2>
-<p>选材标准：公开可核验、有明确交互或反馈机制、能对应本书的课节类型。每个案例只取"具体做法"，不做品牌评价。</p>
-<h3 id="sec-10">2.1 交互实验类</h3>
-<h4 id="sec-11">案例 1：PhET Interactive Simulations（科罗拉多大学）</h4>
-<p><strong>做法（官网自述）</strong>：</p>
-<ul><li>七条设计原则：鼓励科学探究、可交互、把不可见变可见、给视觉心智模型、多表征（运动/图像/数字）、真实世界连接、用"限制控件"做隐式引导。</li><li>交互工具就是拖拽、滑块、单选，加上尺、秒表、电压表、温度计等测量工具；操作后立即看到反馈。</li><li>HTML5 编写，可在线跑，也可下载到本机离线跑；所有模拟开源。</li></ul>
-<p><strong>可迁移</strong>：M3 虚拟实验台的骨架——"一个场景 + 三种测量工具 + 一张数据表 + 一条误差提示"；控件要少，靠预设引导，而不是把参数全摊开。 <strong>对应课节</strong>：L0-02 抛体测 g、L1-26 阻尼振动、L5-13 欧姆定律、L5-07 法拉第感应。 <strong>来源</strong>：<a href="https://phet.colorado.edu/en/about">PhET About</a></p>
-<h4 id="sec-12">案例 2：Pivot Interactives（Vernier）</h4>
-<p><strong>做法</strong>：每套活动是一组"只改一个实验参数"的真实实验视频，学生自选变量、读真实数据、再做处理；活动库按学科/主题/难度筛选。</p>
-<p><strong>可迁移</strong>：虚拟实验的"变量一次只变一个"原则与"参数快照矩阵"（同一场景 6 个取值可切换）。本书不能放视频，所以用"同一模型的多组参数快照"替代，并在界面明确标注"模拟数据"，不冒充实测。 <strong>对应课节</strong>：L0-03 公差带、L1-26 阻尼、L5-13 欧姆定律。 <strong>来源</strong>：<a href="https://www.vernier.com/product/pivot-interactives/">Pivot Interactives（Vernier）</a>、<a href="https://online.ucpress.edu/abt/article-abstract/83/5/351/117013/Pivot-Interactives">The American Biology Teacher 介绍</a></p>
-<h4 id="sec-13">案例 3：Falstad Circuit Simulator</h4>
-<p><strong>做法</strong>：把电路画成动画——运动黄点表示电流、颜色表示电位；鼠标悬停即显示元件状态；提供可离线运行的版本。</p>
-<p><strong>可迁移</strong>：M1 的"用运动表示流量"（电流、热流、概率流都适用）；以及"悬停/聚焦即读数"的信息分层。实现上不引第三方库，用 SVG + rAF 自绘。 <strong>对应课节</strong>：L5-06 位移电流、L5-07 感应、L5-08 麦克斯韦方程组、L5-16 电感与磁场能量。 <strong>来源</strong>：<a href="https://www.falstad.com/circuit/">Falstad Circuit Simulator</a></p>
-<h4 id="sec-14">案例 4：oPhysics（Tom Walsh）</h4>
-<p><strong>做法</strong>：面向高中/AP 物理的交互模拟集合，同一现象可同时给"运动画面 + 图像 + 可调参数"；部分模拟配概念题与练习（站点与第三方介绍）。</p>
-<p><strong>可迁移</strong>：M6"图—数—动"三处联动：拖参数时，画面、图像、读数、公式高亮同时更新；这正是本站现有 <code>Lab.bind</code> 最容易升级的方向。 <strong>对应课节</strong>：L0-27 圆周运动、L0-29 行波、L1-26 简谐/阻尼。 <strong>来源</strong>：<a href="https://www.ophysics.com/">oPhysics</a></p>
-<h3 id="sec-15">2.2 课堂演示与可视化</h3>
-<h4 id="sec-16">案例 5：MIT TEAL（8.01 / 8.02）</h4>
-<p><strong>做法（MIT 自述与案例页）</strong>：20 分钟讲授穿插讨论题、可视化、纸笔练习；学生用动画模拟理解概念；课堂用电子投票做概念题（peer instruction）；桌面实验分组进行；教师走动答疑。</p>
-<p><strong>可迁移</strong>：把"概念题"从课堂搬进页面——每节 2–3 道单选，选项对应误解，答完立即给讨论式反馈；再配 1 个桌面可复现的小实验（手机秒表/尺）。 <strong>对应课节</strong>：全书；P0 每节 2 题，P1 每节 3 题。 <strong>来源</strong>：<a href="https://peg.mit.edu/undergraduate-education/">MIT Physics Education Group</a>、<a href="https://web.mit.edu/edtech/casestudies/teal.html">MIT TEAL 案例</a></p>
-<h4 id="sec-17">案例 6：MIT OCW 8.01（Walter Lewin 讲座）</h4>
-<p><strong>做法</strong>：课堂录像用实物演示（弹簧、单摆等）把公式与现象绑在一起；每讲有明确的现象开场，再推公式。</p>
-<p><strong>可迁移</strong>："先现象、后公式"的演示顺序；每个 M1 动画前加一句"你现在该看到什么"，动画后加一句"如果参数反过来会怎样"。 <strong>对应课节</strong>：L0-02、L0-24 受力图、L2-05 单摆/双摆。 <strong>来源</strong>：<a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/">MIT OCW 8.01SC</a></p>
-<h4 id="sec-18">案例 7：The Mechanical Universe（Caltech，1985，52 集）</h4>
-<p><strong>做法</strong>：用计算机动画解释场、矢量、轨道等抽象对象；每集以历史/哲学开场，再进入定量。</p>
-<p><strong>可迁移</strong>："一集一个核心视觉隐喻"——每节只选一个最该被看见的对象（场线、相空间、光锥、曲率），不要什么都画。 <strong>对应课节</strong>：L5-01 场的引入、L6-06 曲率、L6-12 史瓦西解。 <strong>来源</strong>：<a href="http://www.themechanicaluniverse.org/mu.htm">The Mechanical Universe 官网</a></p>
-<h4 id="sec-19">案例 8：ScienceClic（Alessandro Roussel）</h4>
-<p><strong>做法</strong>：用高质量视觉动画讲相对论、黑洞、宇宙学，先建立几何直觉，再给公式；作者是理论物理出身，专长正是"把难可视化的对象做成可看的动画"。</p>
-<p><strong>可迁移</strong>：卷五/卷七的"几何优先"演示——先让读者看见"同时面倾斜""光线弯折""视界"，再回到公式；动画的每一帧都要能对应一句正文。 <strong>对应课节</strong>：L4-02 同时性、L4-05 洛伦兹变换、L6-13 三大检验、L6-16 视界。 <strong>来源</strong>：<a href="https://www.reineblanche.com/calendrier/festival-des-clics-des-sciences/scienceclic">ScienceClic 作者介绍</a></p>
-<h3 id="sec-20">2.3 动画讲解</h3>
-<h4 id="sec-21">案例 9：3Blue1Brown / Manim</h4>
-<p><strong>做法</strong>：用程序化动画精确控制每个对象、每个变换，同一场景可换视角、换参数重画；引擎开源（MIT 许可），动画即代码。</p>
-<p><strong>可迁移</strong>：M1 的实现哲学——"场景 = 时间 <span class="math">t</span> 的函数"，同一个 <code>draw(t)</code> 既服务播放，也服务拖动、单步、截图与打印；Manim 只作分镜参考，不引入依赖。 <strong>对应课节</strong>：L1-03 割线→切线、L1-12 黎曼和、L3-07 傅里叶合成、L3-08 傅里叶变换。 <strong>来源</strong>：<a href="https://github.com/3b1b/manim">3b1b/manim</a></p>
-<h3 id="sec-22">2.4 交互讲解与即时反馈</h3>
-<h4 id="sec-23">案例 10：Brilliant（含数字导师 Koji）</h4>
-<p><strong>做法</strong>：概念被拆成有顺序的问题与视觉模型，学习者先操作再总结；答错立即反馈；Koji 会追问、在图上高亮、把问题拆小、换一种解释；练习阶段逐步撤掉支架，最后做"无提示"检验。</p>
-<p><strong>可迁移</strong>：M4 分步讲解 + M5 诊断题的组合；以及"支架渐撤"——同一知识点先给提示版，再给裸做版。 <strong>对应课节</strong>：全书练习区；P0 每节 1 组"带提示 → 撤提示"。 <strong>来源</strong>：<a href="https://brilliant.org/resources/choosing-brilliant/how-brilliant-teaches-math/">Brilliant 教学法</a>、<a href="https://brilliant.org/faq/">Brilliant FAQ</a></p>
-<h4 id="sec-24">案例 11：Khanmigo（Khan Academy）</h4>
-<p><strong>做法</strong>：不直接给答案，用提问、提示、拆步把学习者推到答案；与课程内容库绑定，强调安全与在轨。</p>
-<p><strong>可迁移</strong>：M5 的"三级提示树"：提示 1 指向概念，提示 2 指向式子/图上的位置，提示 3 才给下一步；答案永远最后出现。离线用规则树实现，不依赖大模型。 <strong>对应课节</strong>：全书；优先 P0 的 9 节。 <strong>来源</strong>：<a href="https://www.khanmigo.ai/">Khanmigo 官网</a></p>
-<h4 id="sec-25">案例 12：Eedi（诊断性选择题）</h4>
-<p><strong>做法</strong>：一个知识点给 5 道难度递增的选择题；四个选项各对应一个常见误解，选错就暴露"为什么错"，而不是只判对错。</p>
-<p><strong>可迁移</strong>：M5 的选项设计规范——每个错误选项必须写清"哪种想法会选它"和"错在哪一步"；这是本站最容易做出差异化的地方。 <strong>对应课节</strong>：全书；尤其概念易混节（L0-01 负号、L1-01 极限、L4-02 同时性、L6-16 视界）。 <strong>来源</strong>：<a href="https://help.eedi.co.uk/en/articles/6368626-how-do-quizzes-work">Eedi 帮助中心</a></p>
-<h3 id="sec-26">2.5 自适应练习</h3>
-<h4 id="sec-27">案例 13：Math Academy</h4>
-<p><strong>做法</strong>：知识图谱存"知识点—先修—变式"；学生模型用间隔重复估计掌握度；诊断算法用最少题量定位缺口；任务选择算法决定"下一步学什么"。</p>
-<p><strong>可迁移</strong>：本站已有天然的知识图谱原料——每节课页眉的"前置：L4-07"、1,280 个小节、2,051 个式 id。离线版可做"本节前置检查（5 题）+ 复习队列（localStorage 间隔重复）"，不需要后端。 <strong>对应课节</strong>：全书；先做卷三、卷五、卷七三条依赖链。 <strong>来源</strong>：<a href="https://www.mathacademy.com/how-our-ai-works">Math Academy: How Our AI Works</a></p>
-<h4 id="sec-28">案例 14：Art of Problem Solving — Alcumus</h4>
-<p><strong>做法</strong>：题目按能力自适应变难；在逻辑相关的主题间探索；每题有详细解答，并可链回教材阅读或讲解视频。</p>
-<p><strong>可迁移</strong>：练习三层（基础/变形/反例）+ 详解末尾回链到 <code>s-…</code> 或 <code>eq-…</code> 锚点，让"错题"能一键回到正文那一句。 <strong>对应课节</strong>：P0/P1 的 49 节先做，再铺全书。 <strong>来源</strong>：<a href="https://blog.artofproblemsolving.com/articles/what-is-alcumus-why-we-called-it-that">Alcumus 介绍</a></p>
-<h4 id="sec-29">案例 15：哈佛物理课 AI 导师随机对照试验</h4>
-<p><strong>做法</strong>：在一门哈佛物理课（PS2，194 名学生）的随机对照中，AI 导师组比真人主动学习组学得更多、用时更少，参与度与动机更高；作者把优势归因于个性化反馈与自定进度。</p>
-<p><strong>可迁移</strong>：这条证据支持"即时反馈 + 自定进度"的优先级高于"更炫的动画"；但本站在线化受限，所以先做离线规则反馈，AI 对话作为可选项（见 §10）。 <strong>对应课节</strong>：全书的练习与复习系统。 <strong>来源</strong>：<a href="https://www.nature.com/articles/s41598-025-97652-6.pdf">Nature Scientific Reports 论文</a>、<a href="https://content.news.harvard.edu/gazette/story/2024/09/professor-tailored-ai-tutor-to-physics-course-engagement-doubled/">Harvard Gazette 报道</a></p>
-<h3 id="sec-30">2.6 调研小结：哪些做法值得抄，哪些不能抄</h3>
-<div class="tablewrap"><table><thead><tr><th>做法</th><th>是否可迁移</th><th>原因</th></tr></thead><tbody><tr><td>交互模拟 + 测量工具</td><td>可</td><td>纯前端、可离线、与现有 SVG 体系一致</td></tr><tr><td>概念题 + 误解选项</td><td>可</td><td>只需 JSON + 少量 JS，性价比最高</td></tr><tr><td>分步讲解/支架渐撤</td><td>可</td><td>与现有 <code>&lt;details&gt;</code>、公式卡同构</td></tr><tr><td>知识图谱 + 间隔重复</td><td>可（离线版）</td><td>前置关系已在页眉，进度可存 localStorage</td></tr><tr><td>程序化动画</td><td>可</td><td>rAF + SVG/canvas，不引依赖</td></tr><tr><td>嵌入视频/外链模拟</td><td>不可</td><td>违反"无外网请求、离线可读"</td></tr><tr><td>在线 AI 对话</td><td>默认不可</td><td>需外网、账号、隐私与成本；列为可选项</td></tr><tr><td>3D WebGL</td><td>慎用</td><td>打印、夜读、低端设备与离线字体都更麻烦；用正交投影自绘替代</td></tr></tbody></table></div>
+<h2 id="sec-13">2. 对标与差距</h2>
+<h3 id="sec-14">2.1 对标矩阵：只取能落地的那一层</h3>
+<div class="tablewrap"><table><thead><tr><th>对标</th><th>它最强的地方</th><th>我们的现状</th><th>第四版取什么</th><th>明确不取</th></tr></thead><tbody><tr><td>PhET</td><td>场景 + 测量工具 + 即时反馈；控件少而隐式引导</td><td>207 个带控件图版，但多为一图一滑块</td><td>虚拟实验台：尺/秒表/表/拟合/误差</td><td>不嵌 PhET、不引其运行时</td></tr><tr><td>3Blue1Brown / Manim</td><td>程序化动画，一个 <code>draw(t)</code> 控制全场</td><td>0 个 <code>&lt;animate&gt;</code>，0 处页面内 rAF</td><td>时间参数化 + 单步 + 可复现</td><td>不引 Python/Manim，不生成视频替代交互</td></tr><tr><td>Brilliant</td><td>有序问题、视觉模型、即时反馈、支架渐撤</td><td>571 题只有"看解答"</td><td>三级提示 + 撤支架 + 回链</td><td>不做订阅、不做题库商城</td></tr><tr><td>Khanmigo</td><td>不直接给答案，用提问推着走</td><td>无提示层</td><td>规则化提示树（离线）</td><td>不接 LLM、不做对话</td></tr><tr><td>Math Academy / Alcumus</td><td>知识图谱 + 间隔重复 + 自适应难度</td><td>有前置关系，无复习系统</td><td>本地复习队列 + 前置检查</td><td>不做账号、不做云端学生模型</td></tr><tr><td>MIT TEAL / OCW</td><td>概念题 + 课堂演示 + 桌面实验</td><td>无概念题、无实验</td><td>每节 2–3 道诊断题 + 可复现小实验</td><td>不搬课堂视频</td></tr><tr><td>Active Theory</td><td>三镜头、暗幕/纸幕、克制的电影感</td><td>无动效语言</td><td>入场/换场/点睛三镜头</td><td>不做 WebGL 场景、滚动劫持、每课片头</td></tr><tr><td>OpenMAIC</td><td>场景即单元、交互独立成页、测验停顿、多表征同源</td><td>单页长文、交互埋在图中</td><td>节拍屏 + 独立 demo 卡 + 测验停顿 + 同源状态</td><td>不搬运行时 LLM、语音白板、云端课程库</td></tr></tbody></table></div>
+<h3 id="sec-15">2.2 差距不是"感觉"，是这些数</h3>
+<div class="tablewrap"><table><thead><tr><th>问题</th><th>审计值</th><th>影响</th><th>第四版对应</th></tr></thead><tbody><tr><td>首页到第一课</td><td>3 步</td><td>新读者在首屏流失</td><td>首屏主 CTA "从 L1-01 开始" + 继续卡</td></tr><tr><td>手机卷页首个目录项</td><td>y=2,603</td><td>要滑 3 屏才看到课程</td><td>卷页首屏放"第 1 章 + 前 3 节"</td></tr><tr><td>单课长度</td><td>9,456 px、11 个 h2</td><td>没有节奏，不知道学到哪</td><td>6–8 节拍屏 + 本节目录 + 节末继续</td></tr><tr><td>本节目录</td><td>无</td><td>长课无法定位</td><td>桌面左栏 / 手机 sheet</td></tr><tr><td>查词正文横移</td><td>190 px</td><td>读一半被推走</td><td>桌面 popover / 手机半屏 sheet，0 位移</td></tr><tr><td>术语热区</td><td>最小 19×24；109/136 &lt;44 px</td><td>手指点不中</td><td>全部 ≥44×44</td></tr><tr><td>公式卡</td><td>推导在第二屏；面板遮正文 104 px</td><td>看推导要滚动、还挡字</td><td>桌面 360 px 侧栏；手机内联展开</td></tr><tr><td>搜索</td><td>仅 1,280 小节；公式被剥离</td><td>找不到公式与词条</td><td>课/节/式/词/图五类统一索引</td></tr><tr><td>手机插图</td><td>748 px 塞进 332 px，溢出 416 px</td><td>图看不全、页面横滚</td><td>双布局 + 缩放 + 局部横滚只给静态旧图</td></tr><tr><td>词条口径</td><td>首页"1,431 词条"是出现次数；去重 2,566</td><td>数字不可信</td><td>首页写 2,566 条 + 14,540 处标注</td></tr><tr><td>对话式阅读</td><td>全站未检索到聊天式阅读；390 下仍是单栏长文</td><td>不能靠"像聊天"补交互</td><td>用节拍屏 + 节末继续，不做假聊天</td></tr><tr><td>来源</td><td>vol01 301 条中 295 条无出处</td><td>词典可信度受损</td><td>全部标"来源待考" + 修复队列</td></tr></tbody></table></div>
+<h3 id="sec-16">2.3 结论</h3>
+<p>第四版不是"再加内容"，而是<strong>把已有内容重新组织成课程体验</strong>：入口、节奏、触达、信任四件事，任何一件不做，视觉再漂亮也留不住人。</p>
 <hr class="rule">
-<h2 id="sec-31">3. 第四版目标：把"多媒体"拆成四个可验收维度</h2>
-<h3 id="sec-32">3.1 四个维度</h3>
-<div class="tablewrap"><table><thead><tr><th>维度</th><th>读者获得</th><th>对应形态</th><th>验收看什么</th></tr></thead><tbody><tr><td>时间 T</td><td>看见过程，可停、可退、可单步</td><td>M1 / M8</td><td>播放/暂停/拖动/单步都改变画面与读数</td></tr><tr><td>测量 M</td><td>自己取数、记账、拟合、看误差</td><td>M3</td><td>有数据表、有拟合、有误差条与"为什么偏"</td></tr><tr><td>讲解 E</td><td>推导一步一步走，知道每步为什么</td><td>M4 / M6</td><td>每步有"因为…"，可回退，不跳步</td></tr><tr><td>反馈 F</td><td>错了知道错在哪，能回到正文</td><td>M5</td><td>四个选项各有误解标签与针对性提示</td></tr></tbody></table></div>
-<h3 id="sec-33">3.2 量化目标（第四版完成时）</h3>
-<ul><li>178 节中，<strong>至少 49 节</strong>（P0 9 + P1 40）具备 1 个 T 或 M 型演示，其中 P0 每节至少 1 个 T + 1 组 F。</li><li>全书<strong>每节至少 1 道诊断题</strong>（共 ≥178 道），P1 的 40 节每节 ≥3 道。</li><li>每道诊断题的 4 个选项<strong>100% 有误解标签与反馈文案</strong>；反馈至少 1 条回链到 <code>s-…</code> / <code>eq-…</code>。</li><li>所有新演示满足：默认不自动播放、可键盘操作、<code>prefers-reduced-motion</code> 下不自动动、390/1280 双宽通过、单页新增 ≤30 KB。</li><li>不新增任何外网请求、音视频文件、第三方库。</li></ul>
-<h3 id="sec-34">3.3 明确不做</h3>
-<ul><li>不做视频文件、不做配音（与离线、体积、规范冲突）。</li><li>不嵌入 PhET/GeoGebra/Desmos/YouTube（外链与离线冲突）；只学交互范式。</li><li>不做实时 LLM 对话（默认）；如需，作为独立可选层，见 §10-D3。</li><li>不为"每节都有动画"而动画：纯定义、短推导节只配诊断题。</li></ul>
+<h2 id="sec-17">3. VI / 设计系统</h2>
+<h3 id="sec-18">3.1 视觉方向：靛青纸（推荐）</h3>
+<div class="tablewrap"><table><thead><tr><th>方案</th><th>气质</th><th>适合</th><th>风险</th></tr></thead><tbody><tr><td><strong>靛青纸（推荐）</strong></td><td>学术、冷静、印刷感，朱砂只做阈值</td><td>长读 + 物理图版 + 夜读</td><td>需要严格控制朱砂面积</td></tr><tr><td>青瓷墨</td><td>更冷、更实验室</td><td>电动力学/场论卷</td><td>长时间阅读偏灰</td></tr><tr><td>赭石谱</td><td>更暖、更旧书</td><td>卷一/卷二基础</td><td>与公式图版的暖色冲突</td></tr></tbody></table></div>
+<p><strong>推荐理由</strong>：靛青在纸底上 8.2:1，足够做链接与图版主色；朱砂 4.6:1 只做"阈值/反例"；琥珀 3.4:1 只做图内数字与大字号编号。三色职责分明，夜读可整体翻转。</p>
+<h3 id="sec-19">3.2 颜色令牌</h3>
+<div class="tablewrap"><table><thead><tr><th>令牌</th><th>值</th><th>对比度</th><th>面积</th><th>用途</th></tr></thead><tbody><tr><td>纸 <code>--paper</code></td><td>#F2F4F1</td><td>—</td><td>58%</td><td>页面底、留白</td></tr><tr><td>墨 <code>--ink</code></td><td>#121A1D</td><td>15.9:1</td><td>22%</td><td>正文、标题、轴线</td></tr><tr><td>靛青 <code>--indigo</code></td><td>#1B4E63</td><td>8.2:1</td><td>9%</td><td>链接、主按钮、数据曲线、小节号</td></tr><tr><td>朱砂 <code>--cinnabar</code></td><td>#B84B34</td><td>4.6:1</td><td>5%</td><td>阈值、反例、超差、警示</td></tr><tr><td>琥珀 <code>--amber</code></td><td>#A87B36</td><td>3.4:1</td><td>3%</td><td>图内数字、公式编号、强调点；仅大字/图内</td></tr><tr><td>墨夜 <code>--night</code></td><td>#0F171A</td><td>—</td><td>3%</td><td>夜读底、页脚、换场暗幕</td></tr></tbody></table></div>
+<p>规则：</p>
+<ul><li>公式本体无色，只有编号用琥珀；公式中的高亮用"加粗 + 琥珀下划线"，不染整式。</li><li>图版：靛青画数据，朱砂标阈值/反例，琥珀标数值；填色面积 ≤12%。</li><li>不用纯黑 #000、不用纯白 #FFF；不用渐变做正文；不用彩色光晕。</li><li>夜读：夜底 #0F171A、夜纸 #151F22、夜墨 #E8E6DE、靛青 #7FB3C6、朱砂 #E08A72、琥珀 #D2AC6A；发布前实测 ≥7:1。</li></ul>
+<h3 id="sec-20">3.3 字体与排版</h3>
+<div class="tablewrap"><table><thead><tr><th>角色</th><th>字体</th><th>桌面</th><th>手机</th></tr></thead><tbody><tr><td>正文</td><td>宋体（Noto Serif SC / Songti SC / STSong）</td><td>18.5 px / 1.92</td><td>17.5 px / 1.85</td></tr><tr><td>标题</td><td>黑体（Noto Sans SC / PingFang SC）</td><td>H1 50 / H2 30 / H3 22</td><td>H1 32 / H2 24 / H3 19</td></tr><tr><td>数字/读数</td><td>等宽（ui-monospace / SF Mono）</td><td>13–14 px</td><td>12–13 px</td></tr><tr><td>图注</td><td>宋体</td><td>14 px / 1.7</td><td>13.5 px / 1.7</td></tr><tr><td>微标签</td><td>黑体</td><td>12 px / 1.4，字距 0.08em</td><td>11.5 px</td></tr></tbody></table></div>
+<ul><li>桌面行宽 684 px ≈ 37 字/行；手机 28–32 字/行；不得出现 &gt;45 字/行。</li><li>段落间距 0.75em；h2 上间距 2.1em；不用首行缩进。</li><li>数字用 tabular-nums；负号 U+2212；单位与数之间空格。</li><li>所有字体走系统栈，不加载外部字体；KaTeX 只加载本地字体。</li></ul>
+<h3 id="sec-21">3.4 栅格与断点</h3>
+<div class="tablewrap"><table><thead><tr><th>断点</th><th>布局</th><th>说明</th></tr></thead><tbody><tr><td>≥1200</td><td>188 + 684 + 216，沟槽 24，最大 1180</td><td>左目录、中正文、右情境栏</td></tr><tr><td>900–1199</td><td>176 + 自适应正文</td><td>右栏内容折叠到正文尾部</td></tr><tr><td>&lt;900</td><td>单栏</td><td>顶栏 52 + 底栏 56 + 半屏 sheet</td></tr><tr><td>390</td><td>单栏，左右 16</td><td>正文 358，图 332</td></tr></tbody></table></div>
+<ul><li>桌面 shell：顶栏 52、左栏 sticky、正文 684、右栏 216（本页公式/术语/进度/笔记）。</li><li>手机 shell：52 顶栏（返回、标题、菜单）+ 56 底栏（目录、搜索、笔记、进度、字号）+ 60% 半屏 sheet。</li><li>内容最大宽度 684；图版可出血到 720 设计宽，但 390 必须另做布局。</li></ul>
+<h3 id="sec-22">3.5 组件规格</h3>
+<div class="tablewrap"><table><thead><tr><th>组件</th><th>规格</th><th>状态</th><th>备注</th></tr></thead><tbody><tr><td>主按钮</td><td>高 44，圆角 6，靛青底白字</td><td>hover 加深 8%，active 下移 1 px</td><td>一屏只一个主按钮</td></tr><tr><td>次按钮</td><td>高 44，1 px 靛青边</td><td>hover 靛青 8% 底</td><td>不与主按钮并排超过 2 个</td></tr><tr><td>目录项</td><td>高 36（桌面）/44（手机）</td><td>当前项左侧 3 px 靛青条</td><td>当前节自动高亮</td></tr><tr><td>术语卡</td><td>桌面 360 宽 popover；手机 60% sheet</td><td>320 ms 进入，Esc/下滑关闭</td><td>不遮当前段落</td></tr><tr><td>公式卡</td><td>桌面 360 侧栏；手机内联展开</td><td>同上</td><td>推导首屏可见</td></tr><tr><td>图版</td><td>边框 1 px 纸线，圆角 6</td><td>图注 14 px</td><td>图内不写正文结论</td></tr><tr><td>数据表</td><td>13 px，等宽数字</td><td>斑马纹 4%</td><td>手机容器内横滚</td></tr><tr><td>播放条</td><td>高 44，进度 4 px</td><td>播放/暂停/单步/重置</td><td>键盘可达</td></tr><tr><td>诊断题</td><td>选项高 48，4 选 1</td><td>正确/错误/已答三态</td><td>反馈在题下展开</td></tr><tr><td>底栏</td><td>56，5 项</td><td>当前项靛青</td><td>不遮正文，body 留 56 padding</td></tr></tbody></table></div>
+<h3 id="sec-23">3.6 图版语言</h3>
+<ul><li>一图一事：一张图只回答一个问题；图注写"拖哪个控件 → 看到什么 → 说明哪句话"。</li><li>坐标轴 1 px 墨色 60%；网格 1 px 纸线；数据线 2 px 靛青；阈值 1.5 px 朱砂虚线；辅助线 1 px 灰虚线。</li><li>标注 11.5–12 px 等宽；数值带单位；特殊点写"未定义/无实根"，不留 NaN。</li><li>颜色不是唯一编码：每条彩色线配标签或线型；合格/超差同时给文字。</li><li>静态图优先 SVG；&gt;2000 点才 canvas；不用位图，不用 icon font。</li></ul>
+<h3 id="sec-24">3.7 资源与体积</h3>
+<div class="tablewrap"><table><thead><tr><th>资产</th><th>体积</th><th>策略</th></tr></thead><tbody><tr><td>KaTeX 字体</td><td>约 1.46 MB（gzip 936 KB）</td><td>固定成本；本地加载；强缓存；不参与影视层预算竞争</td></tr><tr><td>共享 CSS</td><td>≤60 KB</td><td>令牌 + 组件 + 断点</td></tr><tr><td>演示运行时</td><td>≤9 KB</td><td>单文件，按需注入</td></tr><tr><td>单 demo</td><td>≤18 KB</td><td>每个 demo 独立文件</td></tr><tr><td>影视资产</td><td>首屏 ≤100 KB</td><td>单条视频 ≤73 KB；无音频</td></tr><tr><td>外部请求</td><td>0</td><td>系统字体、本地 KaTeX、内联 SVG；原型三页实测 0 外部请求</td></tr></tbody></table></div>
 <hr class="rule">
-<h2 id="sec-35">4. 多媒体形态清单（M1–M8）</h2>
-<blockquote class="note">统一规格：每个演示一个 <code>data-demo</code> id；默认 <code>autoplay:false</code>；一轮播放 2–10 s（物理时间），补间 200–700 ms；可暂停；可单步；离屏自动暂停；主题切换重绘；打印停在当前帧；键盘可操作；读数用 <code>aria-live="polite"</code>。</blockquote>
-<h3 id="sec-36">M1 时间演化演示</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>读者动作</td><td>播放/暂停、拖进度、单步、重置、0.25×/1×/2×</td></tr><tr><td>必须改变</td><td>画面中的位置/相位/场形，以及至少 1 个读数或曲线上的点</td></tr><tr><td>典型内容</td><td>抛体、割线趋切线、黎曼和、波包、感应电流、光线偏折、引力波</td></tr><tr><td>技术</td><td>SVG + 单一 rAF；固定步长 1/240 累加；ODE 用 RK4；解析解优先</td></tr><tr><td>体积</td><td>单演示 ≤ 6 KB（raw），共享运行时 ≤ 12 KB（raw）</td></tr><tr><td>代表课节</td><td>L0-02、L1-03、L1-12、L2-05、L3-07、L4-02、L5-07、L6-13、L7-07</td></tr><tr><td>验收</td><td>播放 2 s 画面必须变化；暂停后 1 s 内画面不再变；单步 0.05 s 可复现</td></tr></tbody></table></div>
-<h3 id="sec-37">M2 参数场（现有滑块的升级）</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>读者动作</td><td>拖 1–3 个参数；用预设按钮切换典型情形；到边界看到"失效"提示</td></tr><tr><td>必须改变</td><td>数学结果（曲线形状、判别式符号、读数、公式高亮），不是只改外观</td></tr><tr><td>新增</td><td>预设、边界态（分母为零/无实根/退化）、参数联动说明</td></tr><tr><td>技术</td><td>复用 <code>Lab.bind</code>；每参数声明 <code>min/max/step/unit/preset</code></td></tr><tr><td>代表课节</td><td>L0-06 两直线、L1-26 阻尼、L4-02、L5-04 高斯</td></tr><tr><td>验收</td><td>21 点参数扫描无 NaN；到端点显示"未定义/无实根"而不是空白</td></tr></tbody></table></div>
-<h3 id="sec-38">M3 虚拟实验台</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>读者动作</td><td>选工具（尺/秒表/电压表）→ 取 5–10 个样本 → 填表 → 拟合 → 看残差与误差条</td></tr><tr><td>必须改变</td><td>数据表、拟合斜率/截距、误差条、结论句</td></tr><tr><td>数据</td><td>真值 + 固定种子噪声 + 读数分辨率；明确标注"模拟数据"</td></tr><tr><td>技术</td><td>表格用原生 <code>&lt;table&gt;</code>；拟合用最小二乘；误差用 1σ 条</td></tr><tr><td>代表课节</td><td>L0-02 测 g、L0-03 公差、L1-26 阻尼、L5-13 欧姆定律、L5-07 感应</td></tr><tr><td>验收</td><td>同一 seed 重放得到同一组数；样本数增加时拟合值收敛；空表不显示 NaN</td></tr></tbody></table></div>
-<h3 id="sec-39">M4 分步讲解器</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>读者动作</td><td>下一步/上一步/重来；每步高亮对应式子或图中对象</td></tr><tr><td>必须改变</td><td>高亮位置、旁注"因为…"、当前步序号</td></tr><tr><td>典型内容</td><td>洛伦兹变换推导、欧拉–拉格朗日方程、留数定理、张量缩并</td></tr><tr><td>技术</td><td>步骤数据数组；复用 <code>.eq</code> 的 id 做锚点；不复制公式文本，只高亮</td></tr><tr><td>代表课节</td><td>L1-03、L2-04、L3-05、L4-05、L6-10</td></tr><tr><td>验收</td><td>步数与清单一致；不跳步；任意步可回退；键盘左右键可用</td></tr></tbody></table></div>
-<h3 id="sec-40">M5 诊断题（即时反馈）</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>读者动作</td><td>选 1 个选项 → 看反馈 → 看提示（最多 3 级）→ 回看锚点</td></tr><tr><td>必须改变</td><td>反馈文案、误解标签、提示层级、复习队列</td></tr><tr><td>选项设计</td><td>4 个选项 = 1 正确 + 3 个典型误解；每个误解有 <code>mis</code> 与 <code>fb</code></td></tr><tr><td>技术</td><td>JSON + 原生 radio；进度存 <code>localStorage["ld-quiz-v1"]</code>；间隔重复 1/3/7/21 天</td></tr><tr><td>覆盖</td><td>全书每节 ≥1 题；P0 每节 2 题；P1 每节 3 题</td></tr><tr><td>验收</td><td>选错必出对应反馈；提示不直接给答案；回链锚点存在</td></tr></tbody></table></div>
-<h3 id="sec-41">M6 图—数—动联动</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>读者动作</td><td>拖参数或移动光标，画面、图像、读数、公式四处同步</td></tr><tr><td>必须改变</td><td>光标位置、对应点高亮、读数、公式中的符号高亮</td></tr><tr><td>技术</td><td>一个 <code>state</code> 驱动四个渲染函数；避免四处各算一遍</td></tr><tr><td>代表课节</td><td>L0-27、L1-15、L4-02、L5-04</td></tr><tr><td>验收</td><td>四处数值一致（同 state 复算）；切换主题后高亮仍可见</td></tr></tbody></table></div>
-<h3 id="sec-42">M7 3D 投影视图（不用 WebGL）</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>读者动作</td><td>拖动旋转视角/拖参数；切换正交与透视</td></tr><tr><td>必须改变</td><td>投影后的坐标、遮挡关系、读数</td></tr><tr><td>技术</td><td>自写 4×4 矩阵与正交投影；SVG 画线框；点数 &gt;2000 才用 canvas</td></tr><tr><td>代表课节</td><td>L0-17 位置向量、L3-01 复平面、L2-16 相空间、L4-08 四维矢量、L6-06 曲率</td></tr><tr><td>验收</td><td>旋转 360° 无翻转跳变；打印时冻结在默认视角</td></tr></tbody></table></div>
-<h3 id="sec-43">M8 数值收敛实验</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>读者动作</td><td>拖 <span class="math">n</span> 或步长，观察误差曲线与双对数斜率</td></tr><tr><td>必须改变</td><td>近似值、误差、斜率、结论</td></tr><tr><td>技术</td><td>同一函数的多档 <span class="math">n</span> 现算；误差用双对数坐标；不预存假数据</td></tr><tr><td>代表课节</td><td>L0-04 复利、L1-08 近似、L1-09 级数、L1-12 黎曼和、L3-21 渐近</td></tr><tr><td>验收</td><td>误差随 <span class="math">n</span> 单调下降（或按理论阶）；端点不出现除零</td></tr></tbody></table></div>
+<h2 id="sec-25">4. IA / UX 与关键流程</h2>
+<h3 id="sec-26">4.1 新 IA：五个一级入口，三层深度</h3>
+<div class="tablewrap"><table><thead><tr><th>一级</th><th>路径</th><th>内容</th><th>深度</th></tr></thead><tbody><tr><td>课程</td><td><code>/course/</code></td><td>8 卷 → 32 章 → 178 节</td><td>3 层</td></tr><tr><td>搜索</td><td><code>/search/</code></td><td>课/节/式/词/图五类结果</td><td>1 层 + 结果</td></tr><tr><td>词条库</td><td><code>/glossary/</code></td><td>2,566 条去重词条 + 分类/首现</td><td>2 层</td></tr><tr><td>我的进度</td><td><code>/progress/</code></td><td>继续、已学、错题、复习队列</td><td>1 层</td></tr><tr><td>关于</td><td><code>/about/</code></td><td>版本、作者、许可、来源说明</td><td>1 层</td></tr></tbody></table></div>
+<p>URL 规则：保留现有 <code>volN/Lx-xx.html</code> 与 <code>#s-…</code> / <code>#eq-…</code> 深链接，新增外壳不改变旧 URL；旧首页 301 到新首页。</p>
+<h3 id="sec-27">4.2 桌面 shell</h3>
+<div class="tablewrap"><table><thead><tr><th>区域</th><th>宽度</th><th>内容</th><th>行为</th></tr></thead><tbody><tr><td>顶栏</td><td>52 高</td><td>品牌、五入口、搜索、夜读</td><td>滚动隐藏，向上出现</td></tr><tr><td>左栏</td><td>188</td><td>本卷目录、本章、本节高亮、进度</td><td>sticky，独立滚动</td></tr><tr><td>正文</td><td>684</td><td>节拍屏、图、公式、练习</td><td>主滚动区</td></tr><tr><td>右栏</td><td>216</td><td>本页公式、术语、笔记、下一个</td><td>sticky；窄屏折叠到正文尾</td></tr></tbody></table></div>
+<h3 id="sec-28">4.3 手机 shell</h3>
+<div class="tablewrap"><table><thead><tr><th>区域</th><th>尺寸</th><th>内容</th><th>行为</th></tr></thead><tbody><tr><td>顶栏</td><td>52</td><td>返回、课名、菜单</td><td>固定</td></tr><tr><td>正文</td><td>358</td><td>单栏节拍屏</td><td>主滚动</td></tr><tr><td>底栏</td><td>56</td><td>目录、搜索、笔记、进度、字号</td><td>固定，body 留白</td></tr><tr><td>sheet</td><td>60% 高</td><td>目录/术语/公式/设置</td><td>下滑关闭，Esc 关闭</td></tr></tbody></table></div>
+<h3 id="sec-29">4.4 关键流程：现状 → 目标</h3>
+<div class="tablewrap"><table><thead><tr><th>流程</th><th>现状（审计）</th><th>目标</th><th>验收</th></tr></thead><tbody><tr><td>F1 首页→第一课</td><td>3 步</td><td>首屏主 CTA + 继续卡；≤2 步</td><td>点击计数</td></tr><tr><td>F2 课内定位</td><td>9,456 px、11 h2、无目录</td><td>左栏目录 + 每 1–2 屏一个节拍 + 节末继续</td><td>目录可达 100%</td></tr><tr><td>F3 查词</td><td>正文横移 190 px；热区 19×24</td><td>桌面 popover、手机 sheet；0 位移；≥44</td><td>CLS=0；热区扫描</td></tr><tr><td>F4 公式卡</td><td>推导第二屏；面板遮正文 104 px</td><td>桌面侧栏 360；手机内联；推导首屏</td><td>覆盖面积 0；首屏可见</td></tr><tr><td>F5 搜索</td><td>1,280 小节；公式被剥离</td><td>五类统一索引；公式可按 TeX/符号搜</td><td>召回率抽检</td></tr><tr><td>F6 练习</td><td>只有"看解答"</td><td>选答 → 反馈 → 提示 → 回链</td><td>100% 有反馈</td></tr><tr><td>F7 回访</td><td>无"继续"</td><td>首页/卷页继续卡 + 复习队列</td><td>一次点击回到上次</td></tr><tr><td>F8 手机插图</td><td>748 塞 332，溢出 416</td><td>双布局/缩放，0 溢出</td><td>390 截图</td></tr><tr><td>F9 首页口径</td><td>1,431 词条（出现次数）</td><td>2,566 条去重 + 14,540 处标注</td><td>文案核对</td></tr><tr><td>F10 版本口径</td><td>页面自称"第二版"</td><td>统一"第四版"</td><td>全站检索 0 例外</td></tr></tbody></table></div>
+<h3 id="sec-30">4.5 首页信息顺序</h3>
+<ol><li>一句话定位（这是什么、给谁）。</li><li>主 CTA："从 L1-01 开始"；次 CTA："继续上次"。</li><li>八卷路线图（每卷 1 行：卷名、节数、前置、进度）。</li><li>三个入口样例（一节基础、一节全静态、一节现代物理）。</li><li>方法与信任：开源、离线、公式本地渲染、来源说明。</li><li>页脚：版本、许可、更新时间。</li></ol>
+<p>首页不放大段介绍；第一屏必须能开始学。</p>
 <hr class="rule">
-<h2 id="sec-44">5. 适用课节与优先级</h2>
-<h3 id="sec-45">5.1 分级判据</h3>
-<ul><li><strong>A 级（必做，49 节）</strong>：现象本质是动态的，或必须动手取数才抓得住，且是后续卷的先修枢纽。</li><li><strong>B 级（应做，约 60 节）</strong>：有明确的"过程/对比/边界"可演示，但不做也不影响主线理解；至少配诊断题。</li><li><strong>C 级（选做，其余）</strong>：纯定义、纯记号、短推导；只配诊断题与回链，不强行加动画。</li></ul>
-<p>不做"每节一个大动画"。<code>docs/FOUNDATION.md</code> §6 的"一节最多挂一个重组件"应保留，P0 试点可放宽为"1 重 + 1 轻"，但需用户确认（§10-D5）。</p>
-<h3 id="sec-46">5.2 P0 试点：9 节，覆盖八卷</h3>
-<div class="tablewrap"><table><thead><tr><th>#</th><th>课节</th><th>标题</th><th>现状（图/控件/脚本）</th><th>第四版形态</th><th>为什么选它</th></tr></thead><tbody><tr><td>1</td><td>L0-02</td><td>球什么时候到 15 米</td><td>2 图 / 1 控件 / 有脚本</td><td>M1 时间演化 + M3 测 g + M5×2</td><td>最基础的"过程"，也是实验入口</td></tr><tr><td>2</td><td>L1-03</td><td>切线从哪儿来</td><td>2 图 / 0 控件 / 有脚本</td><td>M1 割线→切线 + M4 分步 + M5×2</td><td>全书的"极限"原型，静态图已有</td></tr><tr><td>3</td><td>L1-12</td><td>定积分与微积分基本定理</td><td>3 图 / 1 控件 / 有脚本</td><td>M1 黎曼和 + M8 收敛 + M5×2</td><td>"加项→定住"必须看见</td></tr><tr><td>4</td><td>L2-05</td><td>第一批算例：单摆、双摆与旋转圆环</td><td>4 图 / 3 控件 / 双摆组件</td><td>统一时间轴 + M1 有效势联动 + M4 + M5×2</td><td>已有双摆，升级为通用能力的最佳样板</td></tr><tr><td>5</td><td>L3-07</td><td>傅里叶级数与正交函数系</td><td>3 图 / 3 控件 / 有脚本</td><td>M1 谐波叠加 + M2 系数 + M5×2</td><td>"部分和逼近方波"天生适合动画</td></tr><tr><td>6</td><td>L4-02</td><td>同时性的相对性</td><td>3 图 / 1 控件 / 有脚本</td><td>M1 闪电列车 + M7 时空图 + M5×2</td><td>已有 β 滑块，只缺"时间轴"</td></tr><tr><td>7</td><td>L5-07</td><td>法拉第电磁感应</td><td>3 图 / 3 控件 / 有脚本</td><td>M1 磁通→电流（运动点）+ M3 测感应 + M5×2</td><td>电动力学最该"看见"的一节</td></tr><tr><td>8</td><td>L6-13</td><td>三大经典检验</td><td>4 图 / 0 控件 / 无脚本</td><td>M1 光线偏折/进动 + M7 轨道视角 + M5×2</td><td>当前全静态，图注却承诺可拖；差距最大</td></tr><tr><td>9</td><td>L7-07</td><td>电磁波与光的传播</td><td>4 图 / 1 控件 / 有脚本</td><td>M1 平面波传播 + M7 三维投影 + M5×2</td><td>卷八收口，验证高维演示的可行性</td></tr></tbody></table></div>
-<p><strong>P0 退出条件</strong>：9 节 × 390/1280 全部通过；每节 1 个 T 型演示 + 2 道诊断题；物理基准值全部对上；单页新增 ≤30 KB；零外网请求；零控制台错误。</p>
-<h3 id="sec-47">5.3 P1 铺开：40 节（每卷 5 节）</h3>
-<div class="tablewrap"><table><thead><tr><th>卷</th><th>课节（形态）</th></tr></thead><tbody><tr><td>1</td><td>L0-13 单位圆（M1/M6）、L0-14 导数两个方向（M1）、L0-15 波的四个字母（M1）、L0-27 圆周运动（M6）、L0-29 行波（M1）</td></tr><tr><td>2</td><td>L1-06 极值（M1/M2）、L1-07 泰勒（M1/M8）、L1-09 级数收敛（M8）、L1-15 积分应用（M6）、L1-26 阻尼/受迫/共振（M1/M3）</td></tr><tr><td>3</td><td>L2-07 最小作用量（M1）、L2-10 诺特（M4/M6）、L2-13 欧拉角（M7）、L2-14 陀螺（M1/M7）、L2-18 刘维尔（M1）</td></tr><tr><td>4</td><td>L3-01 复平面（M6）、L3-06 共形映射（M1）、L3-08 傅里叶变换（M1）、L3-14 波动方程（M1）、L3-20 谐振子/氢原子（M6/M7）</td></tr><tr><td>5</td><td>L4-03 时间膨胀（M1）、L4-04 长度收缩（M1）、L4-05 洛伦兹变换（M4/M7）、L4-10 四维动量（M6）、L4-14 场变换（M1）</td></tr><tr><td>6</td><td>L5-04 高斯定律（M2/M6）、L5-06 安培/位移电流（M1）、L5-08 麦克斯韦（M1）、L5-09 电磁波（M1）、L5-18 偶极辐射（M1/M7）</td></tr><tr><td>7</td><td>L6-05 测地线（M1）、L6-06 曲率（M7）、L6-12 史瓦西（M1）、L6-16 视界（M1/M7）、L6-18 FRW（M1）</td></tr><tr><td>8</td><td>L7-03 KG（M1）、L7-04 电磁场作用量（M4）、L7-05 能动张量（M6）、L7-07 平面波（M1/M7）、L7-10 引力波（M1/M7）</td></tr></tbody></table></div>
-<h3 id="sec-48">5.4 P2 与"不做"清单</h3>
-<ul><li>B/C 级节：至少 1 道诊断题；有现成静态图且现象静态的，不强行加动画。</li><li>明确不配动画的例子：L0-30（单位口径）、L1-04（求导法则账本）、L3-12（采样定理的纯定义段）、L4-23（全卷复盘清单）——这些节用"诊断题 + 回链"更合适。</li><li>已存在的 207 个带控件图版：不重画，只补"预设/边界/失效提示"（M2），按卷分批。</li></ul>
-<h3 id="sec-49">5.5 覆盖目标</h3>
-<div class="tablewrap"><table><thead><tr><th>阶段</th><th>有 T/M 演示的节</th><th>有诊断题的节</th><th>说明</th></tr></thead><tbody><tr><td>P0</td><td>9</td><td>9</td><td>覆盖八卷</td></tr><tr><td>P1</td><td>49</td><td>49</td><td>每卷 5 节</td></tr><tr><td>P2</td><td>≥80</td><td>178</td><td>其余只补题，不硬凑动画</td></tr></tbody></table></div>
+<h2 id="sec-31">5. 交互 / 动效系统</h2>
+<h3 id="sec-32">5.1 八条交互原则（Open Multi-Agent Interactive Classroom 的可迁移点落成）</h3>
+<ol><li><strong>场景即单元</strong>：一个屏只回答一个问题，屏与屏之间有明确推进。</li><li><strong>交互独立成页</strong>：demo 占一个完整节拍，不埋在段落中间当装饰。</li><li><strong>测验停下来等</strong>：诊断题出现时，推进暂停；答完才给"继续"。</li><li><strong>多表征同源</strong>：一个 <code>state</code> 同时驱动画面、图像、读数、公式高亮。</li><li><strong>学习者掌舵</strong>：默认不自动播放；播放/暂停/单步/重置都在。</li><li><strong>一屏一动作</strong>：一个主控件；参数超过 3 个必须给预设。</li><li><strong>状态可回退</strong>：任何一步可退回；不设死路。</li><li><strong>降级可读</strong>：无 JS、reduced-motion、慢网都有静态终态。</li></ol>
+<h3 id="sec-33">5.2 六级时长令牌</h3>
+<div class="tablewrap"><table><thead><tr><th>令牌</th><th>时长</th><th>用途</th><th>缓动</th></tr></thead><tbody><tr><td>T1</td><td>80 ms</td><td>按压、悬停、勾选</td><td>ease-out</td></tr><tr><td>T2</td><td>120 ms</td><td>焦点环、图标切换</td><td>ease-out</td></tr><tr><td>T3</td><td>180 ms</td><td>折叠、展开、tab</td><td>standard</td></tr><tr><td>T4</td><td>240 ms</td><td>卡片、popover、sheet</td><td>standard</td></tr><tr><td>T5</td><td>320 ms</td><td>术语卡、公式卡、结果页</td><td>standard</td></tr><tr><td>T6</td><td>480 ms</td><td>换场、纸幕、章节切换</td><td>standard</td></tr></tbody></table></div>
+<p>缓动只三支：standard <code>cubic-bezier(.2,0,0,1)</code>、decelerate <code>cubic-bezier(0,0,.2,1)</code>、accelerate <code>cubic-bezier(.4,0,1,1)</code>。不用回弹、不用弹簧、不用无限循环。</p>
+<h3 id="sec-34">5.3 五拍编排（每个 demo 的默认脚本）</h3>
+<div class="tablewrap"><table><thead><tr><th>拍</th><th>时间</th><th>画面</th><th>控件</th><th>读数</th><th>验收</th></tr></thead><tbody><tr><td>1 静帧</td><td>0–1.0 s</td><td>一个对象 + 一句问题</td><td>无</td><td>无</td><td>不播放也能读懂</td></tr><tr><td>2 指认</td><td>1.0–2.0 s</td><td>高亮关键对象/量</td><td>无</td><td>出现标签</td><td>高亮对应当前句</td></tr><tr><td>3 操控</td><td>2.0–5.0 s</td><td>拖 1 个参数</td><td>1 个</td><td>实时更新</td><td>控件改变数学结果</td></tr><tr><td>4 测量</td><td>5.0–8.0 s</td><td>表格/拟合/误差</td><td>取样按钮</td><td>数据行</td><td>同 seed 可复现</td></tr><tr><td>5 反例</td><td>8.0–10.0 s</td><td>边界/退化/失效</td><td>预设按钮</td><td>"未定义/无实根"</td><td>不出现 NaN</td></tr></tbody></table></div>
+<h3 id="sec-35">5.4 运行时约束</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>挂载</td><td><code>&lt;figure class="lab" data-demo="id" data-params="…"&gt;</code></td></tr><tr><td>加载</td><td>检测到 <code>data-demo</code> 才注入 <code>lab.css</code> / <code>lab.js</code> / <code>demos/id.js</code></td></tr><tr><td>时钟</td><td>单页一个共享时钟；同时只允许 1 个 demo 运行</td></tr><tr><td>离屏</td><td>IntersectionObserver 暂停；页面 hidden 暂停</td></tr><tr><td>降级</td><td>无 JS 保留静态 SVG；reduced-motion 显示终态 + 单步</td></tr><tr><td>预算</td><td>运行时 ≤9 KB；单 demo ≤18 KB；一课 3 demo ≤70 KB gzip</td></tr><tr><td>确定性</td><td>固定步长 1/240；ODE 用 RK4；随机用固定种子</td></tr><tr><td>打印</td><td>冻结当前帧，隐藏控件</td></tr></tbody></table></div>
+<h3 id="sec-36">5.5 七类交互组件</h3>
+<div class="tablewrap"><table><thead><tr><th>编号</th><th>组件</th><th>读者动作</th><th>必须改变</th><th>预算</th></tr></thead><tbody><tr><td>I1</td><td>时间轴</td><td>播放/暂停/拖/单步/重置</td><td>画面位置 + 至少 1 个读数</td><td>≤18 KB</td></tr><tr><td>I2</td><td>参数台</td><td>拖 1–3 参数 + 预设</td><td>曲线/判别式/读数/公式高亮</td><td>≤12 KB</td></tr><tr><td>I3</td><td>虚拟实验</td><td>选工具、取 5–10 样本、填表、拟合</td><td>数据表、斜率、误差条</td><td>≤18 KB</td></tr><tr><td>I4</td><td>分步推导</td><td>下一步/上一步/重来</td><td>高亮位置 + "因为…"</td><td>≤9 KB</td></tr><tr><td>I5</td><td>诊断题</td><td>选 1 项 → 看反馈 → 三级提示</td><td>反馈、误解标签、复习队列</td><td>≤6 KB</td></tr><tr><td>I6</td><td>联动读数</td><td>移动光标/拖参数</td><td>图-表-式三处同步</td><td>≤9 KB</td></tr><tr><td>I7</td><td>3D 投影</td><td>拖旋转/换视角</td><td>投影坐标、遮挡、读数</td><td>≤18 KB</td></tr></tbody></table></div>
+<h3 id="sec-37">5.6 反馈与复习</h3>
+<ul><li>每题 4 选项：1 正确 + 3 个典型误解；每个误解有 <code>mis</code> 与 <code>fb</code>。</li><li>三级提示：概念 → 图中位置 → 下一步；答案最后出现。</li><li>错题回链：<code>s-…</code> 或 <code>eq-…</code>，一键回到正文那一句。</li><li>复习队列：答对 1/3/7/21 天，答错次日；存 <code>localStorage["ld-quiz-v1"]</code>。</li><li>进度：本地记录已读节、demo 完成、错题；不上传。</li></ul>
+<h3 id="sec-38">5.7 可访问性</h3>
+<ul><li>键盘：Tab 聚焦，Space 播放/暂停，←/→ 单步，Home/End 端点，R 重置。</li><li>读数 <code>aria-live="polite"</code>，播放时每 0.5 s 最多播报一次。</li><li><code>prefers-reduced-motion</code>：补间 0 ms，默认终态，保留单步。</li><li>触控目标 ≥44×44；不依赖 hover；焦点环 2 px 靛青。</li><li>颜色非唯一编码；图内文字 ≥11.5 px；夜读实测对比度。</li></ul>
 <hr class="rule">
-<h2 id="sec-50">6. 技术路线</h2>
-<h3 id="sec-51">6.1 文件与所有权</h3>
-<p>新增文件（全部在根 <code>assets/lab/</code>，由基座维护者串行改动）：</p>
-<pre class="code"><code>assets/lab/
-├── lab.css                 # 演示容器、播放条、读数、数据表、诊断题样式
-├── lab.js                  # 运行时：注册表、调度器、控件、降级、统计
-└── demos/
-    ├── projectile.js       # L0-02
-    ├── secant.js           # L1-03
-    ├── riemann.js          # L1-12
-    ├── fourier.js          # L3-07
-    ├── simultaneity.js     # L4-02
-    ├── induction.js        # L5-07
-    ├── lensing.js          # L6-13
-    └── emwave.js           # L7-07</code></pre>
-<ul><li>页面只加一个属性：<code>&lt;figure class="lab" data-demo="projectile" data-params="v0=15&amp;angle=45"&gt;</code>。</li><li>由 <code>assets/landau-pack.js</code> 检测到 <code>[data-demo]</code> 时，按需注入 <code>lab.css</code> 与 <code>lab.js</code>，再按 id 逐个加载 <code>demos/&lt;id&gt;.js</code>。这样<strong>不需要改 178 页的脚本引入</strong>，没有演示的页面零成本。</li><li>不改 KaTeX 三件套、不改 <code>core.js</code> 的加载顺序；<code>lab.js</code> 只依赖 <code>window.Lab</code>。</li><li>写作线仍然只改本卷 HTML、本卷 <code>notes/volN.json</code>、<code>data/symbols/volN.json</code>；演示脚本与样式归基座。</li></ul>
-<h3 id="sec-52">6.2 运行时 API 草案</h3>
-<pre class="code"><code>LabStage.register('projectile', {
-  form: 'M1',
-  layouts: { wide: [720, 360], narrow: [360, 520] },
-  params: {
-    v0:    { min: 5,  max: 30, step: 1, value: 15, unit: 'm/s' },
-    angle: { min: 15, max: 75, step: 1, value: 45, unit: '°' }
-  },
-  duration: 3.2,                 // 模拟时长（秒），不是补间时长
-  init(ctx) { /* 建立场景，不读 DOM 文本 */ },
-  draw(ctx, t, state) { /* 纯绘制：给定 t 就能画出同一帧 */ },
-  readout(state) {
-    return [['x', state.x, 'm'], ['y', state.y, 'm'], ['v', state.v, 'm/s']];
-  },
-  checks: [
-    { name: '射程', at: 3.2, value: s =&gt; s.x, expect: 22.96, tol: 0.02 }
-  ]
-});</code></pre>
-<p>页面片段：</p>
-<pre class="code"><code>&lt;figure class="lab" data-demo="projectile" data-params="v0=15&amp;angle=45"&gt;
-  &lt;div class="lab-head"&gt;&lt;span class="fig-no"&gt;图 1-05&lt;/span&gt;&lt;h3&gt;球什么时候到 15 米&lt;/h3&gt;&lt;/div&gt;
-  &lt;div class="lab-stage" data-stage&gt;&lt;/div&gt;
-  &lt;div class="lab-controls" data-controls&gt;&lt;/div&gt;
-  &lt;figcaption class="lab-foot"&gt;&lt;p&gt;按播放看球上升、到顶、回落；把初速降到 12 m/s，看它还能不能到 15 米。&lt;/p&gt;&lt;/figcaption&gt;
-&lt;/figure&gt;</code></pre>
-<h3 id="sec-53">6.3 时间、确定性、数值</h3>
-<ul><li>单一全局 rAF 调度器；每帧只跑一个"活动演示"，播放互斥。</li><li>固定步长 <code>h=1/240</code> 累加，最多补 4 步，避免切后台后"跳帧"。</li><li>ODE 用 RK4；有解析解的一律用解析解；随机量用固定种子 PRNG（mulberry32），保证刷新/重放一致。</li><li>不变量自检：能量漂移、通量守恒、<span class="math">s^2</span> 符号、概率和 = 1；开发模式显示，生产模式只记录。</li><li>所有参数声明取值范围与"失效点"；端点必须有文字状态（"无实根"/"未定义"），不得出现 NaN 或空白。</li></ul>
-<h3 id="sec-54">6.4 渲染选择</h3>
-<ul><li>默认内联 SVG：可主题换色、可打印、可 <code>aria-label</code>、可选中。</li><li>仅当点数 &gt; 2000（连续场、粒子、热图）用 canvas；<code>devicePixelRatio</code> 上限 2，画布上限 1440×720。</li><li>不用 SMIL <code>&lt;animate&gt;</code>：暂停、单步、主题切换、打印都难控。</li><li>不用 WebGL：低端设备、打印、离线字体与夜读都会增加不确定性。</li></ul>
-<h3 id="sec-55">6.5 双宽（390 / 1280）</h3>
-<ul><li>每个演示声明两套布局：<code>wide: [720, 360]</code>、<code>narrow: [360, 520]</code>；用 <code>matchMedia('(max-width:560px)')</code> 选择并重绘。</li><li>窄屏：图不横滚（动画横滚不可用），控件全宽竖排，按钮 ≥44×44 px，读数换行不截断。</li><li>旧的 509 幅静态图维持现状（720 设计宽 + 容器横滚），不因第四版重排；只有新演示用窄屏布局。</li><li>390 判据：<code>document.documentElement.scrollWidth &lt;= innerWidth + 1</code>；演示容器自身也不得溢出。</li><li>1280 判据：图版不超过 <code>--measure</code>；首屏 CLS &lt; 0.01（演示占位高度固定）。</li></ul>
-<h3 id="sec-56">6.6 可访问性</h3>
-<ul><li>键盘：<code>Tab</code> 聚焦；<code>Space</code> 播放/暂停；<code>←/→</code> 单步；<code>Home/End</code> 到端点；<code>R</code> 重置。</li><li>读数区 <code>aria-live="polite"</code>，播放时每 0.5 s 最多播报一次，避免刷屏。</li><li><code>prefers-reduced-motion: reduce</code>：不自动播放、补间 0 ms、默认显示终态，保留"单步"。</li><li>颜色不是唯一编码：每条曲线有标签或线型；合格/超差同时给文字。</li><li>触屏：只用 pointer 事件，不依赖 hover；拖动目标 ≥44 px。</li></ul>
-<h3 id="sec-57">6.7 体积与性能</h3>
-<div class="tablewrap"><table><thead><tr><th>项</th><th>预算</th><th>判据</th></tr></thead><tbody><tr><td>运行时 <code>lab.js</code></td><td>≤ 12 KB raw</td><td>gzip 后 ≤ 5 KB（若托管支持）</td></tr><tr><td>单演示</td><td>≤ 6 KB raw</td><td>静态检查文件大小</td></tr><tr><td>单页新增</td><td>≤ 30 KB</td><td>新演示 JS + CSS 增量</td></tr><tr><td>同时运行</td><td>1 个</td><td>全局播放互斥</td></tr><tr><td>离屏</td><td>0 rAF</td><td>IntersectionObserver 暂停</td></tr><tr><td>帧预算</td><td>&lt; 8 ms @1280</td><td>中端笔记本实测</td></tr><tr><td>首屏</td><td>不阻塞</td><td>演示初始化延迟到可见</td></tr></tbody></table></div>
-<h3 id="sec-58">6.8 内容与数据契约</h3>
-<p>演示元数据（每个 demo 必填）：</p>
+<h2 id="sec-39">6. 影视层与 AI 视频规范</h2>
+<h3 id="sec-40">6.1 影视级 = 三镜头，不是一部片</h3>
+<div class="tablewrap"><table><thead><tr><th>镜头</th><th>出现位置</th><th>桌面</th><th>手机</th><th>弱网</th><th>reduced-motion</th><th>资产</th></tr></thead><tbody><tr><td>A 入场</td><td>首页首屏，一次性</td><td>5.2 s</td><td>3.6 s</td><td>2.6 s</td><td>0 s</td><td>720p/24fps/4–6 s，≤90 KB</td></tr><tr><td>B 换场</td><td>卷/章切换</td><td>暗幕 0.56 s + 纸幕 0.72 s</td><td>同左</td><td>0 s</td><td>0 s</td><td>CSS + 1 张纸纹 SVG</td></tr><tr><td>C 点睛</td><td>公式出现</td><td>逐项 220 ms</td><td>同左</td><td>220 ms</td><td>0 s</td><td>CSS 动画，无视频</td></tr></tbody></table></div>
+<p>规则：</p>
+<ul><li>入场只播一次；滚动/点击/空格可跳过；老读者可"永久关闭"（待拍板）。</li><li>换场只在卷/章级发生，不在每课、不在滚动时发生。</li><li>点睛只用于公式逐项出现，不用于正文逐段出现。</li><li>正文演示仍默认不自动播放；影视层不改变这条。</li></ul>
+<h3 id="sec-41">6.2 AI 视频规范（只做氛围/隐喻）</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>规格</th></tr></thead><tbody><tr><td>用途</td><td>首页入场、卷首氛围；不做讲解、不承载公式/数据/文字</td></tr><tr><td>分辨率/帧率</td><td>720p / 24 fps</td></tr><tr><td>时长</td><td>4–6 s，可循环但默认只播一次</td></tr><tr><td>编码</td><td>H.264，CRF 26，无音频</td></tr><tr><td>体积</td><td>单条 ≤73 KB（实测值），首屏视频合计 ≤100 KB</td></tr><tr><td>内容</td><td>纸、墨、光、几何体；不出现可读文字、公式、人物面孔</td></tr><tr><td>降级</td><td>poster 静态图；慢网/reduced-motion 不请求视频</td></tr><tr><td>留痕</td><td>角标"AI 生成" + alt 文本 + sidecar JSON（模型/提示/种子/许可）+ 资产台账（哈希/日期/审核人）</td></tr></tbody></table></div>
+<h3 id="sec-42">6.3 首屏预算（原型实测）</h3>
+<div class="tablewrap"><table><thead><tr><th>场景</th><th>传输量</th><th>LCP</th><th>视频请求</th></tr></thead><tbody><tr><td>桌面</td><td>90.2 KB</td><td>248 ms</td><td>有</td></tr><tr><td>移动 4G</td><td>60.9 KB</td><td>1.72 s</td><td>有</td></tr><tr><td>慢 3G</td><td>16.5 KB</td><td>—</td><td>0</td></tr><tr><td>reduced-motion</td><td>16.5 KB</td><td>76 ms</td><td>0</td></tr></tbody></table></div>
+<p>预算线：首屏增量（不含 KaTeX）≤100 KB；KaTeX 字体 1.46 MB（gzip 936 KB）单列，不允许影视资产挤占其加载优先级。</p>
+<hr class="rule">
+<h2 id="sec-43">7. 内容与练习</h2>
+<h3 id="sec-44">7.1 内容信任修复（先于视觉上线）</h3>
+<div class="tablewrap"><table><thead><tr><th>问题</th><th>现状</th><th>处理</th></tr></thead><tbody><tr><td>首页词条口径</td><td>写"1,431 词条"，实为出现次数；去重 2,566</td><td>改为"2,566 条词条 / 14,540 处标注"</td></tr><tr><td>无源词条</td><td>vol01 301 条中 295 条无出处</td><td>100% 标"来源待考"，建修复队列；禁止编造</td></tr><tr><td>图数不一致</td><td>索引 536，页面 509，差 27 幅/21 节</td><td>维护者出清单：补图/改索引；验收前清零</td></tr><tr><td>图注承诺</td><td>约 62 幅图注写"拖/取大"，实际无控件</td><td>逐条修：加控件或改图注</td></tr><tr><td>版本口径</td><td>页面仍写"第二版"</td><td>全站统一"第四版"；旧 URL 保留</td></tr><tr><td>练习</td><td>571 道只有"看解答"</td><td>保留原题与解答，新增反馈层与诊断题</td></tr></tbody></table></div>
+<h3 id="sec-45">7.2 练习体系</h3>
+<div class="tablewrap"><table><thead><tr><th>类型</th><th>数量目标</th><th>结构</th><th>反馈</th></tr></thead><tbody><tr><td>诊断题</td><td>178 节 × ≥1；P0/P1 每节 3</td><td>4 选项 + 误解标签 + 3 提示</td><td>选错即给针对性解释 + 回链</td></tr><tr><td>计算题</td><td>沿用 571 道</td><td>原题 + 分步解答</td><td>关键步提示；不直接给答案</td></tr><tr><td>实验题</td><td>12 节</td><td>取样 → 填表 → 拟合 → 误差</td><td>拟合残差 + "为什么偏"</td></tr></tbody></table></div>
+<p>数据契约：</p>
 <pre class="code"><code>{
-  id: 'projectile',
-  lesson: 'L0-02',
-  form: 'M1',
-  model: '斜抛，忽略空气阻力',
-  params: { /* 范围、单位、预设 */ },
-  invariants: ['能量在误差内守恒'],
-  goldens: [{ name: '射程', value: 22.96, tol: 0.02, unit: 'm' }],
-  source: ['eq-1-1-2-01', 's-L0-02-02']
-}</code></pre>
-<p>诊断题（JSON，存 <code>data/quiz/volNN.json</code>，由基座构建为页面可加载的脚本）：</p>
-<pre class="code"><code>{
-  "id": "L4-02-q1",
-  "lesson": "L4-02",
-  "anchor": "s-L4-02-02",
-  "stem": "车厢中点发光，车厢系里两端同时被照亮。地面系里谁先被照亮？",
+  "id": "L1-01-q1",
+  "lesson": "L1-01",
+  "anchor": "s-L1-01-02",
+  "stem": "……",
   "options": [
-    {"t": "同时", "ok": false, "mis": "把同时性当绝对", "fb": "地面系里车厢在动，前端在光追上之前已经往前走了。"},
-    {"t": "车头先", "ok": true,  "mis": "", "fb": "对。用洛伦兹变换算 Δt = γvΔx'/c²。"},
-    {"t": "车尾先", "ok": false, "mis": "把运动方向与光行方向弄反", "fb": "车尾在迎着光走，但事件先后看的是发射时刻，不是到达时刻。"},
-    {"t": "取决于车厢长度", "ok": false, "mis": "把长度当成变量", "fb": "先后只由 β 与 Δx' 决定，长度已含在 Δx' 里。"}
+    {"t": "……", "ok": false, "mis": "把极限当成到达", "fb": "……"},
+    {"t": "……", "ok": true,  "mis": "", "fb": "……"}
   ],
-  "hints": ["先问：地面系里两个'被照亮'事件的时间差公式是什么？", "看 eq-5-1-2-03 的 Δt = γvΔx'/c²。", "Δx' 取车厢半长，符号决定谁先。"],
+  "hints": ["概念提示", "图中位置提示", "下一步提示"],
   "answer": "B"
 }</code></pre>
-<p>复习队列：答对按 1/3/7/21 天排期，答错次日重排；进度存 <code>localStorage["ld-quiz-v1"]</code>；入口先放卷首页与 <code>progress.html</code>（后者属基座，需协调）。</p>
-<h3 id="sec-59">6.9 质量闸门（新增脚本，归 <code>tools/</code>，由基座维护者执行）</h3>
-<div class="tablewrap"><table><thead><tr><th>脚本</th><th>检查</th><th>失败即阻断</th></tr></thead><tbody><tr><td><code>tools/check-demos.mjs</code></td><td>每个 <code>data-demo</code> 有注册、有 <code>aria-label</code>、有 reduced-motion 分支、无外链、无 <code>&lt;video&gt;/&lt;audio&gt;</code>、无 <code>setInterval</code>、体积达标</td><td>是</td></tr><tr><td><code>tools/check-quiz.mjs</code></td><td>4 选项、1 正确、3 个误解标签、3 级提示、回链锚点存在</td><td>是</td></tr><tr><td><code>tools/check-motion.mjs</code></td><td>静态扫描：0 自动播放、0 SMIL、1 个调度器</td><td>是</td></tr><tr><td><code>probe/audit-demos.mjs</code></td><td>Playwright：390/1280 打开每页，播放 2 s 前后截图差异、暂停后无变化、无控制台错误、无横滚</td><td>是</td></tr><tr><td><code>tools/check-goldens.mjs</code></td><td>逐演示复算基准值与不变量</td><td>是</td></tr></tbody></table></div>
-<blockquote class="note">本沙箱无法运行 <code>tools/publish.sh</code>（源目录与钥匙串绑定 macOS），上述闸门只能在具备 Node 18+ 与 Playwright 的机器上跑；第四版方案要求把这些检查接入发布前的本地流程，而不是"上线后补"。</blockquote>
+<h3 id="sec-46">7.3 内容生产管线</h3>
+<ol><li>选节：按 §8 的三样例与 §9 的批次。</li><li>写 spec：场景、节拍、参数、基准值、反例、图表来源。</li><li>物理复核：公式、数值、单位、边界；基准值脚本复算。</li><li>编辑复核：一屏一事、37 字/行、图注"看哪里"、不出现模板句。</li><li>资产登记：SVG/视频/字体来源、许可、哈希、审核人。</li><li>闸门：demo、quiz、动效、双宽、性能、离线六项全过。</li></ol>
+<h3 id="sec-47">7.4 内容纪律</h3>
+<ul><li>不编造来源；查不到写"来源待考"。</li><li>不把 AI 生成文本写进正文；AI 只做氛围视频，且四层留痕。</li><li>不用视频承载公式/数据；公式必须是 KaTeX 文本。</li><li>不为了"每节都有动画"而动画；纯定义节只配诊断题。</li></ul>
 <hr class="rule">
-<h2 id="sec-60">7. 分阶段实施路线</h2>
-<div class="tablewrap"><table><thead><tr><th>阶段</th><th>范围</th><th>交付</th><th>退出条件</th></tr></thead><tbody><tr><td><strong>0 基座</strong></td><td>运行时 + 加载器 + 样式 + 2 个参考演示</td><td><code>assets/lab/*</code>、<code>landau-pack.js</code> 按需加载、L0-02（M1+M3）与 L1-03（M1+M4）两个样板、5 个闸门脚本、<code>spec.html</code> 增补"过程演示"条目</td><td>2 页 × 双宽通过；体积与性能达标；闸门能跑通；规范补丁评审通过</td></tr><tr><td><strong>1 P0 试点</strong></td><td>9 节（§5.2）</td><td>每节 1 个 T/M 演示 + 2 道诊断题；L2-05 把双摆接入统一时间轴；L6-13 从全静态变可操作</td><td>9 节双宽、夜读、打印、键盘全过；18 道题反馈齐全；9 组基准值通过</td></tr><tr><td><strong>2 P1 铺开</strong></td><td>40 节（§5.3），按卷推进，每卷一个节点</td><td>每节 1 个 T/M + 3 道诊断题；每卷一次回归</td><td>单卷：演示/题目数量达标、双宽巡检 0 错、无体积超限</td></tr><tr><td><strong>3 全站反馈</strong></td><td>其余 129 节</td><td>每节 ≥1 道诊断题；复习队列上线（卷首页入口）</td><td>178/178 有题；锚点 100% 可达；错题能回链</td></tr><tr><td><strong>4 收口</strong></td><td>全站</td><td>性能、无障碍、打印、夜读、链接、版本记录与回滚点</td><td>八卷巡检全绿；<code>docs/versions.md</code> 记录新版本；可回滚</td></tr></tbody></table></div>
-<p><strong>推进原则</strong>：</p>
-<ul><li>每阶段先做"最难的一节"（P0 是 L6-13，P1 是 L3-20），难的通不过就不铺量。</li><li>每卷一个节点，节点内只改本卷页面与本卷演示参数；共享运行时冻结，避免边写边改。</li><li>任何演示若做不到"控件改变数学结果"，直接删，不用装饰凑数（沿用 <code>spec.html</code> 的"假交互"禁令）。</li></ul>
+<h2 id="sec-48">8. 三个样例课节：范围与验证点</h2>
+<h3 id="sec-49">8.1 L1-01《越来越近，算不上一句话》——基础/公式密度</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>现状</td><td>7 小节、2 幅图、10 个式子；有静态割线图，无时间演示</td></tr><tr><td>目标</td><td>6 个节拍屏，3 个 demo，2 道诊断题，1 张收敛表</td></tr><tr><td>屏 1</td><td>0.999… 的数轴静帧；一句问题："它到底等不等于 1？"</td></tr><tr><td>屏 2</td><td>ε 带：拖 ε，亮出"窗口"；读数显示当前 ε</td></tr><tr><td>屏 3</td><td>N 跟随：拖 ε 变小，N 增大；画面显示第 N 项之后全部落入窗口</td></tr><tr><td>屏 4</td><td>收敛表：n、误差、是否 &lt;ε；一键取样，固定种子</td></tr><tr><td>屏 5</td><td>反例：跳跃函数；同一 ε 下窗口永远盖不住</td></tr><tr><td>屏 6</td><td>定义 + 两道诊断题 + 回链</td></tr><tr><td>组件</td><td>I2 参数台、I3 数值表、I4 分步推导</td></tr><tr><td>验证点</td><td>ε=0.1/0.01/0.001 时 N 单调增；误差 &lt;ε；0 处 NaN；3 demo ≤70 KB gzip；390 无溢出；LCP 4G ≤2.5 s</td></tr><tr><td>资产</td><td>SVG 3 张、无视频、KaTeX 复用</td></tr></tbody></table></div>
+<h3 id="sec-50">8.2 L6-13《三大经典检验》——全静态转交互</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>现状</td><td>4 幅图、0 控件、0 内联脚本、148 KB；图注写"把 a 取大"但拖不动</td></tr><tr><td>目标</td><td>5 个节拍屏，3 个 demo，4 道诊断题，1 张测量表</td></tr><tr><td>屏 1</td><td>水星轨道：拖 a/e，看近日点进动；读数 43.0″/世纪</td></tr><tr><td>屏 2</td><td>光线偏折：拖冲击参数 b，看偏折角下降；太阳边缘基准 1.75″</td></tr><tr><td>屏 3</td><td>雷达回波：选行星、发射、计时；表格记录延迟</td></tr><tr><td>屏 4</td><td>引力红移：拖高度，看频率比</td></tr><tr><td>屏 5</td><td>诊断：三道误解题 + 一道计算题 + 回链</td></tr><tr><td>组件</td><td>I2 参数台、I1 时间轴、I3 虚拟实验、I6 联动读数</td></tr><tr><td>验证点</td><td>43.0″ ±0.1″；1.75″ ±0.01″；b 增大偏折单调下降；同 seed 数据可复现；3 demo ≤70 KB gzip；0 静态-only 图</td></tr><tr><td>资产</td><td>SVG 4 张、无视频</td></tr></tbody></table></div>
+<h3 id="sec-51">8.3 L7-03《标量场：Klein–Gordon 方程与能动张量》——现代物理/波包</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>现状</td><td>4 幅图、1 个控件、1 个滑块、256 KB；有场构型与能量密度图，但无传播过程</td></tr><tr><td>目标</td><td>6 个节拍屏，3 个 demo，3 道诊断题，1 张色散表</td></tr><tr><td>屏 1</td><td>色散：拖 k，看 ω 与 k 的关系；质量间隙可见</td></tr><tr><td>屏 2</td><td>波包：播放，波包整体平移；单步看群速度</td></tr><tr><td>屏 3</td><td>群速度：读数 vg=dω/dk；与相速度对比</td></tr><tr><td>屏 4</td><td>能量密度：光标扫过波包，能量密度同步高亮</td></tr><tr><td>屏 5</td><td>反例：k=0 与 m=0 的退化</td></tr><tr><td>屏 6</td><td>诊断：三道题 + 回链</td></tr><tr><td>组件</td><td>I1 时间轴、I6 联动读数、I2 参数台</td></tr><tr><td>验证点</td><td>vg=dω/dk 数值一致；自由场波包形状在误差内保持；能量密度 ≥0；k=0 不出现 NaN；3 demo ≤70 KB gzip</td></tr><tr><td>资产</td><td>SVG 4 张、无视频</td></tr></tbody></table></div>
+<h3 id="sec-52">8.4 三样例共同验证</h3>
+<ul><li>视觉：靛青纸令牌 100%；图版三色职责正确；夜读对比度实测。</li><li>IA：本节目录、节末继续、面包屑、底栏全部到位。</li><li>动效：八原则、六级令牌、五拍编排逐项打勾。</li><li>影视：入场/换场/点睛三镜头只出现一次；慢网 0 视频请求。</li><li>性能：HTML ≤120 KB；demo ≤70 KB gzip；LCP 达标。</li><li>无障碍：键盘全流程、reduced-motion、44 px、0 布局位移。</li></ul>
 <hr class="rule">
-<h2 id="sec-61">8. 验收标准</h2>
-<h3 id="sec-62">8.1 脚本判据（S-）</h3>
-<div class="tablewrap"><table><thead><tr><th>编号</th><th>判据</th><th>阈值</th></tr></thead><tbody><tr><td>S-D1</td><td>新演示数量与清单一致</td><td>P0=9、P1=49（累计）</td></tr><tr><td>S-D2</td><td>每个演示有 <code>data-demo</code>、<code>aria-label</code>、reduced-motion 分支</td><td>100%</td></tr><tr><td>S-D3</td><td>外网请求、<code>&lt;video&gt;</code>、<code>&lt;audio&gt;</code>、SMIL、<code>setInterval</code></td><td>均为 0</td></tr><tr><td>S-D4</td><td>单页新增字节</td><td>≤30 KB</td></tr><tr><td>S-D5</td><td>运行时字节</td><td>≤12 KB raw</td></tr><tr><td>S-D6</td><td>390 px 整页横滚</td><td><code>scrollWidth ≤ innerWidth+1</code></td></tr><tr><td>S-D7</td><td>390 px 控件触控尺寸</td><td>≥44×44 px</td></tr><tr><td>S-D8</td><td>1280 px 图版溢出</td><td>0 处</td></tr><tr><td>S-D9</td><td>播放 2 s 画面变化；暂停 1 s 无变化</td><td>二值通过</td></tr><tr><td>S-D10</td><td>离屏后 rAF 归零</td><td>0 次/秒</td></tr><tr><td>S-D11</td><td>参数 21 点扫描 NaN/空白</td><td>0 处</td></tr><tr><td>S-D12</td><td>物理基准复算</td><td>见 §8.3，容差内</td></tr><tr><td>S-D13</td><td>诊断题：4 选项、1 正确、3 误解、3 提示、回链存在</td><td>100%</td></tr><tr><td>S-D14</td><td>控制台错误 / 404</td><td>0</td></tr></tbody></table></div>
-<h3 id="sec-63">8.2 人工判据（M-）</h3>
-<ul><li>M-D1：图注写清"按哪个控件 → 看到什么变化 → 说明哪句话"，不重复正文。</li><li>M-D2：讲解字幕不引入正文没有的新结论；术语与词典一致。</li><li>M-D3：夜读下所有曲线、箭头、读数可辨；颜色不是唯一编码。</li><li>M-D4：打印时停在可读的一帧，控件隐藏。</li><li>M-D5：每节只保留一个"重"演示，不抢正文。</li><li>M-D6：错题反馈说人话，不用"错误""不正确"了事。</li></ul>
-<h3 id="sec-64">8.3 物理基准（示例，均可由页面公式复算）</h3>
-<div class="tablewrap"><table><thead><tr><th>演示</th><th>基准</th><th>值</th><th>容差</th></tr></thead><tbody><tr><td>L0-02 斜抛</td><td><span class="math">v_0=15</span> m/s、45°、<span class="math">g=9.8</span> 的射程</td><td>22.959 m</td><td>±0.02 m</td></tr><tr><td>L2-05 单摆</td><td><span class="math">T/T_0</span> @30° / 60° / 90°</td><td>1.0174 / 1.0732 / 1.1803</td><td>±0.0005</td></tr><tr><td>L4-02 同时性</td><td>β=0.6、Δx=240 m 的 Δt</td><td>0.600 μs</td><td>±0.005 μs</td></tr><tr><td>L4-07 间隔</td><td>事件 (x=2, ct=1.5) 的 <span class="math">s^2</span></td><td>−1.75（类空）</td><td>±0.01</td></tr><tr><td>L6-13 进动</td><td>水星每世纪</td><td>43.0″</td><td>±0.1″</td></tr><tr><td>双摆</td><td>60 s 能量漂移</td><td>≤0.5%</td><td>设计目标</td></tr></tbody></table></div>
-<h3 id="sec-65">8.4 每阶段"缺一不推"</h3>
-<ol><li>双宽和夜读截图各 1 组，人工看过。</li><li>闸门脚本全绿。</li><li>物理基准全过。</li><li>体积与性能在预算内。</li><li><code>docs/versions.md</code> 有本节点记录与回滚点。</li></ol>
+<h2 id="sec-53">9. 分阶段路线</h2>
+<div class="tablewrap"><table><thead><tr><th>节点</th><th>范围</th><th>交付</th><th>通过条件</th><th>不做</th></tr></thead><tbody><tr><td>0 设计冻结</td><td>令牌、组件、shell、48 条验收</td><td>首页 + 课页 + 搜索 + 词条 sheet 四张高保真原型</td><td>390/1280/打印三套通过；0 外部请求；视觉评审签字</td><td>不写业务逻辑</td></tr><tr><td>1 三样例</td><td>L1-01、L6-13、L7-03</td><td>9 个 demo、9 道诊断题、3 套节拍屏</td><td>§8 验证点全过；预算达标</td><td>不铺其他课</td></tr><tr><td>2 全站换壳</td><td>178 页</td><td>新 shell、目录、搜索、词条库、公式卡、进度</td><td>48 条在 8 页抽检全过；旧 URL 不断</td><td>不改正文物理内容</td></tr><tr><td>3 交互铺开</td><td>49 节 + 178 题</td><td>demo、诊断题、复习队列</td><td>每节 ≥1 demo；每节 ≥1 题；预算达标</td><td>不追求每节 3 demo</td></tr><tr><td>4 影视层</td><td>首页 + 卷首</td><td>三镜头、AI 视频、台账、poster</td><td>LCP 预算；慢网 0 请求；留痕完整</td><td>不做每课片头</td></tr><tr><td>5 发布闸门</td><td>全站</td><td>巡检报告、版本记录、回滚点</td><td>48 条全绿；断网/打印/夜读全过</td><td>不带已知阻断发布</td></tr></tbody></table></div>
+<p><strong>推进原则</strong>：每个节点先做最难的一页（节点 1 是 L6-13，节点 2 是 L7-03，节点 3 是 L3-20），难的通不过不铺量。</p>
 <hr class="rule">
-<h2 id="sec-66">9. 风险与缓解</h2>
-<div class="tablewrap"><table><thead><tr><th>风险</th><th>具体表现</th><th>缓解</th></tr></thead><tbody><tr><td>体积/性能反弹</td><td>单页已 108 KB 中位、最大 290 KB；再内联动画会击穿 120 KB 预算</td><td>运行时外置、按需加载、单页新增 ≤30 KB；优先拆卷八长页（见 §10-D7）</td></tr><tr><td>窄屏体验</td><td>现行 720 px 硬宽 + 横滚，动画边滚边动不可用</td><td>每个演示两套布局；390 不横滚；控件 44 px</td></tr><tr><td>物理正确性</td><td>端点除零、能量漂移、符号错</td><td>解析解优先、RK4、固定种子、21 点扫描、基准复算、不变量自检</td></tr><tr><td>维护成本</td><td>178 页各自内联脚本，已 965 KB</td><td>新演示全部进 <code>assets/lab/demos/</code>；旧脚本不迁移（不在本轮范围），但新内容不得再复制粘贴</td></tr><tr><td>无障碍/晕动</td><td>自动播放、闪烁、只能鼠标</td><td>默认不播、reduced-motion、键盘、aria-live、颜色双编码</td></tr><tr><td>内容冻结冲突</td><td>H3"正文一字不改"与新增操作说明/反馈矛盾</td><td>新增内容限定在图版与新组件区，列"非正文清单"，见 §10-D1</td></tr><tr><td>基线缺失</td><td>本地无 tag、单条提交、索引与页面差 27 幅</td><td>开工前拿基线快照/完整历史；验收以页面实际为准</td></tr><tr><td>发布闸门不可用</td><td><code>publish.sh</code> 绑定 macOS 钥匙串，本沙箱跑不通</td><td>闸门脚本设计为可独立运行；发布仍由具备环境的维护者执行</td></tr><tr><td>风格漂移</td><td>8 个演示各写一套控件</td><td>统一 <code>lab.css</code> + API；每个形态只允许一套交互范式</td></tr></tbody></table></div>
+<h2 id="sec-54">10. 验收标准</h2>
+<h3 id="sec-55">10.1 北极星与护栏</h3>
+<ul><li>北极星：<strong>一次会话内完成 ≥3 个节拍屏并进入下一节</strong>（本地匿名计数，不上传）。</li><li>护栏：LCP、页面体积、0 外部请求、0 布局位移、触控 44、无 NaN。</li></ul>
+<h3 id="sec-56">10.2 性能与可访问性预算</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>预算</th></tr></thead><tbody><tr><td>桌面 LCP</td><td>≤1.0 s</td></tr><tr><td>4G LCP</td><td>≤2.5 s</td></tr><tr><td>慢 3G 首屏</td><td>≤4 s，视频 0 请求</td></tr><tr><td>reduced-motion</td><td>静态终态，≤100 ms 可读</td></tr><tr><td>单页 HTML</td><td>≤120 KB</td></tr><tr><td>共享 CSS</td><td>≤60 KB</td></tr><tr><td>demo JS</td><td>≤70 KB gzip/课</td></tr><tr><td>首屏增量</td><td>≤100 KB（不含 KaTeX）</td></tr><tr><td>外部请求</td><td>0</td></tr><tr><td>布局位移</td><td>CLS=0（术语/公式/图片）</td></tr></tbody></table></div>
+<h3 id="sec-57">10.3 48 条验收项</h3>
+<div class="tablewrap"><table><thead><tr><th>编号</th><th>验收项</th><th>阈值</th></tr></thead><tbody><tr><td>A1</td><td>首页→L1-01</td><td>≤2 次点击</td></tr><tr><td>A2</td><td>任一课可达</td><td>≤3 次点击</td></tr><tr><td>A3</td><td>手机卷页首个目录项</td><td>y≤780 px</td></tr><tr><td>A4</td><td>本节目录</td><td>桌面常驻 / 手机 sheet</td></tr><tr><td>A5</td><td>面包屑</td><td>三级，100% 可返回</td></tr><tr><td>A6</td><td>手机底栏</td><td>5 项，56 px，不遮正文</td></tr><tr><td>B1</td><td>桌面行宽</td><td>37±3 字/行</td></tr><tr><td>B2</td><td>手机行宽</td><td>28–32 字/行</td></tr><tr><td>B3</td><td>390 整页横滚</td><td>0</td></tr><tr><td>B4</td><td>长课 &gt;8,000 px</td><td>有分节卡与继续</td></tr><tr><td>B5</td><td>标题层级</td><td>≤3，不跳级</td></tr><tr><td>B6</td><td>打印</td><td>保留正文/图/式，隐藏控件</td></tr><tr><td>C1</td><td>术语点击布局位移</td><td>0</td></tr><tr><td>C2</td><td>可交互目标</td><td>100% ≥44×44</td></tr><tr><td>C3</td><td>卡片出现/关闭</td><td>≤320 ms，Esc/下滑可关</td></tr><tr><td>C4</td><td>公式推导首屏</td><td>320 px 内可见</td></tr><tr><td>C5</td><td>公式卡遮正文</td><td>桌面 0</td></tr><tr><td>C6</td><td>词条来源字段</td><td>100%，无源写"来源待考"</td></tr><tr><td>D1</td><td>搜索覆盖</td><td>课/节/式/词/图 5 类</td></tr><tr><td>D2</td><td>公式搜索</td><td>TeX/符号/编号可搜</td></tr><tr><td>D3</td><td>搜索响应</td><td>≤200 ms</td></tr><tr><td>D4</td><td>键盘搜索</td><td>全流程可用</td></tr><tr><td>D5</td><td>空结果</td><td>≥3 条建议</td></tr><tr><td>D6</td><td>索引体积</td><td>≤1.5 MB gzip</td></tr><tr><td>E1</td><td>样例课 demo</td><td>每课 ≥3</td></tr><tr><td>E2</td><td>默认播放</td><td>不自动播放</td></tr><tr><td>E3</td><td>暂停</td><td>1 s 内画面不变</td></tr><tr><td>E4</td><td>单步</td><td>0.05 s 可复现</td></tr><tr><td>E5</td><td>reduced-motion</td><td>静态终态 + 单步</td></tr><tr><td>E6</td><td>无 JS</td><td>静态 fallback 可读</td></tr><tr><td>F1</td><td>390 横滚</td><td>0</td></tr><tr><td>F2</td><td>390 插图</td><td>0 溢出（当前 748/416）</td></tr><tr><td>F3</td><td>手机 sheet</td><td>≤60%，下滑关闭</td></tr><tr><td>F4</td><td>底栏遮正文</td><td>0（body 留白）</td></tr><tr><td>F5</td><td>触控目标</td><td>100% ≥44</td></tr><tr><td>F6</td><td>手机首屏 CTA</td><td>不滚动可见</td></tr><tr><td>G1</td><td>桌面 LCP</td><td>≤1.0 s</td></tr><tr><td>G2</td><td>4G LCP</td><td>≤2.5 s</td></tr><tr><td>G3</td><td>慢 3G</td><td>≤4 s，视频 0 请求</td></tr><tr><td>G4</td><td>外部请求</td><td>0</td></tr><tr><td>G5</td><td>HTML/demo 体积</td><td>≤120 KB / ≤70 KB gzip</td></tr><tr><td>G6</td><td>离屏 rAF</td><td>0；单页并发 1</td></tr><tr><td>H1</td><td>首页词条口径</td><td>2,566 条 / 14,540 处</td></tr><tr><td>H2</td><td>无源词条</td><td>295 条 100% 标"来源待考"</td></tr><tr><td>H3</td><td>图注=控件</td><td>100%</td></tr><tr><td>H4</td><td>图数差异</td><td>536 vs 509 有清单结论</td></tr><tr><td>H5</td><td>练习反馈</td><td>571 道 100% 有</td></tr><tr><td>H6</td><td>版本口径</td><td>全站"第四版"</td></tr></tbody></table></div>
+<h3 id="sec-58">10.4 发布闸门</h3>
+<ol><li>48 条全绿，或经用户书面豁免的条目 ≤3 且不涉及 A/B/C/F 组。</li><li>三样例双宽、夜读、打印、断网截图各 1 组。</li><li>物理基准复算通过（43.0″、1.75″、vg=dω/dk、ε-N 收敛）。</li><li>性能预算全过；慢 3G 视频 0 请求。</li><li>资产台账完整；AI 视频四层留痕。</li><li><code>docs/versions.md</code> 记录新版本与回滚点。</li></ol>
 <hr class="rule">
-<h2 id="sec-67">10. 待用户决策（只有用户能拍板）</h2>
-<div class="tablewrap"><table><thead><tr><th>编号</th><th>问题</th><th>选项</th><th>建议</th></tr></thead><tbody><tr><td>D1</td><td>正文冻结边界：能否在图版内新增"操作说明 / 反馈 / 旁注"文字？</td><td>A. 严格冻结，只改图不改字；B. 允许在 <code>.lab</code> 内新增非正文文字；C. 允许新增独立"演示区"</td><td><strong>B</strong>：把新增文字限定在 <code>figure.lab</code> 与新组件区，正文纯文本不变，另建"非正文"清单供审校</td></tr><tr><td>D2</td><td>是否新增"练习与即时反馈"区块（不属于原正文）？</td><td>A. 不做，只保留 <code>&lt;details&gt;</code>；B. 在练习区后追加诊断题；C. 单独一页</td><td><strong>B</strong>：追加在 <code>.ex</code> 之后，不动原题与解答</td></tr><tr><td>D3</td><td>是否引入在线 AI 辅导？</td><td>A. 不做；B. 可选 BYO API key；C. 官方托管</td><td><strong>A（默认）</strong>：先做离线提示树；B 作为独立增强，需评估外网、隐私、成本</td></tr><tr><td>D4</td><td>视频/音频是否彻底排除？</td><td>A. 排除；B. 仅静音循环短片（本地 ≤2 MB）；C. 允许外链</td><td><strong>A</strong>：与离线、体积、规范一致；B 会破例，不建议</td></tr><tr><td>D5</td><td>每节重组件上限</td><td>A. 维持 1 个；B. 1 重 + 1 轻；C. 不限</td><td><strong>B</strong>：P0 试点用 1 重 + 1 轻，铺开后回到 1 重</td></tr><tr><td>D6</td><td>P0 试点 9 节清单</td><td>A. 按 §5.2；B. 用户指定</td><td><strong>A</strong>：覆盖八卷、含 1 个全静态短板（L6-13）与 1 个高维样板（L7-07）</td></tr><tr><td>D7</td><td>体积预算与卷八长页</td><td>A. 单页 200 KB 上限，不拆页；B. 维持 120 KB，拆分 <code>L7-05</code> 等长页；C. 不设上限</td><td><strong>A</strong>：先保证功能，再单独评估拆页；120 KB 在当前页面已不现实</td></tr><tr><td>D8</td><td>新组件归属与写作线分工</td><td>A. 基座写全部 demo，写作线只填参数；B. 写作线写本卷 demo</td><td><strong>A</strong>：与现行所有权模型一致，避免 8 条线各写一套</td></tr></tbody></table></div>
+<h2 id="sec-59">11. 风险与待用户决策</h2>
+<h3 id="sec-60">11.1 风险</h3>
+<div class="tablewrap"><table><thead><tr><th>风险</th><th>触发信号</th><th>影响</th><th>缓解</th></tr></thead><tbody><tr><td>视觉升级拖垮性能</td><td>LCP &gt;2.5 s、首屏 &gt;150 KB</td><td>高</td><td>影视独立预算；KaTeX 不挤占；慢网不请求视频</td></tr><tr><td>178 页换壳破链接/锚点</td><td>404、<code>#s-…</code> 失效</td><td>高</td><td>旧 URL 301；锚点回归脚本；逐卷灰度</td></tr><tr><td>48 条验收过严</td><td>节点 2 卡住</td><td>中</td><td>48 条分阻断/建议；仅 A/B/C/F 全阻断</td></tr><tr><td>词条来源修复量大</td><td>295 条无源</td><td>中</td><td>先标"来源待考"，再按卷补；不编造</td></tr><tr><td>AI 视频版权/可信度</td><td>无 sidecar/台账</td><td>中</td><td>四层留痕；仅氛围；可一键关闭</td></tr><tr><td>移动端 37 字不可行</td><td>390 行宽过窄</td><td>中</td><td>手机 28–32 字；字号 17.5；不强行同宽</td></tr><tr><td>动效引起晕动</td><td>自动播放/大幅位移</td><td>中</td><td>默认不播；reduced-motion；位移 ≤24 px</td></tr><tr><td>搜索索引过大</td><td>&gt;1.5 MB gzip</td><td>低</td><td>分卷索引；按需加载</td></tr><tr><td>开源资产许可</td><td>字体/视频来源不明</td><td>中</td><td>系统字体；AI 视频登记许可；不用不明素材</td></tr><tr><td>老读者不适</td><td>入口/布局变化</td><td>低</td><td>保留旧 URL；可切"长文模式"（待定）</td></tr></tbody></table></div>
+<h3 id="sec-61">11.2 待用户决策</h3>
+<div class="tablewrap"><table><thead><tr><th>编号</th><th>决策</th><th>选项</th><th>建议</th><th>影响</th></tr></thead><tbody><tr><td>D1</td><td>视觉方向</td><td>靛青纸 / 青瓷墨 / 赭石谱</td><td><strong>靛青纸</strong></td><td>决定全部令牌与资产</td></tr><tr><td>D2</td><td>片头永久关闭</td><td>提供 / 不提供</td><td><strong>提供</strong>（写入 localStorage）</td><td>老读者体验</td></tr><tr><td>D3</td><td>正文冻结边界</td><td>严格冻结 / 允许图版内新增说明与反馈 / 允许独立演示区</td><td><strong>允许图版内新增，正文纯文本不变</strong></td><td>决定 demo 文案与验收</td></tr><tr><td>D4</td><td>AI 视频</td><td>三镜头启用 / 仅静态 / 不做</td><td><strong>三镜头启用，首屏 ≤100 KB</strong></td><td>影视层与性能</td></tr><tr><td>D5</td><td>首页词条口径</td><td>2,566 去重 / 1,431 出现次数 / 两者都写</td><td><strong>两者都写</strong></td><td>信任修复</td></tr><tr><td>D6</td><td>295 条无源词条</td><td>标"来源待考" / 删除 / 暂不处理</td><td><strong>标"来源待考" + 修复队列</strong></td><td>词典可信度</td></tr><tr><td>D7</td><td>48 条验收</td><td>全阻断 / 12 阻断 + 36 建议</td><td><strong>A/B/C/F 全阻断，其余建议</strong></td><td>节点 2 节奏</td></tr><tr><td>D8</td><td>三样例</td><td>L1-01 / L6-13 / L7-03</td><td><strong>按此清单</strong></td><td>首批制作范围</td></tr><tr><td>D9</td><td>体积预算</td><td>HTML 120 KB + demo 70 KB gzip + 首屏 100 KB</td><td><strong>按此线</strong></td><td>性能与视觉取舍</td></tr><tr><td>D10</td><td>移动阅读形态</td><td>长文 / 分节卡片 + 继续 / 两者可切</td><td><strong>分节卡片 + 继续</strong></td><td>移动体验</td></tr><tr><td>D11</td><td>旧 URL</td><td>保留 + 301 / 全部重写</td><td><strong>保留 + 301</strong></td><td>SEO 与深链接</td></tr><tr><td>D12</td><td>是否保留"长文模式"</td><td>保留 / 不保留</td><td><strong>保留一个隐藏开关</strong></td><td>老读者迁移</td></tr></tbody></table></div>
 <hr class="rule">
-<h2 id="sec-68">附录 A：抽样记录（只读）</h2>
-<p>抽样原则：每卷取 1–2 节，优先取 P0 候选与"静态短板"；不逐页读 178 节。</p>
-<div class="tablewrap"><table><thead><tr><th>课节</th><th>图</th><th>控件</th><th>滑块</th><th>内联脚本</th><th>组件</th><th>体积</th><th>观察</th></tr></thead><tbody><tr><td>L0-01</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>60 KB</td><td>纯静态 SVG，图注完整，无时间维</td></tr><tr><td>L0-02</td><td>2</td><td>1</td><td>1</td><td>1</td><td>0</td><td>52 KB</td><td>有 1 个滑块，适合升级为 M1+M3</td></tr><tr><td>L1-03</td><td>2</td><td>0</td><td>0</td><td>1</td><td>0</td><td>104 KB</td><td>脚本只做静态绘制；割线→切线没有"动"</td></tr><tr><td>L1-12</td><td>3</td><td>1</td><td>1</td><td>1</td><td>0</td><td>108 KB</td><td>黎曼和只有一档，缺"加项"过程</td></tr><tr><td>L2-05</td><td>4</td><td>3</td><td>5</td><td>2</td><td>双摆</td><td>144 KB</td><td>全站交互密度最高；双摆未接入统一时间轴</td></tr><tr><td>L3-07</td><td>3</td><td>3</td><td>3</td><td>1</td><td>0</td><td>92 KB</td><td>傅里叶部分和可升级为动画的最佳素材</td></tr><tr><td>L4-02</td><td>3</td><td>1</td><td>2</td><td>1</td><td>0</td><td>104 KB</td><td>β/Δx 可调，但事件时刻没有时间轴</td></tr><tr><td>L5-04</td><td>3</td><td>3</td><td>5</td><td>1</td><td>0</td><td>116 KB</td><td>"通量不变"讲得清，缺"线在动"的直观</td></tr><tr><td>L5-07</td><td>3</td><td>3</td><td>5</td><td>1</td><td>0</td><td>132 KB</td><td>感应电流有读数，缺电流运动与磁通变化过程</td></tr><tr><td>L6-13</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>148 KB</td><td>全静态；图注承诺"把 a 取大"，实际无控件</td></tr><tr><td>L7-03</td><td>4</td><td>1</td><td>1</td><td>1</td><td>0</td><td>256 KB</td><td>场与能量密度图，适合 M1/M7</td></tr><tr><td>L7-07</td><td>4</td><td>1</td><td>2</td><td>1</td><td>0</td><td>228 KB</td><td>偏振/衍射有滑块，缺波前传播动画</td></tr></tbody></table></div>
-<h2 id="sec-69">附录 B：调研来源（访问日期 2026-12-15）</h2>
-<ol><li><a href="https://phet.colorado.edu/en/about">PhET Interactive Simulations — About</a></li><li><a href="https://www.vernier.com/product/pivot-interactives/">Pivot Interactives — Vernier</a></li><li><a href="https://online.ucpress.edu/abt/article-abstract/83/5/351/117013/Pivot-Interactives">Pivot Interactives — The American Biology Teacher</a></li><li><a href="https://www.falstad.com/circuit/">Falstad Circuit Simulator</a></li><li><a href="https://www.ophysics.com/">oPhysics — Interactive Physics Simulations</a></li><li><a href="https://peg.mit.edu/undergraduate-education/">MIT Physics Education Group — Undergraduate Education（TEAL）</a></li><li><a href="https://web.mit.edu/edtech/casestudies/teal.html">MIT TEAL 案例</a></li><li><a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/">MIT OCW 8.01SC Classical Mechanics</a></li><li><a href="http://www.themechanicaluniverse.org/mu.htm">The Mechanical Universe</a></li><li><a href="https://www.reineblanche.com/calendrier/festival-des-clics-des-sciences/scienceclic">ScienceClic 作者与作品介绍</a></li><li><a href="https://github.com/3b1b/manim">3b1b/manim（GitHub）</a></li><li><a href="https://brilliant.org/resources/choosing-brilliant/how-brilliant-teaches-math/">Brilliant — How Brilliant teaches math</a></li><li><a href="https://brilliant.org/faq/">Brilliant — FAQ</a></li><li><a href="https://www.khanmigo.ai/">Khanmigo</a></li><li><a href="https://help.eedi.co.uk/en/articles/6368626-how-do-quizzes-work">Eedi — How do quizzes work</a></li><li><a href="https://www.mathacademy.com/how-our-ai-works">Math Academy — How Our AI Works</a></li><li><a href="https://blog.artofproblemsolving.com/articles/what-is-alcumus-why-we-called-it-that">Art of Problem Solving — What Is Alcumus</a></li><li><a href="https://www.nature.com/articles/s41598-025-97652-6.pdf">Nature Scientific Reports — AI tutoring RCT</a></li><li><a href="https://content.news.harvard.edu/gazette/story/2024/09/professor-tailored-ai-tutor-to-physics-course-engagement-doubled/">Harvard Gazette — AI tutor in physics course</a></li></ol>
-<h2 id="sec-70">附录 C：仓库内依据文件</h2>
-<ul><li><a href="../docs/FOUNDATION.md">docs/FOUNDATION.md</a>：所有权模型、页面骨架、图与 canvas 规则、组件上限、自检清单。</li><li><a href="../docs/第三版需求文档.md">docs/第三版需求文档.md</a>：H1–H13 硬约束（尤其 H2 图/动画保留、H3 正文不改）。</li><li><a href="../spec.html">spec.html</a>：四种控件、禁用事项、性能预算、验收清单。</li><li><a href="../docs/versions.md">docs/versions.md</a>：<code>n5-extras-1</code> 规模与校验记录。</li><li><a href="../data/curriculum.json">data/curriculum.json</a>：8 卷 / 32 章 / 178 节 / 1,280 小节 / 2,051 式 / 536 图（索引）。</li><li><a href="../assets/widgets.js">assets/widgets.js</a>：现有双摆与光锥实现。</li><li><a href="../assets/core.js">assets/core.js</a>：<code>Lab</code> API（<code>el/clear/tween/bind/plot/tokens/onTheme</code>）。</li><li><a href="../assets/landau-pack.js">assets/landau-pack.js</a>：按需加载层，可挂 <code>lab.css</code> / <code>lab.js</code>。</li></ul>
+<h2 id="sec-62">附录 A：数据口径</h2>
+<div class="tablewrap"><table><thead><tr><th>事实</th><th>值</th><th>来源</th></tr></thead><tbody><tr><td>课节/小节/式</td><td>178 / 1,280 / 2,051</td><td><code>data/curriculum.json</code></td></tr><tr><td>图（索引/页面）</td><td>536 / 509</td><td>索引 + 页面正则计数</td></tr><tr><td>滑块/带控件图版</td><td>308 / 207</td><td>页面计数</td></tr><tr><td>时间型组件</td><td>4 页（双摆 1、光锥 3）</td><td><code>Lab.widgets</code> 引用</td></tr><tr><td>动画元素</td><td>0 个 <code>&lt;animate&gt;</code>；页面内 0 处 rAF</td><td>全书扫描</td></tr><tr><td>练习</td><td>571 道，0 判分</td><td><code>class="ex"</code></td></tr><tr><td>页面体积</td><td>中位 108 KB；最大 290 KB；66 页 &gt;120 KB</td><td>178 页统计</td></tr><tr><td>词条</td><td>14,540 处；去重 2,566；vol01 301 条中 295 条无源</td><td>发布记录 + 审计</td></tr><tr><td>公式卡</td><td>2,104</td><td><code>docs/versions.md</code></td></tr><tr><td>KaTeX 字体</td><td>1.46 MB；gzip 936 KB</td><td>资源统计</td></tr><tr><td>UX 审计</td><td>3 步入口、y=2,603、9,456 px、190 px、19×24、109/136、104 px、748/332/416</td><td>本任务输入</td></tr><tr><td>原型性能</td><td>90.2 KB/248 ms、60.9 KB/1.72 s、16.5 KB/0 请求、16.5 KB/76 ms</td><td>本任务输入</td></tr></tbody></table></div>
+<h2 id="sec-63">附录 B：设计令牌速查</h2>
+<pre class="code"><code>:root{
+  --paper:#F2F4F1; --ink:#121A1D;
+  --indigo:#1B4E63; --cinnabar:#B84B34; --amber:#A87B36;
+  --night:#0F171A;
+  --t1:80ms; --t2:120ms; --t3:180ms; --t4:240ms; --t5:320ms; --t6:480ms;
+  --ease:cubic-bezier(.2,0,0,1);
+  --ease-out:cubic-bezier(0,0,.2,1);
+  --ease-in:cubic-bezier(.4,0,1,1);
+  --r:6px; --hit:44px;
+  --col-left:188px; --col-body:684px; --col-right:216px;
+}</code></pre>
+<h2 id="sec-64">附录 C：契约草案</h2>
+<pre class="code"><code>&lt;figure class="lab" data-demo="kg-wavepacket" data-params="m=1&amp;k=2.2"&gt;
+  &lt;div class="lab-head"&gt;&lt;span class="fig-no"&gt;图 3-05&lt;/span&gt;&lt;h3&gt;波包整体走，形状不走&lt;/h3&gt;&lt;/div&gt;
+  &lt;div class="lab-stage" data-stage&gt;&lt;/div&gt;
+  &lt;div class="lab-controls" data-controls&gt;&lt;/div&gt;
+  &lt;figcaption class="lab-foot"&gt;&lt;p&gt;按播放看波包平移；拖 k 看群速度变化。&lt;/p&gt;&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+<pre class="code"><code>LabStage.register('kg-wavepacket', {
+  form: 'I1',
+  layouts: { wide: [720, 360], narrow: [332, 420] },
+  params: { k: { min: 0.2, max: 6, step: 0.1, value: 2.2, unit: '1/m' } },
+  duration: 6,
+  init(ctx) {},
+  draw(ctx, t, s) {},
+  readout(s) { return [['v_g', s.vg, 'm/s'], ['ω', s.omega, '1/s']]; },
+  checks: [{ name: '群速度', value: s =&gt; s.vg, expect: 2.2, tol: 0.02 }]
+});</code></pre>
+<h2 id="sec-65">附录 D：对标来源</h2>
+<ol><li><a href="https://phet.colorado.edu/en/about">PhET Interactive Simulations — About</a></li><li><a href="https://peg.mit.edu/undergraduate-education/">MIT Physics Education Group — TEAL</a></li><li><a href="https://web.mit.edu/edtech/casestudies/teal.html">MIT TEAL 案例</a></li><li><a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/">MIT OCW 8.01SC</a></li><li><a href="https://github.com/3b1b/manim">3b1b/manim</a></li><li><a href="https://brilliant.org/resources/choosing-brilliant/how-brilliant-teaches-math/">Brilliant 教学法</a></li><li><a href="https://www.khanmigo.ai/">Khanmigo</a></li><li><a href="https://help.eedi.co.uk/en/articles/6368626-how-do-quizzes-work">Eedi — How do quizzes work</a></li><li><a href="https://www.mathacademy.com/how-our-ai-works">Math Academy — How Our AI Works</a></li><li><a href="https://blog.artofproblemsolving.com/articles/what-is-alcumus-why-we-called-it-that">Art of Problem Solving — Alcumus</a></li><li><a href="https://www.vernier.com/product/pivot-interactives/">Pivot Interactives — Vernier</a></li><li><a href="https://www.ophysics.com/">oPhysics</a></li><li><a href="https://www.falstad.com/circuit/">Falstad Circuit Simulator</a></li><li><a href="https://www.reineblanche.com/calendrier/festival-des-clics-des-sciences/scienceclic">ScienceClic 作者介绍</a></li><li><a href="http://www.themechanicaluniverse.org/mu.htm">The Mechanical Universe</a></li></ol>
 <hr class="rule">
-<p><strong>一句话收口</strong>：第四版不靠"加视频"，靠"给每一条过程一条时间轴、给每一组数据一张实验台、给每一道错题一句人话"。这三件事都能在现有离线静态站里做完，且不破坏第三版已经建立的所有权与验收体系。</p>
+<p><strong>收口</strong>：第四版的成败不在"有没有 AI"，而在三件事——<strong>入口能不能两步进入学习，长课能不能按节拍走完，抽象概念能不能动手验证</strong>。三件事都做到，影视层才是加分；做不到，影视层只是噪音。</p>
 </main>
 </div>
 </body>
