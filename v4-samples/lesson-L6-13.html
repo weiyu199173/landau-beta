@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L6-13 三大经典检验：偏折、近日点、红移 · 数理炼气篇 第四版样例</title>
+<meta name="description" content="第四版课页样例：把静态图注兑现为可操作图版。">
+<link rel="stylesheet" href="assets/vendor/katex.min.css">
+<link rel="stylesheet" href="assets/v4.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="index.html"><span class="seal">数</span><span><b>数理炼气篇</b><i>FOURTH EDITION · SAMPLES</i></span></a>
+    <nav aria-label="样例导航">
+      <a href="index.html">样例总览</a>
+      <a href="lesson-L1-01.html">L1-01</a><a href="lesson-L6-13.html" aria-current="page">L6-13</a><a href="lesson-L7-03.html">L7-03</a>
+    </nav>
+    <button class="icon-btn" data-act="theme" aria-label="切换明暗" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="toc" aria-label="本页目录">
+    <p class="toc-t">ON THIS PAGE</p>
+    <div id="tocSource"><a href="#s-L6-13-01" data-toc="s-L6-13-01">轨道方程里多出的 3Mu²</a><a href="#s-L6-13-02" data-toc="s-L6-13-02">水星的 43″ 是一本减法账</a><a href="#s-L6-13-03" data-toc="s-L6-13-03">光走零测地线：4 与 2 的差别</a><a href="#s-L6-13-08" data-toc="s-L6-13-08">数值算例</a><a href="#s-L6-13-09" data-toc="s-L6-13-09">练习</a></div>
+  </nav>
+
+  <main class="lesson">
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 7 卷 · 第 3 章 · L6-13</span></div>
+  <h1>三大经典检验：偏折、近日点、红移</h1>
+  <p class="standfirst">1919 年 5 月 29 日，两支英国远征队分别在南半球的索布拉尔和普林西比岛架起望远镜，等一次日全食。他们要看的不是日冕，而是太阳背后的星。星光擦过太阳边缘，偏了 \(1.75''\)。而在更早的 1859 年，<span class="term" tabindex="0">勒维耶</span>已经在水星近日点上记下每世纪 \(43''\) 的残差。一个检验<span class="term" tabindex="0">空间曲率</span>，一个检验轨道不闭合，再添上太阳谱线的<span class="term" tabindex="0">红移</span>和雷达回波的延迟，四个数字把<span class="term" tabindex="0">史瓦西度规</span>推到了前台。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 3 学时</span>
+    <span>前置：L6-12 史瓦西解、L6-06 测地线</span>
+    <span>这一节解决：43″/世纪 · 1.75″ · 红移 · 透镜 · Shapiro</span>
+  </div>
+</header>
+<p class="note" style="margin:22px 0 0"><b>样例节选：</b>本页保留轨道方程、水星 43″、光偏折、数值算例与练习；红移、Shapiro、透镜三节见原页。保留段落与公式未改写。</p>
+
+<div class="note">
+  <p><b>对照的口径。</b>正文取 \(G=c=1\)，算例回到 SI。三条检验共用同一个无量纲小量 \(GM/(Rc^{2})\sim10^{-6}\)，分别乘 \(6\pi\)、\(4\)、\(1\) 就得到各自的效应。<span class="term" tabindex="0">牛顿</span>值必须与相对论值成对写：偏折的牛顿值是 \(0.876''\)，恰为相对论值的一半；<span class="term" tabindex="0">进动</span>的牛顿值是零，因为<span class="term" tabindex="0">开普勒</span>椭圆严格闭合。把 \(5600''\) 的总进动整个算给<span class="term" tabindex="0">广义相对论</span>，是最常见的账目错误。</p>
+</div>
+
+<p class="lede">史瓦西度规只有一个参数，却能吐出四条可测的尾巴：水星轨道的长轴每圈多转一点点，星光掠过太阳时向内弯，太阳谱线整体往红端挪，雷达信号擦过太阳时多走几十微秒。四条尾巴共用同一套<span class="term" tabindex="0">弱场</span>展开，差别只在“用<span class="term" tabindex="0">度规</span>的哪一部分、展开到第几阶”。</p>
+
+<h2 id="s-L6-13-01"><span class="idx">01</span>轨道方程里多出的 3Mu²</h2>
+
+<p>在赤道面 \(\theta=\pi/2\) 上，<span class="term" tabindex="0">史瓦西时空</span>的<span class="term" tabindex="0">测地线</span>有两个<span class="term" tabindex="0">守恒量</span>：</p>
+
+<div class="eq" id="eq-7-3-13-01">
+  \[ E=\Bigl(1-\frac{2M}{r}\Bigr)\dot t,\qquad h=r^{2}\dot\phi. \]
+</div>
+
+<p>把 \(\dot t\)、\(\dot\phi\) 用 \(E\)、\(h\) 表示，代进归一化条件 \(g_{\mu\nu}\dot x^{\mu}\dot x^{\nu}=1\)，再令 \(u=1/r\)、对 \(\phi\) 求导，得到轨道方程</p>
+
+<div class="eq" id="eq-7-3-13-02">
+  \[ \frac{\mathrm d^{2}u}{\mathrm d\phi^{2}}+u=\frac{M}{h^{2}}+3Mu^{2}. \]
+  <span class="no">(7.3.8)</span>
+</div>
+
+<p>前两项是<span class="term" tabindex="0">牛顿</span>的谐振子方程，解是圆锥曲线；\(3Mu^{2}\) 是相对论修正。零阶解写成</p>
+
+<div class="eq" id="eq-7-3-13-03">
+  \[ u_{0}=\frac{M}{h^{2}}\bigl(1+e\cos\phi\bigr). \]
+</div>
+
+<p>把它当一阶微扰的源，代进右边：</p>
+
+<div class="eq" id="eq-7-3-13-04">
+  \[
+  \frac{\mathrm d^{2}u_{1}}{\mathrm d\phi^{2}}+u_{1}
+  =3Mu_{0}^{2}
+  =\frac{3M^{3}}{h^{4}}\Bigl(1+2e\cos\phi+e^{2}\cos^{2}\phi\Bigr).
+  \]
+</div>
+
+<p>右边拆成三块：常数 \(1+\tfrac{e^{2}}{2}\) 只把振荡中心平移，\(\cos 2\phi\) 只改变轨道的形状，都不随圈数累积。真正累积的是 \(\cos\phi\) 这一项——它和左边的固有<span class="term" tabindex="0">频率</span>共振，解里出现 \(\phi\sin\phi\)：</p>
+
+<div class="eq" id="eq-7-3-13-05">
+  \[ u_{1}^{\rm res}=\frac{3M^{3}e}{h^{4}}\,\phi\sin\phi. \]
+</div>
+
+<p>一圈之后 \(\phi=2\pi\)，这一项变成 \(\dfrac{6\pi M^{3}e}{h^{4}}\sin\phi\)。它长得像 \(u_{0}\) 里的 \(e\cos\phi\) 被平移了一个小相位：把 \(\cos(\phi-\Delta\varpi)\approx\cos\phi+\Delta\varpi\sin\phi\) 代进去，要求 \(\sin\phi\) 的系数相等，</p>
+
+<div class="eq" id="eq-7-3-13-06">
+  \[ e\,\frac{M}{h^{2}}\,\Delta\varpi=\frac{6\pi M^{3}e}{h^{4}}
+     \;\Longrightarrow\;
+     \Delta\varpi=\frac{6\pi M^{2}}{h^{2}}. \]
+</div>
+
+<p>用牛顿关系 \(h^{2}=Ma(1-e^{2})\)（误差是相对论高阶），换成</p>
+
+<div class="eq" id="eq-7-3-13-07">
+  \[ \Delta\varpi=\frac{6\pi GM}{a(1-e^{2})c^{2}}\quad\text{(per orbit)}. \]
+  <span class="no">(7.3.9)</span>
+</div>
+
+<p>量纲：\(GM/c^{2}\) 是长度，\(a(1-e^{2})\) 是长度，比值是无量纲的弧度。因子 \(6\) 不是 \(3\)，也不是 \(2\)：\(3Mu^{2}\) 的共振项经一圈积分给出 \(2\pi\) 乘上系数，再与零阶振幅比对，才凑成 \(6\pi\)。任何“每圈 \(3\pi\)”的说法都漏掉了相位匹配里的那个 \(2\)。</p>
+
+<figure class="lab" id="fig-mercury" data-demo="precession">
+  <div class="lab-head"><span class="fig-no">图 3-04</span><h3>水星的长轴每圈多转一点点</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 380" role="img" aria-label="椭圆轨道的近日点随半长轴与偏心率变化"><title>椭圆轨道的近日点随半长轴与偏心率变化</title><desc>椭圆轨道的近日点随半长轴与偏心率变化</desc><g><line x1="60" y1="190" x2="660" y2="190" stroke="var(--warm)" stroke-width="1" stroke-dasharray="4 4"></line><text x="60" y="182" font-size="11" fill="var(--muted)">上一圈长轴</text></g><g><g transform="rotate(1.4387 360 190)"><ellipse cx="360" cy="190" rx="180" ry="176.1393584636892" fill="none" stroke="var(--accent)" stroke-width="2"></ellipse><line x1="180" y1="190" x2="540" y2="190" stroke="var(--warm)" stroke-width="1.2"></line><circle cx="322.92" cy="190" r="8" fill="var(--warm)"></circle><circle cx="322.92" cy="190" r="2.6" fill="var(--page)"></circle><circle cx="180" cy="190" r="4" fill="var(--red)"></circle><text x="174" y="180" font-size="11" fill="var(--red)" text-anchor="end">近日点</text><text x="332.92" y="180" font-size="11" fill="var(--warm)">太阳</text></g></g></svg>
+  </div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="进动演示">
+      <button type="button" data-pc="play" aria-pressed="false">播放</button>
+      <button type="button" data-pc="step">单步</button>
+      <button type="button" data-pc="reset">复位</button>
+    </div>
+    <div class="readout" id="pc-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青色椭圆是行星轨道，金点是近日点，金虚线是上一圈的长轴方向；图上默认画的是水星，\(a=0.387\ \mathrm{AU}\)、\(e=0.206\)，长轴每圈转过 \(\Delta\varpi\)，为看得见已把角放大 \(5\times10^{4}\) 倍。读数给出每圈 \(0.104''\)，一世纪 \(43.0''\)。把 \(a\) 取大，<span class="term" tabindex="0">进动</span>按 \(1/a\) 掉；把 \(e\) 取到 \(0\)，分母 \(1-e^{2}\) 取到最大，进动取到最小；若 \(e\to1\)，分母趋于零，进动发散。地球的每圈值小得多，一世纪只有 \(3.84''\)。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-13-02"><span class="idx">02</span>水星的 43″ 是一本减法账</h2>
+
+<p>水星 \(a=5.791\times10^{10}\ \mathrm m\)、\(e=0.2056\)，故 \(a(1-e^{2})=5.546\times10^{10}\ \mathrm m\)。代入 (7.3.9)：</p>
+
+<div class="eq" id="eq-7-3-13-08">
+  \[ \Delta\varpi=\frac{6\pi\times1.477\times10^{3}}{5.546\times10^{10}}
+     =5.02\times10^{-7}\ \mathrm{rad/orbit}. \]
+</div>
+
+<p>水星公转周期 \(87.97\ \mathrm d\)，一世纪 \(36525\ \mathrm d\) 转 \(36525/87.97=415.2\) 圈。累积角是 \(5.02\times10^{-7}\times415.2=2.084\times10^{-4}\ \mathrm{rad}\)，换成<span class="term" tabindex="0">角秒</span>：</p>
+
+<div class="eq" id="eq-7-3-13-09">
+  \[ \Delta\varpi_{\text{Mercury}}=2.084\times10^{-4}\ \mathrm{rad}
+     =43.0''\ \text{/century}. \]
+  <span class="no">(7.3.10)</span>
+</div>
+
+<p>观测到的总<span class="term" tabindex="0">进动</span>是 \(5600''\)/世纪。这笔账要拆开：地球自转轴的岁差让整个<span class="term" tabindex="0">坐标</span>系转动 \(5025''\)；其余行星的<span class="term" tabindex="0">牛顿</span>引力扰动贡献 \(532''\)；两项相减，残差 \(5600-5025-532=43''\)。牛顿引力对“水星自身轨道的非闭合部分”给的是零——<span class="term" tabindex="0">开普勒</span>椭圆严格闭合，一世纪转 \(0\) 圈。牛顿值 \(0\)，相对论值 \(43.0''\)/世纪，这就是对照。</p>
+
+<p>地球自己的进动：\(a=1.496\times10^{11}\ \mathrm m\)、\(e=0.0167\)，每圈 \(\Delta\varpi=6\pi\times1.477\times10^{3}/(1.496\times10^{11}\times0.9997)=1.862\times10^{-7}\ \mathrm{rad}\)；一世纪约 \(100\) 圈，得 \(1.862\times10^{-5}\ \mathrm{rad}=3.84''\)/世纪。比水星小 \(11\) 倍，主要因为 \(a(1-e^{2})\) 大了 \(2.7\) 倍，圈数又少了 \(4.15\) 倍。</p>
+
+<h2 id="s-L6-13-03"><span class="idx">03</span>光走<span class="term" tabindex="0">零测地线</span>：4 与 2 的差别</h2>
+
+<p>光走零测地线。<span class="term" tabindex="0">史瓦西时空</span>里，零测地线的轨道方程仍是 \(u''+u=3Mu^{2}\)，只是右边没有 \(M/h^{2}\) 项——光没有静止<span class="term" tabindex="0">质量</span>，\(h\to\infty\) 对应 \(E\to\infty\) 的极限。零阶解是一条直线，写成 \(u_{0}=\sin\phi/b\)，其中 \(b\) 是<span class="term" tabindex="0">冲击参数</span>，即光线到质量中心的最近距离。把 \(u_{0}\) 代进右边做一阶修正，从 \(\phi=0\) 积到 \(\phi=\pi\)，得到总偏折</p>
+
+<div class="eq" id="eq-7-3-13-10">
+  \[ \alpha=\frac{4M}{b}=\frac{4GM}{c^{2}b}. \]
+  <span class="no">(7.3.11)</span>
+</div>
+
+<p><span class="term" tabindex="0">牛顿</span>版本把光当成速度为 \(c\) 的粒子，在 \(1/r^{2}\) 引力下走双曲线，<span class="term" tabindex="0">偏折角</span>是 \(\alpha_{\rm N}=2GM/(c^{2}b)\)，正好是相对论值的一半。那一倍从哪里来？把<span class="term" tabindex="0">度规</span>按 \(g_{00}=1-2U\)、\(g_{ij}=-(1+2U)\delta_{ij}\) 展开，\(U=GM/(rc^{2})\)。时间分量 \(g_{00}\) 的延迟贡献 \(2GM/(c^{2}b)\)，<span class="term" tabindex="0">空间曲率</span> \(g_{ij}\) 的额外弯折再贡献 \(2GM/(c^{2}b)\)；两份相加才是 \(4GM/(c^{2}b)\)。只取时间部分，就退回牛顿的一半。</p>
+
+<p>太阳边缘：\(b=R_{\odot}=6.957\times10^{5}\ \mathrm{km}\)，而 \(4GM_{\odot}/c^{2}=5.908\ \mathrm{km}\)，于是</p>
+
+<div class="eq" id="eq-7-3-13-11">
+  \[ \alpha=\frac{5.908}{6.957\times10^{5}}=8.49\times10^{-6}\ \mathrm{rad}
+     =1.75''. \]
+</div>
+
+<p>牛顿值 \(0.876''\)。1919 年日食观测的误差约 \(\pm0.1''\)，足以分辨这两个值，但当时的系统误差仍有争议。现代用甚长基线射电干涉把 \(\alpha\) 测到 \(10^{-4}\) 的相对精度，与 \(4GM/(c^{2}b)\) 一致。</p>
+
+<figure class="lab" id="fig-deflect" data-demo="deflect">
+  <div class="lab-head"><span class="fig-no">图 3-05</span><h3>冲击参数越大，光线弯得越少</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 360" role="img" aria-label="光线偏折角随冲击参数变化"><title>光线偏折角随冲击参数变化</title><desc>光线偏折角随冲击参数变化</desc><g><line x1="90" y1="36" x2="90" y2="312" stroke="var(--rule-soft)" stroke-width="1"></line><text x="90" y="330" font-size="11" fill="var(--muted)" text-anchor="middle">1</text><line x1="280" y1="36" x2="280" y2="312" stroke="var(--rule-soft)" stroke-width="1"></line><text x="280" y="330" font-size="11" fill="var(--muted)" text-anchor="middle">4</text><line x1="470" y1="36" x2="470" y2="312" stroke="var(--rule-soft)" stroke-width="1"></line><text x="470" y="330" font-size="11" fill="var(--muted)" text-anchor="middle">7</text><line x1="660" y1="36" x2="660" y2="312" stroke="var(--rule-soft)" stroke-width="1"></line><text x="660" y="330" font-size="11" fill="var(--muted)" text-anchor="middle">10</text><line x1="90" y1="300" x2="660" y2="300" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="304" font-size="11" fill="var(--muted)" text-anchor="end">0</text><line x1="90" y1="244" x2="660" y2="244" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="248" font-size="11" fill="var(--muted)" text-anchor="end">0.4</text><line x1="90" y1="188" x2="660" y2="188" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="192" font-size="11" fill="var(--muted)" text-anchor="end">0.8</text><line x1="90" y1="132" x2="660" y2="132" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="136" font-size="11" fill="var(--muted)" text-anchor="end">1.2</text><line x1="90" y1="76" x2="660" y2="76" stroke="var(--rule-soft)" stroke-width="1"></line><text x="82" y="80" font-size="11" fill="var(--muted)" text-anchor="end">1.6</text><line x1="90" y1="300" x2="660" y2="300" stroke="var(--muted)" stroke-width="1"></line><line x1="90" y1="177.36" x2="660" y2="177.36" stroke="var(--warm)" stroke-width="1.2" stroke-dasharray="6 4"></line><text x="654" y="171.36" font-size="11" fill="var(--warm)" text-anchor="end">牛顿值 0.876″</text><text x="375" y="348" font-size="11" fill="var(--muted)" text-anchor="middle">b / R☉</text><text x="30" y="30" font-size="11" fill="var(--muted)">α / 角秒</text><path d="M90.00 54.86L91.42 60.25L92.85 65.42L94.28 70.36L95.70 75.10L97.13 79.65L98.55 84.02L99.97 88.22L101.40 92.25L102.83 96.14L104.25 99.89L105.67 103.49L107.10 106.98L108.53 110.34L109.95 113.58L111.38 116.72L112.80 119.75L114.22 122.68L115.65 125.52L117.08 128.27L118.50 130.94L119.92 133.52L121.35 136.03L122.78 138.46L124.20 140.82L125.63 143.11L127.05 145.34L128.47 147.50L129.90 149.61L131.32 151.66L132.75 153.65L134.18 155.59L135.60 157.48L137.03 159.32L138.45 161.11L139.88 162.86L141.30 164.56L142.72 166.23L144.15 167.85L145.57 169.43L147.00 170.98L148.43 172.49L149.85 173.96L151.28 175.41L152.70 176.81L154.13 178.19L155.55 179.54L156.97 180.86L158.40 182.14L159.82 183.41L161.25 184.64L162.68 185.85L164.10 187.03L165.53 188.19L166.95 189.33L168.38 190.44L169.80 191.53L171.22 192.60L172.65 193.65L174.07 194.68L175.50 195.69L176.93 196.67L178.35 197.65L179.78 198.60L181.20 199.53L182.63 200.45L184.05 201.35L185.47 202.24L186.90 203.11L188.32 203.96L189.75 204.80L191.18 205.62L192.60 206.44L194.03 207.23L195.45 208.02L196.88 208.79L198.30 209.54L199.72 210.29L201.15 211.02L202.57 211.74L204.00 212.45L205.43 213.15L206.85 213.83L208.28 214.51L209.70 215.18L211.13 215.83L212.55 216.48L213.97 217.11L215.40 217.74L216.82 218.35L218.25 218.96L219.68 219.56L221.10 220.15L222.53 220.73L223.95 221.30L225.38 221.87L226.80 222.42L228.22 222.97L229.65 223.51L231.07 224.05L232.50 224.57L233.93 225.09L235.35 225.60L236.78 226.11L238.20 226.60L239.63 227.10L241.05 227.58L242.47 228.06L243.90 228.53L245.32 229.00L246.75 229.46L248.18 229.91L249.60 230.36L251.03 230.80L252.45 231.24L253.88 231.67L255.30 232.09L256.73 232.51L258.15 232.93L259.57 233.34L261.00 233.75L262.43 234.15L263.85 234.54L265.27 234.93L266.70 235.32L268.13 235.70L269.55 236.08L270.98 236.45L272.40 236.82L273.82 237.18L275.25 237.54L276.68 237.90L278.10 238.25L279.52 238.60L280.95 238.94L282.38 239.28L283.80 239.62L285.23 239.95L286.65 240.28L288.07 240.61L289.50 240.93L290.93 241.25L292.35 241.56L293.77 241.88L295.20 242.18L296.63 242.49L298.05 242.79L299.48 243.09L300.90 243.39L302.32 243.68L303.75 243.97L305.18 244.25L306.60 244.54L308.02 244.82L309.45 245.10L310.88 245.37L312.30 245.65L313.73 245.92L315.15 246.18L316.57 246.45L318.00 246.71L319.43 246.97L320.85 247.22L322.27 247.48L323.70 247.73L325.13 247.98L326.55 248.23L327.98 248.47L329.40 248.72L330.82 248.96L332.25 249.19L333.68 249.43L335.10 249.66L336.52 249.89L337.95 250.12L339.38 250.35L340.80 250.58L342.23 250.80L343.65 251.02L345.07 251.24L346.50 251.46L347.93 251.67L349.35 251.89L350.77 252.10L352.20 252.31L353.63 252.52L355.05 252.72L356.48 252.93L357.90 253.13L359.32 253.33L360.75 253.53L362.18 253.73L363.60 253.92L365.02 254.12L366.45 254.31L367.88 254.50L369.30 254.69L370.73 254.88L372.15 255.06L373.57 255.25L375.00 255.43L376.43 255.61L377.85 255.79L379.27 255.97L380.70 256.15L382.13 256.32L383.55 256.50L384.98 256.67L386.40 256.84L387.82 257.01L389.25 257.18L390.68 257.35L392.10 257.51L393.52 257.68L394.95 257.84L396.38 258.01L397.80 258.17L399.23 258.33L400.65 258.49L402.07 258.64L403.50 258.80L404.93 258.96L406.35 259.11L407.77 259.26L409.20 259.41L410.63 259.56L412.05 259.71L413.48 259.86L414.90 260.01L416.32 260.16L417.75 260.30L419.18 260.45L420.60 260.59L422.02 260.73L423.45 260.87L424.88 261.01L426.30 261.15L427.73 261.29L429.15 261.43L430.57 261.56L432.00 261.70L433.43 261.83L434.85 261.96L436.27 262.10L437.70 262.23L439.13 262.36L440.55 262.49L441.98 262.62L443.40 262.74L444.82 262.87L446.25 263.00L447.68 263.12L449.10 263.25L450.52 263.37L451.95 263.49L453.38 263.62L454.80 263.74L456.23 263.86L457.65 263.98L459.07 264.10L460.50 264.21L461.93 264.33L463.35 264.45L464.77 264.56L466.20 264.68L467.63 264.79L469.05 264.90L470.48 265.02L471.90 265.13L473.32 265.24L474.75 265.35L476.18 265.46L477.60 265.57L479.02 265.68L480.45 265.79L481.88 265.89L483.30 266.00L484.73 266.11L486.15 266.21L487.57 266.32L489.00 266.42L490.43 266.52L491.85 266.62L493.27 266.73L494.70 266.83L496.13 266.93L497.55 267.03L498.98 267.13L500.40 267.23L501.82 267.33L503.25 267.42L504.68 267.52L506.10 267.62L507.52 267.71L508.95 267.81L510.38 267.90L511.80 268.00L513.23 268.09L514.65 268.18L516.08 268.28L517.50 268.37L518.92 268.46L520.35 268.55L521.77 268.64L523.20 268.73L524.63 268.82L526.05 268.91L527.48 269.00L528.90 269.09L530.33 269.17L531.75 269.26L533.17 269.35L534.60 269.43L536.02 269.52L537.45 269.60L538.88 269.69L540.30 269.77L541.73 269.86L543.15 269.94L544.58 270.02L546.00 270.10L547.42 270.19L548.85 270.27L550.27 270.35L551.70 270.43L553.13 270.51L554.55 270.59L555.98 270.67L557.40 270.75L558.83 270.83L560.25 270.90L561.67 270.98L563.10 271.06L564.52 271.13L565.95 271.21L567.38 271.29L568.80 271.36L570.23 271.44L571.65 271.51L573.08 271.59L574.50 271.66L575.92 271.73L577.35 271.81L578.77 271.88L580.20 271.95L581.63 272.02L583.05 272.10L584.48 272.17L585.90 272.24L587.33 272.31L588.75 272.38L590.17 272.45L591.60 272.52L593.02 272.59L594.45 272.66L595.88 272.72L597.30 272.79L598.73 272.86L600.15 272.93L601.58 272.99L603.00 273.06L604.42 273.13L605.85 273.19L607.27 273.26L608.70 273.33L610.13 273.39L611.55 273.46L612.98 273.52L614.40 273.58L615.83 273.65L617.25 273.71L618.67 273.77L620.10 273.84L621.52 273.90L622.95 273.96L624.38 274.02L625.80 274.09L627.23 274.15L628.65 274.21L630.08 274.27L631.50 274.33L632.92 274.39L634.35 274.45L635.77 274.51L637.20 274.57L638.63 274.63L640.05 274.69L641.48 274.75L642.90 274.81L644.33 274.86L645.75 274.92L647.17 274.98L648.60 275.04L650.02 275.09L651.45 275.15L652.88 275.21L654.30 275.26L655.73 275.32L657.15 275.38L658.58 275.43L660.00 275.49" fill="none" stroke="var(--accent)" stroke-width="2.2"></path></g><g><circle cx="90" cy="54.860000000000014" r="5" fill="var(--accent)"></circle></g></svg>
+  </div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-b">冲击参数 b / R☉ <output id="o-b">1.0</output></label><input id="s-b" type="range" min="1" max="10" step="0.1" value="1"></div>
+    <div class="readout" id="df-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>青线是 \(\alpha=4GM/(c^{2}b)\)，金虚线是太阳边缘处的牛顿值 \(0.876''\)；图上默认停在 \(b=R_{\odot}\)，读数 \(1.751''\)。横轴从 \(1\) 到 \(10\ R_{\odot}\)，偏折按 \(1/b\) 下降，没有截断。把 \(b\) 取到 \(2R_{\odot}\)，偏折减半成 \(0.876''\)——这个数与牛顿值碰巧相同，但一个是“光线在 \(2R_{\odot}\) 处的 GR 值”，一个是“光线在 \(R_{\odot}\) 处的牛顿值”，物理来源不同。把 \(b\) 再取小到 \(3\sqrt{3}M\approx5.196M\) 附近，<span class="term" tabindex="0">弱场</span>展开失效。</p></figcaption>
+</figure>
+
+<h2 id="s-L6-13-08"><span class="idx">04</span>数值算例</h2>
+
+<p><b>算例 13.1 · 水星与地球：每圈<span class="term" tabindex="0">进动</span>换成每世纪<span class="term" tabindex="0">角秒</span>。</b>分别算两者自身的相对论进动，并验证“每圈弧度乘圈数等于每世纪角秒”。</p>
+
+<p><b>水星：</b>\(a(1-e^{2})=5.791\times10^{10}\times(1-0.2056^{2})=5.546\times10^{10}\ \mathrm m\)；\(\Delta\varpi=6\pi\times1.477\times10^{3}/5.546\times10^{10}=5.021\times10^{-7}\ \mathrm{rad/orbit}\)；圈数 \(36525/87.97=415.2\)；总 \(2.085\times10^{-4}\ \mathrm{rad}\)；换角秒 \(2.085\times10^{-4}\times206265=43.0''\)。</p>
+
+<p><b>地球：</b>\(a(1-e^{2})=1.496\times10^{11}\times0.99972=1.496\times10^{11}\ \mathrm m\)；\(\Delta\varpi=6\pi\times1.477\times10^{3}/1.496\times10^{11}=1.862\times10^{-7}\ \mathrm{rad/orbit}\)；一世纪约 \(100\) 圈；总 \(1.862\times10^{-5}\ \mathrm{rad}=3.84''\)。</p>
+
+<p><b>比值核对：</b>每圈进动之比为 \(1.496\times10^{11}/5.546\times10^{10}=2.70\)；再乘圈数比 \(415.2/100=4.15\)，总比值 \(2.70\times4.15=11.2\)，与 \(43.0/3.84=11.2\) 一致。<b>量纲：</b>\(GM/c^{2}\) 与 \(a\) 同为长度，比值是弧度；弧度乘 \(206265''/\mathrm{rad}\) 得角秒。<b>要点：</b>“\(43''\)”是累积一世纪的残差，不是每圈。</p>
+
+<p><b>算例 13.2 · 太阳边缘：偏折 1.75″、<span class="term" tabindex="0">红移</span> 2.12×10<sup>−6</sup>。</b></p>
+
+<p><b>偏折：</b>\(\alpha_{\rm GR}=4GM_{\odot}/(c^{2}R_{\odot})=4\times1.477\ \mathrm{km}/6.957\times10^{5}\ \mathrm{km}=8.492\times10^{-6}\ \mathrm{rad}=1.751''\)；\(\alpha_{\rm N}=0.876''\)。地球边缘（\(b=R_{\oplus}\)，\(GM_{\oplus}/c^{2}=4.435\ \mathrm{mm}\)）：\(\alpha_{\rm GR}=4\times4.435\times10^{-3}\ \mathrm m/6.371\times10^{6}\ \mathrm m=2.785\times10^{-9}\ \mathrm{rad}=5.74\times10^{-4}\,{}''\)，<span class="term" tabindex="0">牛顿</span>值 \(2.87\times10^{-4}\,{}''\)。</p>
+
+<p><b>红移：</b>太阳 \(z=GM_{\odot}/(R_{\odot}c^{2})=1.477/6.957\times10^{5}=2.123\times10^{-6}\)，\(zc=2.123\times10^{-6}\times2.998\times10^{8}=636\ \mathrm{m/s}\)。地球 \(z=4.435\times10^{-6}/6.371\times10^{3}=6.96\times10^{-10}\)，\(zc=0.209\ \mathrm{m/s}\)。</p>
+
+<p><b>同一个无量纲比：</b>太阳的 \(GM/(Rc^{2})=2.12\times10^{-6}\) 同时出现在 \(g_{00}\) 的修正、红移 \(z\) 和偏折里；偏折是它的 \(4\) 倍，红移是它的 \(1\) 倍，进动是它的 \(6\pi\) 倍再乘一个几何因子。<b>量纲：</b>\(4GM/(c^{2}b)\) 是长度比，弧度；\(z\) 无量纲；\(zc\) 是速度。<b>核对：</b>地球偏折 \(5.7\times10^{-4}\,{}''\) 比太阳小 \(3.0\times10^{3}\) 倍，与 \(M_{\odot}/R_{\odot}\) 对 \(M_{\oplus}/R_{\oplus}\) 的比 \(3.1\times10^{3}\) 一致。</p>
+
+<p><b>算例 13.3 · Shapiro：擦日信号的往返延迟。</b>仍取 \(r_{1}=r_{2}=1\ \mathrm{AU}\)、\(b=R_{\odot}\)。系数 \(2GM_{\odot}/c^{3}=9.85\ \mathrm{\mu s}\)，对数因子 \(\ln(1.849\times10^{5})=12.13\)，单程 \(9.85\times12.13=119\ \mathrm{\mu s}\)，往返 \(2\times119=239\ \mathrm{\mu s}\)。若 \(b=10\ R_{\odot}\)，对数因子降到 \(\ln(1.849\times10^{3})=7.52\)，单程 \(74\ \mathrm{\mu s}\)。量纲：\(GM/c^{3}\) 是 \(\mathrm{m/(m/s)=s}\)，对数无量纲，故延迟是时间。</p>
+
+<div class="wrong">
+  <span class="tag">把 5600″ 当成广义相对论的预言</span>
+  <p>说“水星进动 \(5600''\)，GR 算对了”。GR 只解释扣除岁差 \(5025''\) 与行星扰动 \(532''\) 之后的 \(43''\)。把总数算给 GR，等于把牛顿效应也抢了过来，数字会大一百多倍。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">偏折用 2GM/(c²b)</span>
+  <p>算出 \(0.876''\) 就说“与观测不符”。那是牛顿值，恰为 GR 值的一半；GR 是 \(4GM/(c^{2}b)\)。少掉的一半来自 \(g_{ij}\) 的<span class="term" tabindex="0">空间曲率</span>，只取 \(g_{00}\) 的时间部分永远补不回来。</p>
+</div>
+
+<div class="wrong">
+  <span class="tag">把红移说成“光子有质量、爬坡累了”</span>
+  <p>用 \(m_{\gamma}c^{2}\) 解释，或者把<span class="term" tabindex="0">引力红移</span>与<span class="term" tabindex="0">多普勒红移</span>混为一谈。红移来自两地钟速不同；\(z\) 与<span class="term" tabindex="0">光子</span><span class="term" tabindex="0">质量</span>无关，光子数守恒。太阳的等效速度 \(0.636\ \mathrm{km/s}\) 是局域钟速差，不是太阳整体在远离。</p>
+</div>
+
+<h2 id="s-L6-13-09"><span class="idx">05</span>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(u''+u=M/h^{2}+3Mu^{2}\) 出发，说明为什么长期<span class="term" tabindex="0">进动</span>是 \(6\pi M^{2}/h^{2}\)，而不是 \(3\pi\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>一阶微扰源是 \(3Mu_{0}^{2}=3M^{3}/h^{4}(1+e\cos\phi)^{2}\)。展开后常数项与 \(\cos 2\phi\) 项只平移中心、改变形状，不随圈数累积；\(\cos\phi\) 项与左边共振，解里出现 \(\phi\sin\phi\)，系数是 \(3M^{3}e/h^{4}\)。</p>
+    <p>一圈后 \(\phi=2\pi\)，共振项变成 \(6\pi M^{3}e/h^{4}\sin\phi\)。把零阶解写成 \(e\cos(\phi-\Delta\varpi)\approx e\cos\phi+e\Delta\varpi\sin\phi\)，匹配 \(\sin\phi\) 的系数：\(e(M/h^{2})\Delta\varpi=6\pi M^{3}e/h^{4}\)，故 \(\Delta\varpi=6\pi M^{2}/h^{2}\)。</p>
+    <p>用 \(h^{2}=Ma(1-e^{2})\) 即得 \(6\pi M/[a(1-e^{2})]\)。因子 \(2\) 来自“一圈是 \(2\pi\)”与共振解里的 \(\tfrac12\) 相乘；只写 \(3\pi\) 等于只算了半圈。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>把太阳边缘的偏折 \(\alpha=4GM/(c^{2}R_{\odot})\) 换成<span class="term" tabindex="0">角秒</span>；若<span class="term" tabindex="0">冲击参数</span>加倍（\(b=2R_{\odot}\)），偏折变成多少？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>\(\alpha=4\times1.477\ \mathrm{km}/6.957\times10^{5}\ \mathrm{km}=8.49\times10^{-6}\ \mathrm{rad}\)；乘 \(206265\) 得 \(1.75''\)。</p>
+    <p>\(b=2R_{\odot}\) 时 \(\alpha\) 减半：\(0.876''\)。这个数与<span class="term" tabindex="0">牛顿</span>值数值相同，但物理来源不同：这里是 GR 在大冲击参数下的值，牛顿值是在 \(R_{\odot}\) 处的值。比较数字前先确认 \(b\) 取在哪里。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>比较 \(z=(1-2M/R)^{-1/2}-1\) 与 \(z_{\rm N}=M/R\) 在太阳和地球的差别，并说明为什么一阶相同。若有人用“<span class="term" tabindex="0">光子</span>有<span class="term" tabindex="0">质量</span>”解释<span class="term" tabindex="0">红移</span>，错在哪？</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>展开 \((1-2x)^{-1/2}=1+x+\tfrac32x^{2}+\cdots\)，故 \(z-z_{\rm N}=\tfrac32(M/R)^{2}+\cdots\)。</p>
+    <p>太阳 \(M/R=2.123\times10^{-6}\)，差 \(6.8\times10^{-12}\)，相对 \(3.2\times10^{-6}\)；地球 \(M/R=6.96\times10^{-10}\)，差 \(7.3\times10^{-19}\)，相对 \(1.05\times10^{-9}\)。</p>
+    <p>一阶相同不是巧合：牛顿的<span class="term" tabindex="0">等效原理</span>版本只用“<span class="term" tabindex="0">能量</span>爬势阱”与 \(E=mc^{2}\)，已经给出 \(M/R\)；GR 的精确式把这个结果组织成 \(\sqrt{g_{00}}\) 之比，一阶当然重合，差别从二阶开始。</p>
+    <p>“光子有质量”的说法错在把频移归给单个光子的能量损失。红移的真正来源是发射地与接收地的钟速比；光子数在传播中守恒，局部测量的光子能量并不因爬坡而减少。等效质量的说法只能当作一阶记账的快捷方式，不能当物理机制。</p>
+  </div></details>
+</div>
+
+<p>四个数字摆在一起：\(43.0''\)/世纪、\(1.75''\)、\(2.12\times10^{-6}\)、\(119\ \mathrm{\mu s}\)。它们都从同一条线元出发，都被同一套<span class="term" tabindex="0">弱场</span>展开组织，却分别摸到了轨道、光线、钟和雷达。<span class="term" tabindex="0">史瓦西解</span>的可信度，正是被这四个互不相同的量一起撑起来的。</p>
+
+<!-- glossary:start -->
+
+  </main>
+
+  <aside class="rail">
+  <div class="rail-sec">
+    <div class="rail-t">本课档案<b>DOSSIER</b></div>
+    <table class="arch"><tr><th>节</th><td>L6-13</td></tr><tr><th>公式</th><td>8</td></tr><tr><th>图版</th><td>2 / 2 可操作</td></tr><tr><th>词条</th><td>94 处 / 41 条</td></tr><tr><th>练习</th><td>3</td></tr></table>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-t">本页演示<b>DEMO</b></div>
+    <ul class="demo-list"><li><i>1</i><span>水星进动：播放 / 单步 / 复位，逐圈累积 43″</span></li><li><i>2</i><span>光线偏折：拖 b，读 α 与牛顿值之比</span></li></ul>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-t">入口<b>ENTRY</b></div>
+    <button class="rail-link" data-sheet="terms"><span>词典 · 高频词条</span><span>→</span></button>
+    <button class="rail-link" data-sheet="eqs"><span>公式卡 · 本页</span><span>→</span></button>
+    <a class="rail-link" href="index.html"><span>返回样例总览</span><span>↗</span></a>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-t">公式卡<b>EQ</b></div>
+    <ul class="eq-links"><li><a href="#eq-7-3-13-01" data-eq-jump="eq-7-3-13-01"><span>公式 1</span><code>↓</code></a></li><li><a href="#eq-7-3-13-02" data-eq-jump="eq-7-3-13-02"><span>(7.3.8)</span><code>↓</code></a></li><li><a href="#eq-7-3-13-03" data-eq-jump="eq-7-3-13-03"><span>公式 3</span><code>↓</code></a></li><li><a href="#eq-7-3-13-04" data-eq-jump="eq-7-3-13-04"><span>公式 4</span><code>↓</code></a></li></ul>
+  </div>
+  <p class="rail-note">内容节选：保留轨道方程、43″、光偏折、数值算例与练习；红移、Shapiro 等小节见原页 <code>vol7/L6-13.html</code>。</p>
+</aside>
+</div>
+
+<aside class="sheet" id="sheet" aria-hidden="true" aria-label="词条与目录">
+  <div class="sheet-head"><span class="k">V4 SAMPLE</span><h2 id="sheetTitle">词条</h2><button class="sheet-close" data-close aria-label="关闭">×</button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+<div class="sheet-backdrop" id="sheetBackdrop" data-close></div>
+
+<nav class="bottom-bar" aria-label="移动端工具">
+  <button data-sheet="toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>目录</b></button>
+  <button data-sheet="terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5M8 13h8M8 17h6"/></svg><b>词条</b></button>
+  <button data-act="theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/><circle cx="12" cy="12" r="4"/></svg><b>明暗</b></button>
+</nav>
+
+<script type="application/json" id="glossData">{"勒维耶": {"cat": "人物·史实", "what": "法国天文学家，发现水星近日点进动比牛顿理论多出 43 角秒，成了广义相对论的证据。", "where": "勒维耶还靠计算发现了海王星。"}, "空间曲率": {"cat": "概念", "what": "三维空间本身的弯曲，由 k 的符号决定：正、零、负。", "where": "写 k=+1,0,-1。"}, "红移": {"cat": "概念", "what": "光的波长被拉长、频率变低；引力红移来自两地钟速不同，宇宙学红移来自空间膨胀。", "where": "写 z=(λ_obs-λ_em)/λ_em。"}, "史瓦西解": {"cat": "概念", "what": "球对称、静止、真空的时空解，只由一个质量参数 M 决定；它是第一个精确的黑洞解。", "where": "写 ds²=(1-2M/r)dt²-dr²/(1-2M/r)-r²dΩ²。"}, "牛顿": {"cat": "人物·史实", "what": "英国物理学家，提出万有引力和运动定律；广义相对论在弱场慢速时回到他的理论。", "where": "牛顿引力是广义相对论的弱场极限。"}, "进动": {"cat": "概念", "what": "椭圆轨道的长轴方向每转一圈慢慢改变；水星近日点每世纪多进 43 角秒，是广义相对论的胜利。", "where": "写 Δφ=6πM/p。"}, "开普勒": {"cat": "人物·史实", "what": "德国天文学家，发现行星沿椭圆轨道运动；广义相对论必须能解释他的定律。", "where": "开普勒定律是牛顿极限的检验。"}, "广义相对论": {"cat": "概念", "what": "把引力解释成时空弯曲的理论，由爱因斯坦在 1915 年完成。", "where": "广义相对论的场方程是爱因斯坦场方程。"}, "弱场": {"cat": "概念", "what": "引力势远小于光速平方、时空接近平直的情况；太阳系就是弱场。", "where": "写 |Φ|≪c²。"}, "度规": {"cat": "概念", "what": "一台把坐标差换算成真正长度和时间间隔的机器，由 4×4 个数组成；它决定时空的几何。", "where": "写 ds²=gᵤᵥdxᵘdxᵛ。"}, "测地线": {"cat": "概念", "what": "曲面上“一直向前、不主动拐弯”的线；球面上是大圆，平面上是直线，弯曲时空里是自由落体路线。", "where": "写测地线方程 d²xᵘ/dτ²+Γ…=0。"}, "守恒量": {"cat": "概念", "what": "沿运动路线保持不变的量；度规不显含某个坐标时，对应的动量就守恒。", "where": "球对称时空里角动量守恒。"}, "频率": {"cat": "概念", "what": "每秒振动或波动的次数，单位是赫兹。", "where": "写 ν=c/λ。"}, "角秒": {"cat": "概念", "what": "1 度的 1/3600，天文学量角用；水星进动每世纪 43 角秒。", "where": "写 1°=3600″。"}}</script>
+<script type="application/json" id="symData">{}</script>
+<script defer src="assets/vendor/katex.min.js"></script>
+<script defer src="assets/vendor/auto-render.min.js"></script>
+<script defer src="assets/v4.js"></script>
+<script defer src="demos/l6-13.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:String.raw`\[`,right:String.raw`\]`,display:true},
+      {left:String.raw`\(`,right:String.raw`\)`,display:false},
+      {left:'$$',right:'$$',display:true}
+    ],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});
+  }
+});
+</script>
+</body>
+</html>

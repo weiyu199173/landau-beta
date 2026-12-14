@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四版样例 · 三个真实课节 · 数理炼气篇</title>
+<meta name="description" content="《数理炼气篇》第四版视觉与交互样例：L1-01、L6-13、L7-03，含 ε-N 滑块、进动单步、波包动画与可跳过片头。">
+<link rel="stylesheet" href="assets/v4.css">
+<style>
+  .ix{padding:54px 0 72px;max-width:960px}
+  .ix-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--ink-3);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ix-kicker b{color:var(--seal);font-weight:400}
+  .ix h1{font-size:clamp(40px,5.6vw,68px);margin:14px 0 18px;letter-spacing:-.03em}
+  .ix-lede{font-family:var(--serif);font-size:clamp(18px,1.6vw,22px);line-height:1.85;color:var(--ink-2);max-width:730px;margin:0 0 26px}
+  .ix-meta{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--ink-3);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:34px}
+  .ix-meta b{color:var(--seal);font-weight:400}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .card{border:1px solid var(--rule-2);background:var(--surface);display:flex;flex-direction:column;border-radius:2px;overflow:hidden}
+  .card-img{display:block;aspect-ratio:4/3;background:var(--surface-2);border-bottom:1px solid var(--rule);overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .card-b{padding:14px 15px 16px;display:flex;flex-direction:column;flex:1}
+  .card-k{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--seal);display:flex;justify-content:space-between;gap:8px}
+  .card h2{font-family:var(--serif);font-size:20px;line-height:1.4;margin:8px 0 6px;font-weight:700}
+  .card p{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:0 0 10px}
+  .card ul{list-style:none;margin:0 0 14px;padding:0;font-size:11.5px;color:var(--ink-3)}
+  .card li{padding:4px 0;border-top:1px dotted var(--rule);display:flex;gap:6px}
+  .card li i{font-style:normal;color:var(--seal);font-family:var(--mono);font-size:9px;flex:none}
+  .card-links{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+  .card-links a{
+    font-family:var(--mono);font-size:10px;padding:7px 9px;border:1px solid var(--rule-2);
+    border-radius:2px;color:var(--ink-2);min-height:34px;display:inline-flex;align-items:center;
+  }
+  .card-links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .card-links a.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .block{margin-top:52px;padding-top:22px;border-top:1px solid var(--rule)}
+  .block h2{font-family:var(--serif);font-size:clamp(24px,2.4vw,30px);margin:0 0 8px}
+  .block .sub{font-size:13px;color:var(--ink-3);margin:0 0 18px;max-width:720px;line-height:1.8}
+  table.v{width:100%;border-collapse:collapse;font-size:12px}
+  table.v th,table.v td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.65}
+  table.v th{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-3);font-weight:400}
+  table.v td:first-child{font-weight:600;color:var(--ink)}
+  .pass{font-family:var(--mono);font-size:9px;color:var(--ok);border:1px solid var(--ok);padding:1px 5px;border-radius:2px;white-space:nowrap}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .budget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .budget div{border:1px solid var(--rule);background:var(--surface);padding:14px 16px}
+  .budget b{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--seal);font-weight:400;display:block;margin-bottom:6px}
+  .budget strong{font-family:var(--serif);font-size:22px;font-weight:700;display:block;line-height:1.3}
+  .budget span{font-size:11px;color:var(--ink-3);display:block;margin-top:4px;line-height:1.6}
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;font-size:12.5px;color:var(--ink-2);line-height:1.8}
+  .notes h3{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--seal);margin:0 0 5px;font-weight:400}
+  .notes p{margin:0}
+  .ix-foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);font-size:11px;color:var(--ink-3);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  @media (max-width:960px){
+    .ix{padding:30px 0 84px}
+    .cards{grid-template-columns:1fr}
+    .budget,.notes{grid-template-columns:1fr}
+    .ix h1{font-size:clamp(36px,11vw,48px)}
+    .card-links a{min-height:44px}
+    table.v{display:block;overflow-x:auto;border:0}
+    table.v thead{display:none}
+    table.v tbody,table.v tr,table.v td{display:block;width:auto}
+    table.v tr{border-bottom:1px solid var(--rule);padding:10px 0}
+    table.v td{border:0;padding:2px 0}
+    table.v td:first-child{font-size:13px}
+    table.v td:nth-child(2){margin:3px 0}
+    table.v td:last-child{color:var(--ink-3);font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="index.html"><span class="seal">数</span><span><b>数理炼气篇</b><i>FOURTH EDITION · SAMPLES</i></span></a>
+    <nav aria-label="样例导航">
+      <a href="index.html" aria-current="page">样例总览</a>
+      <a href="lesson-L1-01.html">L1-01</a>
+      <a href="lesson-L6-13.html">L6-13</a>
+      <a href="lesson-L7-03.html">L7-03</a>
+    </nav>
+    <button class="icon-btn" data-act="theme" aria-label="切换明暗" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell" style="display:block">
+<main class="ix">
+  <div class="ix-kicker"><b>V4 SAMPLES</b><span>2026-12-15</span><span>供评审，不发布</span></div>
+  <h1>先看三页，<br>再谈全站</h1>
+  <p class="ix-lede">不改原站，只新增 <code>v4-samples/</code>。三页分别压测公式密度、静态图版、动画与分步；同一套壳、同一套令牌、同一套离线约束。</p>
+  <div class="ix-meta">
+    <span><b>3</b> 个真实课节</span>
+    <span><b>2</b> 个宽度：1280 / 390</span>
+    <span><b>0</b> 个外部请求</span>
+    <span><b>0</b> 个 console error</span>
+    <span><b>5</b> 个可操作 demo</span>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <a class="card-img" href="lesson-L1-01.html"><img src="shots/fig-l1.png" alt="L1-01 ε-N 交互图版"></a>
+      <div class="card-b">
+        <div class="card-k"><span>L1-01 · 第二卷</span><span>公式密度</span></div>
+        <h2>越来越近，算不上一句话</h2>
+        <p>全节保留，10 条公式、2 张图版、52 处词条挂载。用最密的公式页看第四版会不会“散”。</p>
+        <ul>
+          <li><i>01</i><span>ε-N 精度带：拖 ε，N 与带内项数实时改</span></li>
+          <li><i>02</i><span>三数列切换：1/n、1+(−1)ⁿ/n、(−1)ⁿ</span></li>
+          <li><i>03</i><span>割线逼近：进入即绘，静态但可读</span></li>
+        </ul>
+        <div class="card-links"><a class="pri" href="lesson-L1-01.html">打开课页</a><a href="../vol2/L1-01.html">原页对照</a></div>
+        <div style="font-family:var(--mono);font-size:8.5px;color:var(--ink-3);margin-top:9px;line-height:1.6">验证：1280/390 · 0 外部 · 0 error · 无溢出 · 44px</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="card-img" href="lesson-L6-13.html"><img src="shots/fig-l6-pre.png" alt="L6-13 进动交互图版"></a>
+      <div class="card-b">
+        <div class="card-k"><span>L6-13 · 第七卷</span><span>图注兑现</span></div>
+        <h2>三大经典检验</h2>
+        <p>原页图注承诺滑块，实际 0 控件。这里把“进动”和“偏折”两张图做成真的可操作图版。</p>
+        <ul>
+          <li><i>01</i><span>进动：播放 / 单步 / 复位，逐圈累积 43″</span></li>
+          <li><i>02</i><span>偏折：拖 b，读 α 与牛顿值之比</span></li>
+          <li><i>03</i><span>节选 5 节：轨道方程、43″、偏折、算例、练习</span></li>
+        </ul>
+        <div class="card-links"><a class="pri" href="lesson-L6-13.html">打开课页</a><a href="../vol7/L6-13.html">原页对照</a></div>
+        <div style="font-family:var(--mono);font-size:8.5px;color:var(--ink-3);margin-top:9px;line-height:1.6">验证：进动单步 3 次 = 0.31″ · 偏折 b=2 → 0.875″</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="card-img" href="lesson-L7-03.html"><img src="shots/fig-l7-pkt2.png" alt="L7-03 波包交互图版"></a>
+      <div class="card-b">
+        <div class="card-k"><span>L7-03 · 第八卷</span><span>动画 / 分步</span></div>
+        <h2>标量场：Klein–Gordon</h2>
+        <p>色散读数 + 波包演化，另加一条可跳过的片头。默认不动，用户点了才动。</p>
+        <ul>
+          <li><i>01</i><span>色散：拖 k，读 ω / v_ph / v_g</span></li>
+          <li><i>02</i><span>波包：播放 / 暂停 / 单步 / 复位</span></li>
+          <li><i>03</i><span>片头：AI 生图 + ffmpeg 运镜，如实标注</span></li>
+        </ul>
+        <div class="card-links"><a class="pri" href="lesson-L7-03.html">打开课页</a><a href="../vol8/L7-03.html">原页对照</a></div>
+        <div style="font-family:var(--mono);font-size:8.5px;color:var(--ink-3);margin-top:9px;line-height:1.6">验证：video.paused=true · 波包 t=0 · 片头可跳过</div>
+      </div>
+    </article>
+  </div>
+
+  <section class="block">
+    <h2>验证点：逐条可复核</h2>
+    <p class="sub">测试口径：Chromium 1280×900 与 390×844，file:// 离线打开；监听全部请求、pageerror 与 scrollWidth。</p>
+    <table class="v">
+      <thead><tr><th>检查</th><th>结果</th><th>口径</th></tr></thead>
+      <tbody>
+        <tr><td>双宽渲染</td><td><span class="pass">PASS</span></td><td>三页各出 1280 与 390 截图；1280 为 188 + 684 + 216 三栏，390 为单栏 + 52px 顶栏 + 56px 底栏 + 半屏 sheet。</td></tr>
+        <tr><td>外部请求</td><td><span class="pass">0</span></td><td>KaTeX、CSS、脚本、视频、海报全部本地；请求监听里没有 http(s) 记录。</td></tr>
+        <tr><td>console error</td><td><span class="pass">0</span></td><td>三页 × 两宽，pageerror 与 console.error 均为空。</td></tr>
+        <tr><td>横向溢出</td><td><span class="pass">0</span></td><td>每页 <code>scrollWidth === innerWidth</code>；长公式在段落与 <code>.eq</code> 内部滚动，不推宽页面。</td></tr>
+        <tr><td>触控目标</td><td><span class="pass">PASS</span></td><td>390 宽下分段按钮、滑块、底栏、主题键、抽屉关闭键均 ≥44px；正文内联词条与符号链接按 WCAG 2.5.8 豁免（只验控件）。</td></tr>
+        <tr><td>默认不自动播放</td><td><span class="pass">PASS</span></td><td>三页加载后 <code>video.paused === true</code>；波包 t=0、进动第 0 圈、色散停在 k=1.5。</td></tr>
+        <tr><td>reduced-motion</td><td><span class="pass">PASS</span></td><td>CSS 关闭过渡；进动与波包的“播放”退化为单步，不启动 rAF。</td></tr>
+        <tr><td>data-demo 挂载</td><td><span class="pass">PASS</span></td><td><code>data-demo="epsn"</code>、<code>"precession"</code>、<code>"deflect"</code>、<code>"kg"</code>、<code>"packet"</code>；脚本只挂载，不自启。</td></tr>
+        <tr><td>AI 素材标注</td><td><span class="pass">PASS</span></td><td>片头角标与卡片说明均写“AI 生图 2026-12-15 + ffmpeg 程序化运镜”，不写成文生视频。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block">
+    <h2>预算：按 gzip 上线口径</h2>
+    <p class="sub">页面里沿用了原课节正文、公式与图版，所以同时列“原始”与“gzip”。新增设计层不含 KaTeX 本体（沿用全站缓存）。</p>
+    <div class="budget">
+      <div><b>SHARED CSS</b><strong>20.1 KB <span style="font-size:12px;color:var(--ink-3)">/ gzip 5.6 KB</span></strong><span>令牌 + 三栏 + 图版 + 抽屉 + 明暗 + 打印；全站一次。</span></div>
+      <div><b>RUNTIME JS</b><strong>8.8 KB <span style="font-size:12px;color:var(--ink-3)">/ gzip 3.3 KB</span></strong><span>主题、sheet、词条、目录、进度、片头、ticker；≤9 KB。</span></div>
+      <div><b>DEMO JS</b><strong>7.1 / 2.6 / 6.2 KB</strong><span>L1 / L6 / L7；单 demo ≤18 KB。</span></div>
+      <div><b>单页新增</b><strong>≤ 26 KB <span style="font-size:12px;color:var(--ink-3)">gzip</span></strong><span>CSS 5.6 + 运行时 3.3 + demo ≤2.6 + 页面 11–15；≤30 KB。</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>口径与取舍</h2>
+    <div class="notes">
+      <div><h3>内容</h3><p>L1-01 全节保留；L6-13 保留 5 节；L7-03 保留 3 节并新增波包演示。保留段落与公式逐字来自原页，删去的是自动生成的词条长列表；未纳入小节在原页可查。</p></div>
+      <div><h3>壳</h3><p>同一套 188 + 684 + 216；正文 18.5/1.92；手机 52px 顶栏、56px 底栏、58vh sheet。视觉令牌直接沿用 <code>design-v4/tokens.css</code>。</p></div>
+      <div><h3>公式</h3><p>KaTeX 本地渲染，长公式只在自身容器内滚动；公式卡按编号跳转并高亮。KaTeX CSS 仍带 1.4 MB 内嵌字体，靠缓存摊薄，这是全站既有成本。</p></div>
+      <div><h3>词条</h3><p>每页接入 14 个高频词条做真实抽屉；其余词条点击会明确提示“由 glossary/volNN.json 提供”，不用假数据充数。</p></div>
+      <div><h3>影像</h3><p>片头不自动播放；点击后才加载本地 MP4/WebM，可跳过。素材是 AI 静帧 + ffmpeg 运镜，不是文生视频；完整片头采购标准见提案影像章。</p></div>
+      <div><h3>触控</h3><p>控件在 390 下统一 ≥44px；桌面保留 32px 的紧凑分段键，避免把阅读页做成仪表盘。正文内联词条与符号链接不加大命中区，符合 WCAG 2.5.8 内联文本豁免；控件全部 ≥44px。</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>怎么评审</h2>
+    <p class="sub">先看 1280 的层级，再把窗口缩到 390 看降级；每页至少动一次 demo，最后开一次夜读模式。</p>
+    <div class="budget">
+      <div><b>STEP 01</b><strong>看层级</strong><span>标题、导语、公式、图版、右轨入口，是否一眼分得清“读、查、算”。</span></div>
+      <div><b>STEP 02</b><strong>动一次</strong><span>L1 拖 ε；L6 点“单步”三次；L7 点“播放”看波包，再“复位”。</span></div>
+      <div><b>STEP 03</b><strong>缩到 390</strong><span>看 52/56 栏、半屏 sheet、44px 控件，以及长公式是否只在自身滚动。</span></div>
+      <div><b>STEP 04</b><strong>切夜读</strong><span>顶栏太阳键；检查靛青提亮、朱砂变暖、纸面不纯白。</span></div>
+    </div>
+  </section>
+
+  <div class="ix-foot">
+    <span>数理炼气篇 · 第四版视觉样例 · 2026-12-15</span>
+    <span>只新增 <code>v4-samples/</code>；未改仓库既有页面，未发布。</span>
+  </div>
+</main>
+</div>
+
+<script defer src="assets/v4.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.getElementById('progress');
+  addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-innerHeight;
+    if(bar)bar.style.width=(h>0?Math.min(100,Math.max(0,scrollY/h*100)):0)+'%';
+  },{passive:true});
+});
+</script>
+</body>
+</html>

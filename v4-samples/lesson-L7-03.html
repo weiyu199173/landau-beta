@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L7-03 标量场：Klein–Gordon 方程与能动张量 · 数理炼气篇 第四版样例</title>
+<meta name="description" content="第四版课页样例：色散读数和波包动画。">
+<link rel="stylesheet" href="assets/vendor/katex.min.css">
+<link rel="stylesheet" href="assets/v4.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="index.html"><span class="seal">数</span><span><b>数理炼气篇</b><i>FOURTH EDITION · SAMPLES</i></span></a>
+    <nav aria-label="样例导航">
+      <a href="index.html">样例总览</a>
+      <a href="lesson-L1-01.html">L1-01</a><a href="lesson-L6-13.html">L6-13</a><a href="lesson-L7-03.html" aria-current="page">L7-03</a>
+    </nav>
+    <button class="icon-btn" data-act="theme" aria-label="切换明暗" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+    </button>
+  </div>
+</header>
+
+
+<div class="shell">
+  <nav class="toc" aria-label="本页目录">
+    <p class="toc-t">ON THIS PAGE</p>
+    <div id="tocSource"><a href="#s-L7-03-03" data-toc="s-L7-03-03">平面波：色散是一条双曲线</a><a href="#s-L7-03-07" data-toc="s-L7-03-07">振动场：场在动，平均能量密度不动</a><a href="#s-L7-03-08" data-toc="s-L7-03-08">练习</a></div>
+  </nav>
+
+  <main class="lesson">
+
+
+<header class="lesson-head">
+  <div class="kicker"><span>第 8 卷 · 第 1 章 · L7-03</span></div>
+  <h1>标量场：Klein–Gordon 方程与能动张量</h1>
+  <p class="standfirst">在桌上铺一块看不见的布，每一点挂一个数。把中间一小片捏高，捏成一个<span class="term" tabindex="0">高斯</span>鼓包，然后松手。鼓包会摊平、会往外传，还是原地抖？要回答，先得有一条方程；要算“用了多少<span class="term" tabindex="0">能量</span>”，还得有一个<span class="term" tabindex="0">能量密度</span>。<span class="term" tabindex="0">标量场</span>只有一个分量，没有<span class="term" tabindex="0">规范</span>冗余，正好把“<span class="term" tabindex="0">作用量</span> → 方程 → 守恒量”这三步一次走完。</p>
+  <div class="byline">
+    <span><b>朱纯</b> 著</span>
+    <span>建议 6 学时</span>
+    <span>前置：L7-01 拉格朗日密度、L7-02 四维记号、第三卷谐振子、第四卷波方程</span>
+    <span>带着一个问题读：一个鼓包摊平的时候，能量到底去了哪？</span>
+  </div>
+</header>
+<p class="note" style="margin:22px 0 0"><b>样例节选：</b>保留平面波、振动场与练习，新增波包演示；完整公式与词条见原页。片头素材为 AI 生图 + ffmpeg 镜头运动，非文生视频。</p>
+<div class="opening" id="openL703" data-video>
+  <div class="opening-media">
+    <video muted playsinline loop preload="none" poster="media/hero-poster-1280.jpg" aria-label="抽象场线片头">
+      <source src="media/hero-loop.webm" type="video/webm">
+      <source src="media/hero-loop.mp4" type="video/mp4">
+    </video>
+    <div class="poster" style="background-image:url(media/hero-poster-1280.webp)"></div>
+    <div class="veil"></div>
+    <button class="play-big" data-play aria-label="播放片头">▶</button>
+    <div class="cap"><b>波包进入</b>AI 生图 2026-12-15 · ffmpeg 程序化运镜 · 6 s / 245 KB · 无声 · 可跳过</div>
+    <div class="btns"><button type="button" data-skip>跳过片头</button></div>
+  </div>
+</div>
+
+<div class="note">
+  <p><b>本页的<span class="term" tabindex="0">能动张量</span> <button type="button" class="sym-hit" data-sym="T" data-vol="8">T<sub>μν</sub></button>（把能量密度、<span class="term" tabindex="0">能流</span>和<span class="term" tabindex="0">应力</span>装进一个对象）只取一套。</b><span class="term" tabindex="0">物质作用量</span>写成 \(S_{\rm m}=-\int\mathcal L_{\rm m}\sqrt{-g}\,\mathrm d^{4}x\)，能动张量定义为 \(T_{\mu\nu}=-\dfrac{2}{\sqrt{-g}}\dfrac{\delta S_{\rm m}}{\delta g^{\mu\nu}}\)。于是 \(\delta S_{\rm m}=-\frac12\int T_{\mu\nu}\,\delta g^{\mu\nu}\sqrt{-g}\,\mathrm d^{4}x\)。从头到尾只用这一套（负号作用量、负系数）；把物质作用量改成 \(+\int\mathcal L_{\rm m}\sqrt{-g}\)，整体的 \(T\) 会翻一个负号，页内每一处都得跟着翻，不许半页用一套、半页用另一套。<span class="term" tabindex="0">号差</span> \((+,-,-,-)\)，理论推导取 \(c=\hbar=1\)。</p>
+</div>
+
+<p class="lede">桌上铺一块看不见的布，每一点挂一个数。把中间一小片捏高，捏成一个高斯鼓包，然后松手。这个鼓包会摊平，会往外传，还是原地抖？它摊平的时候，原先堆在中间的能量到底去了哪——变成向外的能流，还是留在原地反复倒手？要回答，先写出这个<span class="term" tabindex="0">场</span>的能量密度，再让作用量<span class="term" tabindex="0">变分</span>去挑一条方程。第三卷的谐振子只有一个 \(q(t)\)，第四卷的弦有一整条随位置变化的位移；两条路都在算“给定初始状态，以后怎么动”。标量场把这件事推到三维：每点一个<span class="term" tabindex="0">自由度</span>，点与点之间靠<span class="term" tabindex="0">梯度项</span>连着。它没有电<span class="term" tabindex="0">磁场</span>的规范冗余，也没有<span class="term" tabindex="0">引力场</span>的坐标冗余；一个分量、一个密度，正好把能量这笔账从头算到尾。</p>
+
+<section class="precheck" aria-label="前备诊断">
+  <p><b>开始前，先查三件旧工具。</b>答不上来就点开，回链在答案末尾；不扣分，也不拦路。</p>
+
+  <div class="ex">
+    <p class="q"><span class="n">1</span><span class="tag">前备</span><span>号差取 \((+,-,-,-)\)，\(\partial^{\mu}\) 的空间分量是什么？\(\Box=\partial_{\mu}\partial^{\mu}\) 展开后的空间项是 \(+\nabla^{2}\) 还是 \(-\nabla^{2}\)？</span></p>
+    <details class="sol"><summary>看答案</summary><div class="a">
+      <p>\(\partial^{\mu}=(\partial_t,-\nabla)\)，所以 \(\Box=\partial_t^{2}-\nabla^{2}\)，空间项带负号。若把 \(\partial^{\mu}\) 写成 \((\partial_t,\nabla)\)，就会得到椭圆算子 \(\partial_t^{2}+\nabla^{2}\)，<span class="term" tabindex="0">平面波</span>代进去没有实<span class="term" tabindex="0">频率</span>。回看 <a href="L7-02.html#s-L7-02-02">L7-02 第 2 节《<span class="term" tabindex="0">度规</span>不是矩阵练习》</a> 与 <a href="L7-02.html#s-L7-02-05">第 5 节《<span class="term" tabindex="0">导数</span>上的<span class="term" tabindex="0">指标</span>最容易写反》</a>。</p>
+    </div></details>
+  </div>
+
+  <div class="ex">
+    <p class="q"><span class="n">2</span><span class="tag">前备</span><span>\(A^{\mu}=(2,0.8,0,0)\)，降指标后 \(A_{\mu}\) 的 \(x\) 分量是多少？为什么不是 \(0.8\)？</span></p>
+    <details class="sol"><summary>看答案</summary><div class="a">
+      <p>是 \(-0.8\)。时间分量上<span class="term" tabindex="0">下标</span>数值相同，空间分量差一个负号：\(A_{\mu}=(A^{0},-\mathbf A)\)。负号来自 \(g_{11}=g_{22}=g_{33}=-1\)，不是代数笔误。回看 <a href="L7-02.html#s-L7-02-03">L7-02 第 3 节《负号住在空间分量里》</a>。</p>
+    </div></details>
+  </div>
+
+  <div class="ex">
+    <p class="q"><span class="n">3</span><span class="tag">前备</span><span><span class="term" tabindex="0">洛伦兹变换</span>下 \(\mathrm d^{4}x\) 为什么不变？换到曲线坐标还成立吗？</span></p>
+    <details class="sol"><summary>看答案</summary><div class="a">
+      <p>换坐标要乘<span class="term" tabindex="0">雅可比行列式</span>；对洛伦兹变换 \(J=\Lambda\)，由 \(\Lambda^{\mathsf T}g\Lambda=g\) 取行列式得 \(\det\Lambda=\pm1\)，连续连接到单位元时取 \(+1\)，所以 \(\mathrm d^{4}x'=\mathrm d^{4}x\)。曲线坐标下 \(\det J\neq1\)，<span class="term" tabindex="0">积分</span>元要换成 \(\sqrt{-g}\,\mathrm d^{4}x\)。回看 <a href="L7-02.html#s-L7-02-06">L7-02 第 6 节《\(\mathrm d^4x\) 不变，作用量才谈得上不变》</a>。</p>
+    </div></details>
+  </div>
+</section>
+
+<h2 id="s-L7-03-03"><span class="idx">01</span><span class="term" tabindex="0">平面波</span>：<span class="term" tabindex="0">色散</span>是一条<span class="term" tabindex="0">双曲线</span></h2>
+
+<p>把平面波写成 \(\phi=\phi_{0}e^{-ik_{\mu}x^{\mu}}\)，其中 \(k^{\mu}=(\omega,\mathbf k)\)，而 \(k_{\mu}x^{\mu}=\omega t-\mathbf k\cdot\mathbf x\)（负号在空间部分，来自第 2 课的缩并规则）。代入 KG：</p>
+
+<div class="eq" id="eq-8-1-3-05">
+  \[ (-\omega^{2}+\mathbf k^{2}+m^{2})\phi=0
+     \quad\Longrightarrow\quad
+     \omega^{2}=\mathbf k^{2}+m^{2}. \]
+</div>
+
+<p>这条曲线是双曲线，不是直线。四条性质要分清。第一，\(\mathbf k=0\) 时 \(\omega=m\)：静止的<span class="term" tabindex="0">场</span>不以零频振荡，而是以<span class="term" tabindex="0">频率</span> \(m\) 原地振荡。第二，\(|\mathbf k|\gg m\) 时 \(\omega\approx|\mathbf k|\)，短<span class="term" tabindex="0">波</span>极限回到<span class="term" tabindex="0">光速</span>，<span class="term" tabindex="0">质量</span>变得无关紧要。第三，\(\omega^{2}-\mathbf k^{2}=m^{2}\) 是<span class="term" tabindex="0">洛伦兹</span>不变量，所以这条曲线在任何<span class="term" tabindex="0">惯性系</span>里都长一个样；它是四维<span class="term" tabindex="0">动量</span>“长度固定”在 \((\omega,\mathbf k)\) 平面上的投影。第四，\(1/m\) 是场在空间上能保持变化的最小尺度，再短的扰动会被<span class="term" tabindex="0">质量项</span>压回去，这个长度就是约化<span class="term" tabindex="0">康普顿波长</span>。</p>
+
+<figure class="lab" id="fig-kg" data-demo="kg">
+  <div class="lab-head"><span class="fig-no">图 1-08</span><h3>Klein–Gordon 色散：质量把<span class="term" tabindex="0">光锥</span>抬起来</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 320" role="img" aria-label="Klein-Gordon 色散关系：金色虚线是 m 等于 0 的光锥，青色曲线是 m 等于 1 的双曲线，红点是可拖动的波数">
+      <title>Klein–Gordon 色散与工作点</title>
+      <desc>横轴是波数 k，纵轴是频率 ω。金色虚线是零质量光锥 ω=k，青色曲线是 m=1 的 ω 等于根号下 k 平方加 1。红点标出当前波数处的频率，读数给出相速度与群速度。</desc>
+      <line class="axis" x1="84" y1="272" x2="648" y2="272"/>
+      <line class="axis" x1="84" y1="272" x2="84" y2="58"/>
+      <line class="grid" x1="272" y1="272" x2="272" y2="58"/>
+      <line class="grid" x1="460" y1="272" x2="460" y2="58"/>
+      <line class="grid" x1="648" y1="272" x2="648" y2="58"/>
+      <line class="grid" x1="84" y1="212.6" x2="648" y2="212.6"/>
+      <line class="grid" x1="84" y1="153.1" x2="648" y2="153.1"/>
+      <line class="grid" x1="84" y1="93.7" x2="648" y2="93.7"/>
+      <text class="lbl" x="272" y="288" text-anchor="middle">1</text>
+      <text class="lbl" x="460" y="288" text-anchor="middle">2</text>
+      <text class="lbl" x="648" y="288" text-anchor="middle">3</text>
+      <text class="lbl" x="72" y="216">1</text>
+      <text class="lbl" x="72" y="157">2</text>
+      <text class="lbl" x="72" y="98">3</text>
+      <text class="lbl" x="654" y="288" style="fill:var(--ink)">k</text>
+      <text class="lbl" x="64" y="62" style="fill:var(--ink)">ω</text>
+      <line x1="100" y1="82" x2="132" y2="82" style="stroke:var(--warm);stroke-width:1.4;stroke-dasharray:6 4"/>
+      <text class="lbl" x="140" y="86">m = 0：ω = k</text>
+      <line x1="100" y1="104" x2="132" y2="104" style="stroke:var(--accent);stroke-width:2.4"/>
+      <text class="lbl" x="140" y="108">m = 1：ω = √(k²+1)</text>
+      <g id="kg-dyn"></g>
+    </svg>
+  </div>
+  <div class="lab-controls">
+    <div class="ctrl"><label for="s-k">波数 k（固定 m = 1）<output id="o-k">1.50</output></label><input id="s-k" type="range" min="0" max="3" step="0.01" value="1.5"></div>
+    <div class="readout" id="kg-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>横轴 \(k=|\mathbf k|\)，纵轴 \(\omega\)，长度单位都是 \(m=1\)。金色虚线是零质量的光锥 \(\omega=k\)，青色曲线是 \(\omega=\sqrt{k^{2}+1}\)。拖滑块：工作点沿青色曲线移动，读数给出 \(\omega\)、<span class="term" tabindex="0">相速度</span> \(\omega/k\) 与<span class="term" tabindex="0">群速度</span> \(k/\omega\)。\(k\to0\) 的端点要单独看：\(\omega\to1\)，群速度 \(k/\omega\to0\)，场不再传播，只是原地以频率 \(m\) 振荡；相速度 \(\omega/k\) 则发散，它不是信号速度。拖到 \(k=3\)，两条线只差约 \(5\%\)，相速度与群速度都贴近 \(1\)，质量在短波里被“稀释”。</p></figcaption>
+</figure>
+
+<figure class="lab" id="fig-packet" data-demo="packet">
+  <div class="lab-head"><span class="fig-no">图 1-08+</span><h3>波包：群速度带走包络，色散把包络摊开</h3></div>
+  <div class="lab-stage"><canvas id="pkt" width="720" height="300" role="img" aria-label="高斯波包随时间的传播与展宽：实线是场，虚线是包络"></canvas></div>
+  <div class="lab-controls">
+    <div class="seg" role="group" aria-label="波包播放控制">
+      <button type="button" data-pk="play" aria-pressed="false">播放</button>
+      <button type="button" data-pk="step">单步</button>
+      <button type="button" data-pk="reset">复位</button>
+    </div>
+    <div class="ctrl"><label for="s-m">质量 m <output id="o-m">1.0</output></label><input id="s-m" type="range" min="0.2" max="2" step="0.1" value="1"></div>
+    <div class="readout" id="pk-read"></div>
+  </div>
+  <figcaption class="lab-foot"><p>第四版新增演示。高斯波包取 \(\omega=\sqrt{k^{2}+m^{2}}\)，实线是场的瞬时值，虚线是包络；播放后按群速度 \(v_g=k/\omega\) 平移，包络因色散逐渐展宽。默认不自动播放；单步一次前进 0.5 个时间单位；<code>prefers-reduced-motion</code> 下播放退化为单步。</p></figcaption>
+</figure>
+
+<p>相速度与群速度的对比要单独算。</p>
+
+<div class="eq" id="eq-8-1-3-06">
+  \[ v_{\rm ph}=\frac{\omega}{|\mathbf k|}=\sqrt{1+\frac{m^{2}}{\mathbf k^{2}}}\gt1,\qquad
+     v_{\rm g}=\frac{\mathrm d\omega}{\mathrm d|\mathbf k|}=\frac{|\mathbf k|}{\omega}\lt1,\qquad
+     v_{\rm ph}v_{\rm g}=1. \]
+</div>
+
+<p>相速度超过 \(1\)（即超过光速），会不会违反因果？不会。相速度描述的是等<span class="term" tabindex="0">相位</span>面的移动。一个无限长的正弦波没有起点也没有终点，不携带任何信息；把两个正弦波叠加成<span class="term" tabindex="0">波包</span>，波包的速度是群速度，而群速度永远小于 \(1\)。极端情形 \(\mathbf k\to0\)：\(v_{\rm ph}\to\infty\)，\(v_{\rm g}\to0\)。等相位面“无处不在”地同步移动，可这个场根本没有在传播，只是原地以频率 \(m\) 振荡。把相速度当成“信号速度”是最常见的误读之一。真正该看的是群速度，它等于波包峰值的移动速度，也等于<span class="term" tabindex="0">能量流</span>动的速度。</p>
+
+<p><b>算例 3.1　\(\pi\) 介子的康普顿波长与静止频率。</b>\(\pi^{\pm}\) 质量 \(m=139.57\ \mathrm{MeV}/c^{2}\)。用 \(\hbar c=197.327\ \mathrm{MeV\cdot fm}\)，约化康普顿波长 \(\lambda_{C}=\hbar/(mc)=197.327/139.57=1.414\ \mathrm{fm}=1.414\times10^{-15}\ \mathrm{m}\)。静止频率 \(f=mc^{2}/h=139.57\times10^{6}\times1.602\times10^{-19}/(6.626\times10^{-34})=3.37\times10^{22}\ \mathrm{Hz}\)，周期 \(2.96\times10^{-23}\ \mathrm{s}\)。与电子比：\(\lambda_{C}(e)=197.327/0.511=386\ \mathrm{fm}\)，比值 \(386/1.414=273\)，正是 \(m_{\pi}/m_{e}=139.57/0.511=273\)。核对的坑在这里：约化<span class="term" tabindex="0">波长</span>乘普通频率得不到 \(c\)（\(1.414\times10^{-15}\times3.37\times10^{22}=4.8\times10^{7}\ \mathrm{m/s}\)），正确的配法是 \(\lambda_{C}\times(2\pi f)=c\)。\(1/m\)、\(2\pi/m\)、\(h/(mc)\) 三个“波长”差 \(2\pi\)，混用是这一页最常见的错。</p>
+
+<p><b>算例 3.2　\(k=1\ \mathrm{fm^{-1}}\) 处的相速度与群速度。</b>同样取 \(\pi\) 介子，\(m=139.57\ \mathrm{MeV}\)，<span class="term" tabindex="0">波数</span> \(k=1.000\ \mathrm{fm^{-1}}\) 即 \(197.33\ \mathrm{MeV}\)。色散给 \(\omega=\sqrt{139.57^{2}+197.33^{2}}=\sqrt{19480+38938}=241.70\ \mathrm{MeV}\)。相速度 \(\omega/k=241.70/197.33=1.2249\)，群速度 \(k/\omega=0.8164\)，乘积 \(1.2249\times0.8164=1.000\)。换到 SI：\(v_{\rm ph}=3.672\times10^{8}\ \mathrm{m/s}\)、\(v_{\rm g}=2.447\times10^{8}\ \mathrm{m/s}\)。相速度超过 \(c\) 却不违反因果，原因在前面说过：它不携带信息。群速度 \(0.816c\) 才是波包（也就是<span class="term" tabindex="0">能量</span>）的速度，永远小于 \(c\)。</p>
+
+<p>这条双曲线还有一个边界。它只在“自由场”里成立。一旦加上 \(\phi^{4}\)，两个平面波会散射，\(\omega^{2}=\mathbf k^{2}+m^{2}\) 只是小振幅极限下的近似；振幅一大，频率会被自己的非线性项修正。把背景换成<span class="term" tabindex="0">弯曲时空</span>、让 \(g_{\mu\nu}\) 自己动起来，平面波只剩短波近似；<span class="term" tabindex="0">引力波</span>就是在这种背景上传播的。<span class="term" tabindex="0">色散关系</span>越干净，越说明背后的假设少，不是说明物理简单。</p>
+
+<h2 id="s-L7-03-07"><span class="idx">02</span><span class="term" tabindex="0">振动场</span>：<span class="term" tabindex="0">场</span>在动，平均<span class="term" tabindex="0">能量密度</span>不动</h2>
+
+<p>把<span class="term" tabindex="0">平面波</span>与能量密度放在一起，会得到一个容易被说错的结论。取单色解 \(\phi=A\cos(kx-\omega t)\)，则 \(\dot\phi=A\omega\sin(kx-\omega t)\)、\(\partial_{x}\phi=-Ak\sin(kx-\omega t)\)，代入 \(T^{00}\)：</p>
+
+<div class="eq" id="eq-8-1-3-18">
+  \[ T^{00}=\frac12A^{2}\omega^{2}\sin^{2}(kx-\omega t)
+      +\frac12A^{2}k^{2}\sin^{2}(kx-\omega t)
+      +\frac12m^{2}A^{2}\cos^{2}(kx-\omega t). \]
+</div>
+
+<p>前两项合起来是 \(\frac12A^{2}(\omega^{2}+k^{2})\sin^{2}\)。要得到不随<span class="term" tabindex="0">相位</span>摆动的量，取一个周期平均，两个平方项各自贡献 \(1/2\)。用 \(\omega^{2}=k^{2}+m^{2}\) 把 \(k^{2}\) 换成 \(\omega^{2}-m^{2}\)，再整理：</p>
+
+<div class="eq" id="eq-8-1-3-19">
+  \[ \overline{T^{00}}
+     =\frac14A^{2}(\omega^{2}+k^{2})
+      +\frac14m^{2}A^{2}
+     =\frac14A^{2}(\omega^{2}+k^{2}+m^{2})
+     =\frac12A^{2}\omega^{2}. \]
+</div>
+
+<p>逐点看，\(T^{00}=\frac12A^{2}\omega^{2}-\frac12A^{2}k^{2}\cos 2(kx-\omega t)\)，它随相位摆动，摆幅 \(\frac12A^{2}k^{2}\)，并不是常数。场在剧烈振荡，<span class="term" tabindex="0">能量</span>在动能项与“梯度加<span class="term" tabindex="0">质量</span>”项之间来回倒，每一刻的总和跟着相位起伏。取一个周期平均，\(\overline{\sin^{2}}=\overline{\cos^{2}}=1/2\)，起伏被抹平，才得到上面那条 \(1/2A^{2}\omega^{2}\)。这条平均值与位置无关，也与时间无关：能量密度整体跟着<span class="term" tabindex="0">波包</span>走，但它的平均高度在空间里是均匀的。</p>
+
+<div class="wrong">
+  <p><b>把周期平均当成瞬时值。</b>看到 \(T^{00}\) 里有 \(\sin^{2}\) 与 \(\cos^{2}\)，就想用 \(\sin^{2}+\cos^{2}=1\) 把两项并成常数。并之前先看系数：\(\sin^{2}\) 前的系数是 \(\frac12A^{2}(\omega^{2}+k^{2})\)，\(\cos^{2}\) 前是 \(\frac12m^{2}A^{2}\)，两者不相等（差 \(\frac12A^{2}k^{2}\)）。只有先对时间平均，两个平方项各自变成 \(1/2\)，系数才允许合并成 \(\frac12A^{2}\omega^{2}\)。图 1-11 里朱红实线在均值上下摆动，金色虚线才是那条水平线。</p>
+</div>
+
+<figure class="lab" id="fig-osc">
+  <div class="lab-head"><span class="fig-no">图 1-11</span><h3>振动场的能量：场在动，平均能量密度不动</h3></div>
+  <div class="lab-stage">
+    <svg viewBox="0 0 720 330" role="img" aria-label="单色平面波的两个时刻波形，以及瞬时能量密度围绕平均值上下摆动">
+      <title>平面波与它的瞬时、平均能量密度</title>
+      <desc>青色实线是 t=0 的波形，灰色虚线是 t=0.8 的波形；朱红实线是瞬时能量密度，在 0.5 到 1.94 之间摆动；金色虚线是周期平均 1.22，水平不动。</desc>
+      <line class="axis" x1="70" y1="250" x2="656" y2="250"/>
+      <path class="ghost" d="M70.0 228.5 L75.9 221.6 L81.7 215.0 L87.6 208.8 L93.4 203.1 L99.3 198.0 L105.2 193.5 L111.0 189.7 L116.9 186.6 L122.7 184.3 L128.6 182.8 L134.5 182.1 L140.3 182.2 L146.2 183.1 L152.0 184.8 L157.9 187.4 L163.8 190.6 L169.6 194.6 L175.5 199.3 L181.3 204.6 L187.2 210.4 L193.1 216.7 L198.9 223.4 L204.8 230.5 L210.6 237.7 L216.5 245.1 L222.4 252.6 L228.2 260.1 L234.1 267.4 L239.9 274.5 L245.8 281.3 L251.7 287.7 L257.5 293.7 L263.4 299.2 L269.2 304.0 L275.1 308.2 L281.0 311.7 L286.8 314.5 L292.7 316.5 L298.5 317.6 L304.4 318.0 L310.3 317.5 L316.1 316.3 L322.0 314.2 L327.8 311.3 L333.7 307.7 L339.6 303.4 L345.4 298.5 L351.3 293.0 L357.1 286.9 L363.0 280.4 L368.9 273.6 L374.7 266.4 L380.6 259.1 L386.4 251.7 L392.3 244.2 L398.2 236.8 L404.0 229.6 L409.9 222.6 L415.7 215.9 L421.6 209.6 L427.5 203.9 L433.3 198.7 L439.2 194.1 L445.0 190.2 L450.9 187.0 L456.8 184.6 L462.6 182.9 L468.5 182.1 L474.3 182.1 L480.2 182.9 L486.1 184.5 L491.9 187.0 L497.8 190.1 L503.6 194.0 L509.5 198.6 L515.4 203.8 L521.2 209.6 L527.1 215.8 L532.9 222.5 L538.8 229.4 L544.7 236.7 L550.5 244.1 L556.4 251.5 L562.2 259.0 L568.1 266.3 L574.0 273.5 L579.8 280.3 L585.7 286.8 L591.5 292.9 L597.4 298.4 L603.3 303.4 L609.1 307.7 L615.0 311.3 L620.8 314.1 L626.7 316.2 L632.6 317.5 L638.4 318.0 L644.3 317.7 L650.1 316.5 L656.0 314.5"/>
+      <path class="curve" d="M70.0 182.0 L75.9 182.4 L81.7 183.6 L87.6 185.7 L93.4 188.5 L99.3 192.0 L105.2 196.3 L111.0 201.2 L116.9 206.7 L122.7 212.7 L128.6 219.1 L134.5 226.0 L140.3 233.1 L146.2 240.4 L152.0 247.9 L157.9 255.3 L163.8 262.7 L169.6 270.0 L175.5 277.0 L181.3 283.7 L187.2 290.0 L193.1 295.8 L198.9 301.0 L204.8 305.6 L210.6 309.6 L216.5 312.8 L222.4 315.3 L228.2 317.0 L234.1 317.9 L239.9 317.9 L245.8 317.2 L251.7 315.6 L257.5 313.2 L263.4 310.1 L269.2 306.2 L275.1 301.7 L281.0 296.5 L286.8 290.8 L292.7 284.6 L298.5 278.0 L304.4 271.0 L310.3 263.8 L316.1 256.4 L322.0 248.9 L327.8 241.5 L333.7 234.1 L339.6 227.0 L345.4 220.1 L351.3 213.6 L357.1 207.5 L363.0 201.9 L368.9 196.9 L374.7 192.6 L380.6 188.9 L386.4 186.0 L392.3 183.9 L398.2 182.5 L404.0 182.0 L409.9 182.3 L415.7 183.4 L421.6 185.3 L427.5 188.0 L433.3 191.5 L439.2 195.6 L445.0 200.4 L450.9 205.8 L456.8 211.8 L462.6 218.2 L468.5 225.0 L474.3 232.1 L480.2 239.4 L486.1 246.8 L491.9 254.3 L497.8 261.7 L503.6 269.0 L509.5 276.0 L515.4 282.8 L521.2 289.1 L527.1 295.0 L532.9 300.3 L538.8 305.0 L544.7 309.1 L550.5 312.4 L556.4 315.0 L562.2 316.8 L568.1 317.8 L574.0 318.0 L579.8 317.3 L585.7 315.9 L591.5 313.6 L597.4 310.6 L603.3 306.8 L609.1 302.4 L615.0 297.3 L620.8 291.7 L626.7 285.5 L632.6 279.0 L638.4 272.0 L644.3 264.8 L650.1 257.5 L656.0 250.0"/>
+      <path d="M70.0 211.8 L75.9 210.4 L81.7 206.5 L87.6 200.2 L93.4 191.8 L99.3 181.7 L105.2 170.4 L111.0 158.4 L116.9 146.3 L122.7 134.8 L128.6 124.3 L134.5 115.4 L140.3 108.4 L146.2 103.8 L152.0 101.7 L157.9 102.3 L163.8 105.5 L169.6 111.1 L175.5 119.0 L181.3 128.6 L187.2 139.6 L193.1 151.5 L198.9 163.6 L204.8 175.3 L210.6 186.2 L216.5 195.6 L222.4 203.2 L228.2 208.5 L234.1 211.3 L239.9 211.5 L245.8 209.1 L251.7 204.1 L257.5 196.8 L263.4 187.6 L269.2 176.9 L275.1 165.3 L281.0 153.2 L286.8 141.3 L292.7 130.1 L298.5 120.2 L304.4 112.1 L310.3 106.1 L316.1 102.6 L322.0 101.6 L327.8 103.3 L333.7 107.6 L339.6 114.2 L345.4 122.9 L351.3 133.2 L357.1 144.7 L363.0 156.7 L368.9 168.7 L374.7 180.1 L380.6 190.4 L386.4 199.1 L392.3 205.7 L398.2 210.0 L404.0 211.7 L409.9 210.8 L415.7 207.2 L421.6 201.2 L427.5 193.1 L433.3 183.2 L439.2 172.0 L445.0 160.1 L450.9 148.1 L456.8 136.4 L462.6 125.7 L468.5 116.5 L474.3 109.3 L480.2 104.3 L486.1 101.8 L491.9 102.0 L497.8 104.8 L503.6 110.2 L509.5 117.7 L515.4 127.2 L521.2 138.0 L527.1 149.8 L532.9 161.9 L538.8 173.7 L544.7 184.7 L550.5 194.4 L556.4 202.2 L562.2 207.9 L568.1 211.1 L574.0 211.6 L579.8 209.6 L585.7 204.9 L591.5 198.0 L597.4 189.0 L603.3 178.5 L609.1 167.0 L615.0 154.9 L620.8 143.0 L626.7 131.7 L632.6 121.6 L638.4 113.1 L644.3 106.8 L650.1 102.9 L656.0 101.6" fill="none" style="stroke:var(--red);stroke-width:2.2;stroke-linejoin:round"/>
+      <line x1="70" y1="156.7" x2="656" y2="156.7" style="stroke:var(--warm);stroke-width:1.6;stroke-dasharray:6 4"/>
+      <text class="lbl" x="660" y="266" style="fill:var(--ink)">x</text>
+      <text class="lbl" x="80" y="146" style="fill:var(--accent)">φ(x,t)</text>
+      <text class="lbl" x="430" y="150" style="fill:var(--warm)">平均 ½A²ω² = 1.22</text>
+      <text class="lbl" x="410" y="84" style="fill:var(--red)">T⁰⁰(x,t)</text>
+      <text class="lbl" x="90" y="44">青色：t = 0 波形；灰色虚线：t = 0.8；朱红：瞬时 T⁰⁰；金虚线：周期平均</text>
+    </svg>
+  </div>
+  <figcaption class="lab-foot"><p>取 \(k=1.2\)、\(m=1\)、\(A=1\)，故 \(\omega=\sqrt{k^{2}+m^{2}}=1.562\)，<span class="term" tabindex="0">波长</span> \(\lambda=2\pi/k=5.236\)。青色实线是 \(t=0\) 的<span class="term" tabindex="0">波</span>形，灰色虚线是 \(t=0.8\) 的同一波形，以<span class="term" tabindex="0">相速度</span> \(\omega/k=1.30\) 右移。朱红实线是同一时刻的瞬时能量密度 \(T^{00}\)，它在 \(0.500\) 与 \(1.940\) 之间摆动，摆幅正是 \(\frac12A^{2}k^{2}=0.720\)；金色虚线是周期平均 \(\frac12A^{2}\omega^{2}=1.220\)，与 \(x\) 无关。能量确实在动，但它的平均值不动。</p></figcaption>
+</figure>
+
+<p>这一页容易踩的坑集中在六处。</p>
+
+<ul>
+  <li><b>把 \(m\) 当 SI 质量代。</b><span class="term" tabindex="0">自然单位</span>下 \(m\) 是能量（也是<span class="term" tabindex="0">频率</span>、长度倒数）。写 \(139.57\ \mathrm{kg}\) 立刻荒谬；要先恢复 \(\hbar,c\) 才能与 \(\mathrm{kg}\) 换算。</li>
+  <li><b>把 \(\partial_{\mu}\phi\partial^{\mu}\phi\) 当成平方和。</b>它是 \((\partial_t\phi)^{2}-(\nabla\phi)^{2}\)，空间部分带负号。写成平方和会让 \(T^{00}=\frac12\dot\phi^{2}-\frac12(\nabla\phi)^{2}+\frac12m^{2}\phi^{2}\)，<span class="term" tabindex="0">梯度项</span>反号，不再<span class="term" tabindex="0">正定</span>。</li>
+  <li><b>以为 \(T^{\mu\nu}\) 唯一。</b>文献里的 \(T\) 与你算的不同，先看它加没加改进项、是不是最小<span class="term" tabindex="0">耦合</span>。差一个<span class="term" tabindex="0">超势</span>都是合法定义。</li>
+  <li><b>以为改进项改变总能量。</b>超势是全<span class="term" tabindex="0">导数</span>，<span class="term" tabindex="0">积分</span>后只剩<span class="term" tabindex="0">边界项</span>；场在无穷远衰减时总 \(P^{\mu}\) 不变，变的只是密度分布。</li>
+  <li><b>把 \(1/m\) 与 \(2\pi/m\) 都叫“<span class="term" tabindex="0">康普顿波长</span>”。</b>两者差 \(6.28\) 倍。本卷的“康普顿波长”指约化值 \(1/m\)，要普通波长时写 \(2\pi/m\)。</li>
+  <li><b>把守恒当成恒等式。</b>\(\partial_{\mu}T^{\mu\nu}=0\) 在壳成立，用的是运动方程。离壳的构型不守恒，这不是矛盾。</li>
+</ul>
+
+<h2 id="s-L7-03-08"><span class="idx">03</span>练习</h2>
+
+<div class="ex">
+  <p class="q"><span class="n">1</span><span class="tag">基础</span><span>从 \(T^{\mu\nu}=\partial^{\mu}\phi\partial^{\nu}\phi-g^{\mu\nu}\mathcal L\) 出发，逐项证明 \(\partial_{\mu}T^{\mu\nu}=0\)，并指出哪一步用了运动方程。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>展开：\(\partial_{\mu}T^{\mu\nu}=(\partial_{\mu}\partial^{\mu}\phi)\partial^{\nu}\phi+\partial^{\mu}\phi\,\partial_{\mu}\partial^{\nu}\phi-\partial^{\nu}[\frac12(\partial\phi)^{2}-\frac12m^{2}\phi^{2}]\)。</p>
+    <p>第二项 \(\partial^{\mu}\phi\,\partial_{\mu}\partial^{\nu}\phi=\frac12\partial^{\nu}[(\partial\phi)^{2}]\)，与第三项的第一部分精确相消；第三项剩下 \(+m^{2}\phi\,\partial^{\nu}\phi\)。于是 \(\partial_{\mu}T^{\mu\nu}=(\Box\phi+m^{2}\phi)\partial^{\nu}\phi\)。令其为零，用的正是 \((\Box+m^{2})\phi=0\)。<span class="term" tabindex="0">场</span>不在壳时守恒不成立。</p>
+    <p>最后一步不能“因为 \(\partial^{\nu}\phi\) 可以是任意方向”就单独令 \(\Box\phi+m^{2}\phi=0\)——那是运动方程，不是<span class="term" tabindex="0">守恒律</span>的推论；逻辑顺序是反过来的。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">2</span><span class="tag">变形</span><span>证明改进项 \(X^{\mu\nu}=\frac16[\partial^{\mu}\partial^{\nu}(\phi^{2})-g^{\mu\nu}\Box(\phi^{2})]\) 满足 \(\partial_{\mu}X^{\mu\nu}=0\)，并说明为什么它是“<span class="term" tabindex="0">超势</span>”：它对总四<span class="term" tabindex="0">动量</span>没有贡献。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p>求散并：\(\partial_{\mu}X^{\mu\nu}=\frac16[\Box\partial^{\nu}(\phi^{2})-\partial^{\nu}\Box(\phi^{2})]=0\)，因为普通<span class="term" tabindex="0">偏导数</span>可交换。这一步没有用任何运动方程，是恒等式。</p>
+    <p>“超势”的意思是它能写成 \(\partial_{\lambda}(\cdots)\) 的形状：把 \(g^{\mu\nu}\Box\) 那一项也看成对<span class="term" tabindex="0">指标</span>的<span class="term" tabindex="0">导数</span>组合，\(X^{\mu\nu}\) 的整体散并为零，对时空<span class="term" tabindex="0">积分</span>时 \(\int\partial_{i}(\cdots)\mathrm d^{3}x\) 化为无穷远<span class="term" tabindex="0">边界项</span>。场在无穷远衰减时边界项为零，故 \(\int X^{0\nu}\mathrm d^{3}x=0\)，总 \(P^{\nu}\) 不变。</p>
+    <p>它改变的是<span class="term" tabindex="0">能量密度</span>的局部<b>分布</b>，不是总量。图 1-10 把两条曲线画在一起，形状明显不同，积分却相等。</p>
+  </div></details>
+</div>
+
+<div class="ex">
+  <p class="q"><span class="n">3</span><span class="tag">反例</span><span>若把<span class="term" tabindex="0">作用量</span>写成 \(\mathcal L=\frac12(\partial\phi)^{2}+\frac12m^{2}\phi^{2}\)，求运动方程并说明为什么这不是稳定场；再用 \(m\to0\) 检查极限，说明“病态”是否只存在于 \(m\neq0\)。</span></p>
+  <details class="sol"><summary>看解答</summary><div class="a">
+    <p><span class="term" tabindex="0">变分</span>给 \((\Box-m^{2})\phi=0\)。<span class="term" tabindex="0">平面波</span> \(e^{-i\omega t+i\mathbf k\cdot\mathbf x}\) 给 \(\omega^{2}=\mathbf k^{2}-m^{2}\)。当 \(\mathbf k^{2}\lt m^{2}\) 时 \(\omega^{2}\lt0\)，\(\omega=\pm i\sqrt{m^{2}-\mathbf k^{2}}\)，一支解按 \(e^{+\sqrt{m^{2}-\mathbf k^{2}}\,t}\) 指数增长，任意小的长<span class="term" tabindex="0">波</span>扰动都会炸开。这就是<span class="term" tabindex="0">快子不稳定性</span>：不是“传播得比光快”，而是“真空不是极小值”。</p>
+    <p>\(m\to0\) 时两个符号的作用量给出同一个方程 \(\Box\phi=0\)，所以病态只在 \(m\neq0\) 时显现。这说明<span class="term" tabindex="0">质量项</span>的符号不是约定问题，而是稳定性问题：它决定 \(k=0\) 附近的 \(\omega^{2}\) 是正还是负。</p>
+    <p>对照这一页：\(\mathcal L=\frac12(\partial\phi)^{2}-\frac12m^{2}\phi^{2}\) 给 \(\omega^{2}=\mathbf k^{2}+m^{2}\gt0\)，对任意 \(\mathbf k\) 都稳定。差的就是那一个负号。</p>
+  </div></details>
+</div>
+
+<!-- glossary:start -->
+
+  </main>
+
+  <aside class="rail">
+  <div class="rail-sec">
+    <div class="rail-t">本课档案<b>DOSSIER</b></div>
+    <table class="arch"><tr><th>节</th><td>L7-03</td></tr><tr><th>公式</th><td>7</td></tr><tr><th>图版</th><td>3 / 2 可操作</td></tr><tr><th>词条</th><td>197 处 / 76 条</td></tr><tr><th>练习</th><td>6</td></tr></table>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-t">本页演示<b>DEMO</b></div>
+    <ul class="demo-list"><li><i>1</i><span>KG 色散：拖 k，读 ω / v_ph / v_g</span></li><li><i>2</i><span>波包：播放 / 暂停 / 单步 / 复位</span></li><li><i>3</i><span>片头：默认不播，可跳过，AI 素材如实标注</span></li></ul>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-t">入口<b>ENTRY</b></div>
+    <button class="rail-link" data-sheet="terms"><span>词典 · 高频词条</span><span>→</span></button>
+    <button class="rail-link" data-sheet="eqs"><span>公式卡 · 本页</span><span>→</span></button>
+    <a class="rail-link" href="index.html"><span>返回样例总览</span><span>↗</span></a>
+  </div>
+  <div class="rail-sec">
+    <div class="rail-t">公式卡<b>EQ</b></div>
+    <ul class="eq-links"><li><a href="#eq-8-1-3-05" data-eq-jump="eq-8-1-3-05"><span>公式 1</span><code>↓</code></a></li><li><a href="#eq-8-1-3-06" data-eq-jump="eq-8-1-3-06"><span>公式 2</span><code>↓</code></a></li><li><a href="#eq-8-1-3-18" data-eq-jump="eq-8-1-3-18"><span>公式 3</span><code>↓</code></a></li><li><a href="#eq-8-1-3-19" data-eq-jump="eq-8-1-3-19"><span>公式 4</span><code>↓</code></a></li></ul>
+  </div>
+  <p class="rail-note">内容节选：保留平面波、振动场与练习；新增波包演示。片头素材为 AI 生图 + ffmpeg 运镜，非文生视频。</p>
+</aside>
+</div>
+
+<aside class="sheet" id="sheet" aria-hidden="true" aria-label="词条与目录">
+  <div class="sheet-head"><span class="k">V4 SAMPLE</span><h2 id="sheetTitle">词条</h2><button class="sheet-close" data-close aria-label="关闭">×</button></div>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+<div class="sheet-backdrop" id="sheetBackdrop" data-close></div>
+
+<nav class="bottom-bar" aria-label="移动端工具">
+  <button data-sheet="toc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h16M4 18h10"/></svg><b>目录</b></button>
+  <button data-sheet="terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5M8 13h8M8 17h6"/></svg><b>词条</b></button>
+  <button data-act="theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/><circle cx="12" cy="12" r="4"/></svg><b>明暗</b></button>
+</nav>
+
+<script type="application/json" id="glossData">{"高斯": {"cat": "人物·史实", "what": "德国数学家，在数论、曲面和电磁学都有奠基工作。", "where": "用高斯定理算电场和通量。"}, "能量": {"cat": "概念", "what": "物体做功的本领。它可以换形式，但总量守恒。", "where": "算功、热、辐射和质能换算。"}, "能量密度": {"cat": "概念", "what": "单位体积里存了多少能量。场的能量密度由场强和它的变化率算出来。", "where": "算电磁波、电容器和引力场里存的总能量。"}, "标量场": {"cat": "概念", "what": "每一点只放一个数的场，比如温度、压强，或这里的 φ。它没有方向，只有大小。", "where": "描述弦的位移、介质的压强和最简单的粒子场。"}, "规范": {"cat": "概念", "what": "同一套电场和磁场可以由许多套不同的势写出来，这种多出来的自由就叫规范。", "where": "简化计算，检查一个理论是否自洽。"}, "作用量": {"cat": "概念", "what": "拉格朗日量在时间上的累积；场论里是拉格朗日密度在时空上的累积。真实运动让它取驻值。", "where": "先写作用量，再变分，推出运动方程或场方程。"}, "能动张量": {"cat": "概念", "what": "一张四维表，装能量密度、能流、动量密度和应力。它把能量与动量守恒写成一个方程。", "where": "当引力的源，写相对论流体和场的能量分布。"}, "能流": {"cat": "概念", "what": "单位时间穿过单位面积的能量。电磁场里它由电场和磁场叉乘给出。", "where": "算灯泡发出的功率、激光的强度。"}, "应力": {"cat": "概念", "what": "单位面积上施加的力。场的应力顺着场线拉、垂直场线压。", "where": "算静电胀力、辐射压和场对导体的力。"}, "物质作用量": {"cat": "概念", "what": "描述物质自身及其与引力耦合的那部分作用量。", "where": "把物质和引力拼成总作用量。"}, "号差": {"cat": "概念", "what": "度规对角线上正负号的排列方式。本书用 (+,−,−,−)，时间分量取正、空间分量取负。", "where": "决定能量项和空间项相加时谁带负号。"}, "场": {"cat": "概念", "what": "空间里每一点都放着一个数或一个箭头，告诉你那里的物理状态。", "where": "描述引力、电磁和温度分布。"}, "变分": {"cat": "概念", "what": "把场或路径稍微改一点点，看作用量变了多少。要求一阶变化为零，就挑出真实的那条。", "where": "从作用量推出欧拉–拉格朗日方程和场方程。"}, "自由度": {"cat": "概念", "what": "可以独立挑选的数的个数。场在每一点都有自己的值，所以自由度是连续无穷多。", "where": "数一数独立分量，判断理论里有几种波或偏振。"}}</script>
+<script type="application/json" id="symData">{}</script>
+<script defer src="assets/vendor/katex.min.js"></script>
+<script defer src="assets/vendor/auto-render.min.js"></script>
+<script defer src="assets/v4.js"></script>
+<script defer src="demos/l7-03.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[
+      {left:String.raw`\[`,right:String.raw`\]`,display:true},
+      {left:String.raw`\(`,right:String.raw`\)`,display:false},
+      {left:'$$',right:'$$',display:true}
+    ],throwOnError:false,ignoredTags:['script','noscript','style','textarea','pre','code']});
+  }
+});
+</script>
+</body>
+</html>
