@@ -125,7 +125,7 @@ sub,sup{line-height:0}
   border-bottom:1px solid var(--night-3);
 }
 .mast-in{
-  max-width:var(--shell);height:100%;margin:0 auto;padding:0 24px;
+  max-width:calc(var(--shell) + 48px);height:100%;margin:0 auto;padding:0 24px;
   display:flex;align-items:center;gap:26px;
 }
 .brand{display:flex;align-items:center;gap:11px;color:var(--night-ink);flex:none}
@@ -166,7 +166,7 @@ sub,sup{line-height:0}
 .readbar i{display:block;height:100%;width:0;background:var(--seal);transition:width .1s linear}
 
 /* ---------- 3. 课页头 ---------- */
-.shell{max-width:var(--shell);margin:0 auto;padding:0 24px}
+.shell{max-width:calc(var(--shell) + 48px);margin:0 auto;padding:0 24px}
 .lesson-head{
   position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--rail-r);
   gap:var(--s7);padding:44px 0 40px;
@@ -224,8 +224,35 @@ h1{
   margin:10px 0 0;
 }
 
-/* ---------- 4. 三栏阅读栅格 ---------- */
-.layout{
+/* 开场影像：只给里程碑课节 */
+.opening{
+  position:relative;margin:0 0 36px;height:clamp(220px,29vw,368px);overflow:hidden;
+  background:var(--night);border:1px solid var(--rule);
+}
+.opening video{width:100%;height:100%;object-fit:cover;object-position:58% 50%;display:block}
+.opening::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(19,16,11,.36),transparent 34%,transparent 62%,rgba(19,16,11,.82));
+}
+.opening .play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:56px;height:56px;border-radius:50%;border:1px solid rgba(242,234,217,.5);
+  background:rgba(19,16,11,.28);backdrop-filter:blur(4px);display:grid;place-items:center;
+  transition:transform .24s var(--ease),border-color .24s var(--ease),opacity .24s var(--ease);
+}
+.opening .play:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--paper)}
+.opening .play svg{width:14px;height:14px;fill:var(--night-ink);margin-left:3px}
+.opening.playing .play{opacity:0;pointer-events:none}
+.opening .cap{
+  position:absolute;left:20px;bottom:14px;right:20px;z-index:2;
+  display:flex;justify-content:space-between;gap:16px;align-items:flex-end;
+  font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:rgba(242,234,217,.72);
+}
+.opening .cap b{display:block;font-family:var(--serif);font-size:14px;letter-spacing:.06em;color:var(--night-ink);margin-bottom:3px}
+.opening .cap .r{text-align:right;line-height:1.9}
+.opening .cap .r i{font-style:normal;color:#D9A78F}
+
+/* ---------- 4. 三栏阅读栅格 ---------- */.layout{
   display:grid;grid-template-columns:var(--rail-l) minmax(0,var(--measure)) var(--rail-r);
   gap:var(--gap);justify-content:center;padding:36px 0 40px;
 }
@@ -523,7 +550,7 @@ details.sol .a p{margin:0 0 .55em}
 
 /* ---------- 5. 页脚 ---------- */
 .foot{background:var(--night);color:var(--night-ink-2);padding:44px 0 34px;margin-top:20px}
-.foot-in{max-width:var(--shell);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.foot-in{max-width:calc(var(--shell) + 48px);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
 .foot h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--night-ink-2);margin:0 0 10px;font-weight:400;text-transform:uppercase}
 .foot .fbrand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .foot .fbrand b{font-family:var(--serif);font-size:15px;color:var(--night-ink);letter-spacing:.08em}
@@ -585,7 +612,7 @@ details.sol .a p{margin:0 0 .55em}
 
 /* ---------- 7. 响应式 ---------- */
 @media (max-width:1180px){
-  .layout{grid-template-columns:var(--rail-l) minmax(0,1fr);gap:36px}
+  .layout{grid-template-columns:var(--rail-l) minmax(0,var(--measure));gap:36px}
   .entry-rail{
     position:static;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);
     gap:0 36px;margin-top:26px;padding-top:24px;border-top:1px solid var(--rule);
@@ -594,8 +621,7 @@ details.sol .a p{margin:0 0 .55em}
   .lesson-head{grid-template-columns:1fr var(--rail-r)}
 }
 @media (max-width:980px){
-  :root{--measure:100%}
-  .layout{grid-template-columns:minmax(0,1fr)}
+  .layout{grid-template-columns:minmax(0,1fr);max-width:var(--measure);margin:0 auto}
   .toc-rail{display:none}
   .entry-rail{grid-template-columns:1fr 1fr}
   .lesson-head{grid-template-columns:1fr;gap:26px}
@@ -632,7 +658,17 @@ details.sol .a p{margin:0 0 .55em}
   .prose p{margin-bottom:1.05em}
   .prose .lede{font-size:18px}
   .prose h2{margin-top:2.2em;font-size:22px;grid-template-columns:32px 1fr;gap:8px;padding-top:14px}
-  .eq{padding:16px 40px 16px 0;margin:1.8em 0}
+  .opening{height:198px;margin-bottom:24px}
+  .opening .play{width:46px;height:46px}
+  .opening .cap{left:14px;right:14px;bottom:10px;font-size:7.5px;letter-spacing:.08em}
+  .opening .cap b{font-size:12px;margin-bottom:2px}
+  .opening .cap .r{display:none}
+  .plate svg .tick{display:none}
+  .plate svg .nlab{font-size:21px}
+  .plate svg .blab{font-size:18px}
+  .plate svg .axislab{font-size:16px}
+  .eq{padding:16px 34px 16px 0;margin:1.8em 0}
+  .eq .katex-display{font-size:.82em}
   .eq .no{bottom:12px}
   .eq .deriv{opacity:1}
   .plate{margin:2.2em -4px}
@@ -655,8 +691,8 @@ details.sol .a p{margin:0 0 .55em}
   .foot .fine{flex-direction:column;gap:6px}
   .mobile-bar{
     display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;
-    background:color-mix(in srgb,var(--surface) 92%,transparent);
-    backdrop-filter:blur(12px) saturate(1.1);border-top:1px solid var(--rule);
+    background:color-mix(in srgb,var(--surface) 97%,transparent);
+    backdrop-filter:blur(14px) saturate(1.05);border-top:1px solid var(--rule);
     padding-bottom:env(safe-area-inset-bottom);
   }
   .mobile-bar button{
@@ -766,6 +802,21 @@ details.sol .a p{margin:0 0 .55em}
         <p class="foot-note">正文 5 200 字 · 建议先读 §01–§04，再回看 §06 的阈值算例。</p>
       </aside>
     </header>
+
+    <!-- ============ 开场影像（里程碑课节专用） ============ -->
+    <section class="opening" id="opening" aria-label="本课开场影像">
+      <video id="openVid" muted playsinline preload="none" poster="media/hero-poster-1280.jpg">
+        <source src="media/hero-loop.webm" type="video/webm">
+        <source src="media/hero-loop.mp4" type="video/mp4">
+      </video>
+      <button class="play" type="button" id="openPlay" aria-label="播放开场影像">
+        <svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>
+      </button>
+      <div class="cap">
+        <div><b>开场 · 场线进入</b>L1-01 · 里程碑课节</div>
+        <div class="r"><i>0:06</i> · 无声 · 245 KB<br>AI 静帧 + 程序化运镜</div>
+      </div>
+    </section>
 
     <!-- ============ 三栏 ============ -->
     <div class="layout">
@@ -1143,6 +1194,20 @@ details.sol .a p{margin:0 0 .55em}
   update();
 })();
 
+/* ========== 开场影像：点击才请求，播完停帧 ========== */
+(function(){
+  var wrap = document.getElementById('opening');
+  if(!wrap) return;
+  var v = document.getElementById('openVid');
+  var btn = document.getElementById('openPlay');
+  btn.addEventListener('click', function(){
+    wrap.classList.add('playing');
+    v.preload = 'auto';
+    v.play().catch(function(){ wrap.classList.remove('playing'); });
+  });
+  v.addEventListener('ended', function(){ wrap.classList.remove('playing'); });
+})();
+
 /* ========== 图版：ε-N ========== */
 (function(){
   var svg = document.querySelector('#figEN svg');
@@ -1179,7 +1244,7 @@ details.sol .a p{margin:0 0 .55em}
       var y = Y(gy);
       if(y < T-2 || y > B+2) continue;
       el('line',{x1:L0,y1:y,x2:R,y2:y,class:'grid'},svg);
-      el('text',{x:L0-8,y:y+3.4,class:'lbl','text-anchor':'end'},svg).textContent = gy.toFixed(1);
+      el('text',{x:L0-8,y:y+3.4,class:'lbl tick','text-anchor':'end'},svg).textContent = gy.toFixed(1);
     }
     // 坐标轴
     el('line',{x1:L0,y1:T,x2:L0,y2:B,class:'axis'},svg);
@@ -1189,8 +1254,8 @@ details.sol .a p{margin:0 0 .55em}
       var top = Y(S.L + eps), bot = Y(S.L - eps);
       el('rect',{x:L0,y:top,width:R-L0,height:Math.max(2,bot-top),class:'band',opacity:'.85'},svg);
       el('line',{x1:L0,y1:Y(S.L),x2:R,y2:Y(S.L),class:'limit'},svg);
-      el('text',{x:R-4,y:top-5,class:'lbl','text-anchor':'end'},svg).textContent = 'L + ε';
-      el('text',{x:R-4,y:bot+12,class:'lbl','text-anchor':'end'},svg).textContent = 'L − ε';
+      el('text',{x:R-4,y:top-5,class:'lbl blab','text-anchor':'end'},svg).textContent = 'L + ε';
+      el('text',{x:R-4,y:bot+12,class:'lbl blab','text-anchor':'end'},svg).textContent = 'L − ε';
     }
     // 点与 N
     var N = S.L === null ? null : Math.floor(1/eps) + 1;
@@ -1203,9 +1268,9 @@ details.sol .a p{margin:0 0 .55em}
     }
     if(N !== null && N <= NMAX){
       el('line',{x1:X(Math.max(1,N)),y1:T,x2:X(Math.max(1,N)),y2:B,class:'nline'},svg);
-      el('text',{x:X(Math.max(1,N))+6,y:T+12,class:'lbl',fill:'var(--seal)'},svg).textContent = 'N = ' + N;
+      el('text',{x:X(Math.max(1,N))+6,y:T+12,class:'lbl nlab',fill:'var(--seal)'},svg).textContent = 'N = ' + N;
     }
-    el('text',{x:R,y:B+26,class:'lbl-s','text-anchor':'end'},svg).textContent = '项数 n →';
+    el('text',{x:R,y:B+26,class:'lbl-s axislab','text-anchor':'end'},svg).textContent = '项数 n →';
     // 读数
     epsOut.textContent = eps.toFixed(2);
     if(S.L === null){

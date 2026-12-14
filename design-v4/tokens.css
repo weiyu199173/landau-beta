@@ -1,0 +1,185 @@
+/* ==========================================================================
+   数理炼气篇 · 第四版 · 墨光 INK & LIGHT
+   tokens.css — 设计令牌（唯一权威）
+   --------------------------------------------------------------------------
+   使用方式：
+     1. 课页 <link rel="stylesheet" href="../assets/tokens.css">
+     2. 组件样式只引用 var(--…)，不写死颜色与字号
+     3. 夜读：html[data-mode="night"]；跟随系统：@media (prefers-color-scheme)
+   约束：全部为系统字体，不引入外链字体与图片。
+   ========================================================================== */
+
+:root{
+  /* ---------- 1. 色 · 纸与墨 ---------- */
+  --c-paper:#F5EFE1;        /* 页面底色：宣纸 */
+  --c-surface:#FFFCF3;      /* 卡片 / 图版底 */
+  --c-surface-2:#EDE4D2;    /* 内嵌 / 选中底 */
+  --c-ink:#16130E;          /* 正文墨色 */
+  --c-ink-2:#39332A;        /* 次级正文 */
+  --c-ink-3:#6E6453;        /* 注释 / 标签（AA 5.07:1） */
+  --c-ink-4:#928876;        /* 极弱信息（仅装饰） */
+  --c-rule:#D7CCB6;         /* 主分隔线 */
+  --c-rule-2:#E8DFCB;       /* 次分隔线 */
+
+  /* ---------- 2. 色 · 语义 ---------- */
+  --c-accent:#12595C;       /* 石青：概念 / 链接 / 定义（7.02:1） */
+  --c-accent-ink:#0B4144;   /* 石青按压 */
+  --c-accent-soft:#DCE9E5;  /* 石青 8% 底 */
+  --c-seal:#AE3A28;         /* 朱砂：定理 / 交互 / 编号（5.33:1） */
+  --c-seal-soft:#F4DDD5;
+  --c-gold:#98742F;         /* 藤黄：数值 / 提示（3.76:1，仅 ≥16px 粗体或装饰） */
+  --c-gold-soft:#EFE4C7;
+
+  /* ---------- 3. 色 · 墨夜骨架 ---------- */
+  --c-night:#13100B;        /* 顶栏 / 页脚 / 印章底 */
+  --c-night-2:#1C1811;
+  --c-night-3:#2A241A;
+  --c-night-ink:#F2EAD9;
+  --c-night-ink-2:#B9AE97;
+
+  /* ---------- 4. 字体 ---------- */
+  --f-serif:"Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","Songti SC",STSong,SimSun,"Times New Roman",serif;
+  --f-sans:"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono","SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  /* ---------- 5. 字号 / 行高 / 字距 ---------- */
+  --t-display:clamp(38px,4.4vw,64px);   /* 首页主张 */
+  --t-h1:clamp(32px,3.55vw,50px);       /* 课标题 */
+  --t-h2:25px;                           /* 节标题 */
+  --t-h3:18.5px;                         /* 小节标题 */
+  --t-lead:clamp(18px,1.55vw,20.5px);   /* 导语 */
+  --t-body:18.5px;                       /* 正文 */
+  --t-body-s:16.5px;                     /* 卡片正文 */
+  --t-small:15px;                        /* 图注 / 辅助 */
+  --t-meta:12.5px;                       /* 元数据 */
+  --t-micro:10.5px;                      /* 等宽标签下限 */
+  --t-2xs:9.5px;                         /* 全大写等宽标签 */
+
+  --lh-display:1.12;
+  --lh-h1:1.28;
+  --lh-h2:1.45;
+  --lh-body:1.92;
+  --lh-small:1.78;
+
+  --ls-tight:-.005em;
+  --ls-normal:.005em;
+  --ls-wide:.08em;
+  --ls-wider:.16em;
+
+  /* ---------- 6. 栅格 ---------- */
+  --g-shell:1152px;         /* 三栏总宽 */
+  --g-rail-left:188px;      /* 本节结构 */
+  --g-measure:684px;        /* 正文栏（≈37 字/行） */
+  --g-rail-right:216px;     /* 词条 / 公式入口 */
+  --g-gap:32px;
+  --g-cols:12;
+  --g-gutter:24px;
+  --g-margin:24px;          /* 视口 < 1200 时的安全边距 */
+  --mast-h:60px;
+
+  /* ---------- 7. 间距（4 的倍数，8 为主节拍） ---------- */
+  --s-1:4px;  --s-2:8px;  --s-3:12px; --s-4:16px;
+  --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px;
+
+  /* ---------- 8. 圆角 / 描边 ---------- */
+  --r-0:0px;      /* 书页、图版：直角 */
+  --r-1:2px;      /* 按钮、标签 */
+  --r-2:6px;      /* 浮层小件 */
+  --r-3:12px;     /* 移动端底部抽屉 */
+  --r-pill:999px;
+  --bw-1:1px;
+  --bw-2:2px;     /* 卡片语义左侧色条 */
+
+  /* ---------- 9. 阴影（接近印刷，只给浮层） ---------- */
+  --sh-1:0 1px 2px rgba(22,19,14,.05);
+  --sh-2:0 10px 30px rgba(22,19,14,.10),0 2px 6px rgba(22,19,14,.06);
+  --sh-3:0 24px 64px rgba(22,19,14,.18),0 4px 12px rgba(22,19,14,.08);
+
+  /* ---------- 10. 动效 ---------- */
+  --d-1:140ms;    /* hover / 按下 */
+  --d-2:260ms;    /* 展开 / 抽屉 */
+  --d-3:520ms;    /* 首屏进场 */
+  --ease:cubic-bezier(.2,.72,.2,1);
+  --ease-in:cubic-bezier(.4,0,1,1);
+  --ease-out:cubic-bezier(0,0,.2,1);
+
+  /* ---------- 11. 影像 ---------- */
+  --media-hero:1280/720;
+  --media-intro:21/9;
+  --media-cover:3/4;
+  --video-max:260KB;      /* 单页视频预算（文档用，不参与计算） */
+
+  color-scheme:light;
+}
+
+/* ==========================================================================
+   夜读：暖墨底，不是简单反色
+   ========================================================================== */
+html[data-mode="night"]{
+  --c-paper:#12100A;
+  --c-surface:#1D1912;
+  --c-surface-2:#262117;
+  --c-ink:#EFE7D5;
+  --c-ink-2:#CDC3AE;
+  --c-ink-3:#9A907C;
+  --c-ink-4:#7B7260;
+  --c-rule:#332D22;
+  --c-rule-2:#292419;
+
+  --c-accent:#7FC3BE;
+  --c-accent-ink:#A6D9D4;
+  --c-accent-soft:#1B302E;
+  --c-seal:#E0806B;
+  --c-seal-soft:#37211B;
+  --c-gold:#D6B06A;
+  --c-gold-soft:#332A18;
+
+  --c-night:#0C0A07;
+  --c-night-2:#141110;
+  --c-night-3:#221E18;
+  --c-night-ink:#F2EAD9;
+  --c-night-ink-2:#A89E89;
+
+  --sh-2:0 10px 30px rgba(0,0,0,.4);
+  --sh-3:0 24px 64px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+
+/* 跟随系统（未手动覆盖时） */
+@media (prefers-color-scheme: dark){
+  html:not([data-mode]){ /* 由 core.js 在首帧写入 data-mode，避免闪烁 */ }
+}
+
+/* ==========================================================================
+   语义别名：组件只认这一层
+   ========================================================================== */
+:root{
+  --text-body:var(--c-ink);
+  --text-secondary:var(--c-ink-2);
+  --text-muted:var(--c-ink-3);
+  --text-faint:var(--c-ink-4);
+  --bg-page:var(--c-paper);
+  --bg-card:var(--c-surface);
+  --border-hair:var(--c-rule-2);
+  --border-rule:var(--c-rule);
+
+  --state-link:var(--c-accent);
+  --state-link-hover:var(--c-accent-ink);
+  --state-concept:var(--c-accent);
+  --state-theorem:var(--c-seal);
+  --state-numeric:var(--c-gold);
+
+  --focus-ring:0 0 0 2px var(--c-paper),0 0 0 4px var(--c-accent);
+}
+
+/* ==========================================================================
+   基础映射（可选）
+   ========================================================================== */
+html{color-scheme:light}
+html[data-mode="night"]{color-scheme:dark}
+body{
+  background:var(--bg-page);color:var(--text-body);
+  font-family:var(--f-serif);font-size:var(--t-body);line-height:var(--lh-body);
+}
+::selection{background:var(--c-accent-soft);color:var(--text-body)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring)}

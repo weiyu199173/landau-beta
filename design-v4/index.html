@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨光 INK &amp; LIGHT · 数理炼气篇第四版视觉提案</title>
+<meta name="description" content="landau-v3 第四版视觉方向、VI 方案、设计令牌、组件清单与离线可行性评估。">
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* ==========================================================================
+   提案书版式：宽的编辑式栅格 + 墨夜章节
+   ========================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--c-paper);color:var(--c-ink);font-family:var(--f-serif);line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--c-accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0}
+:focus-visible{outline:2px solid var(--c-accent);outline-offset:3px}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 32px}
+.mono{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+
+/* 顶栏 */
+.top{
+  position:sticky;top:0;z-index:50;height:56px;background:var(--c-night);color:var(--c-night-ink);
+  border-bottom:1px solid var(--c-night-3);
+}
+.top .in{width:min(1120px,100%);margin:0 auto;padding:0 32px;height:100%;display:flex;align-items:center;gap:16px}
+.top .brand{display:flex;align-items:center;gap:9px;color:var(--c-night-ink)}
+.seal{
+  width:24px;height:24px;display:grid;place-items:center;background:var(--c-seal);color:#FFF6EC;
+  font-family:var(--f-serif);font-weight:700;font-size:13px;line-height:1;transform:rotate(-1.5deg);
+  box-shadow:inset 0 0 0 2px rgba(255,246,236,.3);
+}
+.top .brand b{font-family:var(--f-serif);font-size:13px;letter-spacing:.1em}
+.top .brand span{font-family:var(--f-mono);font-size:8px;color:var(--c-night-ink-2);letter-spacing:.14em}
+.top nav{display:flex;gap:2px;margin-left:auto;overflow:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{
+  font-family:var(--f-mono);font-size:9px;letter-spacing:.08em;color:var(--c-night-ink-2);
+  padding:7px 8px;border-radius:2px;white-space:nowrap;text-decoration:none;
+}
+.top nav a:hover{background:var(--c-night-3);color:var(--c-night-ink)}
+.top .ver{font-family:var(--f-mono);font-size:8px;color:var(--c-night-ink-2);letter-spacing:.1em;white-space:nowrap}
+
+/* 首屏 */
+.hero{padding:72px 0 54px;border-bottom:1px solid var(--c-rule)}
+.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
+.kicker{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--c-ink-3);margin:0 0 22px}
+.kicker b{color:var(--c-seal);font-weight:500}
+.hero h1{
+  font-family:var(--f-serif);font-size:clamp(56px,7.6vw,96px);line-height:1.02;letter-spacing:.01em;
+  margin:0 0 8px;font-weight:700;
+}
+.hero h1 small{
+  display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.4em;color:var(--c-ink-3);
+  margin-bottom:18px;font-weight:400;text-transform:uppercase;
+}
+.hero .sub{font-family:var(--f-serif);font-size:clamp(19px,2vw,24px);line-height:1.6;color:var(--c-ink-2);margin:0 0 22px;max-width:26em}
+.hero .sub i{font-style:normal;color:var(--c-ink);border-bottom:1px solid var(--c-seal)}
+.hero p.intro{font-size:16.5px;line-height:1.9;color:var(--c-ink-2);max-width:38em;margin:0 0 28px}
+.hero-side{border-top:1px solid var(--c-ink);padding-top:12px}
+.hero-side dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0 16px}
+.hero-side dt,.hero-side dd{
+  padding:8px 0;border-bottom:1px solid var(--c-rule-2);margin:0;
+  font-family:var(--f-sans);font-size:11.5px;color:var(--c-ink-3);
+}
+.hero-side dd{text-align:right;font-family:var(--f-mono);font-size:10.5px;color:var(--c-ink-2);letter-spacing:.02em}
+.hero-side .note{font-family:var(--f-sans);font-size:10.5px;line-height:1.8;color:var(--c-ink-3);margin:12px 0 0}
+
+/* 结论先行 */
+.thesis{margin:44px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--c-rule-2);border:1px solid var(--c-rule)}
+.thesis div{background:var(--c-surface);padding:20px 20px 18px}
+.thesis .n{font-family:var(--f-mono);font-size:9px;letter-spacing:.14em;color:var(--c-seal);display:block;margin-bottom:8px}
+.thesis b{font-family:var(--f-serif);font-size:16px;display:block;margin-bottom:6px;line-height:1.5}
+.thesis p{margin:0;font-family:var(--f-sans);font-size:11.5px;line-height:1.8;color:var(--c-ink-2)}
+
+/* 章节 */
+section{padding:64px 0}
+section + section{border-top:1px solid var(--c-rule-2)}
+.sec-head{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:baseline;margin-bottom:34px}
+.sec-head .no{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--c-seal)}
+.sec-head h2{font-family:var(--f-serif);font-size:clamp(23px,2.6vw,32px);line-height:1.4;margin:0;letter-spacing:.01em}
+.sec-head .meta{font-family:var(--f-mono);font-size:8.5px;line-height:1.9;letter-spacing:.12em;color:var(--c-ink-3);text-align:right}
+.lede{font-size:16px;line-height:1.95;color:var(--c-ink-2);max-width:66ch;margin:-12px 0 32px 82px}
+.lede b{color:var(--c-ink)}
+
+/* 诊断 */
+.diag{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.diag article{border-top:2px solid var(--c-ink);padding-top:12px}
+.diag .k{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.12em;color:var(--c-ink-3);display:block;margin-bottom:6px}
+.diag b{font-family:var(--f-serif);font-size:15.5px;display:block;line-height:1.55;margin-bottom:6px}
+.diag p{margin:0;font-family:var(--f-sans);font-size:11.5px;line-height:1.8;color:var(--c-ink-2)}
+.diag code{font-family:var(--f-mono);font-size:10px;color:var(--c-seal);background:transparent}
+
+/* 对标表 */
+.table-wrap{overflow-x:auto;scrollbar-width:thin}
+table.bench{width:100%;border-collapse:collapse;min-width:880px}
+table.bench th{
+  font-family:var(--f-mono);font-size:8.5px;letter-spacing:.12em;color:var(--c-ink-3);font-weight:400;
+  text-align:left;padding:0 14px 9px 0;border-bottom:1px solid var(--c-ink);
+}
+table.bench td{padding:13px 14px 13px 0;border-bottom:1px solid var(--c-rule-2);vertical-align:top;font-family:var(--f-sans);font-size:11.5px;line-height:1.75;color:var(--c-ink-2)}
+table.bench td.site{font-family:var(--f-serif);font-size:14px;color:var(--c-ink);line-height:1.5;white-space:nowrap}
+table.bench td.site span{display:block;font-family:var(--f-mono);font-size:8px;color:var(--c-ink-3);letter-spacing:.08em;margin-top:3px}
+table.bench td.num{font-family:var(--f-mono);font-size:10px;color:var(--c-accent);white-space:nowrap}
+table.bench td.take{color:var(--c-ink)}
+table.bench td.take b{font-weight:600}
+table.bench tr:hover td{background:color-mix(in srgb,var(--c-surface) 70%,transparent)}
+.bench-note{font-family:var(--f-sans);font-size:10.5px;line-height:1.8;color:var(--c-ink-3);margin:12px 0 0}
+/* 方向 */
+.dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.dir{border:1px solid var(--c-rule);background:var(--c-surface);display:flex;flex-direction:column}
+.dir.pick{border-color:var(--c-ink);box-shadow:var(--sh-2)}
+.dir .cover{position:relative;aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;overflow:hidden}
+.dir.a .cover{background:radial-gradient(120% 100% at 80% 20%,#2A241A 0%,#13100B 62%);color:#F2EAD9}
+.dir.b .cover{background:#FAFAF7;color:#111315;border-bottom:1px solid #E2E2DD}
+.dir.c .cover{background:radial-gradient(100% 100% at 30% 20%,#122026 0%,#070A0D 70%);color:#EAF3F0}
+.dir .cover .ttl{font-family:var(--f-serif);font-size:26px;font-weight:700;line-height:1.2;letter-spacing:.02em}
+.dir .cover .en{font-family:var(--f-mono);font-size:8px;letter-spacing:.22em;opacity:.62;margin-bottom:8px}
+.dir .cover .lines{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.dir .cover .badge{
+  position:absolute;left:14px;top:12px;font-family:var(--f-mono);font-size:7.5px;letter-spacing:.14em;
+  border:1px solid currentColor;padding:3px 6px;opacity:.75;
+}
+.dir .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.dir h3{font-family:var(--f-serif);font-size:16px;margin:0;display:flex;align-items:baseline;gap:8px}
+.dir h3 em{font-family:var(--f-mono);font-size:8px;font-style:normal;color:var(--c-ink-3);letter-spacing:.1em}
+.dir .row{display:grid;grid-template-columns:58px 1fr;gap:8px;font-family:var(--f-sans);font-size:11px;line-height:1.7;color:var(--c-ink-2)}
+.dir .row .k{font-family:var(--f-mono);font-size:8px;letter-spacing:.08em;color:var(--c-ink-3);padding-top:2px}
+.dir .sw{display:flex;gap:4px}
+.dir .sw i{width:18px;height:18px;display:block;border:1px solid rgba(0,0,0,.12)}
+.dir .hex{display:block;font-family:var(--f-mono);font-size:7.5px;letter-spacing:.01em;color:var(--c-ink-3);line-height:1.8;margin-top:3px}
+.dir .foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--c-rule-2);font-family:var(--f-mono);font-size:8px;letter-spacing:.08em;color:var(--c-ink-3);line-height:1.9}
+.dir.pick .pick-tag{
+  position:absolute;right:14px;top:12px;background:var(--c-seal);color:#FFF6EC;
+  font-family:var(--f-mono);font-size:7.5px;letter-spacing:.1em;padding:3px 7px;
+}
+
+/* 主推 */
+.brand-row{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;margin-bottom:44px}
+.brand-mark{display:flex;align-items:center;gap:16px}
+.seal-lg{
+  width:66px;height:66px;display:grid;place-items:center;background:var(--c-seal);color:#FFF6EC;
+  font-family:var(--f-serif);font-weight:700;font-size:38px;line-height:1;transform:rotate(-1.5deg);
+  box-shadow:inset 0 0 0 3px rgba(255,246,236,.28);
+}
+.brand-mark .t b{display:block;font-family:var(--f-serif);font-size:27px;letter-spacing:.14em;line-height:1.3}
+.brand-mark .t span{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.24em;color:var(--c-ink-3)}
+.voice{font-size:15px;line-height:1.95;color:var(--c-ink-2);margin:0 0 14px}
+.voice b{color:var(--c-ink)}
+.tone{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tone span{font-family:var(--f-sans);font-size:10.5px;border:1px solid var(--c-rule);padding:3px 8px;color:var(--c-ink-2)}
+.tone span.no{color:var(--c-ink-3);text-decoration:line-through;text-decoration-color:var(--c-seal)}
+
+/* 色板 */
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sw{border:1px solid var(--c-rule);background:var(--c-surface)}
+.sw .chip{height:64px;display:block}
+.sw .meta{padding:7px 8px 8px;font-family:var(--f-mono);font-size:8px;color:var(--c-ink-3);line-height:1.6}
+.sw .meta b{display:block;font-family:var(--f-sans);font-size:10px;color:var(--c-ink-2);letter-spacing:.02em;margin-bottom:1px}
+.sw .meta .cr{color:var(--c-accent)}
+.sw.dark .chip{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+
+/* 字体样张 */
+.spec{border:1px solid var(--c-rule);background:var(--c-surface);padding:24px 26px}
+.spec .row{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--c-rule-2);align-items:baseline}
+.spec .row:last-child{border-bottom:0}
+.spec .row .k{font-family:var(--f-mono);font-size:8px;letter-spacing:.1em;color:var(--c-ink-3);line-height:1.8}
+.spec .sample-serif{font-family:var(--f-serif);font-size:34px;font-weight:700;line-height:1.3}
+.spec .sample-sans{font-family:var(--f-sans);font-size:15px;line-height:1.8;color:var(--c-ink-2)}
+.spec .sample-mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--c-ink-2)}
+.spec .sample-body{font-family:var(--f-serif);font-size:18.5px;line-height:1.92;max-width:34em}
+.spec .sample-body b{background:linear-gradient(transparent 62%,var(--c-gold-soft) 62%)}
+.type-scale{margin-top:18px;width:100%;border-collapse:collapse;font-family:var(--f-sans);font-size:11px}
+.type-scale th{font-family:var(--f-mono);font-size:8px;letter-spacing:.1em;color:var(--c-ink-3);text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--c-rule)}
+.type-scale td{padding:7px 12px 7px 0;border-bottom:1px solid var(--c-rule-2);color:var(--c-ink-2)}
+.type-scale td.tok{font-family:var(--f-mono);font-size:9.5px;color:var(--c-accent)}
+.type-scale td.use{color:var(--c-ink-3)}
+
+/* 栅格图 */
+.gridfig{border:1px solid var(--c-rule);background:var(--c-surface);padding:22px}
+.gridfig .cap{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:8px;letter-spacing:.1em;color:var(--c-ink-3);margin-bottom:12px}
+.grid-demo{display:grid;grid-template-columns:188fr 684fr 216fr;gap:32px;width:100%}
+.grid-demo > div{height:120px;border:1px solid var(--c-rule);display:flex;align-items:flex-end;padding:8px;font-family:var(--f-mono);font-size:8px;color:var(--c-ink-3)}
+.grid-demo .l{background:repeating-linear-gradient(180deg,var(--c-surface-2) 0 6px,transparent 6px 12px)}
+.grid-demo .m{background:linear-gradient(90deg,rgba(18,89,92,.08),rgba(18,89,92,.02))}
+.grid-demo .r{background:repeating-linear-gradient(180deg,var(--c-surface-2) 0 6px,transparent 6px 12px)}
+.grid-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px;font-family:var(--f-sans);font-size:11px;line-height:1.8;color:var(--c-ink-2)}
+.grid-notes b{display:block;font-family:var(--f-serif);font-size:13.5px;color:var(--c-ink);margin-bottom:3px}
+
+/* 图标 / 图版 */
+.icon-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;margin:18px 0 26px}
+.icon-grid .ic{border:1px solid var(--c-rule);aspect-ratio:1;display:grid;place-items:center;background:var(--c-surface)}
+.icon-grid svg{width:22px;height:22px;stroke:var(--c-ink-2);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.icon-grid .ic:hover svg{stroke:var(--c-accent)}
+.figure-rules{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.figure-rules .box{border:1px solid var(--c-rule);padding:16px 18px;background:var(--c-surface)}
+.figure-rules h4{margin:0 0 8px;font-family:var(--f-serif);font-size:14px}
+.figure-rules ul{margin:0;padding-left:1.1em;font-family:var(--f-sans);font-size:11px;line-height:1.85;color:var(--c-ink-2)}
+.figure-rules li::marker{color:var(--c-seal)}
+.figure-rules svg{width:100%;height:auto;display:block;margin-top:10px;border-top:1px solid var(--c-rule-2);padding-top:8px}
+
+/* 明暗 */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--c-rule);border:1px solid var(--c-rule)}
+.modes > div{padding:22px}
+.modes .light{background:var(--c-paper)}
+.modes .night{background:#12100A;color:#EFE7D5}
+.modes .mk{font-family:var(--f-mono);font-size:8px;letter-spacing:.12em;opacity:.6;display:block;margin-bottom:10px}
+.modes h4{font-family:var(--f-serif);font-size:19px;margin:0 0 8px}
+.modes p{font-family:var(--f-sans);font-size:11px;line-height:1.85;margin:0;opacity:.8}
+.modes .mini{display:flex;gap:5px;margin-top:12px}
+.modes .mini i{width:26px;height:12px;display:block;border:1px solid currentColor;opacity:.55}
+
+/* 影像章节 */
+.cine{background:var(--c-night);color:var(--c-night-ink);border-top:0 !important;padding:72px 0}
+.cine .sec-head .no{color:#E0806B}
+.cine .sec-head .meta{color:var(--c-night-ink-2)}
+.cine .lede{color:#C9C2B1}
+.cine .lede b{color:var(--c-night-ink)}
+.cine-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.cine-shot{border:1px solid var(--c-night-3);overflow:hidden;position:relative}
+.cine-shot img{width:100%;display:block}
+.cine-shot .lbl{position:absolute;left:12px;top:10px;font-family:var(--f-mono);font-size:8px;letter-spacing:.12em;color:#F2EAD9;background:rgba(6,8,11,.5);padding:3px 7px}
+.cine-copy h3{font-family:var(--f-serif);font-size:22px;margin:0 0 10px}
+.cine-copy p{font-size:13px;line-height:1.9;color:#C9C2B1;margin:0 0 14px}
+.cine-copy ul{margin:0 0 16px;padding-left:1.1em;font-family:var(--f-sans);font-size:11.5px;line-height:1.9;color:#C9C2B1}
+.cine-copy li::marker{color:#E0806B}
+.cine-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--c-night-3);margin:22px 0}
+.cine-kpis div{background:#17140D;padding:12px 10px}
+.cine-kpis b{display:block;font-family:var(--f-mono);font-size:16px;color:#F2EAD9;letter-spacing:.02em}
+.cine-kpis span{font-family:var(--f-mono);font-size:7.5px;letter-spacing:.1em;color:var(--c-night-ink-2)}
+.cine .btn{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(242,234,217,.4);border-radius:999px;
+  padding:9px 16px;font-family:var(--f-sans);font-size:11.5px;color:#F2EAD9;text-decoration:none;
+}
+.cine .btn:hover{background:rgba(242,234,217,.08);text-decoration:none}
+
+/* 概念稿 */
+.shots{display:grid;grid-template-columns:1.55fr .45fr;gap:20px;align-items:start}
+.shot{border:1px solid var(--c-rule);background:var(--c-surface)}
+.shot img{display:block;width:100%}
+.shot .cap{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-top:1px solid var(--c-rule-2);font-family:var(--f-mono);font-size:8px;letter-spacing:.08em;color:var(--c-ink-3)}
+.shot .cap b{color:var(--c-ink-2);font-weight:400}
+.shot-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn-line{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--c-ink);padding:9px 15px;
+  font-family:var(--f-sans);font-size:11.5px;color:var(--c-ink);text-decoration:none;
+}
+.btn-line:hover{background:var(--c-ink);color:var(--c-paper);text-decoration:none}
+.btn-line.solid{background:var(--c-ink);color:var(--c-paper)}
+.btn-line.solid:hover{background:var(--c-accent);border-color:var(--c-accent)}
+
+/* 令牌表 */
+.tok-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.tok-block h3{font-family:var(--f-serif);font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.tok-block h3 span{font-family:var(--f-mono);font-size:8px;color:var(--c-ink-3);letter-spacing:.1em}
+table.tok{width:100%;border-collapse:collapse;font-family:var(--f-sans);font-size:10.5px}
+table.tok th{font-family:var(--f-mono);font-size:7.5px;letter-spacing:.1em;color:var(--c-ink-3);text-align:left;font-weight:400;padding:0 10px 7px 0;border-bottom:1px solid var(--c-rule)}
+table.tok td{padding:6px 10px 6px 0;border-bottom:1px solid var(--c-rule-2);color:var(--c-ink-2);vertical-align:top}
+table.tok td.t{font-family:var(--f-mono);font-size:9px;color:var(--c-accent);white-space:nowrap}
+table.tok td.v{font-family:var(--f-mono);font-size:9.5px;color:var(--c-ink)}
+.code{
+  background:#13100B;color:#C9C2B1;padding:18px 20px;overflow-x:auto;
+  font-family:var(--f-mono);font-size:10.5px;line-height:1.9;border:1px solid #2A241A;
+}
+.code .c{color:#7C7460}
+.code .k{color:#8FB9C9}
+.code .v{color:#C9A46B}
+
+/* 组件 */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.comp{border:1px solid var(--c-rule);background:var(--c-surface);padding:18px 20px}
+.comp .ck{font-family:var(--f-mono);font-size:8px;letter-spacing:.12em;color:var(--c-ink-3);display:flex;justify-content:space-between;margin-bottom:14px}
+.comp .ck b{color:var(--c-seal);font-weight:400}
+.spec-btn{font-family:var(--f-sans);font-size:12px;border:1px solid var(--c-ink);padding:7px 14px;color:var(--c-ink);background:transparent;margin:0 8px 8px 0;cursor:pointer;transition:.18s var(--ease)}
+.spec-btn:hover{background:var(--c-ink);color:var(--c-paper)}
+.spec-btn.solid{background:var(--c-ink);color:var(--c-paper)}
+.spec-btn.solid:hover{background:var(--c-accent);border-color:var(--c-accent)}
+.spec-btn.curr{background:var(--c-accent);border-color:var(--c-accent);color:#fff}
+.spec-chip{display:inline-block;font-family:var(--f-sans);font-size:10px;border:1px solid var(--c-rule);padding:2px 7px;color:var(--c-ink-2);margin:0 5px 6px 0}
+.spec-term{font-family:var(--f-serif);font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.27em;text-decoration-color:color-mix(in srgb,var(--c-accent) 45%,transparent);color:var(--c-ink);cursor:pointer}
+.spec-term.t{text-decoration-style:wavy;text-decoration-color:color-mix(in srgb,var(--c-seal) 60%,transparent)}
+.spec-term.p{text-decoration-style:dotted;text-decoration-color:var(--c-ink-3)}
+.comp p.hint{font-family:var(--f-sans);font-size:10.5px;color:var(--c-ink-3);margin:8px 0 0;line-height:1.8}
+.mini-card{border:1px solid var(--c-rule);border-left:2px solid var(--c-accent);padding:12px 14px;background:var(--c-surface)}
+.mini-card .k{font-family:var(--f-mono);font-size:7.5px;letter-spacing:.12em;color:var(--c-accent);display:block;margin-bottom:4px}
+.mini-card p{margin:0;font-family:var(--f-serif);font-size:13.5px;line-height:1.8;color:var(--c-ink-2)}
+.mini-card.is-seal{border-left-color:var(--c-seal)}
+.mini-card.is-seal .k{color:var(--c-seal)}
+.mini-eq{border-top:1px solid var(--c-rule-2);border-bottom:1px solid var(--c-rule-2);padding:14px 0;text-align:center;font-family:var(--f-serif);font-size:16px;position:relative;margin:0}
+.mini-eq .no{position:absolute;right:0;bottom:4px;font-family:var(--f-mono);font-size:8px;color:var(--c-ink-3)}
+.mini-eq .tag{position:absolute;left:0;top:-7px;background:var(--c-surface);padding-right:6px;font-family:var(--f-mono);font-size:7.5px;color:var(--c-ink-3)}
+.spec-slider{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent}
+.spec-slider::-webkit-slider-runnable-track{height:2px;background:var(--c-rule)}
+.spec-slider::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-5px;border-radius:50%;background:var(--c-paper);border:2px solid var(--c-seal)}
+.spec-seg{display:inline-flex;border:1px solid var(--c-rule);margin-bottom:8px}
+.spec-seg span{font-family:var(--f-sans);font-size:10px;padding:4px 9px;border-right:1px solid var(--c-rule);color:var(--c-ink-3)}
+.spec-seg span:last-child{border-right:0}
+.spec-seg span.on{background:var(--c-ink);color:var(--c-paper)}
+
+/* 改动表 */
+table.diff{width:100%;border-collapse:collapse;min-width:760px}
+table.diff th{font-family:var(--f-mono);font-size:8px;letter-spacing:.12em;color:var(--c-ink-3);font-weight:400;text-align:left;padding:0 14px 9px 0;border-bottom:1px solid var(--c-ink)}
+table.diff td{padding:11px 14px 11px 0;border-bottom:1px solid var(--c-rule-2);font-family:var(--f-sans);font-size:11.5px;line-height:1.75;color:var(--c-ink-2);vertical-align:top}
+table.diff td.d{font-family:var(--f-serif);font-size:12.5px;color:var(--c-ink)}
+table.diff td.old{color:var(--c-ink-3)}
+table.diff td.old code{font-family:var(--f-mono);font-size:9.5px}
+table.diff td.new code{font-family:var(--f-mono);font-size:9.5px;color:var(--c-accent)}
+
+/* 可行性 */
+.feas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--c-rule);border:1px solid var(--c-rule)}
+.feas > div{background:var(--c-surface);padding:22px 24px}
+.feas h3{font-family:var(--f-serif);font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.feas h3 i{width:7px;height:7px;background:var(--c-accent);display:block}
+.feas .no h3 i{background:var(--c-seal)}
+.feas ul{margin:0;padding-left:0;list-style:none}
+.feas li{font-family:var(--f-sans);font-size:11.5px;line-height:1.85;color:var(--c-ink-2);padding:8px 0;border-top:1px solid var(--c-rule-2)}
+.feas li b{color:var(--c-ink);font-weight:600}
+.feas code{font-family:var(--f-mono);font-size:9.5px;background:var(--c-surface-2);padding:1px 4px}
+.constraint{
+  margin-top:26px;border:1px solid var(--c-rule);border-left:2px solid var(--c-seal);
+  padding:16px 20px;font-family:var(--f-sans);font-size:11.5px;line-height:1.85;color:var(--c-ink-2);background:var(--c-surface);
+}
+.constraint b{color:var(--c-ink)}
+
+/* 来源 */
+.sources{columns:2;column-gap:40px;font-family:var(--f-sans);font-size:11px;line-height:1.8;color:var(--c-ink-2)}
+.sources p{break-inside:avoid;margin:0 0 10px}
+.sources .idx{font-family:var(--f-mono);font-size:8.5px;color:var(--c-seal);margin-right:6px}
+.sources a{color:var(--c-ink-2);border-bottom:1px solid var(--c-rule)}
+.sources a:hover{color:var(--c-accent)}
+
+/* 页脚 */
+.foot{background:var(--c-night);color:var(--c-night-ink-2);padding:40px 0 34px}
+.foot .in{width:min(1120px,100%);margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end}
+.foot .mono{font-size:8.5px;line-height:2}
+.foot a{color:var(--c-night-ink);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+/* 响应式 */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .dirs{grid-template-columns:1fr;gap:16px}
+  .diag{grid-template-columns:1fr 1fr}
+  .swatches{grid-template-columns:repeat(3,1fr)}
+  .brand-row{grid-template-columns:1fr;gap:26px}
+  .cine-grid{grid-template-columns:1fr}
+  .tok-grid{grid-template-columns:1fr}
+  .comp-grid{grid-template-columns:1fr}
+  .feas{grid-template-columns:1fr}
+  .shots{grid-template-columns:1fr}
+  .thesis{grid-template-columns:1fr}
+  .grid-demo{grid-template-columns:1fr;gap:8px}
+  .grid-demo>div{height:56px}
+  .grid-notes{grid-template-columns:1fr}
+  .figure-rules{grid-template-columns:1fr}
+  .modes{grid-template-columns:1fr}
+  .sources{columns:1}
+  .lede{margin-left:0}
+}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .top .in{padding:0 16px}
+  .top nav{display:none}
+  .top .ver{display:none}
+  .hero{padding:44px 0 34px}
+  .hero h1{font-size:clamp(48px,16vw,64px)}
+  .hero .sub{font-size:18px}
+  section{padding:44px 0}
+  .sec-head{grid-template-columns:1fr;gap:5px;margin-bottom:24px}
+  .sec-head .meta{text-align:left}
+  .diag{grid-template-columns:1fr}
+  .swatches{grid-template-columns:repeat(2,1fr)}
+  .spec{padding:16px}
+  .spec .row{grid-template-columns:1fr;gap:6px}
+  .icon-grid{grid-template-columns:repeat(4,1fr)}
+  .cine{padding:48px 0}
+  .cine-kpis{grid-template-columns:1fr}
+  .code{font-size:9.5px}
+  table.bench{min-width:760px}
+  .thesis div{padding:16px}
+  .hero-side dd{font-size:9.5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#top">
+      <span class="seal">气</span>
+      <span><b>数理炼气篇</b><br><span>FOURTH EDITION · VISUAL DIRECTION</span></span>
+    </a>
+    <nav aria-label="章节">
+      <a href="#diagnose">00 诊断</a>
+      <a href="#bench">01 对标</a>
+      <a href="#dirs">02 方向</a>
+      <a href="#system">03 系统</a>
+      <a href="#cine">04 影像</a>
+      <a href="#concept">05 概念稿</a>
+      <a href="#tokens">06 令牌</a>
+      <a href="#components">07 组件</a>
+      <a href="#diff">08 改动</a>
+      <a href="#feas">09 取舍</a>
+      <a href="#sources">10 来源</a>
+    </nav>
+    <span class="ver">v0.9 · 2026-12-15</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ================= 首屏 ================= -->
+<section class="hero" id="top" style="border-top:0">
+  <div class="hero-grid">
+    <div>
+      <p class="kicker"><span>第四版 · 视觉方向提案</span><b>v0.9</b><span>2026-12-15</span><span>供评审</span></p>
+      <h1><small>INK &amp; LIGHT · A DESIGN SYSTEM FOR READING PHYSICS</small>墨光</h1>
+      <p class="sub">把「内部白皮书」变成<i>可以摆在书店里</i>的开源教材：纸面负责读，墨色负责记住，影像只负责进场。</p>
+      <p class="intro">第三版的结构、内容与离线能力都该保留；要换的是三件事：字号尺度、色彩纪律、图文关系。本提案给出 12 个商业级站点的实测对标、三套差异化 VI 方向、一套可落地的令牌与组件，以及桌面 1280 / 手机 390 的课页概念稿。</p>
+      <div class="shot-links">
+        <a class="btn-line solid" href="lesson.html">打开课页概念稿 →</a>
+        <a class="btn-line" href="cinema.html">影像层概念 →</a>
+        <a class="btn-line" href="tokens.css">tokens.css</a>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <dl>
+        <dt>项目</dt><dd>landau-v3 · 第四版</dd>
+        <dt>范围</dt><dd>8 卷 · 178 节</dd>
+        <dt>约束</dt><dd>静态 / 离线 / 无外链</dd>
+        <dt>渲染</dt><dd>本地 KaTeX</dd>
+        <dt>主推</dt><dd>墨光 INK &amp; LIGHT</dd>
+        <dt>影像</dt><dd>T2 / T1 / T0 三级</dd>
+      </dl>
+      <p class="note">本提案只做方案与概念稿，不修改仓库既有页面、不发布。所有页面均可离线打开。</p>
+    </aside>
+  </div>
+
+  <div class="thesis">
+    <div><span class="n">结论 01</span><b>主推墨光，不做第二次换皮</b><p>保留第三版的纸感与宋体阅读传统，补上墨夜骨架、尺度层级与三色语义；不是推翻，是让它长出商业级的骨架。</p></div>
+    <div><span class="n">结论 02</span><b>影像只在三处出现</b><p>首页首屏、卷册封面、12 个里程碑课节的开场。首屏 245 KB、移动 33 KB，其余页面零视频请求，阅读面保持纸的稳定。</p></div>
+    <div><span class="n">结论 03</span><b>可落地优先于炫技</b><p>系统字体 + 本地 KaTeX + 内联 SVG，全部离线成立；代价是字重与字形不可控，靠排版本体而不是特效解决。</p></div>
+  </div>
+</section>
+
+<!-- ================= 00 诊断 ================= -->
+<section id="diagnose">
+  <div class="sec-head">
+    <span class="no">00 / DIAGNOSIS</span>
+    <h2>第三版的问题不在内容，在层级</h2>
+    <span class="meta">AUDIT OF V3<br>CSS TOKENS</span>
+  </div>
+  <p class="lede">读现有样式表可以确认：<b>基础打得很好，但所有元素都在同一个音量上说话</b>。纸色、宋体、等宽标签、边注、图版，都是对的；缺的是尺度对比、色彩纪律和一个能承托品牌的深色骨架。</p>
+
+  <div class="diag">
+    <article>
+      <span class="k">尺度 / SCALE</span>
+      <b>课页最大字号 42px</b>
+      <p>正文 18px，h2 22px，h1 只到 42px；标题与正文的比值不到 2.4，首屏读起来像加粗的正文。商业级阅读产品的比值通常在 2.6–4 之间。</p>
+    </article>
+    <article>
+      <span class="k">色彩 / COLOR</span>
+      <b>五个强调色同时在场</b>
+      <p>黛青、朱、金、灰褐、纸色，再加 soft 变体。没有语义分工：链接、定理、提示、数值共用一套色，读者无法从颜色推断“这是什么”。</p>
+    </article>
+    <article>
+      <span class="k">图文 / FIGURES</span>
+      <b>图版靠负边距出血</b>
+      <p><code>.lab{margin:2.4em -70px}</code> 把图拉出正文，但图注仍在图下、编号 11px；图没有成为“图版”，只是放大的插图。</p>
+    </article>
+    <article>
+      <span class="k">界面 / CHROME</span>
+      <b>词典与公式在页末</b>
+      <p>词条卡是页末 26 个 <code>&lt;details&gt;</code>，公式卡靠点击公式弹出。入口存在，但没有“随时可取”的位置感，读者要记住它们在哪。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 01 对标 ================= -->
+<section id="bench">
+  <div class="sec-head">
+    <span class="no">01 / BENCHMARK</span>
+    <h2>十二个站点，量出来的分寸</h2>
+    <span class="meta">MEASURED 2026-12-15<br>CHROMIUM 1280×800</span>
+  </div>
+  <p class="lede">下表字体、字号、栏宽为当日用 Chromium 打开首页后的<b>计算样式实测</b>（非估算）；色彩取自主按钮或首屏主色。每个站点只留一条真正可迁移的做法，并写明我们采纳还是放弃。</p>
+
+  <div class="table-wrap">
+  <table class="bench">
+    <thead>
+      <tr><th>站点 / 类型</th><th>字体（实测）</th><th>字级 · 栏宽</th><th>色彩与气质</th><th>可借鉴 → 本方案取舍</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="site">清华 OpenMAIC<span>AI 课堂 · 教育产品</span></td>
+        <td>Inter, Noto Sans SC</td>
+        <td class="num">h1 72 / 700<br>body 16</td>
+        <td>近白底、蓝紫单强调、超大主张、产品截图。气质：AI 产品发布会。</td>
+        <td class="take"><b>采纳</b> 72px 级首屏主张与“单强调色”纪律；<b>放弃</b> 全站无衬线，物理长文需要宋体的阅读节奏。</td>
+      </tr>
+      <tr>
+        <td class="site">MIT OpenCourseWare<span>开放课程</span></td>
+        <td>Helvetica</td>
+        <td class="num">body 16<br>按钮 #A31F34</td>
+        <td>MIT 红 #A31F34 + 蓝 #126F9A，实拍首屏、密集导航。气质：机构档案库。</td>
+        <td class="take"><b>采纳</b> 机构双色与“课程即档案”的诚实感；<b>放弃</b> 实拍大图（离线不能依赖摄影）。</td>
+      </tr>
+      <tr>
+        <td class="site">Brilliant<span>互动学习</span></td>
+        <td>CoFo Robert（标题）<br>CoFo Brilliant（正文）</td>
+        <td class="num">h1 54 / 500<br>衬线标题</td>
+        <td>暖白底、绿色胶囊 CTA、倾斜的课程卡片阵列。气质：精致的学习玩具。</td>
+        <td class="take"><b>采纳</b> 衬线标题 + 产品卡阵列；<b>改造</b> 阵列改为 SVG 图版墙，不依赖截图。</td>
+      </tr>
+      <tr>
+        <td class="site">3Blue1Brown<span>数学讲解</span></td>
+        <td>Source Serif 4<br>Figtree</td>
+        <td class="num">h1 31.5 / 350<br>body 16.8</td>
+        <td>纯黑底、极细字重、视频即内容。气质：深夜讲堂。</td>
+        <td class="take"><b>采纳</b> 深色剧场式首屏与低 chrome；<b>放弃</b> 350 字重（中文系统字体只有 400/700）。</td>
+      </tr>
+      <tr>
+        <td class="site">Distill<span>学术期刊</span></td>
+        <td>系统无衬线</td>
+        <td class="num">984px 容器<br>h1 26</td>
+        <td>深蓝顶栏、白纸、日期｜标题｜图三列。气质：可引用的期刊。</td>
+        <td class="take"><b>采纳</b> 984–1152 的窄栏与期刊式条目、细线分隔；<b>改造</b> 三列改为“正文 + 右侧入口轨”。</td>
+      </tr>
+      <tr>
+        <td class="site">OpenStax<span>开放教材</span></td>
+        <td>Neue Helvetica</td>
+        <td class="num">h1 48<br>双 CTA</td>
+        <td>海军蓝 + 橙色 CTA、实拍学生、强对比。气质：非营利但专业。</td>
+        <td class="take"><b>采纳</b> 深色主色 + 暖色行动的对比；<b>放弃</b> 大幅人物摄影。</td>
+      </tr>
+      <tr>
+        <td class="site">Yale University Press<span>大学出版社</span></td>
+        <td>Mallory Book<br>衬线字标</td>
+        <td class="num">h1 43<br>深蓝横幅</td>
+        <td>深蓝色带承托五本书封，字标克制。气质：书目即门面。</td>
+        <td class="take"><b>采纳</b> “深色横幅 + 封面网格”的卷册墙；<b>改造</b> 封面用 SVG 生成，不用书影。</td>
+      </tr>
+      <tr>
+        <td class="site">Aeon<span>思想杂志</span></td>
+        <td>无衬线 UI<br>衬线标题</td>
+        <td class="num">h1 72 / 600<br>压图白字</td>
+        <td>黑白影像、红色字标、三栏卡片。气质：严肃长篇。</td>
+        <td class="take"><b>采纳</b> 大标题压图的编辑式版面与红色字标逻辑；影像改为抽象场图。</td>
+      </tr>
+      <tr>
+        <td class="site">Emergence Magazine<span>长篇非虚构</span></td>
+        <td>GT America</td>
+        <td class="num">h1 24<br>全屏图</td>
+        <td>图像优先、极简导航、几乎无装饰。气质：展览图录。</td>
+        <td class="take"><b>采纳</b> “少 chrome、满幅视觉”的勇气；<b>限制</b> 只用于首屏与卷封，课页不这么干。</td>
+      </tr>
+      <tr>
+        <td class="site">学堂在线<span>中文 MOOC</span></td>
+        <td>Helvetica Neue</td>
+        <td class="num">body 14<br>#1769FE</td>
+        <td>渐变促销 banner、密集卡片、多色标签。气质：教育电商。</td>
+        <td class="take"><b>反面参照</b>：信息密度与促销色会摧毁教材的信任感；只借它的导航清晰度。</td>
+      </tr>
+      <tr>
+        <td class="site">中国大学 MOOC<span>中文 MOOC</span></td>
+        <td>Arial / 微软雅黑</td>
+        <td class="num">body 12<br>#00CC7E</td>
+        <td>弹窗、会员、红绿撞色。气质：流量入口。</td>
+        <td class="take"><b>反面参照</b>：12px 正文与多弹层不可接受；本方案正文 ≥ 17.5px、零弹窗。</td>
+      </tr>
+      <tr>
+        <td class="site">The Pudding<span>数据叙事</span></td>
+        <td>Gooper / Iowan</td>
+        <td class="num">body 16<br>#262626</td>
+        <td>白纸、深灰、长文 + 原创图表。气质：编辑部长文。</td>
+        <td class="take"><b>采纳</b> 长文与图表同权的编排：图不是附件，是论证的一环。</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="bench-note">共同点：<b>商业级阅读产品几乎都给标题留了 2.6 倍以上的尺度，并且只允许一个强调色高频出现。</b>中文平台普遍把正文压到 12–14px，短期信息密度高，长期阅读疲劳——这正是我们要反向走的理由。</p>
+
+  <div class="figure-rules" style="margin-top:26px">
+    <div class="box">
+      <h4>额外参照：activetheory.net（影像语法）</h4>
+      <ul>
+        <li>实测：<code>#000</code> 底、白字、<code>nbarchitekt</code> 几何无衬线；UI 以半透明幽灵容器与胶囊控件退到背景。</li>
+        <li>WebGL 全屏场域、滚动即导航、加载序列本身成为品牌时刻。</li>
+        <li><b>采纳</b>：加载序列、暗场 + 单一强调、HUD 式等宽标注、光标响应。</li>
+        <li><b>拒绝</b>：全站 WebGL 与滚动劫持——178 页教材首先要能读、能打印、能离线。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>从对标得到的三条硬规则</h4>
+      <ul>
+        <li><b>尺度</b>：课标题 ≥ 正文 2.4 倍（本方案 50 / 18.5 = 2.7，首屏主张 64+）。</li>
+        <li><b>纪律</b>：一个页面最多三种语义色；装饰不加第四种。</li>
+        <li><b>留白</b>：正文栏 684px（≈37 字/行），栏外至少 32px 呼吸；图版可跨栏，文字不跨。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 方向 ================= -->
+<section id="dirs">
+  <div class="sec-head">
+    <span class="no">02 / DIRECTIONS</span>
+    <h2>三套 VI，同一套骨架</h2>
+    <span class="meta">THREE ROUTES<br>ONE TOKEN LAYER</span>
+  </div>
+  <p class="lede">三套方向的差别不在“好不好看”，而在<b>品牌站在哪一边</b>：站在刻本与纸页这边（墨光）、站在仪器与开源基础设施这边（场谱）、还是站在放映厅与夜空这边（夜航）。三者共用同一套栅格、组件与令牌结构，换的只是色与字。</p>
+
+  <div class="dirs">
+    <article class="dir a pick">
+      <div class="cover">
+        <span class="badge">A · RECOMMENDED</span>
+        <span class="pick-tag">主推</span>
+        <svg class="lines" viewBox="0 0 300 225" aria-hidden="true">
+          <g fill="none" stroke="#F2EAD9" stroke-opacity=".18" stroke-width=".8">
+            <path d="M-10 190C60 150 90 60 160 44s90 20 150 4"/>
+            <path d="M-10 210C70 170 100 90 170 70s86 16 140 0"/>
+            <path d="M120-10c-6 70 10 120 60 150"/>
+            <path d="M150-10c-2 66 14 112 60 140"/>
+          </g>
+          <circle cx="236" cy="58" r="2.4" fill="#C4593F"/>
+        </svg>
+        <span class="en">INK &amp; LIGHT</span>
+        <span class="ttl">墨光</span>
+      </div>
+      <div class="body">
+        <h3>墨光 <em>A</em></h3>
+        <div class="row"><span class="k">气质</span><span>静、准、有分量。刻本的字距 + 场图的线。不热闹，不促销。</span></div>
+        <div class="row"><span class="k">色板</span><div><span class="sw"><i style="background:#F5EFE1"></i><i style="background:#16130E"></i><i style="background:#12595C"></i><i style="background:#AE3A28"></i><i style="background:#98742F"></i></span><span class="hex">宣纸 #F5EFE1 · 墨 #16130E · 石青 #12595C · 朱砂 #AE3A28 · 藤黄 #98742F</span></div></div>
+        <div class="row"><span class="k">字体</span><div>中文：思源宋体 / Noto Serif 读正文，思源黑体做界面。<br>西文：Source Serif 4 → Times New Roman；界面 Inter → system-ui。</div></div>
+        <div class="row"><span class="k">栅格</span><span>188 + 684 + 216 三栏；12 列底层，8px 节拍。</span></div>
+        <div class="row"><span class="k">插图</span><span>单色线刻：1.5px 墨线、一处 12% 填色、坐标与刻度齐全。</span></div>
+        <div class="foot">明：宣纸 + 墨；暗：暖墨 #12100A + 石青提亮<br>风险：容易做得“雅而弱”，必须靠 50px 标题与墨夜骨架压住</div>
+      </div>
+    </article>
+
+    <article class="dir b">
+      <div class="cover">
+        <span class="badge">B · INSTRUMENT</span>
+        <svg class="lines" viewBox="0 0 300 225" aria-hidden="true">
+          <g stroke="#111315" stroke-opacity=".12" fill="none">
+            <path d="M0 56h300M0 112h300M0 168h300M60 0v225M150 0v225M240 0v225"/>
+          </g>
+          <g fill="#274C77"><rect x="60" y="112" width="60" height="56"/></g>
+          <g fill="#D9682E"><rect x="150" y="56" width="30" height="112"/></g>
+        </svg>
+        <span class="en">FIELD ATLAS</span>
+        <span class="ttl">场谱</span>
+      </div>
+      <div class="body">
+        <h3>场谱 <em>B</em></h3>
+        <div class="row"><span class="k">气质</span><span>冷、硬、精确。像仪器面板与开源基础设施文档，理性优先。</span></div>
+        <div class="row"><span class="k">色板</span><div><span class="sw"><i style="background:#FAFAF7"></i><i style="background:#111315"></i><i style="background:#274C77"></i><i style="background:#D9682E"></i><i style="background:#7C8794"></i></span><span class="hex">冷白 #FAFAF7 · 石墨 #111315 · 场蓝 #274C77 · 信号橙 #D9682E · 灰 #7C8794</span></div></div>
+        <div class="row"><span class="k">字体</span><div>中文：标题也用黑体（思源黑体 700），正文黑体 16.5/1.85。<br>西文：Inter → Helvetica Neue；等宽承担 40% 信息。</div></div>
+        <div class="row"><span class="k">栅格</span><span>12 列刚性网格，栏宽 720；图版必须对齐列线，禁止出血。</span></div>
+        <div class="row"><span class="k">插图</span><span>工程制图：纯线框、端点、尺寸标注，无填色，无阴影。</span></div>
+        <div class="foot">明：冷白 #FAFAF7；暗：石墨 #0E1114 + 信号蓝<br>风险：中文黑体长文易疲劳，且与“炼气”的东方气质脱节</div>
+      </div>
+    </article>
+
+    <article class="dir c">
+      <div class="cover">
+        <span class="badge">C · NOCTURNE</span>
+        <svg class="lines" viewBox="0 0 300 225" aria-hidden="true">
+          <defs><radialGradient id="g1" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#6FE3D2" stop-opacity=".5"/><stop offset="1" stop-color="#6FE3D2" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="150" cy="105" r="70" fill="url(#g1)"/>
+          <g fill="none" stroke="#E8B25C" stroke-opacity=".5"><circle cx="150" cy="105" r="30"/><circle cx="150" cy="105" r="48"/></g>
+          <g fill="#6FE3D2"><circle cx="150" cy="105" r="2.5"/><circle cx="186" cy="78" r="1.6"/><circle cx="122" cy="140" r="1.4"/></g>
+        </svg>
+        <span class="en">NOCTURNE</span>
+        <span class="ttl">夜航</span>
+      </div>
+      <div class="body">
+        <h3>夜航 <em>C</em></h3>
+        <div class="row"><span class="k">气质</span><span>深、远、带光。天文台与放映厅，适合视频、投影与夜读。</span></div>
+        <div class="row"><span class="k">色板</span><div><span class="sw"><i style="background:#0B0E13"></i><i style="background:#F3EEE3"></i><i style="background:#6FE3D2"></i><i style="background:#E8B25C"></i><i style="background:#8C6FB0"></i></span><span class="hex">深空 #0B0E13 · 纸白 #F3EEE3 · 光谱青 #6FE3D2 · 琥珀 #E8B25C · 紫 #8C6FB0</span></div></div>
+        <div class="row"><span class="k">字体</span><div>中文：大标题宋体（纸白），界面黑体，等宽做 HUD。<br>西文：Source Serif 4 → Georgia；HUD 用 SF Mono / Plex Mono。</div></div>
+        <div class="row"><span class="k">栅格</span><span>单栏 720 居中，图版满幅；页边留黑，像放映画幅。</span></div>
+        <div class="row"><span class="k">插图</span><span>发光线条 + 粒子：同一场线系统的暗底版本，可动画。</span></div>
+        <div class="foot">明：纸白 + 墨字（可选）；暗：默认<br>风险：长时间阅读对比过强、打印不友好，且偏离纸质教材的信任感</div>
+      </div>
+    </article>
+  </div>
+
+  <div class="constraint">
+    <b>为什么主推 A：</b>这套书的核心资产是“从初中一路读到场论”的<b>长时阅读</b>。B 太像工具文档，C 太像宣传片，只有 A 同时满足三件事：宋体长文的舒适、墨夜骨架的品牌记忆、以及离线零依赖。但 A 会吸收 B 的网格纪律与 C 的影像语法——影像层就是 A 的“首屏权限”，不进入正文。
+  </div>
+</section>
+
+<!-- ================= 03 系统 ================= -->
+<section id="system">
+  <div class="sec-head">
+    <span class="no">03 / SYSTEM</span>
+    <h2>墨光：把纸做成产品</h2>
+    <span class="meta">BRAND · COLOR · TYPE<br>GRID · ICON · FIGURE</span>
+  </div>
+
+  <div class="brand-row">
+    <div>
+      <div class="brand-mark">
+        <span class="seal-lg">气</span>
+        <span class="t"><b>数理炼气篇</b><span>CONG CHUZHONG DAO LANDAU CHANG LUN</span></span>
+      </div>
+      <p class="voice" style="margin-top:18px">标志由两件东西组成：<b>一枚朱砂印</b>与<b>一行宋体字标</b>。印不是装饰，它是全站的“编号系统”：卷册、课号、定理卡、里程碑课节，都用同一枚印的缩小版做标记；印章的红只出现在这些“被认证”的位置。</p>
+      <p class="voice">语气：像一位把推导写在稿纸上的老师，<b>不叫卖、不卖萌、不堆术语</b>。界面文案用短句，按钮用动词，元数据用等宽——三者不混。</p>
+      <div class="tone">
+        <span>静</span><span>准</span><span>有分量</span><span>克制</span><span class="no">赛博</span><span class="no">国潮</span><span class="no">学术黑话</span>
+      </div>
+    </div>
+    <div class="spec" style="padding:20px 22px">
+      <div style="font-family:var(--f-mono);font-size:8px;letter-spacing:.12em;color:var(--c-ink-3);margin-bottom:10px">MARK / 印章比例与用法</div>
+      <div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap">
+        <span class="seal" style="width:58px;height:58px;font-size:34px;box-shadow:inset 0 0 0 3px rgba(255,246,236,.28)">气</span>
+        <span class="seal" style="width:38px;height:38px;font-size:22px">气</span>
+        <span class="seal" style="width:24px;height:24px;font-size:13px">气</span>
+        <span class="seal" style="width:16px;height:16px;font-size:9px;box-shadow:inset 0 0 0 1px rgba(255,246,236,.3)">气</span>
+      </div>
+      <p class="hint" style="font-family:var(--f-sans);font-size:10.5px;color:var(--c-ink-3);line-height:1.8;margin:12px 0 0">最小 16px 仍可辨；小于 16px 改用纯色方块，不再放字。印刷与屏幕共用同一形状，不描边、不加阴影。</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:0 0 10px">色彩：五个色，各有职务</h3>
+  <div class="swatches">
+    <div class="sw"><span class="chip" style="background:#F5EFE1"></span><div class="meta"><b>宣纸</b>#F5EFE1<br><span class="cr">页面底色 · 100%</span></div></div>
+    <div class="sw"><span class="chip" style="background:#FFFCF3"></span><div class="meta"><b>纸页</b>#FFFCF3<br><span class="cr">卡片 / 图版底</span></div></div>
+    <div class="sw"><span class="chip" style="background:#16130E"></span><div class="meta"><b>墨</b>#16130E<br><span class="cr">正文 · 16.2:1</span></div></div>
+    <div class="sw"><span class="chip" style="background:#12595C"></span><div class="meta"><b>石青</b>#12595C<br><span class="cr">概念 · 7.0:1</span></div></div>
+    <div class="sw"><span class="chip" style="background:#AE3A28"></span><div class="meta"><b>朱砂</b>#AE3A28<br><span class="cr">定理 / 交互 · 5.3:1</span></div></div>
+    <div class="sw"><span class="chip" style="background:#98742F"></span><div class="meta"><b>藤黄</b>#98742F<br><span class="cr">数值 · 3.8:1（限大字）</span></div></div>
+    <div class="sw"><span class="chip" style="background:#D7CCB6"></span><div class="meta"><b>界行</b>#D7CCB6<br><span class="cr">1px 分隔</span></div></div>
+    <div class="sw"><span class="chip" style="background:#EDE4D2"></span><div class="meta"><b>纸背</b>#EDE4D2<br><span class="cr">内嵌 / 选中</span></div></div>
+    <div class="sw dark"><span class="chip" style="background:#12100A"></span><div class="meta"><b>墨夜</b>#12100A<br><span class="cr">夜读底</span></div></div>
+    <div class="sw dark"><span class="chip" style="background:#1D1912"></span><div class="meta"><b>夜纸</b>#1D1912<br><span class="cr">夜读卡片</span></div></div>
+    <div class="sw dark"><span class="chip" style="background:#7FC3BE"></span><div class="meta"><b>夜石青</b>#7FC3BE<br><span class="cr">9.5:1</span></div></div>
+    <div class="sw dark"><span class="chip" style="background:#E0806B"></span><div class="meta"><b>夜朱砂</b>#E0806B<br><span class="cr">6.8:1</span></div></div>
+  </div>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:34px 0 10px">字体：宋体读，黑体标，等宽记数</h3>
+  <div class="spec">
+    <div class="row"><span class="k">DISPLAY / 宋体 700</span><span class="sample-serif">越来越近，算不上一句话</span></div>
+    <div class="row"><span class="k">BODY / 宋体 400</span><span class="sample-body">数学要的不是趋势，是保证。保证得写成一句谁都能逐字核对的话——你报一个<b>精度</b>，我就能给出一个起点，从这起点往后，所有项都关在这个精度里。</span></div>
+    <div class="row"><span class="k">UI / 黑体 400–700</span><span class="sample-sans">本课档案 · 建议 3 学时 · 前置 L0-07 函数 · 本章 8 节</span></div>
+    <div class="row"><span class="k">META / 等宽</span><span class="sample-mono">L1-01 / EQ 1.03 / ε-N / 1-01-03 / 26 TERMS</span></div>
+  </div>
+  <table class="type-scale">
+    <thead><tr><th>令牌</th><th>字号 / 行高</th><th>字族</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td class="tok">--t-display</td><td>clamp(38, 4.4vw, 64)</td><td>宋体 700</td><td class="use">首页主张、卷封</td></tr>
+      <tr><td class="tok">--t-h1</td><td>clamp(32, 3.55vw, 50) / 1.28</td><td>宋体 700</td><td class="use">课标题</td></tr>
+      <tr><td class="tok">--t-h2</td><td>25 / 1.45</td><td>宋体 700 + 等宽序号</td><td class="use">节标题</td></tr>
+      <tr><td class="tok">--t-body</td><td>18.5 / 1.92</td><td>宋体 400</td><td class="use">正文（36–38 字/行）</td></tr>
+      <tr><td class="tok">--t-body-s</td><td>16.5 / 1.85</td><td>宋体 400</td><td class="use">卡片正文</td></tr>
+      <tr><td class="tok">--t-small</td><td>15 / 1.78</td><td>黑体 400</td><td class="use">图注、辅助</td></tr>
+      <tr><td class="tok">--t-meta</td><td>12.5 / 1.6</td><td>黑体 400</td><td class="use">作者、学时</td></tr>
+      <tr><td class="tok">--t-micro</td><td>10.5 / 1.6 + 0.16em</td><td>等宽 400</td><td class="use">全大写标签</td></tr>
+    </tbody>
+  </table>
+  <p class="hint" style="font-family:var(--f-sans);font-size:10.5px;line-height:1.8;color:var(--c-ink-3);margin:10px 0 0">中西混排：中文用全角标点，西文与数字前后留 1/4 空格（<code>1/4 em</code>），公式行内基线对齐；数字一律 <code>font-variant-numeric: tabular-nums</code>，避免表格跳动。西文配对：正文 <b>Source Serif 4 → Times New Roman</b>，界面 <b>Inter → system-ui</b>，等宽 <b>IBM Plex Mono → SF Mono / Consolas</b>——全部走系统栈，不下载字体。</p>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:34px 0 10px">栅格：三栏，是“读 + 查 + 走”</h3>
+  <div class="gridfig">
+    <div class="cap"><span>DESKTOP ≥ 1180 · 1152 TOTAL</span><span>188 / 684 / 216 · GAP 32</span></div>
+    <div class="grid-demo">
+      <div class="l">188 本页结构</div>
+      <div class="m">684 正文 · 37 字/行</div>
+      <div class="r">216 词条 / 公式</div>
+    </div>
+    <div class="grid-notes">
+      <div><b>左轨：定位</b>8 个节标题 + 阅读进度。滚动高亮，不抢正文。</div>
+      <div><b>中栏：阅读</b>684px 是中文长文的最优区间；公式可横滚，图版可跨到右轨。</div>
+      <div><b>右轨：查证</b>词条 26 / 公式 10 常驻入口；点击开抽屉，不离开正文。</div>
+    </div>
+  </div>
+  <p class="hint" style="font-family:var(--f-sans);font-size:10.5px;line-height:1.8;color:var(--c-ink-3);margin:10px 0 0">断点：1180 收右轨为页末三栏；980 收左轨；760 单栏 350px，底部工具条接管三处入口。断网、打印、无 JS 时仍保持单栏可读。</p>
+
+  <h3 style="font-family:var(--f-serif);font-size:17px;margin:34px 0 6px">图标与插图：只有一种笔</h3>
+  <div class="icon-grid" aria-label="图标样张">
+    <div class="ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h6v16H4zM14 4h6v16h-6z"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h6M4 19h6M14 6l6 6-6 6"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="3"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 18c4-10 6 4 9-6s6 6 9-4"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12"/><path d="M4 20h16M9 20v-6h6v6"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="M9 9h6v6H9z"/></svg></div>
+  </div>
+  <div class="figure-rules">
+    <div class="box">
+      <h4>图标规格</h4>
+      <ul>
+        <li>24×24 网格，1.5px 描边，圆头端点；不填色，不用双色。</li>
+        <li>仅描边一种风格；禁用图标字体，全部内联 SVG。</li>
+        <li>与文字并排时，视觉重心对齐大写字母高度。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>图版规格（每图都遵守）</h4>
+      <ul>
+        <li>图版 = 编号 + 标题 + SVG 主体 + 控制条 + 图注，五件齐全。</li>
+        <li>线宽：轮廓 1.5px、辅助 1px、数据 2px；只允许一处 12% 填色。</li>
+        <li>坐标轴必须有刻度与单位；图中文字 ≥ 9.5px 等宽，禁止斜体中文。</li>
+        <li>图注写“读法”，不写“如图所示”；不依赖颜色单独编码。</li>
+      </ul>
+      <svg viewBox="0 0 420 90" aria-hidden="true">
+        <g stroke="#D7CCB6" stroke-width="1"><path d="M0 74h420"/><path d="M30 10v64"/></g>
+        <path d="M30 62C90 62 110 24 160 24s70 38 120 38 70-40 110-40" fill="none" stroke="#12595C" stroke-width="2"/>
+        <g fill="#AE3A28"><circle cx="160" cy="24" r="2.5"/><circle cx="280" cy="62" r="2.5"/></g>
+        <text x="32" y="86" font-family="monospace" font-size="8" fill="#6E6453">n →</text>
+        <text x="6" y="16" font-family="monospace" font-size="8" fill="#6E6453">aₙ</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="modes" style="margin-top:26px">
+    <div class="light">
+      <span class="mk">LIGHT · DEFAULT</span>
+      <h4>宣纸日读</h4>
+      <p>底色 #F5EFE1、正文 #16130E，对比 16.2:1。墨夜只用在顶栏、页脚、引文面板与开场影像，形成“书页被深色书壳包住”的关系。</p>
+      <div class="mini"><i style="background:#F5EFE1"></i><i style="background:#16130E"></i><i style="background:#12595C"></i><i style="background:#AE3A28"></i></div>
+    </div>
+    <div class="night">
+      <span class="mk">NIGHT · OPT-IN</span>
+      <h4>暖墨夜读</h4>
+      <p>不是简单反色：底 #12100A、字 #EFE7D5，石青提亮到 #7FC3BE（9.5:1），朱砂降饱和到 #E0806B。图版与公式同步换令牌，不出现刺眼白块。</p>
+      <div class="mini"><i style="background:#12100A"></i><i style="background:#EFE7D5"></i><i style="background:#7FC3BE"></i><i style="background:#E0806B"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 影像 ================= -->
+<section class="cine" id="cine">
+  <div class="sec-head">
+    <span class="no">04 / FIELD LAYER</span>
+    <h2>影像层：向 Active Theory 借语法，不借成本</h2>
+    <span class="meta">3 PLACEMENTS<br>T2 / T1 / T0</span>
+  </div>
+  <p class="lede">用户要的“影视级、科技感”成立，但不能让 178 页教材变成 178 个宣传片。<b>把影像压缩成一次“进场”</b>：只在首页首屏、卷册封面、里程碑课节的开场出现；正文永远是纸。以下三条是可落地的用法，不是原则。</p>
+
+  <div class="cine-grid">
+    <div class="cine-shot">
+      <span class="lbl">HERO · 1280×720 · 06s · 245 KB</span>
+      <img src="media/hero-poster-1280.jpg" alt="影像层首屏概念：墨色场线与右侧暖光缝">
+    </div>
+    <div class="cine-copy">
+      <h3>首屏：一次呼吸</h3>
+      <p>海报（61 KB）先上屏，视频在 <span class="mono">requestIdleCallback</span> 后才开始拉取；只有桌面、非省流、非减弱动效才自动播放。加载序列把“等待”做成品牌时刻：印章、进度线、一句“正在建立场线…”。</p>
+      <div class="cine-kpis">
+        <div><b>245 KB</b><span>桌面 720P / 6S</span></div>
+        <div><b>33 KB</b><span>移动 640×360 / 4S</span></div>
+        <div><b>0 KB</b><span>课页正文视频</span></div>
+      </div>
+      <ul>
+        <li><b>卷册封面</b>：静帧 + 悬停 2 秒微动效，单卷 ≤120 KB，触屏保持静帧。</li>
+        <li><b>课页引入</b>：只给 12 个里程碑课节，21:9、点击播放、播完停帧、无音轨。</li>
+        <li><b>转场</b>：卷→课用 180ms 纸色交叉淡入（或 View Transition），不用视频；视频转场只在卷封悬停时发生，避免破坏返回键、阅读位置与打印。</li>
+        <li><b>总量</b>：12 课页 × 245 KB + 8 卷封 × 120 KB ≈ 4 MB，随仓库静态分发；按需请求，不预载。</li>
+        <li><b>声音</b>：全站无音轨、无自动播放声音；不做 Active Theory 式的 sound toggle——教材的默认状态必须是安静的。</li>
+      </ul>
+      <a class="btn" href="cinema.html">打开影像层概念稿 →</a>
+    </div>
+  </div>
+
+  <div class="constraint" style="background:#17140D;border-color:#2A241A;border-left-color:#E0806B;color:#C9C2B1;margin-top:26px">
+    <b style="color:#F2EAD9">AI 素材的边界：</b>可以生成“场”，不能生成“事实”。AI 只做抽象氛围与纹理；公式、图版、人物、历史影像一律不用生成素材。每张生成图在页脚标注工具、日期与提示词摘要；视频若非 AI 视频模型生成，必须写明真实来源——本概念的视频是 <b style="color:#F2EAD9">AI 静帧 + ffmpeg 程序化运镜</b>，不是文生视频。<br>
+    <b style="color:#F2EAD9">采购文生视频的前提：</b>固定模型版本与种子、保留提示词与生成日期、逐条人工质检（禁止文字/公式/人脸出现）、确认商用授权；无法满足任一条，就退回“静帧 + 程序运镜”，它可复现、可审、体积更小。
+  </div>
+</section>
+
+<!-- ================= 05 概念稿 ================= -->
+<section id="concept">
+  <div class="sec-head">
+    <span class="no">05 / CONCEPT</span>
+    <h2>课页：桌面 1280 与手机 390</h2>
+    <span class="meta">L1-01 · ε-N<br>STATIC HTML</span>
+  </div>
+  <p class="lede">概念稿用真实课节 L1-01 的内容：<b>标题 → 导语 → 本课档案 → 开场影像 → 左轨结构 / 正文 / 右轨入口</b>。公式由本地 KaTeX 渲染，图片、图标、图表全部内联或本地，断网可开。</p>
+
+  <div class="shots">
+    <div>
+      <div class="shot">
+        <img src="shots/lesson-1280.png" alt="课页概念稿桌面 1280 首屏">
+        <div class="cap"><span><b>DESKTOP 1280</b> 首屏：墨夜顶栏 / 50px 标题 / 本课档案 / 21:9 开场</span><span>01</span></div>
+      </div>
+      <div class="shot" style="margin-top:16px">
+        <img src="shots/mid-1280.png" alt="课页概念稿桌面正文与图版">
+        <div class="cap"><span><b>DESKTOP 1280</b> 正文：节标题 01 / 式 1.04 / 定义卡 / 右轨入口</span><span>02</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="shot">
+        <img src="shots/lesson-390.png" alt="课页概念稿手机 390 首屏">
+        <div class="cap"><span><b>MOBILE 390</b> 首屏</span><span>03</span></div>
+      </div>
+      <div class="shot" style="margin-top:16px">
+        <img src="shots/fig-390.png" alt="手机端交互图版">
+        <div class="cap"><span><b>MOBILE 390</b> 图版与底部工具条</span><span>04</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="shot-links">
+    <a class="btn-line solid" href="lesson.html">打开完整课页 →</a>
+    <a class="btn-line" href="shots/lesson-1280-full.png">桌面全页 PNG</a>
+    <a class="btn-line" href="shots/lesson-390-full.png">手机全页 PNG</a>
+  </div>
+
+  <div class="figure-rules" style="margin-top:26px">
+    <div class="box">
+      <h4>首屏信息顺序（刻意如此）</h4>
+      <ul>
+        <li>课号 → 标题 → 导语 → 档案：先告诉读者“这是哪一课、要解决什么”。</li>
+        <li>档案用等宽数字（08 / 10 / 02 / 26 / 03），一眼判断投入。</li>
+        <li>开场影像在档案之后：愿意看的人看，不愿看的人向下即正文。</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>正文的三个锚点</h4>
+      <ul>
+        <li><b>式</b>：上下细线 + 编号 + 悬停「推导」；公式卡从右侧抽屉打开。</li>
+        <li><b>图</b>：编号 + 标题 + SVG + 控制条 + 图注五件套，可交互。</li>
+        <li><b>词</b>：三类下划线（实线 / 波浪 / 点线），点击开词条，不跳页。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 令牌 ================= -->
+<section id="tokens">
+  <div class="sec-head">
+    <span class="no">06 / TOKENS</span>
+    <h2>令牌：改一处，全站跟着改</h2>
+    <span class="meta">TOKENS.CSS<br>LIGHT + NIGHT</span>
+  </div>
+  <p class="lede">完整令牌在 <a href="tokens.css">tokens.css</a>，这里只列关键项。组件样式只引用 <code style="font-family:var(--f-mono);font-size:11px">var(--…)</code>，不写死颜色与字号；夜读只换令牌，不写第二套 CSS。</p>
+
+  <div class="tok-grid">
+    <div class="tok-block">
+      <h3>颜色 <span>COLOR</span></h3>
+      <table class="tok">
+        <thead><tr><th>令牌</th><th>值</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td class="t">--c-paper</td><td class="v">#F5EFE1</td><td>页面底</td></tr>
+          <tr><td class="t">--c-surface</td><td class="v">#FFFCF3</td><td>卡片 / 图版</td></tr>
+          <tr><td class="t">--c-ink</td><td class="v">#16130E</td><td>正文</td></tr>
+          <tr><td class="t">--c-ink-3</td><td class="v">#6E6453</td><td>注释 / 标签</td></tr>
+          <tr><td class="t">--c-accent</td><td class="v">#12595C</td><td>概念 / 链接</td></tr>
+          <tr><td class="t">--c-seal</td><td class="v">#AE3A28</td><td>定理 / 交互 / 编号</td></tr>
+          <tr><td class="t">--c-gold</td><td class="v">#98742F</td><td>数值 / 提示</td></tr>
+          <tr><td class="t">--c-night</td><td class="v">#13100B</td><td>顶栏 / 页脚</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tok-block">
+      <h3>字号 <span>TYPE</span></h3>
+      <table class="tok">
+        <thead><tr><th>令牌</th><th>值</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td class="t">--t-display</td><td class="v">38–64px</td><td>首页主张</td></tr>
+          <tr><td class="t">--t-h1</td><td class="v">32–50px</td><td>课标题</td></tr>
+          <tr><td class="t">--t-h2</td><td class="v">25px</td><td>节标题</td></tr>
+          <tr><td class="t">--t-body</td><td class="v">18.5px / 1.92</td><td>正文</td></tr>
+          <tr><td class="t">--t-small</td><td class="v">15px</td><td>图注</td></tr>
+          <tr><td class="t">--t-meta</td><td class="v">12.5px</td><td>元数据</td></tr>
+          <tr><td class="t">--t-micro</td><td class="v">10.5px / 0.16em</td><td>等宽标签</td></tr>
+          <tr><td class="t">--t-2xs</td><td class="v">9.5px</td><td>全大写小标</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tok-block">
+      <h3>间距与形状 <span>SPACE / SHAPE</span></h3>
+      <table class="tok">
+        <thead><tr><th>令牌</th><th>值</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td class="t">--s-2 … --s-9</td><td class="v">8 / 12 / 16 / 24 / 32 / 48 / 64 / 96</td><td>8px 节拍</td></tr>
+          <tr><td class="t">--r-0</td><td class="v">0</td><td>书页 / 图版</td></tr>
+          <tr><td class="t">--r-1</td><td class="v">2px</td><td>按钮 / 标签</td></tr>
+          <tr><td class="t">--r-3</td><td class="v">12px</td><td>移动抽屉</td></tr>
+          <tr><td class="t">--bw-2</td><td class="v">2px</td><td>卡片语义边</td></tr>
+          <tr><td class="t">--sh-1…3</td><td class="v">2 / 6 / 12% 墨色</td><td>仅浮层</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tok-block">
+      <h3>动效与影像 <span>MOTION / MEDIA</span></h3>
+      <table class="tok">
+        <thead><tr><th>令牌</th><th>值</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td class="t">--d-1</td><td class="v">140ms</td><td>hover / 按下</td></tr>
+          <tr><td class="t">--d-2</td><td class="v">260ms</td><td>抽屉 / 展开</td></tr>
+          <tr><td class="t">--d-3</td><td class="v">520ms</td><td>首屏进场</td></tr>
+          <tr><td class="t">--ease</td><td class="v">cubic-bezier(.2,.72,.2,1)</td><td>统一缓动</td></tr>
+          <tr><td class="t">--media-intro</td><td class="v">21/9</td><td>课页片头</td></tr>
+          <tr><td class="t">--video-max</td><td class="v">260 KB</td><td>单页视频预算</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <pre class="code" style="margin-top:26px"><code><span class="c">/* 组件只引用语义层 */</span>
+.term[data-cat=<span class="v">"C"</span>] {
+  text-decoration: underline 1px;
+  text-underline-offset: .27em;
+  text-decoration-color: color-mix(in srgb, <span class="k">var</span>(--state-concept) 45%, transparent);
+}
+.card.def { border-left: <span class="k">var</span>(--bw-2) solid <span class="k">var</span>(--state-concept); }
+.card.thm { border-left: <span class="k">var</span>(--bw-2) solid <span class="k">var</span>(--state-theorem); }
+.eq       { border-block: 1px solid <span class="k">var</span>(--border-hair); }
+.drawer   { background: <span class="k">var</span>(--bg-card); box-shadow: <span class="k">var</span>(--sh-3); }</code></pre>
+</section>
+
+<!-- ================= 07 组件 ================= -->
+<section id="components">
+  <div class="sec-head">
+    <span class="no">07 / COMPONENTS</span>
+    <h2>组件：22 件，够用就好</h2>
+    <span class="meta">STATES INCLUDED<br>NO JS REQUIRED</span>
+  </div>
+  <p class="lede">清单按“阅读 — 查证 — 导航 — 反馈”四组排列。每件都给出默认 / 悬停 / 聚焦 / 当前态；没有悬停设备的触屏用 <code style="font-family:var(--f-mono);font-size:11px">:active</code> 与常显按钮替代。</p>
+
+  <div class="comp-grid">
+    <div class="comp">
+      <div class="ck"><span>BUTTON / 按钮</span><b>04</b></div>
+      <button class="spec-btn">次要按钮</button>
+      <button class="spec-btn solid">主要按钮</button>
+      <button class="spec-btn curr">当前态</button>
+      <p class="hint">2px 直角；主按钮墨底纸字，悬停转石青；不使用圆角胶囊（移动端底部栏除外）。</p>
+    </div>
+    <div class="comp">
+      <div class="ck"><span>TERM / 三类词</span><b>07</b></div>
+      <p style="margin:0 0 6px;font-size:14px"><span class="spec-term">概念：极限</span>　<span class="spec-term t">定理：单调有界</span>　<span class="spec-term p">人物：牛顿</span></p>
+      <p class="hint">实线 / 波浪 / 点线三重编码，颜色不是唯一线索；色觉异常与黑白打印仍可分。</p>
+    </div>
+    <div class="comp">
+      <div class="ck"><span>CARD / 语义卡</span><b>03</b></div>
+      <div class="mini-card"><span class="k">定义 1.1 · DEFINITION</span><p>若对任意 ε&gt;0，存在 N，使 n&gt;N 时 |aₙ−L|&lt;ε，则称数列收敛于 L。</p></div>
+      <div class="mini-card is-seal" style="margin-top:8px"><span class="k">易错 · MISCONCEPTION</span><p>前几项能告诉你“往哪走”，不能告诉你“在哪停”。</p></div>
+      <p class="hint">左侧 2px 色条是唯一语义；底色只做 6% 淡染，不使用大面积高饱和。</p>
+    </div>
+    <div class="comp">
+      <div class="ck"><span>EQUATION / 公式</span><b>05</b></div>
+      <p class="mini-eq"><span class="tag">式 1.03</span>lim<sub>n→∞</sub> a<sub>n</sub> = L<span class="no">1-01-03</span></p>
+      <p class="hint">上下 1px 细线，编号等宽；悬停出现「推导」，点击开公式卡；移动端常显。</p>
+    </div>
+    <div class="comp">
+      <div class="ck"><span>CHIP / 标签</span><b>06</b></div>
+      <span class="spec-chip">3 学时</span><span class="spec-chip">前置 L0-07</span><span class="spec-chip">ε-N</span><span class="spec-chip">26 词条</span>
+      <p class="hint">1px 描边、无底色、10px；用于档案与练习难度，不与按钮混用。</p>
+    </div>
+    <div class="comp">
+      <div class="ck"><span>CONTROL / 控件</span><b>08</b></div>
+      <div class="spec-seg"><span class="on">1+(−1)ⁿ/n</span><span>1/n</span><span>(−1)ⁿ</span></div>
+      <input class="spec-slider" type="range" min="0" max="100" value="42" aria-label="示例滑块">
+      <p class="hint">分段器直角、当前态墨底；滑块 2px 轨 + 朱砂环，触控热区 ≥ 32px。</p>
+    </div>
+    <div class="comp">
+      <div class="ck"><span>ENTRY / 右轨入口</span><b>09</b></div>
+      <p style="margin:0;font-family:var(--f-sans);font-size:11.5px;line-height:2.1">
+        <span style="display:flex;justify-content:space-between;border-bottom:1px solid var(--c-rule-2)"><span>瞬时速度</span><span class="mono" style="color:var(--c-ink-3)">01</span></span>
+        <span style="display:flex;justify-content:space-between;border-bottom:1px solid var(--c-rule-2)"><span>精度</span><span class="mono" style="color:var(--c-ink-3)">04</span></span>
+        <span style="display:flex;justify-content:space-between"><span style="color:var(--c-accent)">全部词条 →</span><span class="mono" style="color:var(--c-ink-3)">26</span></span>
+      </p>
+      <p class="hint">词条与公式常驻右轨，点击开抽屉；无 JS 时降级为页末 <code>&lt;details&gt;</code>。</p>
+    </div>
+    <div class="comp">
+      <div class="ck"><span>STATE / 状态</span><b>05</b></div>
+      <p style="font-family:var(--f-sans);font-size:11.5px;line-height:2;margin:0">
+        默认 · <span style="color:var(--c-accent)">悬停/链接</span> · <span style="color:var(--c-seal)">当前/播放</span> · <span style="text-decoration:line-through;color:var(--c-ink-3)">已读/失效</span> · <span style="border-bottom:2px solid var(--c-accent)">键盘焦点</span>
+      </p>
+      <p class="hint">焦点环 2px 石青 + 2px 纸色留白；禁用态只降透明度到 45%，不改语义色。</p>
+    </div>
+  </div>
+
+  <table class="type-scale" style="margin-top:26px">
+    <thead><tr><th>组</th><th>组件</th><th>规格要点</th></tr></thead>
+    <tbody>
+      <tr><td>阅读</td><td>课页头 / 节标题 / 正文 / 首字导语 / 引文面板 / 公式 / 图版 / 定义卡 / 定理卡 / 易错卡 / 提示卡 / 练习与解答 / 小结</td><td>13 件；只依赖排版与 CSS，无 JS</td></tr>
+      <tr><td>查证</td><td>词条（三类）/ 词条抽屉 / 词条索引 / 公式卡 / 公式抽屉 / 符号表入口</td><td>6 件；抽屉可用 <code>&lt;dialog&gt;</code>，降级 <code>details</code></td></tr>
+      <tr><td>导航</td><td>墨夜顶栏 / 卷册切换 / 本页结构 / 阅读进度 / 上一课下一课 / 页脚 / 移动底部栏</td><td>7 件；当前态用墨底或朱砂左边</td></tr>
+      <tr><td>反馈</td><td>焦点环 / 当前节 / 复制成功 / 空搜索 / 离线提示</td><td>5 件；不弹 toast，就地提示</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 08 改动 ================= -->
+<section id="diff">
+  <div class="sec-head">
+    <span class="no">08 / DIFF</span>
+    <h2>第三版 → 第四版：改什么，不改什么</h2>
+    <span class="meta">10 VISUAL MOVES<br>0 CONTENT CHANGES</span>
+  </div>
+  <p class="lede">下面每一条都能落到 CSS 或模板，不改正文一个字、不动 KaTeX 引入顺序。<b>改的是观看方式，不是知识本身。</b></p>
+
+  <div class="table-wrap">
+  <table class="diff">
+    <thead><tr><th style="width:15%">维度</th><th style="width:30%">第三版（实测）</th><th style="width:33%">第四版</th><th>为什么</th></tr></thead>
+    <tbody>
+      <tr><td class="d">纸墨对比</td><td class="old"><code>--paper #F7F2E7</code> / <code>--ink #1B1A17</code></td><td class="new"><code>#F5EFE1</code> / <code>#16130E</code>，新增墨夜 <code>#13100B</code></td><td>略降纸面明度、加深墨色，并给品牌一个深色骨架。</td></tr>
+      <tr><td class="d">标题尺度</td><td class="old"><code>h1 clamp(30,4.4vw,42)</code></td><td class="new"><code>clamp(32,3.55vw,50)</code>，首页主张 64</td><td>标题/正文比从 2.3 提到 2.7，首屏先声夺人但不臃肿。</td></tr>
+      <tr><td class="d">正文栏</td><td class="old">18px / 1.9，43–44rem</td><td class="new">18.5 / 1.92，684px（≈37 字）</td><td>行长稳定在中文最优区间；两侧让出轨道。</td></tr>
+      <tr><td class="d">阅读轨道</td><td class="old">边注 float 到负边距</td><td class="new">188 结构 + 684 正文 + 216 入口</td><td>“读、查、走”分开；边注不再挤压正文。</td></tr>
+      <tr><td class="d">元数据</td><td class="old">12px 黑体灰色</td><td class="new">9.5–11px 等宽 + 0.16em 字距 + 朱砂编号</td><td>像仪器读数，强化“可核对”的学科气质。</td></tr>
+      <tr><td class="d">图版</td><td class="old"><code>.lab{margin:2.4em -70px}</code>，图注在图下</td><td class="new">栅格内图版 + 角标 + 编号 + 控制条 + 图注五件套</td><td>图从“插图”升级为“论证单元”，可交互、可引用。</td></tr>
+      <tr><td class="d">卡片</td><td class="old">定义 / 易错 / 提示各自一套样式</td><td class="new">统一卡片系统：2px 语义边 + 6% 淡染 + 等宽标签</td><td>读者用颜色与位置就能判断“这是什么”。</td></tr>
+      <tr><td class="d">词条与公式</td><td class="old">页末 26 个 details；公式弹层</td><td class="new">右轨常驻入口 + 桌面右抽屉 / 移动底部抽屉</td><td>从“记得去找”变成“随时可取”，不离开正文。</td></tr>
+      <tr><td class="d">夜间模式</td><td class="old"><code>#121417</code> 冷灰反色</td><td class="new">暖墨 <code>#12100A</code>，图版与公式同步换令牌</td><td>夜里读纸书，不是读终端；减少蓝光与白块。</td></tr>
+      <tr><td class="d">影像</td><td class="old">无（纯静态）</td><td class="new">首屏 / 卷封 / 里程碑课节三处，T2–T0 降级</td><td>给品牌一个“进场时刻”，但不拖慢 178 页正文。</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="bench-note">不改：正文文字、节 id / 式 id / 图号、KaTeX 版本与引入顺序、离线能力、打印能力。<b>新增的每个视觉元素都必须能在断网、无 JS、黑白打印三种条件下退化。</b></p>
+</section>
+
+<!-- ================= 09 可行性 ================= -->
+<section id="feas">
+  <div class="sec-head">
+    <span class="no">09 / FEASIBILITY</span>
+    <h2>哪些能真做，哪些必须让步</h2>
+    <span class="meta">STATIC · OFFLINE<br>NO EXTERNAL FONTS</span>
+  </div>
+  <p class="lede">判断标准只有一条：<b>把页面拷到没有网络的机器上，双击打开，是否仍然是同一个设计。</b>以下逐项核对，含代价。</p>
+
+  <div class="feas">
+    <div>
+      <h3><i></i>可直接实现</h3>
+      <ul>
+        <li><b>系统字体栈</b>：Source Han Serif / Noto Serif CJK → PingFang / 宋体；思源黑体 → 系统黑体。零请求。</li>
+        <li><b>本地 KaTeX</b>：仓库已有 <code>katex.css</code>（字体 base64 内嵌）与 <code>katex.min.js</code>，完全离线。</li>
+        <li><b>内联 SVG</b>：图版、图标、印章、纹理（<code>feTurbulence</code>）都可内联，无图片请求。</li>
+        <li><b>明暗双模</b>：CSS 变量 + <code>data-mode</code>，首帧脚本避免闪烁。</li>
+        <li><b>抽屉 / 分段器 / 滑块</b>：原生控件 + 少量 JS；无 JS 时 <code>details</code> 兜底。</li>
+        <li><b>阅读进度 / 目录高亮</b>：<code>IntersectionObserver</code> + <code>requestAnimationFrame</code>，单文件 &lt; 2 KB。</li>
+        <li><b>打印</b>：隐藏顶栏、轨道、抽屉，正文 44em 单栏，黑白可读。</li>
+        <li><b>视频（可选）</b>：本地 MP4/WebM + 海报，<code>preload="none"</code>，不联网也能播。</li>
+      </ul>
+    </div>
+    <div class="no">
+      <h3><i></i>必须取舍</h3>
+      <ul>
+        <li><b>字形不可控</b>：Windows 的 SimSun 在 12px 下发虚。对策：正文 ≥ 17.5px，界面文字一律用黑体，标题才用宋体。</li>
+        <li><b>只有 400 / 700 两档</b>：做不了 350 细字重的大标题（3Blue1Brown 那种）。对策：用字号、字距、颜色建立层级。</li>
+        <li><b>不能内嵌中文字体</b>：一套思源宋体子集也有数 MB，178 页不现实。对策：接受系统差异，做“排版本体”而非“字体品牌”。</li>
+        <li><b>KaTeX 的 CSS 很重</b>：1.46 MB（gzip 936 KB，字体 base64 内嵌）。对策：拆分 woff2 字体文件按需加载，或只保留常用字形子集；视频预算不得挤占它。</li>
+        <li><b>影像有成本</b>：6s 720p 约 245 KB 已是极限；长视频、4K、透明通道都不现实。对策：只做 6s 内的抽象循环。</li>
+        <li><b>AI 视频不可复现</b>：模型版本、随机种子都会变。对策：只生成静帧并登记提示词；视频用 ffmpeg 程序化生成，可复现。</li>
+        <li><b>动效需克制</b>：滚动劫持、全屏 WebGL 会破坏阅读与低端机。对策：只保留 140–520ms 的状态动效 + 首屏一次进场。</li>
+        <li><b>美学依赖留白</b>：窄屏 350px 时“高级感”会显著下降。对策：移动端改用档案卡 + 底部工具条，不硬塞三栏。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="constraint">
+    <b>最需要拍板的一条：</b>是否接受“课页永远没有大图/视频背景”。如果坚持每课都有影像，就需要为 178 页准备约 40 MB 素材，并让每页首屏多出 200–300 KB 请求——这与“断网可读、打开即读”的立身之本冲突。本提案的建议是：<b>影像只买三次注意力</b>（首页、卷封、12 个里程碑），其余页面把预算全部给排版。
+  </div>
+</section>
+
+<!-- ================= 10 来源 ================= -->
+<section id="sources">
+  <div class="sec-head">
+    <span class="no">10 / SOURCES</span>
+    <h2>来源与实测口径</h2>
+    <span class="meta">ACCESSED 2026-12-15<br>ALL LINKS VERIFIED</span>
+  </div>
+  <p class="lede">下列站点均于 2026-12-15 用 Chromium 1280×800 打开并读取计算样式；字号、字族、栏宽为实测值，色彩取自主按钮或首屏主色。<b>设计判断属于本提案，不冒充站点官方立场。</b></p>
+
+  <div class="sources">
+    <p><span class="idx">01</span><a href="https://openmaic.chat/zh" target="_blank" rel="noopener">OpenMAIC · 清华多智能体交互课堂</a> — h1 72px / Inter + Noto Sans SC。</p>
+    <p><span class="idx">02</span><a href="https://ocw.mit.edu" target="_blank" rel="noopener">MIT OpenCourseWare</a> — Helvetica，MIT 红 #A31F34、蓝 #126F9A。</p>
+    <p><span class="idx">03</span><a href="https://brilliant.org" target="_blank" rel="noopener">Brilliant</a> — CoFo Robert 54px 衬线标题，暖白底。</p>
+    <p><span class="idx">04</span><a href="https://www.3blue1brown.com" target="_blank" rel="noopener">3Blue1Brown</a> — Source Serif 4，纯黑底，视频优先。</p>
+    <p><span class="idx">05</span><a href="https://distill.pub" target="_blank" rel="noopener">Distill</a> — 984px 容器，期刊式三列条目。</p>
+    <p><span class="idx">06</span><a href="https://openstax.org" target="_blank" rel="noopener">OpenStax</a> — Neue Helvetica，海军蓝 + 橙 CTA。</p>
+    <p><span class="idx">07</span><a href="https://yalebooks.yale.edu" target="_blank" rel="noopener">Yale University Press</a> — Mallory Book，深蓝横幅 + 书封网格。</p>
+    <p><span class="idx">08</span><a href="https://aeon.co" target="_blank" rel="noopener">Aeon</a> — 衬线大标题压图，红字标 #9D1D20。</p>
+    <p><span class="idx">09</span><a href="https://emergencemagazine.org" target="_blank" rel="noopener">Emergence Magazine</a> — GT America，图像优先。</p>
+    <p><span class="idx">10</span><a href="https://www.xuetangx.com" target="_blank" rel="noopener">学堂在线</a> — Helvetica Neue，body 14px，#1769FE。</p>
+    <p><span class="idx">11</span><a href="https://www.icourse163.org" target="_blank" rel="noopener">中国大学 MOOC</a> — Arial/微软雅黑，body 12px，#00CC7E。</p>
+    <p><span class="idx">12</span><a href="https://pudding.cool" target="_blank" rel="noopener">The Pudding</a> — Gooper / Iowan，长文 + 数据图。</p>
+    <p><span class="idx">13</span><a href="https://activetheory.net" target="_blank" rel="noopener">Active Theory</a> — 黑底白字、nbarchitekt、WebGL 场域；作为影像语法参照。</p>
+    <p><span class="idx">14</span><a href="https://github.com/THU-MAIC/OpenMAIC" target="_blank" rel="noopener">THU-MAIC / OpenMAIC</a> — 开源仓库，用于确认项目性质与产品定位。</p>
+  </div>
+
+  <p class="bench-note" style="margin-top:22px">本提案中的课页文字、公式、词条释义均取自仓库现有 L1-01 页面与词典；未改写原意。视频素材为 AI 生成静帧（本地生成器，2026-12-15）加 ffmpeg 程序化运镜，非文生视频模型输出；生成图自带「AI生成」角标保留在素材中。</p>
+</section>
+
+</div>
+
+<footer class="foot">
+  <div class="in">
+    <div class="mono">
+      <div style="color:var(--c-night-ink)">数理炼气篇 · 第四版视觉提案 · 墨光 INK &amp; LIGHT</div>
+      <div>仅方案与概念稿 · 不修改仓库既有文件 · 不发布</div>
+    </div>
+    <div class="mono" style="text-align:right">
+      <div><a href="lesson.html">课页概念 ↗</a>　<a href="cinema.html">影像层 ↗</a>　<a href="tokens.css">tokens.css ↗</a></div>
+      <div>2026-12-15 · v0.9</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* 无依赖：仅把当前章节标在顶栏（可选增强，不关闭也可用） */
+(function(){
+  var links = [...document.querySelectorAll('.top nav a')];
+  var map = links.map(a => [a, document.querySelector(a.getAttribute('href'))]).filter(x => x[1]);
+  if(!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(a => a.style.color = '');
+      var hit = map.find(x => x[1] === e.target);
+      if(hit) hit[0].style.color = '#F2EAD9';
+    });
+  }, {rootMargin:'-20% 0px -70% 0px'});
+  map.forEach(x => io.observe(x[1]));
+})();
+</script>
+</body>
+</html>
