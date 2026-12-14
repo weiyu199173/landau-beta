@@ -477,3 +477,220 @@ details.sol .a p{font-family:var(--serif);font-size:16px;line-height:1.85;color:
 @media (prefers-reduced-motion: reduce){
   .sheet,.fc-panel,.bottom-bar button,.tabbar .tab{transition:none}
 }
+
+/* ---------- 10. 毛玻璃令牌与质感（Trae CN） ---------- */
+html,html[data-mode="night"]{
+  --glass-panel:rgba(20,25,23,.72);
+  --glass-card:rgba(26,32,29,.64);
+  --glass-strong:rgba(20,26,23,.9);
+  --glass-line:rgba(255,255,255,.09);
+  --glass-hi:rgba(255,255,255,.045);
+  --glass-shadow:0 10px 30px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.24),inset 0 1px 0 var(--glass-hi);
+  --blur:16px;
+}
+html[data-mode="day"]{
+  --glass-panel:rgba(255,255,255,.74);
+  --glass-card:rgba(255,255,255,.66);
+  --glass-strong:rgba(255,255,255,.93);
+  --glass-line:rgba(16,22,20,.09);
+  --glass-hi:rgba(255,255,255,.72);
+  --glass-shadow:0 10px 28px rgba(18,28,24,.1),0 1px 2px rgba(18,28,24,.06),inset 0 1px 0 var(--glass-hi);
+  --blur:16px;
+}
+body{
+  background:
+    radial-gradient(1100px 520px at 8% -8%, rgba(59,240,160,.10), transparent 62%),
+    radial-gradient(900px 480px at 102% 8%, rgba(59,240,160,.05), transparent 60%),
+    var(--bg);
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(59,240,160,.5) 1px, transparent 1px);
+  background-size:22px 22px;opacity:.10;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 56%);
+}
+html[data-mode="day"] body{background:radial-gradient(1000px 480px at 6% -8%, rgba(7,122,86,.07), transparent 62%),var(--bg)}
+html[data-mode="day"] body:before{opacity:.07;background-image:radial-gradient(rgba(7,122,86,.6) 1px, transparent 1px)}
+.workbench{position:relative;z-index:1}
+.mast,.statusbar,.apprail,.toc,.rail{
+  background:var(--glass-panel)!important;
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(135%);
+  backdrop-filter:blur(var(--blur)) saturate(135%);
+}
+.lesson{background:var(--panel)!important}
+.tabbar{
+  background:var(--glass-strong)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%);
+}
+.rail-sec,.byline,.lab,.note,.wrong,.ex,.fc-panel,.sheet,.fc-eq,.fc-result{
+  background:var(--glass-card);
+  border-color:var(--glass-line);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(12px) saturate(125%);
+  backdrop-filter:blur(12px) saturate(125%);
+}
+.eq{
+  background:var(--glass-strong);
+  border-color:var(--glass-line);
+  -webkit-backdrop-filter:blur(10px) saturate(120%);backdrop-filter:blur(10px) saturate(120%);
+}
+.lab-stage{background:transparent}
+.lab-foot{background:transparent;border-top-color:var(--glass-line)}
+.lab-controls{background:transparent;border-top-color:var(--glass-line)}
+.note,.wrong,.ex{box-shadow:var(--glass-shadow)}
+.rail-sec:hover{border-color:var(--line-2)}
+.fc-panel{background:var(--glass-strong)}
+.sheet{background:var(--glass-strong)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .mast,.statusbar,.apprail,.toc,.rail{background:var(--panel)!important}
+  .rail-sec,.byline,.lab,.note,.wrong,.ex,.fc-panel,.sheet,.fc-eq,.fc-result,.eq{background:var(--panel-2)}
+}
+
+/* ---------- 11. Trae 细节修正 ---------- */
+html body .mast .lesson-tabs a[aria-current="page"]{color:var(--text)!important;background:var(--panel-4)!important}
+html body .mast .lesson-tabs a{white-space:nowrap}
+html body .lesson .standfirst{font-size:19px;line-height:1.85;color:var(--text-2)}
+.cmdk{
+  display:flex;align-items:center;gap:8px;height:30px;padding:0 8px 0 10px;margin-left:8px;
+  border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--panel-2);
+  color:var(--text-3);font-family:var(--sans);font-size:11px;cursor:pointer;min-width:150px;
+}
+.cmdk svg{width:14px;height:14px;color:var(--text-3)}
+.cmdk kbd{margin-left:auto;font-family:var(--mono);font-size:8.5px;border:1px solid var(--line);border-radius:4px;padding:1px 4px;color:var(--text-3)}
+.cmdk:hover{background:var(--panel-3);color:var(--text-2);border-color:var(--line-2)}
+.toc a{white-space:nowrap;overflow:hidden}
+.toc-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.workbench:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(620px 340px at 6% -6%,rgba(59,240,160,.16),transparent 68%);
+}
+html[data-mode="day"] .workbench:before{background:radial-gradient(620px 340px at 6% -6%,rgba(7,122,86,.10),transparent 68%)}
+.workbench .shell,.workbench .apprail{position:relative;z-index:1}
+.bottom-bar button[aria-pressed="true"]:not([data-act="theme"]){background:var(--accent-soft);color:var(--accent)}
+@media (max-width:1100px){.cmdk{display:none}}
+@media (max-width:960px){
+  html body .lesson .standfirst{font-size:16.5px}
+  .bottom-bar button[aria-pressed="true"]{background:transparent;color:var(--text-3)}
+  .bottom-bar button[aria-pressed="true"]:not([data-act="theme"]){background:var(--accent-soft);color:var(--accent)}
+}
+
+/* ---------- 12. 明暗层级微调（Trae CN 深色工作台 / 浅色工作台） ---------- */
+html,html[data-mode="night"]{
+  --bg:#0B0F0D;
+  --panel:#111614;
+  --panel-2:#161C19;
+  --panel-3:#1D2421;
+  --panel-4:#242C28;
+  --line:#29322E;
+  --line-2:#36423C;
+  --glass-panel:rgba(22,28,25,.66);
+  --glass-card:rgba(28,35,31,.56);
+  --glass-strong:rgba(18,24,21,.92);
+}
+html[data-mode="day"]{
+  --bg:#E9EEEA;
+  --panel:#FFFFFF;
+  --panel-2:#F4F7F5;
+  --panel-3:#EDF2EF;
+  --panel-4:#E5ECE8;
+  --line:#DCE4DF;
+  --line-2:#CBD6D0;
+  --glass-panel:rgba(247,250,248,.78);
+  --glass-card:rgba(255,255,255,.72);
+  --glass-strong:rgba(255,255,255,.94);
+}
+.rail-sec,.byline,.lab,.note,.wrong,.ex,.eq,.fc-eq{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent 42%);
+}
+html[data-mode="day"] .rail-sec,html[data-mode="day"] .byline,html[data-mode="day"] .lab,html[data-mode="day"] .note,html[data-mode="day"] .wrong,html[data-mode="day"] .ex,html[data-mode="day"] .eq,html[data-mode="day"] .fc-eq{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.6),transparent 55%);
+}
+
+/* 桌面工作台只允许编辑器/面板内部滚动，避免 scrollIntoView 带动整页 */
+@media (min-width:961px){
+  html,body{overflow:clip}
+  .lesson{scroll-padding-top:52px}
+}
+
+/* 修正：三栏各自滚动，编辑器占满工作台高度 */
+.workbench{overflow:hidden}
+.shell{height:100%;grid-template-rows:minmax(0,1fr);overflow:hidden}
+.toc,.rail,.lesson{height:100%;min-height:0}
+.toc,.rail{overflow:auto}
+.lesson{overflow:auto}
+@media (max-width:960px){
+  .workbench{overflow:visible}
+  .shell{height:auto;grid-template-rows:none;overflow:visible}
+  .lesson{height:auto;overflow:visible}
+}
+
+/* ---------- 13. 对比度与玻璃层次终校 ---------- */
+html,html[data-mode="night"]{
+  --text-2:#AEBDB7;
+  --text-3:#8A9A94;
+  --glass-card:rgba(33,41,37,.5);
+}
+html[data-mode="day"]{
+  --text-2:#3B4A44;
+  --text-3:#5E6C66;
+  --glass-card:rgba(255,255,255,.68);
+}
+.rail{background-image:radial-gradient(260px 220px at 92% -4%,rgba(59,240,160,.10),transparent 72%)}
+.toc{background-image:radial-gradient(220px 180px at 0% 0%,rgba(59,240,160,.07),transparent 72%)}
+html[data-mode="day"] .rail{background-image:radial-gradient(260px 220px at 92% -4%,rgba(7,122,86,.06),transparent 72%)}
+html[data-mode="day"] .toc{background-image:radial-gradient(220px 180px at 0% 0%,rgba(7,122,86,.04),transparent 72%)}
+
+/* ---------- 14. 触控与边框终校 ---------- */
+html,html[data-mode="night"]{--rule:#323C37}
+@media (max-width:960px){
+  .mast .icon-btn{width:44px;height:44px}
+  .lab-controls .seg button{min-width:44px;min-height:44px}
+  .lab-controls input[type="range"]{height:44px}
+  .lab-controls .play{min-height:44px;padding:0 16px}
+}
+
+/* ---------- 15. 图版画布与滚动细节 ---------- */
+html,html[data-mode="night"]{--plot-bg:#0C110F;--plot-line:#2E3833}
+html[data-mode="day"]{--plot-bg:#FBFCFB;--plot-line:#DCE4DF}
+.lab-stage{
+  background:var(--plot-bg);border:1px solid var(--line);border-radius:8px;
+  margin:8px;padding:8px;
+}
+.lab-controls{border-top:1px solid var(--line)}
+
+/* ---------- 16. 片头媒体卡：Trae 媒体面板 ---------- */
+.opening{
+  margin:18px 0;border:1px solid var(--line);border-radius:var(--r-win);overflow:hidden;
+  background:var(--panel-2);box-shadow:var(--glass-shadow);
+}
+.opening-media{aspect-ratio:21/9;background:#070B09}
+.opening-media:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 0 1px var(--glass-line);border-radius:inherit;
+}
+.opening .cap{
+  left:14px;right:auto;bottom:14px;max-width:calc(100% - 120px);
+  padding:8px 10px;border:1px solid var(--glass-line);border-radius:var(--r-ctl);
+  background:rgba(9,14,12,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-family:var(--mono);font-size:8.5px;line-height:1.6;color:#C7D4CE;letter-spacing:.02em;
+}
+.opening .cap b{font-family:var(--sans);font-size:12px;color:#F2F7F4;margin-bottom:2px}
+.opening .btns{right:12px;bottom:12px}
+.opening button{
+  min-height:30px;border-radius:var(--r-ctl);border:1px solid rgba(255,255,255,.16);
+  background:rgba(9,14,12,.55);color:#E8EFEA;font-family:var(--sans);font-size:11px;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.opening button:hover{background:rgba(9,14,12,.78);border-color:var(--accent);color:var(--accent)}
+.opening .play-big{
+  width:54px;height:54px;border-radius:50%;background:rgba(9,14,12,.46);
+  border:1px solid rgba(255,255,255,.32);color:#F2F7F4;
+}
+.opening .play-big:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:960px){
+  .opening-media{aspect-ratio:16/10}
+  .opening .cap{left:10px;right:10px;bottom:58px;max-width:none;font-size:8px}
+  .opening .btns{right:10px;bottom:10px}
+  .opening button{min-height:44px;padding:0 14px}
+  .opening .play-big{width:48px;height:48px}
+}
