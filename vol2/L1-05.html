@@ -14,6 +14,11 @@
 <link rel="stylesheet" href="../assets/formula-card.css">
 <link rel="stylesheet" href="../assets/glossary.css">
 <link rel="stylesheet" href="../assets/glossary-extras.css">
+<!-- v4:css -->
+<script src="../assets/v4/boot.js"></script>
+<link rel="stylesheet" href="../assets/v4/tokens.css">
+<link rel="stylesheet" href="../assets/v4/shell.css">
+<link rel="stylesheet" href="../assets/v4/lab.css">
 </head>
 <body>
 
@@ -64,7 +69,7 @@
 
 <p>物理读法最直接，前面已经用过：位置求导得<span class="term" data-cat="C" data-term="t-vol02-0006" data-block="10" data-start="20" data-end="22" tabindex="0">速度</span>，速度再求导得<span class="term" data-cat="C" data-term="t-vol02-0066" data-block="10" data-start="29" data-end="32" tabindex="0">加速度</span>。几何读法要绕一下：\(f''&gt;0\) 意味着 \(f'\) 在增大，也就是<span class="term" data-cat="C" data-term="t-vol02-0008" data-block="10" data-start="70" data-end="72" tabindex="0">切线</span>斜率越来越大，<span class="term" data-cat="C" data-term="t-vol02-0054" data-block="10" data-start="79" data-end="81" tabindex="0">曲线</span>向上弯；\(f''&lt;0\) 意味着斜率越来越小，曲线向下弯。注意说的是斜率在变，不是<span class="term" data-cat="C" data-term="t-vol02-0022" data-block="10" data-start="123" data-end="125" tabindex="0">函数</span>值在增。</p>
 
-<figure class="lab" id="fig-concavity">
+<figure class="lab" id="fig-concavity" data-demo="concavity-sign">
   <div class="lab-head"><span class="fig-no">图 1-10</span><h3>斜率在增，还是斜率在减</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 300" role="img" aria-label="左右两格分别画抛物线与其切线，左格切线斜率递增，右格切线斜率递减">
     <title>二阶导符号与切线斜率的变化方向</title>
@@ -255,6 +260,7 @@
   </div></details>
 </div>
 
+<div class="ld-quiz" data-quiz="vol02/L1-05"></div>
 <!-- glossary:start -->
 <section class="glossary-block" aria-labelledby="glossary-title-L1-05">
 <h2 id="glossary-title-L1-05">本节词条 <small>79 处 · 39 个词条</small></h2>
@@ -1062,5 +1068,13 @@
 <script src="../assets/formula-card.js"></script>
 <script src="../assets/glossary.js"></script>
 <script src="../assets/glossary-extras.js"></script>
+<!-- v4:js -->
+<script src="../assets/v4/lab.js"></script>
+<script src="../assets/v4/demos/concavity-sign.js"></script>
+<script src="../assets/v4/quiz.js"></script>
+<script src="../assets/v4/lesson.js"></script>
+<script src="../assets/v4/toc.js"></script>
+<script src="../assets/v4/formula.js"></script>
+<script src="../assets/v4/term.js"></script>
 </body>
 </html>

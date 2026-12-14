@@ -14,6 +14,11 @@
 <link rel="stylesheet" href="../assets/formula-card.css">
 <link rel="stylesheet" href="../assets/glossary.css">
 <link rel="stylesheet" href="../assets/glossary-extras.css">
+<!-- v4:css -->
+<script src="../assets/v4/boot.js"></script>
+<link rel="stylesheet" href="../assets/v4/tokens.css">
+<link rel="stylesheet" href="../assets/v4/shell.css">
+<link rel="stylesheet" href="../assets/v4/lab.css">
 </head>
 <body>
 
@@ -102,7 +107,7 @@
 
 <p>几何上更好记。矩形两边是 \(f\) 与 \(g\)，各自伸长一点，面积增量由两条长条和一个角落小方块组成：长条面积是 \(g\Delta f\) 与 \(f\Delta g\)，小方块是 \(\Delta f\Delta g\)。除以 \(h\) 之后，小方块是 \(O(h)\)，取极限时消失。多出来的那一项不是修正项，是两条边同时变化时本来就有的两块。</p>
 
-<figure class="lab" id="fig-product-area">
+<figure class="lab" id="fig-product-area" data-demo="product-area">
   <div class="lab-head"><span class="fig-no">图 1-08</span><h3>两条长条，一个小方块</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 360" role="img" aria-label="边长 2 的正方形扩出两条长条与角落小方块，对应乘积法则的三块面积">
     <title>矩形面积的增量分解</title>
@@ -230,6 +235,7 @@
   </div></details>
 </div>
 
+<div class="ld-quiz" data-quiz="vol02/L1-04"></div>
 <!-- glossary:start -->
 <section class="glossary-block" aria-labelledby="glossary-title-L1-04">
 <h2 id="glossary-title-L1-04">本节词条 <small>60 处 · 27 个词条</small></h2>
@@ -800,5 +806,13 @@
 <script src="../assets/formula-card.js"></script>
 <script src="../assets/glossary.js"></script>
 <script src="../assets/glossary-extras.js"></script>
+<!-- v4:js -->
+<script src="../assets/v4/lab.js"></script>
+<script src="../assets/v4/demos/product-area.js"></script>
+<script src="../assets/v4/quiz.js"></script>
+<script src="../assets/v4/lesson.js"></script>
+<script src="../assets/v4/toc.js"></script>
+<script src="../assets/v4/formula.js"></script>
+<script src="../assets/v4/term.js"></script>
 </body>
 </html>

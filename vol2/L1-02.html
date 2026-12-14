@@ -14,6 +14,11 @@
 <link rel="stylesheet" href="../assets/formula-card.css">
 <link rel="stylesheet" href="../assets/glossary.css">
 <link rel="stylesheet" href="../assets/glossary-extras.css">
+<!-- v4:css -->
+<script src="../assets/v4/boot.js"></script>
+<link rel="stylesheet" href="../assets/v4/tokens.css">
+<link rel="stylesheet" href="../assets/v4/shell.css">
+<link rel="stylesheet" href="../assets/v4/lab.css">
 </head>
 <body>
 
@@ -78,7 +83,7 @@
 
 <p>要让 \(3|x-2|&lt;\varepsilon\)，取 \(\delta=\varepsilon/3\) 就行。代数字：\(\varepsilon=0.01\) 时 \(\delta\approx0.00333\)；取 \(x=2.003\)，函数值 \(5.009\)，离 5 差 \(0.009\)，在容差里。\(\delta\) 是输入端的容差，\(\varepsilon\) 是输出端的容差，两者之间隔着一个放大倍数 3。线越陡，同样的输出<span class="term" data-cat="C" data-term="t-vol02-0004" data-block="13" data-start="224" data-end="226" tabindex="0">精度</span>就要求更严的输入精度——这个倍数在下一课会拿到名字。</p>
 
-<figure class="lab" id="fig-epsd">
+<figure class="lab" id="fig-epsd" data-demo="eps-delta">
   <div class="lab-head"><span class="fig-no">图 1-03</span><h3>输出容差一宽，输入窗口就跟着松</h3></div>
   <div class="lab-stage"><svg viewBox="0 0 720 330" role="img" aria-label="直线 y 等于 3x 减 1 上的输出容差带与输入窗口，两者宽度之比等于斜率">
     <title>ε-δ 的横向窗口与纵向容差</title>
@@ -232,6 +237,7 @@
   </div></details>
 </div>
 
+<div class="ld-quiz" data-quiz="vol02/L1-02"></div>
 <!-- glossary:start -->
 <section class="glossary-block" aria-labelledby="glossary-title-L1-02">
 <h2 id="glossary-title-L1-02">本节词条 <small>74 处 · 41 个词条</small></h2>
@@ -1083,5 +1089,13 @@
 <script src="../assets/formula-card.js"></script>
 <script src="../assets/glossary.js"></script>
 <script src="../assets/glossary-extras.js"></script>
+<!-- v4:js -->
+<script src="../assets/v4/lab.js"></script>
+<script src="../assets/v4/demos/eps-delta.js"></script>
+<script src="../assets/v4/quiz.js"></script>
+<script src="../assets/v4/lesson.js"></script>
+<script src="../assets/v4/toc.js"></script>
+<script src="../assets/v4/formula.js"></script>
+<script src="../assets/v4/term.js"></script>
 </body>
 </html>
