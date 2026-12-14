@@ -1,0 +1,154 @@
+/* ==========================================================================
+   数理炼气篇 · 第四版设计令牌（N0 共享层）
+   文件：assets/v4/tokens.css
+   来源：v4-samples 已确认壳（Trae CN 工作台语言 / 毛玻璃分级）
+   约定：
+   1. 所有令牌以 --v4- 前缀命名，页面不再写第二套颜色与圆角。
+   2. 主题挂 <html data-v4-mode="night|day">，默认深色。
+   3. 目录状态挂 <html data-v4-nav="expanded|collapsed">，由 boot.js 提前写入。
+   4. 毛玻璃只用于壳与卡片；正文、公式底保持实色，保证对比度与可读性。
+   ========================================================================== */
+
+:root{
+  /* ---------- 字体：全部系统字体，零外链 ---------- */
+  --v4-font-sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --v4-font-serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC",Georgia,serif;
+  --v4-font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+
+  /* ---------- 字号 / 行高 ---------- */
+  --v4-fs-mono:9px;
+  --v4-fs-meta:10px;
+  --v4-fs-ui:12px;
+  --v4-fs-ui-lg:13px;
+  --v4-fs-body:18.5px;
+  --v4-lh-body:1.92;
+  --v4-lh-ui:1.5;
+
+  /* ---------- 间距：4px 基准 ---------- */
+  --v4-s1:4px;
+  --v4-s2:8px;
+  --v4-s3:12px;
+  --v4-s4:16px;
+  --v4-s5:24px;
+  --v4-s6:32px;
+  --v4-s7:48px;
+  --v4-s8:64px;
+  --v4-gutter:40px;
+
+  /* ---------- 结构尺寸 ---------- */
+  --v4-h-mast:52px;
+  --v4-w-apprail:52px;
+  --v4-w-toc:236px;
+  --v4-w-inspector:300px;
+  --v4-h-tabbar:42px;
+  --v4-h-status:28px;
+  --v4-w-formula:468px;
+  --v4-w-term:360px;
+
+  /* ---------- 圆角：窗口 > 面板 > 卡片 > 控件 > 标签 ---------- */
+  --v4-r-win:14px;
+  --v4-r-panel:12px;
+  --v4-r-card:10px;
+  --v4-r-ctl:8px;
+  --v4-r-chip:6px;
+  --v4-r-pill:999px;
+  --v4-r-sheet:16px;
+
+  /* ---------- 动效 ---------- */
+  --v4-ease:cubic-bezier(.2,.7,.2,1);
+  --v4-t-quick:140ms;
+  --v4-t-base:240ms;
+  --v4-t-slow:320ms;
+
+  /* ---------- 层级 ---------- */
+  --v4-z-progress:78;
+  --v4-z-mast:70;
+  --v4-z-backdrop:85;
+  --v4-z-sheet:90;
+  --v4-z-panel:95;
+}
+
+/* ---------- 深色工作台（默认） ---------- */
+html,html[data-v4-mode="night"]{
+  color-scheme:dark;
+
+  --v4-bg:#0B0F0D;
+  --v4-panel:#111614;
+  --v4-panel-2:#161C19;
+  --v4-panel-3:#1D2421;
+  --v4-panel-4:#242C28;
+  --v4-line:#29322E;
+  --v4-line-2:#36423C;
+  --v4-text:#E8F0EB;
+  --v4-text-2:#AEBDB7;
+  --v4-text-3:#8A9A94;
+  --v4-accent:#3BF0A0;
+  --v4-accent-2:#72F7C0;
+  --v4-accent-ink:#06130D;
+  --v4-accent-soft:rgba(59,240,160,.12);
+  --v4-seal:#FF7A6B;
+  --v4-gold:#E8B45C;
+
+  /* 毛玻璃：壳 / 卡片 / 强层 */
+  --v4-glass-panel:rgba(22,28,25,.72);
+  --v4-glass-card:rgba(33,41,37,.5);
+  --v4-glass-strong:rgba(18,24,21,.92);
+  --v4-glass-line:rgba(255,255,255,.09);
+  --v4-glass-hi:rgba(255,255,255,.045);
+  --v4-glass-blur:16px;
+  --v4-glass-blur-card:12px;
+  --v4-glass-blur-strong:10px;
+
+  /* 阴影：控件 / 浮层 / 窗口 */
+  --v4-shadow-1:0 1px 2px rgba(0,0,0,.34);
+  --v4-shadow-2:0 10px 30px rgba(0,0,0,.38);
+  --v4-shadow-3:0 24px 64px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.32);
+  --v4-shadow-glass:0 10px 30px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.24),inset 0 1px 0 var(--v4-glass-hi);
+  --v4-shadow-panel:0 24px 64px rgba(0,0,0,.52),0 2px 10px rgba(0,0,0,.36);
+
+  /* 其他 */
+  --v4-plot-bg:#0C110F;
+  --v4-scrim:rgba(5,8,7,.56);
+  --v4-focus:0 0 0 2px rgba(59,240,160,.55);
+}
+
+/* ---------- 日间工作台 ---------- */
+html[data-v4-mode="day"]{
+  color-scheme:light;
+
+  --v4-bg:#E9EEEA;
+  --v4-panel:#FFFFFF;
+  --v4-panel-2:#F4F7F5;
+  --v4-panel-3:#EDF2EF;
+  --v4-panel-4:#E5ECE8;
+  --v4-line:#DCE4DF;
+  --v4-line-2:#CBD6D0;
+  --v4-text:#101614;
+  --v4-text-2:#3B4A44;
+  --v4-text-3:#5E6C66;
+  --v4-accent:#077A56;
+  --v4-accent-2:#0A9468;
+  --v4-accent-ink:#FFFFFF;
+  --v4-accent-soft:rgba(7,122,86,.09);
+  --v4-seal:#BE4A32;
+  --v4-gold:#8A6524;
+
+  --v4-glass-panel:rgba(247,250,248,.78);
+  --v4-glass-card:rgba(255,255,255,.68);
+  --v4-glass-strong:rgba(255,255,255,.94);
+  --v4-glass-line:rgba(16,22,20,.09);
+  --v4-glass-hi:rgba(255,255,255,.72);
+  --v4-glass-blur:16px;
+  --v4-glass-blur-card:12px;
+  --v4-glass-blur-strong:10px;
+
+  --v4-shadow-1:0 1px 2px rgba(18,28,24,.06);
+  --v4-shadow-2:0 10px 28px rgba(18,28,24,.1);
+  --v4-shadow-3:0 24px 60px rgba(18,28,24,.16),0 2px 8px rgba(18,28,24,.06);
+  --v4-shadow-glass:0 10px 28px rgba(18,28,24,.1),0 1px 2px rgba(18,28,24,.06),inset 0 1px 0 var(--v4-glass-hi);
+  --v4-shadow-panel:0 24px 60px rgba(18,28,24,.18),0 2px 8px rgba(18,28,24,.08);
+
+  --v4-plot-bg:#FBFCFB;
+  --v4-scrim:rgba(9,14,12,.38);
+  --v4-focus:0 0 0 2px rgba(7,122,86,.4);
+}

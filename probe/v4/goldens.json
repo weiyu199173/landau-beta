@@ -1,0 +1,47 @@
+{
+  "_doc": "N1 基准值。误差一律相对本清单 §5.2 N1-13。",
+  "toss-heights": {
+    "H15": [
+      "Δ = 100",
+      "两个时刻 t = 1 s、3 s"
+    ],
+    "H20": [
+      "Δ = 0",
+      "t = 2 s"
+    ],
+    "H25": [
+      "无实根"
+    ]
+  },
+  "limit-epsilon": {
+    "eps": [
+      0.1,
+      0.05,
+      0.03
+    ],
+    "_note": "页面滑杆范围 0.03–0.5，取三档可复现的值验单调与 N=⌈1/ε⌉"
+  },
+  "precession": {
+    "field": "arcsecPerCentury",
+    "value": 43.0,
+    "tol": 0.1,
+    "unit": "″/世纪"
+  },
+  "light-deflection": {
+    "field": "alphaArcsec",
+    "value": 1.751,
+    "tol": 0.01,
+    "unit": "″"
+  },
+  "radar-delay": {
+    "field": "delayUs",
+    "value": 119,
+    "tol": 1,
+    "roundTrip": 239,
+    "unit": "μs"
+  },
+  "kg-dispersion": {
+    "vgRel": 0.02,
+    "m": 1
+  }
+}

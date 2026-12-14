@@ -1,0 +1,153 @@
+/* ==========================================================================
+   第四版 · 演示与诊断组件（N1）— assets/v4/lab.css
+   1. 兼容层：第二版正文令牌映射到 v4 令牌（只换色，不动字号与结构）
+   2. demo 播放条 / 滑杆 / 读数
+   3. 诊断题卡片
+   4. 390 窄屏防溢出
+   规则：不覆盖 shell.css 的壳样式；正文对比度优先。
+   ========================================================================== */
+
+/* ---------- 1. 兼容层：旧组件沿用 v4 令牌 ---------- */
+.v4-doc{
+  --ink:var(--v4-text); --ink-2:var(--v4-text-2); --muted:var(--v4-text-3);
+  --rule:var(--v4-line); --rule-soft:var(--v4-line);
+  --page:transparent; --paper:transparent; --term:var(--v4-panel-2);
+  --accent:var(--v4-accent); --accent-soft:var(--v4-accent-soft); --accent-2:var(--v4-accent-2);
+  --teal:var(--v4-accent); --teal-soft:var(--v4-accent-soft);
+  --red:var(--v4-seal); --red-soft:rgba(255,122,107,.14);
+  --warm:var(--v4-gold); --warm-soft:rgba(232,180,92,.14);
+  --gold-soft:rgba(232,180,92,.18);
+  --measure:100%;
+}
+.v4-doc em{background:linear-gradient(transparent 62%,var(--gold-soft) 62%);padding:0 .08em;font-style:normal}
+.v4-doc .v4-lede::first-letter{font-size:inherit;line-height:inherit;padding:0;font-weight:inherit}
+.v4-doc .katex{color:var(--v4-text)}
+/* 小节标题里常有 .term 按钮：flex 会把一句话拆成多个块，改成行内排版 */
+.v4-doc h2{display:block}
+.v4-doc h2:before{display:none}
+.v4-doc h2 .v4-idx{display:inline;margin-right:8px;vertical-align:2px}
+/* 浮层里的公式也走 v4 文字色（paper.css 的 .katex 会把颜色绑到旧 --ink） */
+html[data-v4-mode] .katex,
+html[data-v4-mode] .katex .mord,
+html[data-v4-mode] .katex .mbin,
+html[data-v4-mode] .katex .mrel,
+html[data-v4-mode] .katex .mopen,
+html[data-v4-mode] .katex .mclose,
+html[data-v4-mode] .katex .mpunct,
+html[data-v4-mode] .katex .minner{color:var(--v4-text)}
+.v4-doc .wrong,.v4-doc .ex,.v4-doc .note{border-radius:var(--v4-r-card)}
+.v4-doc .wrong{border:1px solid var(--v4-line);background:var(--v4-panel-2);padding:12px 14px;margin:18px 0}
+.v4-doc .ex{border:1px solid var(--v4-line);background:var(--v4-panel-2);padding:12px 14px;margin:16px 0}
+.v4-doc .ex .q{margin:0 0 6px}
+.v4-doc .lesson-nav{display:flex;gap:10px;margin:34px 0 20px}
+.v4-doc .lesson-nav a{
+  flex:1;display:flex;flex-direction:column;gap:2px;min-height:44px;padding:10px 12px;
+  border:1px solid var(--v4-line);border-radius:var(--v4-r-card);background:var(--v4-panel-2);
+}
+.v4-doc .lesson-nav a.next{align-items:flex-end;text-align:right}
+.v4-doc .lesson-nav .dir{font-family:var(--v4-font-mono);font-size:9.5px;color:var(--v4-text-3)}
+.v4-doc .lesson-nav .to{font-size:13px;color:var(--v4-text)}
+.v4-doc .glossary-block{margin-top:36px;border-top:1px solid var(--v4-line);padding-top:18px}
+.v4-doc .glossary-block h2{font-size:16px}
+.v4-doc .gloss-item{border:1px solid var(--v4-line);border-radius:var(--v4-r-ctl);background:var(--v4-panel-2)}
+.v4-doc .gloss-item summary{min-height:40px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.v4-doc .gloss-entry-name{color:var(--v4-text)}
+.v4-doc .gloss-entry-cat{color:var(--v4-text-3)}
+.v4-doc .gloss-fields dt{color:var(--v4-text-3)}
+.v4-doc .gloss-fields dd{color:var(--v4-text-2)}
+.v4-doc .gloss-jump{min-height:32px;color:var(--v4-text-2)}
+.v4-doc table{max-width:100%;display:block;overflow-x:auto}
+
+/* 旧图版里的控件（L0-02 沿用 #s-h 与 #toss-read） */
+.v4-lab .lab-controls{display:flex;flex-wrap:wrap;gap:10px 16px;padding:10px 14px;border-top:1px solid var(--v4-line)}
+.v4-lab .ctrl{display:flex;flex-direction:column;gap:4px;min-width:180px;flex:1}
+.v4-lab .ctrl label{font-family:var(--v4-font-mono);font-size:10px;letter-spacing:.02em;color:var(--v4-text-3)}
+.v4-lab .ctrl output{color:var(--v4-accent)}
+.v4-lab .readout{
+  flex:1 1 240px;padding:7px 10px;border:1px solid var(--v4-line);border-radius:var(--v4-r-ctl);
+  background:var(--v4-panel-2);font-family:var(--v4-font-mono);font-size:11px;color:var(--v4-text-2);
+}
+.v4-lab .readout b{color:var(--v4-accent);font-weight:500}
+.v4-lab input[type="range"]{width:100%;accent-color:var(--v4-accent);height:28px}
+.v4-lab .v4-lab-stage svg{display:block;width:100%;height:auto}
+.v4-lab figcaption p{font-size:12.5px}
+
+/* ---------- 2. demo 播放条 ---------- */
+.ld-bar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 12px;
+  border-top:1px solid var(--v4-line);background:var(--v4-panel-2);
+}
+.ld-btn{
+  min-height:32px;padding:0 11px;border:1px solid var(--v4-line);border-radius:var(--v4-r-ctl);
+  background:var(--v4-panel-3);color:var(--v4-text-2);font-family:var(--v4-font-sans);
+  font-size:11.5px;cursor:pointer;
+}
+.ld-btn:hover{border-color:var(--v4-accent);color:var(--v4-text)}
+.ld-btn:disabled{opacity:.45;cursor:default}
+.ld-play[aria-pressed="true"]{background:var(--v4-accent-soft);border-color:var(--v4-accent);color:var(--v4-accent)}
+.ld-status{
+  margin-left:auto;font-family:var(--v4-font-mono);font-size:10.5px;color:var(--v4-text-3);
+  min-height:18px;text-align:right;
+}
+[data-demo-state="playing"] .ld-status{color:var(--v4-accent)}
+
+/* ---------- 3. 诊断题 ---------- */
+.ld-quiz{
+  margin:34px 0 10px;padding:14px;border-radius:var(--v4-r-card);
+  background:var(--v4-glass-card);border:1px solid var(--v4-glass-line);box-shadow:var(--v4-shadow-glass);
+  -webkit-backdrop-filter:blur(var(--v4-glass-blur-card)) saturate(125%);
+  backdrop-filter:blur(var(--v4-glass-blur-card)) saturate(125%);
+}
+.ld-quiz-head{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-family:var(--v4-font-mono);font-size:10px;color:var(--v4-text-3)}
+.ld-quiz-k{padding:2px 7px;border-radius:var(--v4-r-chip);background:var(--v4-accent-soft);color:var(--v4-accent);letter-spacing:.08em}
+.ld-quiz-head b{font-weight:500;color:var(--v4-text-2)}
+.ld-quiz-note{margin-left:auto;font-size:9px}
+.ld-q{padding:12px 0;border-top:1px solid var(--v4-line)}
+.ld-q:first-of-type{border-top:0}
+.ld-q-head{display:flex;gap:8px;align-items:center;font-family:var(--v4-font-mono);font-size:9px;color:var(--v4-text-3)}
+.ld-q-no{color:var(--v4-accent)}
+.ld-q-stem{margin:7px 0 10px;font-family:var(--v4-font-serif);font-size:16px;line-height:1.85;color:var(--v4-text)}
+.ld-opts{display:grid;gap:6px}
+.ld-opt{
+  display:flex;align-items:center;gap:9px;min-height:44px;padding:8px 11px;text-align:left;
+  border:1px solid var(--v4-line);border-radius:var(--v4-r-ctl);background:var(--v4-panel-2);
+  color:var(--v4-text);font-family:var(--v4-font-sans);font-size:13px;cursor:pointer;
+}
+.ld-opt:hover:not(:disabled){border-color:var(--v4-accent);background:var(--v4-panel-3)}
+.ld-opt:disabled{cursor:default;opacity:1}
+.ld-opt-k{
+  width:20px;height:20px;flex:none;display:grid;place-items:center;border-radius:var(--v4-r-chip);
+  background:var(--v4-panel-4);color:var(--v4-text-3);font-family:var(--v4-font-mono);font-size:10px;
+}
+.ld-opt-t{min-width:0}
+.ld-opt.is-right{border-color:var(--v4-accent);background:var(--v4-accent-soft)}
+.ld-opt.is-right .ld-opt-k{background:var(--v4-accent);color:var(--v4-accent-ink)}
+.ld-opt.is-wrong{border-color:var(--v4-seal);background:rgba(255,122,107,.12)}
+.ld-opt.is-wrong .ld-opt-k{background:var(--v4-seal);color:#1a0b09}
+.ld-why{margin:9px 0 0;padding:9px 11px;border-radius:var(--v4-r-ctl);font-size:12.5px;line-height:1.75}
+.ld-why.is-ok{background:var(--v4-accent-soft);color:var(--v4-text)}
+.ld-why.is-no{background:rgba(255,122,107,.10);border:1px solid rgba(255,122,107,.32);color:var(--v4-text)}
+.ld-why b{display:block;margin-bottom:2px;font-weight:600}
+.ld-why-ok{display:block;margin-top:5px;font-family:var(--v4-font-mono);font-size:10.5px;color:var(--v4-accent)}
+.ld-hints{margin:8px 0 0}
+.ld-hint-line{display:flex;gap:8px;margin:3px 0;font-size:12px;line-height:1.7;color:var(--v4-text-2)}
+.ld-hint-line i{
+  width:16px;height:16px;flex:none;display:grid;place-items:center;margin-top:3px;border-radius:50%;
+  background:var(--v4-panel-4);color:var(--v4-text-3);font-family:var(--v4-font-mono);font-size:9px;font-style:normal;
+}
+.ld-q-foot{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ld-hint-n{font-family:var(--v4-font-mono);font-size:9px;color:var(--v4-text-3)}
+.ld-ref{margin-left:auto;font-family:var(--v4-font-mono);font-size:10.5px}
+.ld-quiz-empty{margin:0;font-size:12px;color:var(--v4-text-2)}
+
+/* ---------- 4. 窄屏 ---------- */
+@media (max-width:960px){
+  .v4-doc .lesson-nav{flex-direction:column}
+  .v4-doc .lesson-nav a.next{align-items:flex-start;text-align:left}
+  .ld-bar{padding:8px 10px}
+  .ld-btn{min-height:40px}
+  .ld-status{flex:1 0 100%;text-align:left;margin-left:0}
+  .ld-opt{min-height:46px;font-size:14px}
+  .ld-q-stem{font-size:16.5px}
+  .v4-lab .ctrl{min-width:0;flex:1 1 100%}
+}

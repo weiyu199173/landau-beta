@@ -14,6 +14,11 @@
 <link rel="stylesheet" href="../assets/glossary-extras.css">
 <!-- formula-card:css -->
 <link rel="stylesheet" href="../assets/formula-card.css">
+<!-- v4:css -->
+<script src="../assets/v4/boot.js"></script>
+<link rel="stylesheet" href="../assets/v4/tokens.css">
+<link rel="stylesheet" href="../assets/v4/shell.css">
+<link rel="stylesheet" href="../assets/v4/lab.css">
 </head>
 <body>
 
@@ -65,7 +70,7 @@
 
 <p>几何上这件事很直白。\(x^2\) 是边长 \(x\) 的正方形，\(2x\) 是两个 \(1\times x\) 的细条。把两个细条分别贴到正方形的右边和下边，再在角落补一个 \(1\times1\) 的小方块，整体就成了边长 \(x+1\) 的大正方形。补上的那块是 \(1^2\)，所以要在外面减掉。</p>
 
-<figure class="lab" id="fig-complete-square">
+<figure class="lab" id="fig-complete-square" data-demo="complete-square">
   <div class="lab-head"><span class="fig-no">图 1-04</span><h3>补一个角，正方形才合上</h3></div>
   <div class="lab-stage">
     <svg viewBox="0 0 720 340" role="img" aria-label="把 x 平方、两条二分之一 bx 的细条和角落的小方块拼成边长 x 加 b/2 的大正方形">
@@ -154,7 +159,7 @@
   <li>\(\Delta\lt 0\)：整条抛物线悬在 \(x\) 轴上方或下方，不相交，没有实根。注意措辞：是“无实根”，不是“无解”；在复数范围内它仍有两个根，只是这一卷不讨论。</li>
 </ul>
 
-<figure class="lab" id="fig-toss-heights">
+<figure class="lab" id="fig-toss-heights" data-demo="toss-heights">
   <div class="lab-head"><span class="fig-no">图 1-05</span><h3>目标线往上抬，两个交点靠近、合并、消失</h3></div>
   <div class="lab-stage">
     <svg viewBox="0 0 720 340" role="img" aria-label="上抛高度曲线与一条可上下移动的目标高度线，目标线穿过曲线两次、一次或不相交">
@@ -303,6 +308,7 @@
   </div></details>
 </div>
 
+<div class="ld-quiz" data-quiz="vol01/L0-02"></div>
 <!-- glossary:start -->
 <section class="glossary-block" aria-labelledby="glossary-title-L0-02">
 <h2 id="glossary-title-L0-02">本节词条 <small>28 处 · 14 个词条</small></h2>
@@ -551,48 +557,19 @@
 <script src="assets/core.js"></script>
 <script src="../assets/symbols-data.js"></script>
 <script src="../assets/symbols.js"></script>
-<script>
-(function(){
-  var L = window.Lab;
-  var svg = document.querySelector('#fig-toss-heights svg');
-  var layer = document.getElementById('fig-toss-heights-dynamic');
-  var x0 = 70, x1 = 660, y0 = 280, y1 = 40, TMAX = 4.4, HMAX = 25;
-  function X(t){ return x0 + t / TMAX * (x1 - x0); }
-  function Y(h){ return y0 - h / HMAX * (y0 - y1); }
-
-  function draw(H){
-    L.clear(layer);
-    var y = Y(H);
-    L.el('line', {x1:x0, y1:y, x2:x1, y2:y, stroke:'var(--warm)', 'stroke-width':1.4, 'stroke-dasharray':'7 5'}, layer);
-    L.el('text', {x:x0+6, y:y-8, class:'mathlabel', fill:'var(--warm)', text:'H = ' + L.num(H, 1) + ' m'}, layer);
-
-    var disc = 400 - 20 * H;
-    var read = document.getElementById('toss-read');
-    if (disc > 1e-9) {
-      var r = Math.sqrt(disc);
-      var t1 = (20 - r) / 10, t2 = (20 + r) / 10;
-      L.el('circle', {cx:X(t1), cy:y, r:5, class:'dot2'}, layer);
-      L.el('circle', {cx:X(t2), cy:y, r:5, class:'dot2'}, layer);
-      L.el('text', {x:X(t1), y:y+20, 'text-anchor':'middle', class:'mathlabel', fill:'var(--red)', text:'t = ' + L.num(t1, 2) + ' s'}, layer);
-      L.el('text', {x:X(t2), y:y-12, 'text-anchor':'middle', class:'mathlabel', fill:'var(--red)', text:'t = ' + L.num(t2, 2) + ' s'}, layer);
-      read.innerHTML = 'Δ = <b>' + L.num(disc, 0) + '</b> · ' + (H < 1e-9 ? 't = 0 出手、t = 4 s 落地' : '两个时刻 t = ' + L.num(t1, 2) + ' s、' + L.num(t2, 2) + ' s');
-    } else if (Math.abs(disc) <= 1e-9) {
-      L.el('circle', {cx:X(2), cy:y, r:5, class:'dot2'}, layer);
-      L.el('text', {x:X(2), y:y-12, 'text-anchor':'middle', class:'mathlabel', fill:'var(--red)', text:'t = 2 s（顶点）'}, layer);
-      read.innerHTML = 'Δ = <b>0</b> · 只有一个时刻 t = 2 s';
-    } else {
-      L.el('text', {x:(x0+x1)/2, y:y-10, 'text-anchor':'middle', class:'lbl', fill:'var(--red)', text:'目标线悬空，无交点'}, layer);
-      read.innerHTML = 'Δ = <b>' + L.num(disc, 0) + '</b> · 无实根：球最高 20 m';
-    }
-  }
-
-  L.bind('s-h', draw);
-})();
-</script>
 <script src="../assets/glossary.js"></script>
 <script src="../assets/glossary-extras.js"></script>
 <!-- formula-card:js -->
 <script src="../data/formulas/vol01/L0-02.js"></script>
 <script src="../assets/formula-card.js"></script>
+<!-- v4:js -->
+<script src="../assets/v4/lab.js"></script>
+<script src="../assets/v4/demos/complete-square.js"></script>
+<script src="../assets/v4/demos/toss-heights.js"></script>
+<script src="../assets/v4/quiz.js"></script>
+<script src="../assets/v4/lesson.js"></script>
+<script src="../assets/v4/toc.js"></script>
+<script src="../assets/v4/formula.js"></script>
+<script src="../assets/v4/term.js"></script>
 </body>
 </html>
