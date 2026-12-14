@@ -58,9 +58,33 @@ LD_LAB.register('secant-slide', function (ctx) {
     ctx.el('path', { d: d, fill: 'none', stroke: 'var(--v4-accent)', 'stroke-width': 2.2 }, layer);
     tx(X(3.15), Y(0.62), 'y = 1/x', 'var(--v4-accent)');
 
+    /* 参考层：图注点名的三条割线（h=1、0.1、0.01，另一端在 x=3、2.1、2.01） */
+    var REF = [1, 0.1, 0.01], ri, rk, rx;
+    for (ri = 0; ri < 3; ri++) {
+      rk = (f(A + REF[ri]) - f(A)) / REF[ri];
+      rx = A + REF[ri];
+      ln(X(1.0), Y(0.5 + rk * (1.0 - A)), X(3.9), Y(0.5 + rk * (3.9 - A)),
+        'var(--v4-seal)', 1, ri === 2 ? '2 3' : (ri ? '6 4' : '4 4'), '.55');
+      ctx.el('circle', {
+        cx: X(rx), cy: Y(f(rx)), r: 3.2, fill: 'var(--v4-seal)', 'fill-opacity': '.55'
+      }, layer);
+    }
+
     /* 切线 y = 1 − x/4 */
     ln(X(0.9), Y(1 - 0.9 / 4), X(3.9), Y(1 - 3.9 / 4), 'var(--v4-gold)', 1.4, '6 4');
     tx(X(3.62), Y(1 - 3.62 / 4) + 17, '切线 f′(2) = −0.25', 'var(--v4-gold)', 'end');
+
+    /* 参考层图例：三条割线的斜率与另一端，数字由公式现算 */
+    var lx = 402, ly = 46, rows = [
+      { c: 'var(--v4-gold)', s: '切线 y = 1−x/4：k = ' + n(KT, 4), d: '6 4' },
+      { c: 'var(--v4-seal)', s: 'h = 1（x = 3）：k = ' + n((f(3) - 0.5) / 1, 4), d: '4 4' },
+      { c: 'var(--v4-seal)', s: 'h = 0.1（x = 2.1）：k = ' + n((f(2.1) - 0.5) / 0.1, 4), d: '6 4' },
+      { c: 'var(--v4-seal)', s: 'h = 0.01（x = 2.01）：k = ' + n((f(2.01) - 0.5) / 0.01, 4), d: '2 3' }
+    ];
+    for (ri = 0; ri < 4; ri++) {
+      ln(lx, ly + ri * 18 - 4, lx + 20, ly + ri * 18 - 4, rows[ri].c, 1.4, rows[ri].d, '.8');
+      tx(lx + 26, ly + ri * 18, rows[ri].s, 'var(--v4-text-2)');
+    }
 
     /* 割线：过 (2, 0.5) 与 (2+h, f(2+h)) */
     xb = A + h;
