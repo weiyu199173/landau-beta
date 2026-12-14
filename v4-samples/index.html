@@ -95,6 +95,7 @@
     <span><b>0</b> 个外部请求</span>
     <span><b>0</b> 个 console error</span>
     <span><b>5</b> 个可操作 demo</span>
+    <span><b>25</b> 个公式卡</span>
   </div>
 
   <div class="cards">
@@ -172,8 +173,9 @@
     <div class="budget">
       <div><b>SHARED CSS</b><strong>20.1 KB <span style="font-size:12px;color:var(--ink-3)">/ gzip 5.6 KB</span></strong><span>令牌 + 三栏 + 图版 + 抽屉 + 明暗 + 打印；全站一次。</span></div>
       <div><b>RUNTIME JS</b><strong>8.8 KB <span style="font-size:12px;color:var(--ink-3)">/ gzip 3.3 KB</span></strong><span>主题、sheet、词条、目录、进度、片头、ticker；≤9 KB。</span></div>
+      <div><b>FORMULA CARD</b><strong>6.7 + 11.5 KB <span style="font-size:12px;color:var(--ink-3)">/ gzip 2.0 + 3.8 KB</span></strong><span>公式卡皮肤与交互；25 个公式的推导 + 算例数据按需加载。</span></div>
       <div><b>DEMO JS</b><strong>7.1 / 2.6 / 6.2 KB</strong><span>L1 / L6 / L7；单 demo ≤18 KB。</span></div>
-      <div><b>单页新增</b><strong>≤ 26 KB <span style="font-size:12px;color:var(--ink-3)">gzip</span></strong><span>CSS 5.6 + 运行时 3.3 + demo ≤2.6 + 页面 11–15；≤30 KB。</span></div>
+      <div><b>单页首屏</b><strong>28–32 KB <span style="font-size:12px;color:var(--ink-3)">gzip</span></strong><span>CSS 7.6 + 运行时 7.1 + demo ≤2.6 + 页面 11–15；公式卡数据 6.5–13.9 KB 点击/空闲时再加载。</span></div>
     </div>
   </section>
 
@@ -182,7 +184,7 @@
     <div class="notes">
       <div><h3>内容</h3><p>L1-01 全节保留；L6-13 保留 5 节；L7-03 保留 3 节并新增波包演示。保留段落与公式逐字来自原页，删去的是自动生成的词条长列表；未纳入小节在原页可查。</p></div>
       <div><h3>壳</h3><p>同一套 188 + 684 + 216；正文 18.5/1.92；手机 52px 顶栏、56px 底栏、58vh sheet。视觉令牌直接沿用 <code>design-v4/tokens.css</code>。</p></div>
-      <div><h3>公式</h3><p>KaTeX 本地渲染，长公式只在自身容器内滚动；公式卡按编号跳转并高亮。KaTeX CSS 仍带 1.4 MB 内嵌字体，靠缓存摊薄，这是全站既有成本。</p></div>
+      <div><h3>公式</h3><p>KaTeX 本地渲染，长公式只在自身容器内滚动。三页 25 个显示公式全部可点击：桌面右侧浮层、手机底部 sheet，含推导步骤、结论、算例与易错；Enter/Space 打开，Esc 或点外部关闭，焦点回到原公式。公式卡数据按页拆分、按需加载，不阻塞首屏。</p></div>
       <div><h3>词条</h3><p>每页接入 14 个高频词条做真实抽屉；其余词条点击会明确提示“由 glossary/volNN.json 提供”，不用假数据充数。</p></div>
       <div><h3>影像</h3><p>片头不自动播放；点击后才加载本地 MP4/WebM，可跳过。素材是 AI 静帧 + ffmpeg 运镜，不是文生视频；完整片头采购标准见提案影像章。</p></div>
       <div><h3>触控</h3><p>控件在 390 下统一 ≥44px；桌面保留 32px 的紧凑分段键，避免把阅读页做成仪表盘。正文内联词条与符号链接不加大命中区，符合 WCAG 2.5.8 内联文本豁免；控件全部 ≥44px。</p></div>

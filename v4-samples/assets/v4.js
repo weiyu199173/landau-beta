@@ -39,7 +39,7 @@
       body.innerHTML = '<p class="meta">ON THIS PAGE</p>' + (V4.q('#tocSource') ? V4.q('#tocSource').innerHTML : '');
     } else if (kind === 'eqs') {
       head.textContent = '公式卡';
-      body.innerHTML = '<p class="meta">FORMULA CARDS · 点击跳转</p>' + (V4.q('#eqSource') ? V4.q('#eqSource').innerHTML : '');
+      body.innerHTML = '<p class="meta">FORMULA CARDS · 点击打开推导</p>' + (V4.q('#eqSource') ? V4.q('#eqSource').innerHTML : '');
     } else if (kind === 'terms') {
       head.textContent = '本节词条';
       var names = Object.keys(gloss);
