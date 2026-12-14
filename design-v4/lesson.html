@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1-01 越来越近，算不上一句话 · 数理炼气篇 · 墨光概念稿</title>
+<meta name="description" content="《数理炼气篇》第四版视觉概念稿：墨光方向课页，桌面 1280 与手机 390。">
+<link rel="stylesheet" href="vendor/katex.min.css">
+<style>
+/* ==========================================================================
+   墨光 INK & LIGHT · 课页概念稿
+   方向：宣纸阅读面 + 墨色品牌骨架 + 石青/朱砂/藤黄 三色语义
+   所有资源本地化：系统字体栈、内联 SVG、本地 KaTeX。
+   ========================================================================== */
+
+/* ---------- 1. 令牌 ---------- */
+:root{
+  /* 纸张与墨 */
+  --paper:#F5EFE1;
+  --surface:#FFFCF3;
+  --surface-2:#EDE4D2;
+  --ink:#16130E;
+  --ink-2:#39332A;
+  --ink-3:#6E6453;
+  --ink-4:#928876;
+  --rule:#D7CCB6;
+  --rule-2:#E8DFCB;
+
+  /* 语义色：石青=概念，朱砂=定理/交互，藤黄=数值/提示 */
+  --accent:#12595C;
+  --accent-ink:#0B4144;
+  --accent-soft:#DCE9E5;
+  --seal:#AE3A28;
+  --seal-soft:#F4DDD5;
+  --gold:#98742F;
+  --gold-soft:#EFE4C7;
+
+  /* 墨夜（品牌骨架 / 图版深底） */
+  --night:#13100B;
+  --night-2:#1C1811;
+  --night-3:#2A241A;
+  --night-ink:#F2EAD9;
+  --night-ink-2:#B9AE97;
+
+  /* 字体 */
+  --serif:"Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","Songti SC",STSong,SimSun,"Times New Roman",serif;
+  --sans:"Source Han Sans SC","Noto Sans CJK SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono","SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  /* 字号 */
+  --fs-h1:clamp(32px,3.55vw,50px);
+  --fs-lead:clamp(18px,1.55vw,20.5px);
+  --fs-body:18.5px;
+  --fs-h2:25px;
+  --fs-h3:18.5px;
+  --fs-small:15px;
+  --fs-meta:12.5px;
+  --fs-micro:10.5px;
+
+  /* 栅格 */
+  --shell:1152px;
+  --rail-l:188px;
+  --measure:684px;
+  --rail-r:216px;
+  --gap:32px;
+  --mast:60px;
+
+  /* 间距与形状 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --r1:2px; --r2:6px; --r3:12px;
+
+  /* 阴影：接近印刷，只给浮层用 */
+  --sh-1:0 1px 2px rgba(22,19,14,.05);
+  --sh-2:0 10px 30px rgba(22,19,14,.10),0 2px 6px rgba(22,19,14,.06);
+  --sh-3:0 24px 64px rgba(22,19,14,.18),0 4px 12px rgba(22,19,14,.08);
+  --ease:cubic-bezier(.2,.72,.2,1);
+}
+html[data-mode="night"]{
+  --paper:#12100A;
+  --surface:#1D1912;
+  --surface-2:#262117;
+  --ink:#EFE7D5;
+  --ink-2:#CDC3AE;
+  --ink-3:#9A907C;
+  --ink-4:#7B7260;
+  --rule:#332D22;
+  --rule-2:#292419;
+  --accent:#7FC3BE;
+  --accent-ink:#A6D9D4;
+  --accent-soft:#1B302E;
+  --seal:#E0806B;
+  --seal-soft:#37211B;
+  --gold:#D6B06A;
+  --gold-soft:#332A18;
+  --night:#0C0A07;
+  --night-2:#141110;
+  --night-3:#221E18;
+  --night-ink:#F2EAD9;
+  --night-ink-2:#A89E89;
+  color-scheme:dark;
+}
+html{color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--mast) + 24px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:var(--fs-body);line-height:1.92;
+  text-rendering:optimizeLegibility;font-kerning:normal;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent-soft);color:var(--ink)}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--r1)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 16px;z-index:200}
+.skip:focus{left:12px;top:12px}
+.katex{color:var(--ink);font-size:1.03em}
+.katex-display{margin:.4em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+sub,sup{line-height:0}
+
+/* ---------- 2. 品牌骨架 ---------- */
+.mast{
+  position:sticky;top:0;z-index:60;height:var(--mast);
+  background:var(--night);color:var(--night-ink);
+  border-bottom:1px solid var(--night-3);
+}
+.mast-in{
+  max-width:var(--shell);height:100%;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;gap:26px;
+}
+.brand{display:flex;align-items:center;gap:11px;color:var(--night-ink);flex:none}
+.seal{
+  width:26px;height:26px;flex:none;display:grid;place-items:center;
+  background:var(--seal);color:#FFF6EC;font-family:var(--serif);font-weight:700;font-size:15px;
+  line-height:1;letter-spacing:0;border-radius:1px;
+  box-shadow:inset 0 0 0 2px rgba(255,246,236,.28);
+  transform:rotate(-1.5deg);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text b{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.08em}
+.brand-text i{font-style:normal;font-family:var(--sans);font-size:9.5px;color:var(--night-ink-2);letter-spacing:.12em;margin-top:4px}
+.vol-nav{display:flex;align-items:center;gap:1px;min-width:0}
+.vol-nav a{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--night-ink-2);
+  padding:6px 7px;border-radius:var(--r1);white-space:nowrap;
+}
+.vol-nav a:hover{background:var(--night-3);color:var(--night-ink)}
+.vol-nav a[aria-current="true"]{color:var(--night);background:var(--night-ink);font-weight:600}
+.mast-tools{display:flex;align-items:center;gap:6px;margin-left:auto}
+.tool{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--sans);font-size:11.5px;color:var(--night-ink-2);
+  border:1px solid var(--night-3);border-radius:var(--r1);padding:5px 9px;
+  transition:border-color .18s var(--ease),color .18s var(--ease),background .18s var(--ease);
+}
+.tool:hover{border-color:var(--night-ink-2);color:var(--night-ink);background:var(--night-2)}
+.tool svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tool kbd{font-family:var(--mono);font-size:9.5px;border:1px solid currentColor;border-radius:2px;padding:0 3px;opacity:.6}
+.icon-btn{
+  width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--night-3);
+  border-radius:var(--r1);color:var(--night-ink-2);
+}
+.icon-btn:hover{color:var(--night-ink);border-color:var(--night-ink-2)}
+.icon-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.readbar{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:transparent}
+.readbar i{display:block;height:100%;width:0;background:var(--seal);transition:width .1s linear}
+
+/* ---------- 3. 课页头 ---------- */
+.shell{max-width:var(--shell);margin:0 auto;padding:0 24px}
+.lesson-head{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--rail-r);
+  gap:var(--s7);padding:44px 0 40px;
+}
+.lesson-head::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rule);
+}
+.head-main{min-width:0}
+.kicker{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-3);
+  text-transform:uppercase;margin:0 0 18px;
+}
+.kicker b{color:var(--seal);font-weight:600;letter-spacing:.06em}
+.kicker .sep{color:var(--rule);font-family:var(--sans)}
+.kicker .dot{width:4px;height:4px;background:var(--seal);border-radius:50%}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:var(--fs-h1);line-height:1.28;
+  letter-spacing:.005em;margin:0 0 18px;text-wrap:balance;
+}
+.standfirst{
+  font-family:var(--serif);font-size:var(--fs-lead);line-height:1.82;color:var(--ink-2);
+  margin:0 0 26px;max-width:33em;
+}
+.standfirst b{color:var(--ink);font-weight:700}
+.meta-row{
+  display:flex;flex-wrap:wrap;gap:12px 30px;padding-top:16px;border-top:1px solid var(--rule-2);
+}
+.meta{display:flex;flex-direction:column;gap:3px}
+.meta .k{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;color:var(--ink-4);text-transform:uppercase}
+.meta .v{font-family:var(--sans);font-size:13px;color:var(--ink-2);letter-spacing:.01em}
+.meta .v b{color:var(--ink);font-weight:600}
+
+/* 本课档案 */
+.archive{
+  border-top:1px solid var(--ink);padding-top:10px;align-self:start;
+}
+.archive-k{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-4);
+  margin:0 0 10px;display:flex;justify-content:space-between;
+}
+.archive-k b{color:var(--seal);font-weight:600}
+.archive dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0}
+.archive dt,.archive dd{
+  margin:0;padding:7px 0;border-bottom:1px solid var(--rule-2);
+  font-family:var(--sans);font-size:11.5px;color:var(--ink-3);
+}
+.archive dd{
+  font-family:var(--mono);font-size:14px;color:var(--ink);text-align:right;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em;
+}
+.archive dt:last-of-type,.archive dd:last-of-type{border-bottom:0}
+.archive .foot-note{
+  font-family:var(--sans);font-size:10.5px;line-height:1.7;color:var(--ink-4);
+  margin:10px 0 0;
+}
+
+/* ---------- 4. 三栏阅读栅格 ---------- */
+.layout{
+  display:grid;grid-template-columns:var(--rail-l) minmax(0,var(--measure)) var(--rail-r);
+  gap:var(--gap);justify-content:center;padding:36px 0 40px;
+}
+/* 左轨：本节结构 */
+.toc-rail{position:sticky;top:calc(var(--mast) + 28px);align-self:start;max-height:calc(100vh - var(--mast) - 56px);overflow:auto;padding-bottom:8px;scrollbar-width:thin}
+.rail-k{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--ink-4);
+  margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--rule);
+  display:flex;justify-content:space-between;
+}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{
+  display:grid;grid-template-columns:20px 1fr;gap:7px;align-items:baseline;
+  padding:7px 0 7px 0;color:var(--ink-3);font-family:var(--sans);font-size:12px;line-height:1.55;
+  border-left:2px solid transparent;padding-left:10px;margin-left:-12px;
+  transition:color .18s var(--ease),border-color .18s var(--ease);
+}
+.toc a .n{font-family:var(--mono);font-size:10px;color:var(--ink-4);letter-spacing:.04em}
+.toc a:hover{color:var(--ink)}
+.toc a[aria-current]{color:var(--ink);border-left-color:var(--seal);font-weight:600}
+.toc a[aria-current] .n{color:var(--seal)}
+.toc-progress{margin-top:18px;padding-top:12px;border-top:1px solid var(--rule-2)}
+.toc-progress .k{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--ink-4);letter-spacing:.08em;margin-bottom:6px}
+.toc-progress .bar{height:2px;background:var(--rule-2)}
+.toc-progress .bar i{display:block;height:100%;width:0;background:var(--accent)}
+
+/* 正文 */
+.prose{min-width:0;font-size:var(--fs-body)}
+.prose p{margin:0 0 1.05em}
+.prose .lede{font-size:19.5px;line-height:1.86;color:var(--ink-2)}
+.prose .lede b{color:var(--ink)}
+.prose h2{
+  display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:baseline;
+  font-family:var(--serif);font-size:var(--fs-h2);line-height:1.45;font-weight:700;
+  margin:2.7em 0 1em;padding-top:18px;border-top:1px solid var(--rule);
+  counter-increment:sec;
+}
+.prose h2::before{
+  content:counter(sec,decimal-leading-zero);
+  font-family:var(--mono);font-size:11px;font-weight:400;color:var(--seal);
+  letter-spacing:.08em;
+}
+.prose{counter-reset:sec}
+.prose h3{
+  font-family:var(--sans);font-size:var(--fs-h3);font-weight:600;letter-spacing:.01em;
+  margin:1.9em 0 .6em;
+}
+.prose ul,.prose ol{margin:0 0 1.2em;padding-left:1.4em}
+.prose li{margin:.3em 0}
+.prose li::marker{color:var(--accent)}
+.prose b,.prose strong{font-weight:700;color:var(--ink)}
+.prose em{font-style:normal;background:linear-gradient(transparent 58%,var(--gold-soft) 58%);padding:0 .1em}
+.prose hr{border:0;border-top:1px solid var(--rule-2);margin:2.4em 0}
+
+/* 正文中的可点词 */
+.term{
+  color:inherit;cursor:pointer;
+  text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.27em;
+  text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);
+  transition:background .16s var(--ease),text-decoration-color .16s var(--ease);
+}
+.term[data-cat="T"]{
+  text-decoration-style:wavy;text-decoration-color:color-mix(in srgb,var(--seal) 55%,transparent);
+}
+.term[data-cat="P"]{
+  text-decoration-style:dotted;text-decoration-color:color-mix(in srgb,var(--ink-3) 65%,transparent);
+}
+.term:hover{background:var(--accent-soft);text-decoration-color:var(--accent)}
+.term[data-cat="T"]:hover{background:var(--seal-soft);text-decoration-color:var(--seal)}
+.term[data-cat="P"]:hover{background:var(--surface-2)}
+
+/* 公式 */
+.eq{
+  position:relative;margin:2.1em 0;padding:20px 54px 20px 0;
+  border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2);
+}
+.eq .tag{
+  position:absolute;left:0;top:-9px;background:var(--paper);padding-right:8px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-4);
+}
+.eq .no{
+  position:absolute;right:0;bottom:16px;font-family:var(--mono);font-size:10px;
+  color:var(--ink-4);letter-spacing:.04em;font-variant-numeric:tabular-nums;
+}
+.eq .deriv{
+  position:absolute;right:0;top:-9px;background:var(--paper);padding-left:8px;
+  font-family:var(--sans);font-size:10.5px;color:var(--accent);letter-spacing:.02em;
+  display:inline-flex;align-items:center;gap:4px;opacity:0;transition:opacity .18s var(--ease);
+}
+.eq:hover .deriv,.eq .deriv:focus-visible{opacity:1}
+.eq .deriv::before{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-top:1px solid currentColor;transform:rotate(45deg)}
+.eq .deriv:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* 图版 */
+.plate{
+  position:relative;margin:2.8em 0;background:var(--surface);
+  border:1px solid var(--rule);
+}
+.plate::before,.plate::after{
+  content:"";position:absolute;width:7px;height:7px;border:1px solid var(--ink-3);
+}
+.plate::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.plate::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.plate-head{
+  display:flex;align-items:baseline;gap:12px;padding:13px 18px 10px;
+  border-bottom:1px solid var(--rule-2);
+}
+.plate-head .fig{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--seal);white-space:nowrap}
+.plate-head h3{font-family:var(--sans);font-size:14px;font-weight:600;margin:0;line-height:1.5;letter-spacing:.01em}
+.plate-head .lic{margin-left:auto;font-family:var(--mono);font-size:9px;color:var(--ink-4);letter-spacing:.08em}
+.plate-body{padding:16px 18px 6px}
+.plate-body svg{display:block;width:100%;height:auto;overflow:visible}
+.plate-ctrl{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;
+  padding:12px 18px;border-top:1px solid var(--rule-2);
+}
+.seg{display:inline-flex;border:1px solid var(--rule);background:var(--paper)}
+.seg button{
+  font-family:var(--sans);font-size:11px;padding:5px 10px;color:var(--ink-3);
+  border-right:1px solid var(--rule);letter-spacing:.01em;white-space:nowrap;
+}
+.seg button:last-child{border-right:0}
+.seg button:hover{color:var(--ink);background:var(--surface-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.slider{display:flex;align-items:center;gap:10px;flex:1 1 190px;min-width:170px}
+.slider label{font-family:var(--sans);font-size:11px;color:var(--ink-3);white-space:nowrap;display:flex;gap:6px;align-items:baseline}
+.slider output{font-family:var(--mono);font-size:11.5px;color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:20px;background:transparent;cursor:pointer;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:13px;height:13px;margin-top:-5.5px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--seal);box-shadow:0 0 0 1px var(--paper);
+}
+input[type=range]::-moz-range-track{height:2px;background:var(--rule)}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--seal)}
+.readout{
+  display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 18px 12px;
+  font-family:var(--mono);font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;
+}
+.readout b{color:var(--accent);font-weight:500}
+.readout.bad b,.readout.bad{color:var(--seal)}
+.plate-foot{
+  padding:13px 18px 15px;border-top:1px solid var(--rule-2);
+  font-family:var(--sans);font-size:13.5px;line-height:1.78;color:var(--ink-2);
+  display:grid;grid-template-columns:1fr auto;gap:16px;
+}
+.plate-foot p{margin:0 0 .45em}
+.plate-foot p:last-child{margin:0}
+.plate-foot .hint{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-4);
+  white-space:nowrap;align-self:end;text-align:right;line-height:1.7;
+}
+/* SVG 语义 */
+.plate svg .axis{stroke:var(--ink-3);stroke-width:1}
+.plate svg .grid{stroke:var(--rule-2);stroke-width:1}
+.plate svg .band{fill:var(--accent-soft)}
+.plate svg .limit{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:5 4}
+.plate svg .nline{stroke:var(--seal);stroke-width:1.3;stroke-dasharray:3 3}
+.plate svg .pt{fill:var(--accent)}
+.plate svg .pt-out{fill:var(--seal)}
+.plate svg .lbl{font-family:var(--mono);font-size:9.5px;fill:var(--ink-3);letter-spacing:.02em}
+.plate svg .lbl-s{font-family:var(--sans);font-size:9.5px;fill:var(--ink-4)}
+
+/* 卡片系统 */
+.card{
+  margin:2.3em 0;padding:20px 22px 16px;background:var(--surface);
+  border:1px solid var(--rule);border-left:2px solid var(--accent);
+}
+.card .card-k{
+  display:flex;align-items:baseline;gap:10px;margin:0 0 8px;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;color:var(--accent);
+  text-transform:uppercase;
+}
+.card .card-k b{font-family:var(--mono);font-weight:500;letter-spacing:.06em;color:var(--ink-4)}
+.card h3{
+  font-family:var(--serif);font-size:18px;font-weight:700;margin:0 0 8px;letter-spacing:.01em;
+}
+.card p{font-size:16.5px;line-height:1.85;color:var(--ink-2);margin:0 0 .7em}
+.card p:last-child{margin-bottom:0}
+.card.def{border-left-color:var(--accent)}
+.card.thm{border-left-color:var(--seal)}
+.card.thm .card-k{color:var(--seal)}
+.card.note{border-left-color:var(--gold);background:color-mix(in srgb,var(--gold-soft) 46%,var(--surface))}
+.card.note .card-k{color:var(--gold)}
+.card.bad{border-left-color:var(--seal);background:color-mix(in srgb,var(--seal-soft) 40%,var(--surface))}
+.card.bad .card-k{color:var(--seal)}
+.card .strike{text-decoration:line-through;text-decoration-color:var(--seal);color:var(--seal)}
+
+/* 定义卡两栏 */
+.def-split{display:grid;grid-template-columns:86px 1fr;gap:20px}
+.def-split .col-k{
+  border-right:1px solid var(--rule-2);padding-right:14px;
+  font-family:var(--mono);font-size:9.5px;line-height:1.7;color:var(--ink-4);
+  letter-spacing:.06em;text-align:right;
+}
+.def-split .col-k b{display:block;font-family:var(--serif);font-size:12.5px;color:var(--accent);letter-spacing:.08em;margin-bottom:2px}
+.def-split .body{min-width:0}
+
+/* 练习 */
+.ex{margin:1.7em 0;padding-bottom:6px;border-bottom:1px solid var(--rule-2)}
+.ex .q{display:grid;grid-template-columns:26px auto 1fr;gap:10px;align-items:baseline;margin:0 0 .5em}
+.ex .q .n{font-family:var(--mono);font-size:11px;color:var(--seal);padding-top:.4em}
+.ex .q .tag{
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.08em;color:var(--ink-3);
+  border:1px solid var(--rule);padding:1px 6px;align-self:center;
+}
+details.sol{margin:0 0 1.1em 26px}
+details.sol summary{
+  list-style:none;display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  font-family:var(--sans);font-size:11.5px;color:var(--accent);padding:3px 0;
+}
+details.sol summary::-webkit-details-marker{display:none}
+details.sol summary::before{content:"+";font-family:var(--mono);font-size:13px;width:11px}
+details.sol[open] summary::before{content:"−"}
+details.sol .a{font-size:16.5px;line-height:1.85;color:var(--ink-2);padding-top:7px}
+details.sol .a p{margin:0 0 .55em}
+
+/* 引文面板（墨夜） */
+.creed{
+  margin:3em 0;padding:30px 32px 24px;background:var(--night);color:var(--night-ink);
+  position:relative;overflow:hidden;
+}
+.creed::before{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(242,234,217,.14);pointer-events:none;
+}
+.creed .k{
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--night-ink-2);
+  display:flex;gap:10px;align-items:center;margin:0 0 14px;text-transform:uppercase;
+}
+.creed .k::after{content:"";height:1px;flex:1;background:rgba(242,234,217,.16)}
+.creed blockquote{
+  margin:0;font-family:var(--serif);font-size:23px;line-height:1.72;font-weight:700;
+  letter-spacing:.01em;
+}
+.creed blockquote i{font-style:normal;color:#D9A78F}
+.creed .src{
+  margin:16px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--night-ink-2);
+  display:flex;justify-content:space-between;gap:12px;
+}
+
+/* 课末导航 */
+.lesson-nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:3em 0 2em}
+.lesson-nav a{
+  border:1px solid var(--rule);background:var(--surface);padding:16px 18px;color:var(--ink);
+  display:flex;flex-direction:column;gap:4px;transition:border-color .18s var(--ease),transform .18s var(--ease);
+}
+.lesson-nav a:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.lesson-nav .dir{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-4)}
+.lesson-nav .to{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.45}
+.lesson-nav a.next{text-align:right;align-items:flex-end}
+
+/* 右轨：入口 */
+.entry-rail{position:sticky;top:calc(var(--mast) + 28px);align-self:start}
+.entry{border-top:1px solid var(--ink);padding-top:10px;margin-bottom:28px}
+.entry-k{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 10px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-4);
+}
+.entry-k b{font-family:var(--mono);font-size:11px;color:var(--seal);font-weight:500}
+.term-list{list-style:none;margin:0;padding:0}
+.term-list li{border-bottom:1px solid var(--rule-2)}
+.term-list button{
+  width:100%;display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;
+  padding:8px 0;text-align:left;color:var(--ink-2);font-family:var(--sans);font-size:12.5px;
+}
+.term-list button:hover{color:var(--accent)}
+.term-list .cat{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.term-list .cat[data-cat="T"]{background:var(--seal)}
+.term-list .cat[data-cat="P"]{background:var(--ink-3)}
+.term-list .cnt{font-family:var(--mono);font-size:9.5px;color:var(--ink-4)}
+.entry-more{
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+  padding:9px 0 2px;font-family:var(--sans);font-size:11.5px;color:var(--accent);
+}
+.entry-more:hover{color:var(--accent-ink)}
+.entry-more::after{content:"→";font-family:var(--mono)}
+.fx-list{list-style:none;margin:0;padding:0}
+.fx-list li{border-bottom:1px solid var(--rule-2)}
+.fx-list button{
+  width:100%;display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:baseline;
+  padding:8px 0;text-align:left;font-family:var(--sans);font-size:12px;color:var(--ink-2);
+}
+.fx-list button:hover{color:var(--accent)}
+.fx-list .no{font-family:var(--mono);font-size:9.5px;color:var(--ink-4);letter-spacing:.02em}
+.entry-hint{
+  font-family:var(--sans);font-size:10.5px;line-height:1.75;color:var(--ink-4);
+  margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule-2);
+}
+.entry-hint kbd{
+  font-family:var(--mono);font-size:9.5px;border:1px solid var(--rule);
+  padding:0 3px;border-radius:2px;color:var(--ink-3);background:var(--paper);
+}
+
+/* ---------- 5. 页脚 ---------- */
+.foot{background:var(--night);color:var(--night-ink-2);padding:44px 0 34px;margin-top:20px}
+.foot-in{max-width:var(--shell);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.foot h4{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--night-ink-2);margin:0 0 10px;font-weight:400;text-transform:uppercase}
+.foot .fbrand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.foot .fbrand b{font-family:var(--serif);font-size:15px;color:var(--night-ink);letter-spacing:.08em}
+.foot p{margin:0;font-family:var(--sans);font-size:11.5px;line-height:1.8;max-width:28em}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.foot a{color:var(--night-ink-2);font-family:var(--sans);font-size:11.5px}
+.foot a:hover{color:var(--night-ink)}
+.foot .fine{
+  grid-column:1/-1;border-top:1px solid var(--night-3);margin-top:14px;padding-top:14px;
+  display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;
+}
+
+/* ---------- 6. 抽屉与浮层 ---------- */
+.scrim{
+  position:fixed;inset:0;background:rgba(19,16,11,.42);backdrop-filter:blur(2px);
+  opacity:0;pointer-events:none;transition:opacity .24s var(--ease);z-index:90;
+}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;height:100%;width:424px;max-width:92vw;z-index:100;
+  background:var(--surface);border-left:1px solid var(--rule);
+  transform:translateX(101%);transition:transform .3s var(--ease);
+  display:flex;flex-direction:column;box-shadow:var(--sh-3);
+}
+.drawer.on{transform:none}
+.drawer-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:20px 22px 14px;border-bottom:1px solid var(--rule);
+}
+.drawer-head .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--seal);margin:0 0 6px}
+.drawer-head h3{font-family:var(--serif);font-size:22px;font-weight:700;margin:0;line-height:1.4}
+.drawer-close{
+  width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--rule);
+  color:var(--ink-3);flex:none;
+}
+.drawer-close:hover{color:var(--ink);border-color:var(--ink-3)}
+.drawer-close svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6}
+.drawer-body{padding:20px 22px 40px;overflow:auto;font-family:var(--sans);font-size:14px;line-height:1.85;color:var(--ink-2)}
+.drawer-body .field{margin:0 0 16px}
+.drawer-body .field dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-4);margin-bottom:3px;text-transform:uppercase}
+.drawer-body .field dd{margin:0}
+.drawer-body .eqline{background:var(--paper);border:1px solid var(--rule-2);padding:10px 12px;margin:10px 0;overflow-x:auto}
+.drawer-body .step{display:grid;grid-template-columns:22px 1fr;gap:10px;margin:0 0 12px}
+.drawer-body .step i{font-family:var(--mono);font-size:10px;font-style:normal;color:var(--seal);padding-top:2px}
+.drawer-foot{margin-top:auto;padding:14px 22px 20px;border-top:1px solid var(--rule-2)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.02em;
+  border:1px solid var(--ink);padding:8px 16px;color:var(--ink);background:transparent;
+  transition:.18s var(--ease);
+}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.btn.full{width:100%}
+
+/* 移动底栏 */
+.mobile-bar{display:none}
+
+/* ---------- 7. 响应式 ---------- */
+@media (max-width:1180px){
+  .layout{grid-template-columns:var(--rail-l) minmax(0,1fr);gap:36px}
+  .entry-rail{
+    position:static;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);
+    gap:0 36px;margin-top:26px;padding-top:24px;border-top:1px solid var(--rule);
+  }
+  .entry{margin-bottom:0}
+  .lesson-head{grid-template-columns:1fr var(--rail-r)}
+}
+@media (max-width:980px){
+  :root{--measure:100%}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .toc-rail{display:none}
+  .entry-rail{grid-template-columns:1fr 1fr}
+  .lesson-head{grid-template-columns:1fr;gap:26px}
+  .archive{max-width:420px}
+  .mast-in{gap:14px}
+  .vol-nav a:nth-child(n+5){display:none}
+  .layout{padding-top:28px}
+}
+@media (max-width:760px){
+  :root{--mast:54px;--fs-body:17.5px;--fs-h2:22px}
+  body{overflow-x:hidden}
+  .shell{padding:0 20px}
+  .mast-in{padding:0 14px;gap:10px}
+  .brand-text i{display:none}
+  .brand-text b{font-size:14px;letter-spacing:.06em}
+  .vol-nav,.tool span,.tool kbd{display:none}
+  .tool{padding:6px}
+  .lesson-head{padding:26px 0 30px;gap:22px}
+  h1{font-size:clamp(29px,8.2vw,36px);line-height:1.3;margin-bottom:14px}
+  .standfirst{font-size:17.5px;line-height:1.84;margin-bottom:20px}
+  .kicker{font-size:9.5px;gap:6px;margin-bottom:14px}
+  .meta-row{gap:10px 18px;padding-top:13px}
+  .meta .v{font-size:12px}
+  .archive{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;border-top:1px solid var(--ink);max-width:none}
+  .archive-k{grid-column:1/-1}
+  .archive dl{grid-column:1/-1;grid-template-columns:repeat(2,1fr auto)}
+  .archive dt,.archive dd{padding:6px 0;font-size:11px}
+  .archive dd{font-size:13px}
+  .archive dt:nth-of-type(even),.archive dd:nth-of-type(even){padding-left:14px;border-left:1px solid var(--rule-2)}
+  .archive .foot-note{display:none}
+  .layout{padding-bottom:24px}
+  .prose p{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .prose p::-webkit-scrollbar{display:none}
+  .prose p{margin-bottom:1.05em}
+  .prose .lede{font-size:18px}
+  .prose h2{margin-top:2.2em;font-size:22px;grid-template-columns:32px 1fr;gap:8px;padding-top:14px}
+  .eq{padding:16px 40px 16px 0;margin:1.8em 0}
+  .eq .no{bottom:12px}
+  .eq .deriv{opacity:1}
+  .plate{margin:2.2em -4px}
+  .plate-head h3{font-size:13px}
+  .plate-body{padding:12px 10px 2px}
+  .plate-foot{grid-template-columns:1fr;gap:8px;font-size:13px;padding:12px 14px}
+  .plate-foot .hint{text-align:left}
+  .card{padding:16px 16px 12px;margin:2em 0}
+  .def-split{grid-template-columns:1fr;gap:8px}
+  .def-split .col-k{border-right:0;border-bottom:1px solid var(--rule-2);padding:0 0 6px;text-align:left;display:flex;gap:8px;align-items:baseline}
+  .def-split .col-k b{margin:0}
+  .creed{padding:24px 20px 20px}
+  .creed blockquote{font-size:19px;line-height:1.72}
+  .lesson-nav{grid-template-columns:1fr;gap:10px}
+  .lesson-nav a.next{text-align:left;align-items:flex-start}
+  .entry-rail{grid-template-columns:1fr;gap:0;padding-top:20px}
+  .entry{margin-bottom:24px}
+  .foot{padding:32px 0 96px}
+  .foot-in{grid-template-columns:1fr;gap:22px;padding:0 20px}
+  .foot .fine{flex-direction:column;gap:6px}
+  .mobile-bar{
+    display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;
+    background:color-mix(in srgb,var(--surface) 92%,transparent);
+    backdrop-filter:blur(12px) saturate(1.1);border-top:1px solid var(--rule);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .mobile-bar button{
+    display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;
+    font-family:var(--sans);font-size:10px;color:var(--ink-3);letter-spacing:.02em;
+  }
+  .mobile-bar button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .mobile-bar button b{font-family:var(--mono);font-size:9px;color:var(--seal);font-weight:500}
+  .mobile-bar button:active{background:var(--surface-2)}
+  .drawer{
+    top:auto;bottom:0;left:0;right:0;width:100%;max-width:none;height:auto;max-height:78vh;
+    border-left:0;border-top:1px solid var(--rule);border-radius:14px 14px 0 0;
+    transform:translateY(101%);
+  }
+  .drawer.on{transform:none}
+  .drawer::before{
+    content:"";display:block;width:38px;height:4px;border-radius:2px;
+    background:var(--rule);margin:8px auto 0;
+  }
+  .drawer-head{padding:14px 20px 12px}
+  .drawer-head h3{font-size:19px}
+  .drawer-body{padding:16px 20px 28px}
+  .foot{padding-bottom:92px}
+}
+@media (max-width:420px){
+  .brand-text b{font-size:13px}
+  .mast-tools{gap:4px}
+  .archive dl{grid-template-columns:1fr 1fr auto auto}
+  .archive dt,.archive dd{padding:6px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  .mast,.toc-rail,.entry-rail,.mobile-bar,.drawer,.scrim,.lesson-nav{display:none}
+  .layout{display:block}
+  .prose{max-width:44em;margin:0 auto}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- ============ 品牌骨架 ============ -->
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="#" aria-label="数理炼气篇首页">
+      <span class="seal" aria-hidden="true">气</span>
+      <span class="brand-text"><b>数理炼气篇</b><i>从初中到朗道场论 · 第四版</i></span>
+    </a>
+    <nav class="vol-nav" aria-label="卷册">
+      <a href="#">卷一</a><a href="#" aria-current="true">卷二</a><a href="#">卷三</a><a href="#">卷四</a>
+      <a href="#">卷五</a><a href="#">卷六</a><a href="#">卷七</a><a href="#">卷八</a>
+    </nav>
+    <div class="mast-tools">
+      <button class="tool" type="button" aria-label="搜索全书">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>
+        <span>搜索</span><kbd>⌘K</kbd>
+      </button>
+      <button class="tool" type="button" data-open="glossary" aria-label="打开本课词条">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h4.2a1 1 0 0 1 1 1V13a1.6 1.6 0 0 0-1.6-1.4H3z"/><path d="M13 3.5H8.8a1 1 0 0 0-1 1V13a1.6 1.6 0 0 1 1.6-1.4H13z"/></svg>
+        <span>词条</span>
+      </button>
+      <button class="tool" type="button" data-open="formula" aria-label="打开公式卡">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h4M3 12h4M9 4l4 4-4 4"/></svg>
+        <span>公式</span>
+      </button>
+      <button class="icon-btn" type="button" id="themeBtn" aria-label="切换夜读模式" aria-pressed="false">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6 9.3A5.2 5.2 0 0 1 6.7 3.4a5.2 5.2 0 1 0 5.9 5.9z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="readbar" aria-hidden="true"><i id="readbar"></i></div>
+</header>
+
+<main id="main">
+  <div class="shell">
+    <!-- ============ 课页头 ============ -->
+    <header class="lesson-head">
+      <div class="head-main">
+        <p class="kicker">
+          <span class="dot" aria-hidden="true"></span>
+          <span>第二卷 · 从极限到方程</span><span class="sep">/</span>
+          <span>第一章 · 极限</span><span class="sep">/</span>
+          <b>L1-01</b>
+        </p>
+        <h1>越来越近，算不上一句话</h1>
+        <p class="standfirst">第一卷每次写瞬时速度，都要在“平均速度”后面补一个括号：时间很短时近似相等。括号里的“很短”从来没被定义过。这一节不打算把 \(\Delta t\) 再取小一点，而是立一条规矩：抬杠的人报一个精度，你得拿出一个起点，从这个起点往后，所有项都被关在精度里。</p>
+        <div class="meta-row">
+          <div class="meta"><span class="k">著者</span><span class="v"><b>朱纯</b></span></div>
+          <div class="meta"><span class="k">建议学时</span><span class="v">3 学时 · 约 50 分钟</span></div>
+          <div class="meta"><span class="k">前置</span><span class="v">L0-07 函数 · L0-23 运动学</span></div>
+          <div class="meta"><span class="k">本节解决</span><span class="v">ε-N 定义 · 量词顺序 · 极限四则</span></div>
+        </div>
+      </div>
+      <aside class="archive" aria-label="本课档案">
+        <p class="archive-k"><span>本课档案</span><b>DOSSIER</b></p>
+        <dl>
+          <dt>节</dt><dd>08</dd>
+          <dt>公式</dt><dd>10</dd>
+          <dt>图版</dt><dd>02</dd>
+          <dt>词条</dt><dd>26</dd>
+          <dt>练习</dt><dd>03</dd>
+        </dl>
+        <p class="foot-note">正文 5 200 字 · 建议先读 §01–§04，再回看 §06 的阈值算例。</p>
+      </aside>
+    </header>
+
+    <!-- ============ 三栏 ============ -->
+    <div class="layout">
+      <!-- 左轨 -->
+      <aside class="toc-rail" aria-label="本页结构">
+        <p class="rail-k"><span>本页结构</span><span>08</span></p>
+        <ol class="toc">
+          <li><a href="#s1" aria-current="true"><span class="n">01</span><span>三次数都靠近 2，凭什么说就是 2</span></a></li>
+          <li><a href="#s2"><span class="n">02</span><span>把这句话说到能逐字检查</span></a></li>
+          <li><a href="#s3"><span class="n">03</span><span>精度带一收，起点就得往后退</span></a></li>
+          <li><a href="#s4"><span class="n">04</span><span>四则运算不是把 lim 搬进去</span></a></li>
+          <li><a href="#s5"><span class="n">05</span><span>不知道极限是多少，也能先知道它有</span></a></li>
+          <li><a href="#s6"><span class="n">06</span><span>一个要动手算的阈值</span></a></li>
+          <li><a href="#s7"><span class="n">07</span><span>从 n 到 x：多了一侧，也多了一个坑</span></a></li>
+          <li><a href="#s8"><span class="n">08</span><span>练习</span></a></li>
+        </ol>
+        <div class="toc-progress">
+          <div class="k"><span>READING</span><span id="tocPct">0%</span></div>
+          <div class="bar"><i id="tocBar"></i></div>
+        </div>
+      </aside>
+
+      <!-- 正文 -->
+      <article class="prose">
+        <p class="lede">自由落体，位移 \(s(t)=t^{2}\ \mathrm{m}\)，\(t\) 以秒计。问 \(t=1\ \mathrm{s}\) 时的速度。从 \(1\) 到 \(1+\Delta t\)，平均速度是</p>
+
+        <div class="eq" data-eq="1.01" data-deriv="mean-velocity">
+          <span class="tag">式 1.01</span>
+          <button class="deriv" type="button" data-open="formula">推导</button>
+          \[ \bar v=\frac{(1+\Delta t)^{2}-1}{\Delta t}=\frac{2\Delta t+\Delta t^{2}}{\Delta t}=2+\Delta t\ \mathrm{m/s}. \]
+          <span class="no">1-01-01</span>
+        </div>
+
+        <p>代三个数：\(\Delta t=1\) 得 \(3\)；\(0.1\) 得 \(2.1\)；\(0.001\) 得 \(2.001\)。趋势很扎眼，谁都能说“趋向 2”。可“趋向”是日常词，它没有门槛：前三个数支持 2，前三十个数也支持 2；换一列数，前一百项都乖乖靠近 2，第一百零一项突然跳到别处，你凭什么排除这种可能？</p>
+
+        <p>数学要的不是趋势，是保证。保证得写成一句谁都能逐字核对的话，这句话就是本节的主角。先看一眼它要管住的东西：割线离切线越来越近，差在缩小，可差在缩小不等于差是零。</p>
+
+        <h2 id="s1">三次数都靠近 2，凭什么说就是 2</h2>
+
+        <p>把“越来越接近”直接当定义，会漏掉一类数列：它在无穷多个位置上捣乱，却总能让你看的那一段显得很乖。比如</p>
+
+        <div class="eq" data-eq="1.02" data-deriv="sabotage">
+          <span class="tag">式 1.02</span>
+          <button class="deriv" type="button" data-open="formula">推导</button>
+          \[ a_n=\begin{cases}2, & n\ \text{是完全平方数},\\[2pt] \dfrac1n, & \text{其余}.\end{cases} \]
+          <span class="no">1-01-02</span>
+        </div>
+
+        <p>前几项是 \(2,\ 2,\ \tfrac13,\ \tfrac14,\ 2,\ \tfrac16,\dots\)，跳得厉害。可你要是只从第 5 项看到第 8 项，会觉得“在往 0 掉”。问题在于平方数有无穷多个，每隔一段就冒出一次 \(2\)。无论你把观察窗口推到多远，后面总还有一项离 0 差着 2。它不收敛。</p>
+
+        <p>反过来，\(a_n=1/n\) 每一项都不等于 0，却规规矩矩地收敛到 0。所以“<span class="term" data-cat="C" data-term="极限" data-def="极限">极限</span>”既不是“最终等于”，也不是“看着像”。它说的是：<b>你报一个<span class="term" data-cat="C" data-term="精度" data-def="精度">精度</span>，我就能给出一个起点，从这起点往后，所有项都关在这个精度里。</b></p>
+
+        <h2 id="s2">把这句话说到能逐字检查</h2>
+
+        <p>把上面那句翻成符号：</p>
+
+        <div class="eq" data-eq="1.03" data-deriv="epsilon-n">
+          <span class="tag">式 1.03</span>
+          <button class="deriv" type="button" data-open="formula">推导</button>
+          \[ \lim_{n\to\infty}a_n=L\quad\Longleftrightarrow\quad \forall\varepsilon>0,\ \exists N\in\mathbb N,\ \forall n>N:\ |a_n-L|<\varepsilon. \]
+          <span class="no">1-01-03</span>
+        </div>
+
+        <p>念法是“对任意 \(\varepsilon>0\)，存在 \(N\)，使得只要 \(n>N\)，就有 \(|a_n-L|<\varepsilon\)”。三个<span class="term" data-cat="C" data-term="量词" data-def="量词">量词</span>各有各的角色：\(\varepsilon\) 是挑剔者报出的允许误差，\(N\) 是应战者给出的起点，\(n\) 是此后任意一项。谁先谁后不能换，因为换的就是“谁依赖谁”。</p>
+
+        <!-- 定义卡 -->
+        <div class="card def">
+          <p class="card-k"><span>定义 1.1</span><b>DEFINITION · 数列极限</b></p>
+          <div class="def-split">
+            <div class="col-k"><b>定义</b>1.1<br>ε-N<br>LIMIT</div>
+            <div class="body">
+              <h3>收敛与极限</h3>
+              <p>设 \(\{a_n\}\) 为数列，\(L\) 为实数。若对任意 \(\varepsilon>0\)，存在正整数 \(N\)，使得当 \(n>N\) 时恒有 \(|a_n-L|<\varepsilon\)，则称数列 \(\{a_n\}\) <b>收敛</b>于 \(L\)，记作</p>
+              <div>\[ \lim_{n\to\infty}a_n=L. \]</div>
+              <p>若不存在这样的 \(L\)，称数列<b>发散</b>。定义只检验一个已给出的 \(L\)，不负责把它找出来。</p>
+            </div>
+          </div>
+        </div>
+
+        <p>\(\varepsilon\) 在前，意味着它可以任意小，而 \(N\) 允许随它往后挪：精度越苛刻，起点越远。这正是“锁住”的画面。如果写成 \(\exists N\ \forall\varepsilon>0\)，那就是说存在一个固定的起点，从那里往后，数列与 \(L\) 的差小于任何正数。差是非负数，小于任何正数只能等于 0，于是所有 \(n>N\) 的项都恰好等于 \(L\)。这把极限偷偷换成了“最终恒等”，\(1/n\) 立刻不合格。</p>
+
+        <div class="card note">
+          <p class="card-k"><span>读法</span><b>NOTE · 量词的次序</b></p>
+          <p><b>\(\forall\varepsilon>0\ \exists N\)</b>：先有精度，后有起点；\(N\) 可以依赖 \(\varepsilon\)。这是定义。<br>
+          <b>\(\exists N\ \forall\varepsilon>0\)</b>：先钉死一个起点，再要求它对一切精度成立。这不是定义，是“最终恒等”。</p>
+        </div>
+
+        <h2 id="s3">精度带一收，起点就得往后退</h2>
+
+        <p>定义最容易被读成“一种证明格式”，其实它先是一幅图：横轴是 \(n\)，纵轴是 \(a_n\)，极限值上下各让出 \(\varepsilon\)，得到一条水平带。带子之外的点可以随便有，但它们只能出现在某个起点之前；起点之后，必须全部落在带内。</p>
+
+        <!-- 图版 -->
+        <figure class="plate" id="figEN">
+          <div class="plate-head">
+            <span class="fig">图 1-02</span>
+            <h3>精度带一收，起点就得往后退</h3>
+            <span class="lic">SVG · 交互</span>
+          </div>
+          <div class="plate-body">
+            <svg viewBox="0 0 680 300" role="img" aria-label="数列的点落在极限的精度带内，朱砂竖线标出起点 N；切换到交替数列可看到无极限">
+              <title>ε-N 精度带与起点</title>
+            </svg>
+          </div>
+          <div class="plate-ctrl">
+            <div class="seg" role="group" aria-label="选择数列">
+              <button type="button" data-seq="osc" aria-pressed="true">1 + (−1)ⁿ/n</button>
+              <button type="button" data-seq="inv" aria-pressed="false">1/n</button>
+              <button type="button" data-seq="alt" aria-pressed="false">(−1)ⁿ</button>
+            </div>
+            <div class="slider">
+              <label for="eps">允许误差 ε <output id="epsOut">0.20</output></label>
+              <input id="eps" type="range" min="0.05" max="0.45" step="0.01" value="0.20">
+            </div>
+          </div>
+          <div class="readout" id="epsRead"><span>ε = <b>0.20</b></span><span>N = <b>5</b></span><span>带内 <b>36</b> 项</span></div>
+          <figcaption class="plate-foot">
+            <div>
+              <p>青带是 \(L\pm\varepsilon\)，朱砂竖线是起点 \(N\)。拖滑块：带子收窄，\(N\) 立刻往右退；切到 \((-1)^{n}\)，无论带子多宽、\(N\) 取多大，线右侧总有点在外面。</p>
+            </div>
+            <span class="hint">拖动滑块<br>READOUT →</span>
+          </figcaption>
+        </figure>
+
+        <p>图里还有一件定义本身不提供的东西：极限值 \(L\)。定义只负责检验“这个 \(L\) 对不对”，不负责把 \(L\) 找出来。找 \(L\) 靠化简、靠猜、靠数值实验；证 \(L\) 才轮到 \(\varepsilon\text{-}N\)。把这两件事混在一起，就会写出“由定义可知极限为 2”这种<span class="term" data-cat="T" data-term="循环论证" data-def="循环论证">循环论证</span>。</p>
+
+        <h2 id="s4">四则运算不是把 lim 搬进去</h2>
+
+        <p>若 \(\lim a_n=A\)、\(\lim b_n=B\) 都存在，那么</p>
+
+        <div class="eq" data-eq="1.04" data-deriv="algebra">
+          <span class="tag">式 1.04</span>
+          <button class="deriv" type="button" data-open="formula">推导</button>
+          \[ \lim(a_n\pm b_n)=A\pm B,\qquad \lim(a_nb_n)=AB,\qquad \lim\frac{a_n}{b_n}=\frac AB\ (B\ne0). \]
+          <span class="no">1-01-04</span>
+        </div>
+
+        <p>前提是“都存在”，而且商的情形还要求分母的极限不为零。这个前提不是客套。看 \(n^{2}-1=(n-1)(n+1)\)，所以 \(n\ge2\) 时 \((n^{2}-1)/(n-1)=n+1\)：它发散到无穷。可要是硬套法则，写成 \(\lim n^{2}/\lim n-\lim1/\cdots\)，你就已经在拿两个无穷大做减法，得到的是没有定义的 \(\infty-\infty\)。</p>
+
+        <p>法则为什么成立？本质是误差可以相加。若 \(|a_n-A|<\varepsilon/2\)、\(|b_n-B|<\varepsilon/2\)，则</p>
+
+        <div class="eq" data-eq="1.05" data-deriv="error-add">
+          <span class="tag">式 1.05</span>
+          <button class="deriv" type="button" data-open="formula">推导</button>
+          \[ |(a_n+b_n)-(A+B)|\le|a_n-A|+|b_n-B|<\varepsilon. \]
+          <span class="no">1-01-06</span>
+        </div>
+
+        <div class="card bad">
+          <p class="card-k"><span>易错 1</span><b>MISCONCEPTION · 前几项就是证明</b></p>
+          <p>有人算到 \(n=5\)，看到 \(a_5=2.488\)，写下“所以极限是 2.488，或者差不多 2.5”。把 \(n=10\) 代进去得 2.594，\(n=100\) 得 2.705，\(n=1000\) 得 2.717。数一直在动，只是动得越来越慢。</p>
+          <p>前几项能告诉你“大概往哪儿走”，不能告诉你“走到哪儿停”。要停，得给 \(N(\varepsilon)\)，或者搬一条定理出来。</p>
+        </div>
+
+        <h2 id="s5">不知道极限是多少，也能先知道它有</h2>
+
+        <p>有一类数列，极限值一时算不出来，但可以先证明它一定存在：<b>单调且有界的数列必收敛</b>。这条准则本卷直接引用，证明要用实数完备性，超出范围；用法却极重要。典型例子是</p>
+
+        <div class="eq" data-eq="1.06" data-deriv="e">
+          <span class="tag">式 1.06</span>
+          <button class="deriv" type="button" data-open="formula">推导</button>
+          \[ a_n=\left(1+\frac1n\right)^{n},\qquad a_n\nearrow e\approx 2.71828. \]
+          <span class="no">1-01-08</span>
+        </div>
+
+        <p>前几项：\(2,\ 2.25,\ 2.370,\ 2.441,\ 2.488,\dots\)，越往后越慢地往上爬，并且始终小于 3。单调递增、有上界，所以极限存在，记作 \(e\)。注意这里的逻辑顺序：先知道它有一个极限，再谈这个极限等于几。</p>
+
+        <div class="creed">
+          <p class="k"><span>本课一句话</span></p>
+          <blockquote>“你报一个<i>精度</i>，我就能给出一个<i>起点</i>；从这起点往后，所有项都关在这个精度里。”</blockquote>
+          <p class="src"><span>L1-01 · §02</span><span>ε-N · 极限的定义</span></p>
+        </div>
+
+        <h2 id="s6">一个要动手算的阈值</h2>
+
+        <p>数列 \(a_n=\dfrac{3n^{2}+n}{2n^{2}-1}\)，先猜极限。分子分母同除 \(n^{2}\)：\((3+1/n)/(2-1/n^{2})\to3/2\)。猜完不能算完，取 \(\varepsilon=0.01\) 验一次：</p>
+
+        <div class="eq" data-eq="1.07" data-deriv="threshold">
+          <span class="tag">式 1.07</span>
+          <button class="deriv" type="button" data-open="formula">推导</button>
+          \[ a_n-\frac32=\frac{2n+3}{4n^{2}-2}<0.01\ \Longrightarrow\ n\approx 51.47,\quad N=52. \]
+          <span class="no">1-01-09</span>
+        </div>
+
+        <p>核对两头：\(n=52\) 时 \(a_{52}=8164/5407\approx1.50989\)，差 \(0.00989<0.01\)；\(n=51\) 时 \(a_{51}\approx1.51009\)，差 \(0.01009>0.01\)，正好卡在门槛外。再取 \(\varepsilon=0.001\)，同样算法得 \(N=502\)。</p>
+
+        <h2 id="s7">从 n 到 x：多了一侧，也多了一个坑</h2>
+
+        <p>把 \(n\to\infty\) 换成 \(x\to a\)，直觉版是：\(x\) 足够靠近 \(a\)（但不等于 \(a\)）时，\(f(x)\) 可以任意靠近 \(L\)。差别在于，数列只从右边逼近——\(n\) 只能变大；函数可以从左右两侧来，也可以绕着来。两侧来的结果必须一致，才谈得上极限。</p>
+
+        <p>边界要说清楚：\(\varepsilon\text{-}N\) 只管数列，不直接管函数；它只检验一个已经猜到的 \(L\)；它也不告诉你收敛有多快——\(N(\varepsilon)\) 可以大到 \(10^{100}\)，定义照样成立。这条缝，就是连续与间断的分界线。</p>
+
+        <h2 id="s8">练习</h2>
+
+        <div class="ex">
+          <p class="q"><span class="n">1</span><span class="tag">基础</span><span>用 \(\varepsilon\text{-}N\) 定义证明 \(\lim\limits_{n\to\infty}\dfrac{2n+1}{n+3}=2\)，并给出 \(\varepsilon=0.01\) 时的 \(N\)。</span></p>
+          <details class="sol"><summary>看解答</summary><div class="a">
+            <p>先算差：\(\left|\dfrac{2n+1}{n+3}-2\right|=\dfrac{5}{n+3}\)。要求 \(\dfrac{5}{n+3}<\varepsilon\)，即 \(n>\dfrac5\varepsilon-3\)，取 \(N=\left\lceil\dfrac5\varepsilon-3\right\rceil\)。</p>
+            <p>\(\varepsilon=0.01\) 时 \(N=497\)。核对 \(n=498\)：\(5/501\approx0.00998<0.01\)。</p>
+          </div></details>
+        </div>
+
+        <div class="ex">
+          <p class="q"><span class="n">2</span><span class="tag">反例</span><span>证明 \(a_n=(-1)^{n}\) 没有极限，并说明错误量词顺序 \(\exists N\ \forall\varepsilon>0\) 把定义改成了什么。</span></p>
+          <details class="sol"><summary>看解答</summary><div class="a">
+            <p>反证。设 \(\lim a_n=L\)，取 \(\varepsilon=0.5\)。取大于 \(N\) 的一个偶数 \(n_1\) 与一个奇数 \(n_2\)：\(|1-L|<0.5\) 且 \(|-1-L|<0.5\)，两式相加得 \(2\le|1-L|+|L+1|<1\)，矛盾。</p>
+            <p>错误写法要求同一个 \(N\) 对一切 \(\varepsilon\) 有效，等于要求从第 \(N+1\) 项起 \(a_n\) 与 \(L\) 完全相等，把“极限”强化成了“最终恒等”。</p>
+          </div></details>
+        </div>
+
+        <nav class="lesson-nav" aria-label="课节导航">
+          <a href="#"><span class="dir">上一课 · L0-30</span><span class="to">单位先开口</span></a>
+          <a class="next" href="#"><span class="dir">下一课 · L1-02</span><span class="to">在哪儿断，就在哪儿补 →</span></a>
+        </nav>
+      </article>
+
+      <!-- 右轨 -->
+      <aside class="entry-rail" aria-label="词条与公式卡">
+        <section class="entry">
+          <p class="entry-k"><span>本课词条</span><b>26</b></p>
+          <ul class="term-list">
+            <li><button type="button" data-term="瞬时速度"><span class="cat"></span><span>瞬时速度</span><span class="cnt">01</span></button></li>
+            <li><button type="button" data-term="平均速度"><span class="cat"></span><span>平均速度</span><span class="cnt">02</span></button></li>
+            <li><button type="button" data-term="精度"><span class="cat"></span><span>精度</span><span class="cnt">04</span></button></li>
+            <li><button type="button" data-term="极限"><span class="cat"></span><span>极限</span><span class="cnt">05</span></button></li>
+            <li><button type="button" data-term="量词"><span class="cat"></span><span>量词</span><span class="cnt">13</span></button></li>
+            <li><button type="button" data-term="循环论证"><span class="cat" data-cat="T"></span><span>循环论证</span><span class="cnt">14</span></button></li>
+          </ul>
+          <button class="entry-more" type="button" data-open="glossary">全部词条</button>
+        </section>
+        <section class="entry">
+          <p class="entry-k"><span>公式卡</span><b>10</b></p>
+          <ul class="fx-list">
+            <li><button type="button" data-open="formula"><span class="no">1.01</span><span>平均速度的化简</span></button></li>
+            <li><button type="button" data-open="formula"><span class="no">1.03</span><span>ε-N 定义</span></button></li>
+            <li><button type="button" data-open="formula"><span class="no">1.05</span><span>误差相加</span></button></li>
+            <li><button type="button" data-open="formula"><span class="no">1.07</span><span>阈值 N = 52</span></button></li>
+          </ul>
+          <button class="entry-more" type="button" data-open="formula">全部公式卡</button>
+        </section>
+        <section class="entry">
+          <p class="entry-k"><span>可达性</span><b>↗</b></p>
+          <p class="entry-hint">点正文下划线词，或按 <kbd>⌘G</kbd> 打开词条面板；公式右侧的「推导」给逐步演算。全部离线可用。</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <div class="fbrand"><span class="seal" aria-hidden="true">气</span><b>数理炼气篇</b></div>
+      <p>从初中的数轴与方程，走到场论。八卷 178 节，正文、词条、公式卡三层配合，断网可读。</p>
+    </div>
+    <div>
+      <h4>八卷</h4>
+      <ul>
+        <li><a href="#">卷一 · 从数轴到波</a></li>
+        <li><a href="#">卷二 · 从极限到方程</a></li>
+        <li><a href="#">卷三 · 从约束到相空间</a></li>
+        <li><a href="#">卷八 · 从作用量到场方程</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>工具</h4>
+      <ul>
+        <li><a href="#">全书词条</a></li>
+        <li><a href="#">公式卡索引</a></li>
+        <li><a href="#">符号表</a></li>
+        <li><a href="#">第四版设计说明</a></li>
+      </ul>
+    </div>
+    <div class="fine">
+      <span>第四版 · 视觉概念稿 · 墨光 INK &amp; LIGHT</span>
+      <span>公式由本地 KaTeX 渲染 · 无外部资源</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 移动底栏 -->
+<div class="mobile-bar" role="toolbar" aria-label="本页工具">
+  <button type="button" data-open="toc">
+    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M3 9h12M3 13h8"/></svg>
+    <span>本节 <b>08</b></span>
+  </button>
+  <button type="button" data-open="glossary">
+    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 3.5h4.3a1.2 1.2 0 0 1 1.2 1.2V15a1.8 1.8 0 0 0-1.8-1.6H3.5z"/><path d="M14.5 3.5H10.2a1.2 1.2 0 0 0-1.2 1.2V15a1.8 1.8 0 0 1 1.8-1.6h3.7z"/></svg>
+    <span>词条 <b>26</b></span>
+  </button>
+  <button type="button" data-open="formula">
+    <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 4h4.5M3 14h4.5M10 5l4 4-4 4"/></svg>
+    <span>公式 <b>10</b></span>
+  </button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- 抽屉 -->
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <p class="k" id="drawerKick">TERM</p>
+      <h3 id="drawerTitle">极限</h3>
+    </div>
+    <button class="drawer-close" type="button" id="drawerClose" aria-label="关闭">
+      <svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <button class="btn full" type="button" id="drawerCta">回到正文</button>
+  </div>
+</aside>
+
+<script src="vendor/katex.min.js"></script>
+<script src="vendor/auto-render.min.js"></script>
+<script>
+/* ========== 公式渲染（本地 KaTeX） ========== */
+(function(){
+  function render(){
+    if(!window.renderMathInElement) return;
+    renderMathInElement(document.body, {
+      delimiters:[
+        {left:'\\(',right:'\\)',display:false},
+        {left:'\\[',right:'\\]',display:true}
+      ],
+      throwOnError:false,
+      ignoredClasses:['no-math']
+    });
+  }
+  if(document.readyState === 'complete') render();
+  else window.addEventListener('load', render);
+})();
+
+/* ========== 主题 ========== */
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try{ saved = localStorage.getItem('inklight-mode'); }catch(e){}
+  if(saved === 'night'){ root.setAttribute('data-mode','night'); btn.setAttribute('aria-pressed','true'); }
+  btn.addEventListener('click', function(){
+    var night = root.getAttribute('data-mode') === 'night';
+    root.setAttribute('data-mode', night ? 'light' : 'night');
+    btn.setAttribute('aria-pressed', String(!night));
+    try{ localStorage.setItem('inklight-mode', night ? 'light' : 'night'); }catch(e){}
+  });
+})();
+
+/* ========== 阅读进度 + 目录高亮 ========== */
+(function(){
+  var bar = document.getElementById('readbar');
+  var tocBar = document.getElementById('tocBar');
+  var pct = document.getElementById('tocPct');
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  var heads = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var ticking = false;
+  function update(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? Math.min(1, h.scrollTop / max) : 0;
+    bar.style.width = (p*100).toFixed(2) + '%';
+    if(tocBar) tocBar.style.width = (p*100).toFixed(0) + '%';
+    if(pct) pct.textContent = Math.round(p*100) + '%';
+    var idx = 0;
+    for(var i=0;i<heads.length;i++){
+      if(heads[i] && heads[i].getBoundingClientRect().top < 180) idx = i;
+    }
+    links.forEach(function(a,i){ if(i===idx) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(update); }
+  }, {passive:true});
+  update();
+})();
+
+/* ========== 图版：ε-N ========== */
+(function(){
+  var svg = document.querySelector('#figEN svg');
+  var epsIn = document.getElementById('eps');
+  var epsOut = document.getElementById('epsOut');
+  var read = document.getElementById('epsRead');
+  var buttons = [].slice.call(document.querySelectorAll('[data-seq]'));
+  var seq = 'osc', eps = 0.2;
+  var NMAX = 40;
+  var SEQ = {
+    osc:{ f:function(n){ return 1 + Math.pow(-1,n)/n; }, L:1, label:'1 + (−1)ⁿ/n' },
+    inv:{ f:function(n){ return 1/n; }, L:0, label:'1/n' },
+    alt:{ f:function(n){ return (n%2? -1: 1); }, L:null, label:'(−1)ⁿ' }
+  };
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(name, attrs, parent){
+    var n = document.createElementNS(NS, name);
+    for(var k in attrs){ n.setAttribute(k, attrs[k]); }
+    if(parent) parent.appendChild(n);
+    return n;
+  }
+  function draw(){
+    var S = SEQ[seq];
+    var L0 = 48, R = 664, T = 18, B = 252;
+    var ymin = -0.35, ymax = 2.1;
+    function X(n){ return L0 + (n-1)/(NMAX-1)*(R-L0); }
+    function Y(v){ return B - (v-ymin)/(ymax-ymin)*(B-T); }
+    svg.innerHTML = '';
+    if(window.katex){
+      var t = el('title', {}, svg); t.textContent = 'ε-N 精度带与起点';
+    }
+    // 网格
+    for(var gy=0; gy<=2; gy+=0.5){
+      var y = Y(gy);
+      if(y < T-2 || y > B+2) continue;
+      el('line',{x1:L0,y1:y,x2:R,y2:y,class:'grid'},svg);
+      el('text',{x:L0-8,y:y+3.4,class:'lbl','text-anchor':'end'},svg).textContent = gy.toFixed(1);
+    }
+    // 坐标轴
+    el('line',{x1:L0,y1:T,x2:L0,y2:B,class:'axis'},svg);
+    el('line',{x1:L0,y1:Y(0),x2:R,y2:Y(0),class:'axis'},svg);
+    // 精度带
+    if(S.L !== null){
+      var top = Y(S.L + eps), bot = Y(S.L - eps);
+      el('rect',{x:L0,y:top,width:R-L0,height:Math.max(2,bot-top),class:'band',opacity:'.85'},svg);
+      el('line',{x1:L0,y1:Y(S.L),x2:R,y2:Y(S.L),class:'limit'},svg);
+      el('text',{x:R-4,y:top-5,class:'lbl','text-anchor':'end'},svg).textContent = 'L + ε';
+      el('text',{x:R-4,y:bot+12,class:'lbl','text-anchor':'end'},svg).textContent = 'L − ε';
+    }
+    // 点与 N
+    var N = S.L === null ? null : Math.floor(1/eps) + 1;
+    var inside = 0;
+    for(var n=1;n<=NMAX;n++){
+      var v = S.f(n);
+      var ok = S.L !== null && Math.abs(v-S.L) < eps;
+      if(ok) inside++;
+      el('circle',{cx:X(n),cy:Y(v),r:2.9,class: ok ? 'pt':'pt-out'},svg);
+    }
+    if(N !== null && N <= NMAX){
+      el('line',{x1:X(Math.max(1,N)),y1:T,x2:X(Math.max(1,N)),y2:B,class:'nline'},svg);
+      el('text',{x:X(Math.max(1,N))+6,y:T+12,class:'lbl',fill:'var(--seal)'},svg).textContent = 'N = ' + N;
+    }
+    el('text',{x:R,y:B+26,class:'lbl-s','text-anchor':'end'},svg).textContent = '项数 n →';
+    // 读数
+    epsOut.textContent = eps.toFixed(2);
+    if(S.L === null){
+      read.className = 'readout bad';
+      read.innerHTML = '<span>ε = <b>'+eps.toFixed(2)+'</b></span><span>无论 N 取多大，总有点落在带外：<b>无极限</b></span>';
+    }else{
+      read.className = 'readout';
+      read.innerHTML = '<span>ε = <b>'+eps.toFixed(2)+'</b></span><span>N = <b>'+N+'</b></span><span>带内 <b>'+inside+'</b> 项</span><span>带外 <b>'+(NMAX-inside)+'</b> 项</span>';
+    }
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      seq = b.getAttribute('data-seq');
+      buttons.forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      draw();
+    });
+  });
+  epsIn.addEventListener('input', function(){ eps = parseFloat(epsIn.value); draw(); });
+  draw();
+})();
+
+/* ========== 抽屉：词条 / 公式 / 目录 ========== */
+(function(){
+  var drawer = document.getElementById('drawer');
+  var scrim = document.getElementById('scrim');
+  var kick = document.getElementById('drawerKick');
+  var title = document.getElementById('drawerTitle');
+  var body = document.getElementById('drawerBody');
+  var cta = document.getElementById('drawerCta');
+  var lastFocus = null;
+
+  var TERMS = {
+    '极限': {cat:'概念 · CONCEPT', def:'某个变量在变化过程中无限趋近的确定值。数列的极限用 ε-N 定义：你报精度，我给起点。', where:'本课 §01–§03', src:'本课词条 05'},
+    '精度': {cat:'概念 · CONCEPT', def:'结果能信到哪一位。它和误差是同一件事的两种说法：题目要求几位有效数字，就是在定精度。', where:'§02、§06', src:'本课词条 04'},
+    '瞬时速度': {cat:'概念 · CONCEPT', def:'某一刻的速度。把时间间隔压得越来越小，平均速度趋近的那个值。', where:'§01', src:'本课词条 01'},
+    '平均速度': {cat:'概念 · CONCEPT', def:'位移除以所用时间。它回答“如果全程匀速，得多快才能在同一时间到达”。', where:'§01', src:'本课词条 02'},
+    '量词': {cat:'概念 · CONCEPT', def:'“对任意”“存在”这类词。它们的先后顺序决定谁依赖谁，换序往往换掉整个命题。', where:'§02', src:'本课词条 13'},
+    '循环论证': {cat:'定理 · 逻辑', def:'把要证的结论当前提使用。例如“由定义可知极限为 2”，却没有先给出一个可检验的 N(ε)。', where:'§03', src:'本课词条 14'}
+  };
+  var FORMULAS = {
+    'epsilon-n': {title:'ε-N 定义', kick:'公式卡 · 1-01-03',
+      body:'<div class="field"><dt>命题</dt><dd>∀ε&gt;0，∃N∈ℕ，∀n&gt;N：|aₙ − L| &lt; ε</dd></div>'+
+      '<div class="step"><i>01</i><div>挑剔者先报 ε，它可以是任意小的正数。</div></div>'+
+      '<div class="step"><i>02</i><div>应战者给出 N，允许它随 ε 变大而右移。</div></div>'+
+      '<div class="step"><i>03</i><div>从第 N+1 项起，每一项与 L 的距离都小于 ε。</div></div>'+
+      '<div class="field"><dt>常见误读</dt><dd>把 ∃N 放在 ∀ε 之前，等于要求“最终恒等”，把极限强化成常数列。</dd></div>',
+      cta:'在正文中定位'},
+    'mean-velocity': {title:'平均速度的化简', kick:'公式卡 · 1-01-01',
+      body:'<div class="step"><i>01</i><div>取 t=1 到 t=1+Δt，位移差为 (1+Δt)² − 1。</div></div>'+
+      '<div class="step"><i>02</i><div>展开得 2Δt + Δt²，除以 Δt 得 2 + Δt。</div></div>'+
+      '<div class="step"><i>03</i><div>Δt 越小，平均速度越接近 2 m/s；但每一项都还差 Δt。</div></div>',
+      cta:'回到式 1.01'},
+    'sabotage': {title:'捣乱的数列', kick:'公式卡 · 1-01-02',
+      body:'<div class="field"><dt>构造</dt><dd>完全平方数项取 2，其余项取 1/n。</dd></div>'+
+      '<div class="field"><dt>作用</dt><dd>无论观察窗口推到多远，后面总还有一项等于 2，因此不收敛到 0。</dd></div>'+
+      '<div class="field"><dt>结论</dt><dd>“前若干项越来越近”不能当作定义。</dd></div>',
+      cta:'回到式 1.02'},
+    'algebra': {title:'极限四则运算', kick:'公式卡 · 1-01-04',
+      body:'<div class="field"><dt>前提</dt><dd>lim aₙ = A、lim bₙ = B 都存在；商还要求 B ≠ 0。</dd></div>'+
+      '<div class="field"><dt>本质</dt><dd>两个小误差相加仍小；乘积项要先说明 aₙ 有界。</dd></div>'+
+      '<div class="field"><dt>反例</dt><dd>(n²−1)/(n−1) = n+1 发散，不能拆成 ∞ − ∞。</dd></div>',
+      cta:'回到式 1.04'},
+    'error-add': {title:'误差相加', kick:'公式卡 · 1-01-06',
+      body:'<div class="field"><dt>三角不等式</dt><dd>|(aₙ+bₙ)−(A+B)| ≤ |aₙ−A| + |bₙ−B|</dd></div>'+
+      '<div class="step"><i>01</i><div>各取 ε/2 的精度，两项相加小于 ε。</div></div>'+
+      '<div class="step"><i>02</i><div>N 取两个起点中较大的那个。</div></div>',
+      cta:'回到式 1.06'},
+    'e': {title:'单调有界', kick:'公式卡 · 1-01-08',
+      body:'<div class="field"><dt>准则</dt><dd>单调且有界的数列必收敛。</dd></div>'+
+      '<div class="field"><dt>例</dt><dd>aₙ=(1+1/n)ⁿ 单调递增且小于 3，极限记作 e。</dd></div>'+
+      '<div class="field"><dt>次序</dt><dd>先证存在，再谈等于几；反过来就是把答案写进前提。</dd></div>',
+      cta:'回到式 1.08'},
+    'threshold': {title:'阈值 N = 52', kick:'公式卡 · 1-01-09',
+      body:'<div class="field"><dt>差</dt><dd>aₙ − 3/2 = (2n+3)/(4n²−2)</dd></div>'+
+      '<div class="step"><i>01</i><div>要求差小于 ε=0.01，化为 4n²−200n−302&gt;0。</div></div>'+
+      '<div class="step"><i>02</i><div>解得 n≈51.47，取 N=52。</div></div>'+
+      '<div class="step"><i>03</i><div>n=52 时差 0.00989 合格；n=51 时差 0.01009 不合格。</div></div>',
+      cta:'回到式 1.09'}
+  };
+  var TOC_HTML = '<ol class="toc" style="font-size:13px">'+
+    [['01','三次数都靠近 2，凭什么说就是 2','#s1'],['02','把这句话说到能逐字检查','#s2'],
+     ['03','精度带一收，起点就得往后退','#s3'],['04','四则运算不是把 lim 搬进去','#s4'],
+     ['05','不知道极限是多少，也能先知道它有','#s5'],['06','一个要动手算的阈值','#s6'],
+     ['07','从 n 到 x：多了一侧，也多了一个坑','#s7'],['08','练习','#s8']]
+    .map(function(x){ return '<li><a href="'+x[2]+'" style="padding:10px 0"><span class="n">'+x[0]+'</span><span>'+x[1]+'</span></a></li>'; }).join('')+'</ol>';
+
+  function openDrawer(kind, key){
+    lastFocus = document.activeElement;
+    if(kind === 'glossary'){
+      kick.textContent = 'GLOSSARY · 本课 26 条';
+      title.textContent = '本节词条';
+      body.innerHTML = Object.keys(TERMS).map(function(k){
+        var t = TERMS[k];
+        return '<div class="field" style="border-bottom:1px solid var(--rule-2);padding-bottom:12px">'+
+          '<dt>'+t.cat+'</dt><dd><b style="font-size:15px;color:var(--ink)">'+k+'</b><br>'+t.def+'</dd></div>';
+      }).join('') + '<p style="font-size:12px;color:var(--ink-4)">完整 26 条见页末词典区或全书词条索引。</p>';
+      cta.textContent = '打开全书词条索引';
+    }else if(kind === 'formula'){
+      var f = (key && FORMULAS[key]) || FORMULAS['epsilon-n'];
+      kick.textContent = f.kick;
+      title.textContent = f.title;
+      body.innerHTML = f.body;
+      cta.textContent = f.cta;
+    }else if(kind === 'toc'){
+      kick.textContent = 'CONTENTS · 本页';
+      title.textContent = '本节结构';
+      body.innerHTML = TOC_HTML;
+      cta.textContent = '回到顶部';
+      body.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){ closeDrawer(); });
+      });
+    }else if(kind === 'term'){
+      var t = TERMS[key] || TERMS['极限'];
+      kick.textContent = t.cat;
+      title.textContent = key;
+      body.innerHTML = '<div class="field"><dt>解释</dt><dd>'+t.def+'</dd></div>'+
+        '<div class="field"><dt>本页出现</dt><dd>'+t.where+'</dd></div>'+
+        '<div class="field"><dt>词条号</dt><dd style="font-family:var(--mono);font-size:12px">'+t.src+'</dd></div>';
+      cta.textContent = '在正文中定位';
+    }
+    drawer.classList.add('on');
+    scrim.classList.add('on');
+    drawer.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function(){ document.getElementById('drawerClose').focus(); }, 60);
+  }
+  function closeDrawer(){
+    drawer.classList.remove('on');
+    scrim.classList.remove('on');
+    drawer.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if(lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var eq = b.closest('.eq');
+      var key = b.getAttribute('data-deriv');
+      if(!key && eq) key = eq.getAttribute('data-deriv');
+      openDrawer(b.getAttribute('data-open'), key);
+    });
+  });
+  document.querySelectorAll('.term').forEach(function(t){
+    t.addEventListener('click', function(){ openDrawer('term', t.getAttribute('data-term')); });
+  });
+  document.querySelectorAll('.term-list button').forEach(function(b){
+    b.addEventListener('click', function(){ openDrawer('term', b.getAttribute('data-term')); });
+  });
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+  cta.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && drawer.classList.contains('on')) closeDrawer();
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'g'){ e.preventDefault(); openDrawer('glossary'); }
+  });
+})();
+</script>
+</body>
+</html>
