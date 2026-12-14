@@ -8,17 +8,50 @@
   ready(function () {
     var wb = d.querySelector('.workbench');
     var lesson = d.querySelector('.lesson');
-    var navBtn = d.querySelector('[data-app="nav"]');
+    var navBtns = Array.prototype.slice.call(d.querySelectorAll('[data-app="nav"]'));
+    var topNav = d.querySelector('.mast [data-app="nav"]');
+    var tocNav = d.getElementById('tocNav');
+    var navStatus = d.getElementById('navStatus');
     var formulaBtn = d.querySelector('[data-app="formula"]');
     var termsBtn = d.querySelector('[data-app="terms"]');
+    var NAV_KEY = 'v4.nav';
 
-    if (navBtn && wb) {
-      navBtn.addEventListener('click', function () {
-        var closed = wb.classList.toggle('nav-collapsed');
-        navBtn.classList.toggle('on', !closed);
-        navBtn.setAttribute('aria-pressed', closed ? 'false' : 'true');
-      });
+    function navCollapsed() {
+      return d.documentElement.getAttribute('data-nav') === 'collapsed';
     }
+    function applyNav(collapsed, opts) {
+      opts = opts || {};
+      var focusWasInToc = !!tocNav && tocNav.contains(d.activeElement);
+      d.documentElement.setAttribute('data-nav', collapsed ? 'collapsed' : 'expanded');
+      if (wb) wb.classList.toggle('nav-collapsed', collapsed);
+      navBtns.forEach(function (btn) {
+        btn.classList.toggle('on', !collapsed);
+        btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        btn.setAttribute('aria-label', (collapsed ? '展开' : '收起') + '课节目录');
+        btn.title = (collapsed ? '展开' : '收起') + '课节目录 (⌘B / Ctrl+B)';
+      });
+      if (tocNav) {
+        try { tocNav.inert = collapsed; } catch (err) {}
+        if (collapsed) tocNav.setAttribute('aria-hidden', 'true');
+        else tocNav.removeAttribute('aria-hidden');
+        if (collapsed && opts.moveFocus && focusWasInToc) {
+          var target = topNav || navBtns[0];
+          if (target) target.focus();
+        }
+      }
+      if (opts.persist) {
+        try { localStorage.setItem(NAV_KEY, collapsed ? 'collapsed' : 'expanded'); } catch (err) {}
+      }
+      if (opts.announce && navStatus) {
+        navStatus.textContent = collapsed ? '课节目录已收起' : '课节目录已展开';
+      }
+    }
+    applyNav(navCollapsed(), {});
+    navBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyNav(!navCollapsed(), { persist: true, announce: true, moveFocus: true });
+      });
+    });
     Array.prototype.forEach.call(d.querySelectorAll('[data-app="formula"]'), function (btn) {
       if (btn.dataset.bound) return;
       btn.dataset.bound = '1';
@@ -74,9 +107,19 @@
       });
     });
 
-    /* Trae 风格命令入口：⌘K / Ctrl+K 打开课节目录 */
+    /* Trae 风格命令入口：⌘K / Ctrl+K 打开课节目录；⌘B / Ctrl+B 收起/展开目录 */
     d.addEventListener('keydown', function (e) {
-      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+      var tag = e.target && e.target.tagName;
+      if (e.target && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tag))) return;
+      var key = (e.key || '').toLowerCase();
+      if (key === 'b') {
+        if (w.innerWidth <= 960) return;
+        e.preventDefault();
+        applyNav(!navCollapsed(), { persist: true, announce: true, moveFocus: true });
+        return;
+      }
+      if (key === 'k') {
         e.preventDefault();
         if (w.V4 && w.V4.openSheet) w.V4.openSheet('toc');
       }
