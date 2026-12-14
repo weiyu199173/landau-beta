@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N1 与卷一第一批执行清单</title><meta name="author" content="致雨工作室 · 方案架构"><style>
+:root{--paper:#F2F4F1;--page:#FBFCFA;--ink:#121A1D;--ink2:#2C3A3F;--muted:#5F6E72;--rule:#D8DED9;--soft:#E7ECE7;--indigo:#1B4E63;--indigo-soft:#DDE8EB;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Noto Serif SC","Songti SC",STSong,SimSun,Georgia,serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16.5px;line-height:1.85}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--indigo) 35%,transparent)}a:hover{background:var(--indigo-soft)}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:34px;max-width:1180px;margin:0 auto;padding:26px 28px 70px}
+nav.toc{position:sticky;top:22px;align-self:start;max-height:calc(100vh - 44px);overflow:auto;background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:14px}
+nav.toc .t{font-family:var(--sans);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:0 0 8px}
+nav.toc a{display:block;font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--ink2);border:0;padding:4px 2px;border-radius:3px}nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+details.toc-mobile{display:none;background:var(--page);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin-bottom:12px;font-family:var(--sans)}
+details.toc-mobile summary{cursor:pointer;font-size:13px;color:var(--indigo);font-weight:600}details.toc-mobile a{display:block;font-size:13px;line-height:1.6;color:var(--ink2);border:0;padding:3px 0}
+main{min-width:0;background:var(--page);border:1px solid var(--rule);border-radius:8px;padding:36px 42px 50px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+h1.doc-title{font-size:30px;line-height:1.35;margin:0 0 8px}h2{font-size:21px;margin:2em 0 .7em;padding-top:.55em;border-top:1px solid var(--soft)}h3{font-size:17px;margin:1.5em 0 .5em}
+p{margin:.75em 0}ul,ol{margin:.6em 0 .9em;padding-left:1.55em}li{margin:.32em 0}strong{font-weight:600}
+code{font-family:var(--mono);font-size:.86em;background:#EEF1EC;padding:.12em .34em;border-radius:3px;overflow-wrap:anywhere}
+pre.code{background:#EFF2ED;border:1px solid var(--rule);border-left:3px solid var(--indigo);border-radius:4px;padding:14px 16px;overflow-x:auto;margin:1em 0;line-height:1.6}pre.code code{background:none;padding:0;font-size:12.5px;white-space:pre}
+blockquote.note{margin:1em 0;padding:.7em 1em;background:#F6E9E4;border-left:3px solid #B84B34;border-radius:3px;color:var(--ink2);font-size:15px}
+hr.rule{border:0;border-top:1px solid var(--rule);margin:2.2em 0}
+.tablewrap{overflow-x:auto;margin:1em 0;border:1px solid var(--rule);border-radius:5px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-family:var(--sans);font-size:13px;line-height:1.65;background:var(--page)}
+th,td{border-bottom:1px solid var(--soft);border-right:1px solid var(--soft);padding:8px 10px;text-align:left;vertical-align:top}th:first-child,td:first-child{min-width:5.5em}
+th{background:#E9EEE8;font-weight:600;white-space:nowrap}tr:last-child td{border-bottom:0}th:last-child,td:last-child{border-right:0}tbody tr:nth-child(even){background:#F6F8F4}
+@media (max-width:900px){.layout{grid-template-columns:1fr;padding:14px 14px 50px;gap:14px}nav.toc{display:none}details.toc-mobile{display:block}main{padding:22px 18px 36px}h1.doc-title{font-size:24px}h2{font-size:19px}body{font-size:16px}table{min-width:480px}}
+@media print{nav.toc,details.toc-mobile{display:none}.layout{display:block;max-width:none;padding:0}main{border:0;box-shadow:none;padding:0}body{background:#fff;font-size:11pt}a{color:inherit;border:0}pre.code,.tablewrap{break-inside:avoid}}
+</style></head>
+<body><div class="layout"><nav class="toc" aria-label="目录"><p class="t">目录</p><a href="#sec-1">0. 预检（B/Q，10 分钟，不过即停）</a><a href="#sec-3">1. 范围与探针</a><a href="#sec-4">2. 新建 / 修改文件</a><a href="#sec-8">3. 每页接入表</a><a href="#sec-10">4. 数据契约</a><a href="#sec-13">5. 验收命令与通过标准</a><a href="#sec-17">6. 派工顺序与阻断</a></nav><main><details class="toc-mobile"><summary>目录（7 节）</summary><a href="#sec-1">0. 预检（B/Q，10 分钟，不过即停）</a><a href="#sec-3">1. 范围与探针</a><a href="#sec-4">2. 新建 / 修改文件</a><a href="#sec-8">3. 每页接入表</a><a href="#sec-10">4. 数据契约</a><a href="#sec-13">5. 验收命令与通过标准</a><a href="#sec-17">6. 派工顺序与阻断</a></details><h1 class="doc-title">N1 与卷一第一批执行清单</h1>
+<p><strong>只列可派工项，不重写方案。</strong></p>
+<blockquote class="note"><strong>前置阻断（本沙箱实测）</strong>：当前工作区没有 <code>assets/v4/</code>；<code>git log --all -- assets/v4</code> 为空，<code>/trae/shared</code> 为空。   说明 N0 壳落在别的沙箱，尚未同步到本分支。以下按执行版 §2.1 契约写；开工第一步必须先跑 §0 预检。   预检不过，不要改任何课页——否则 178 页会按错误接口返工。</blockquote>
+<hr class="rule">
+<h2 id="sec-1">0. 预检（B/Q，10 分钟，不过即停）</h2>
+<pre class="code"><code>test -d assets/v4 &amp;&amp; echo OK_DIR || echo FAIL_DIR
+for f in tokens.css shell.css boot.js shell.js toc.js formula.js term.js; do
+  test -f "assets/v4/$f" &amp;&amp; echo "OK $f" || echo "FAIL $f"
+done
+grep -n "data-demo\|data-quiz\|data-formula\|ld-ready" assets/v4/boot.js | head -20
+node --check assets/v4/boot.js</code></pre>
+<div class="tablewrap"><table><thead><tr><th>检查</th><th>通过标准</th><th>不过怎么办</th></tr></thead><tbody><tr><td>目录</td><td><code>assets/v4/</code> 存在</td><td>让父 Agent 同步 N0 壳到本分支</td></tr><tr><td>七个文件</td><td>全部存在</td><td>同上；缺件不补写</td></tr><tr><td><code>boot.js</code> 钩子</td><td>能识别 <code>data-demo</code>、<code>data-quiz</code>、<code>data-formula</code></td><td>B 先补钩子，再开 N1</td></tr><tr><td>语法</td><td><code>node --check</code> 退出 0</td><td>B 修</td></tr><tr><td>契约记录</td><td>把实际属性名/加载方式填进 §0.1</td><td>与本文不一致时，改本文表格，不改页面</td></tr></tbody></table></div>
+<h3 id="sec-2">0.1 N0 接口登记（开工时填，不要猜）</h3>
+<div class="tablewrap"><table><thead><tr><th>项</th><th>实际值</th></tr></thead><tbody><tr><td>CSS 入口</td><td><code>assets/v4/tokens.css</code>、<code>assets/v4/shell.css</code></td></tr><tr><td>JS 入口</td><td><code>assets/v4/boot.js</code></td></tr><tr><td>demo 属性</td><td><code>data-demo="&lt;name&gt;"</code></td></tr><tr><td>demo 文件映射</td><td><code>assets/v4/demos/&lt;name&gt;.js</code></td></tr><tr><td>quiz 属性</td><td><code>data-quiz="&lt;volNN&gt;/&lt;lesson&gt;"</code></td></tr><tr><td>quiz 文件映射</td><td><code>data/quiz/&lt;volNN&gt;.js</code></td></tr><tr><td>公式绑定</td><td><code>.eq</code> 自动绑定（N0）</td></tr><tr><td>术语绑定</td><td><code>.term[data-term]</code> 自动绑定（N0）</td></tr><tr><td>外壳就绪标记</td><td><code>html.ld-ready</code>（或 N0 实际标记）</td></tr></tbody></table></div>
+<p><strong>若实际值不同：只改本表 + §5 表，页面属性按本表统一。</strong></p>
+<hr class="rule">
+<h2 id="sec-3">1. 范围与探针</h2>
+<div class="tablewrap"><table><thead><tr><th>轨道</th><th>课节</th><th>作用</th><th>demo</th><th>诊断题</th></tr></thead><tbody><tr><td>N1 样例</td><td><code>L1-01</code> 越来越近，算不上一句话</td><td>公式密度/极限</td><td>3</td><td>2</td></tr><tr><td>N1 样例</td><td><code>L6-13</code> 三大经典检验：偏折、近日点、红移</td><td>全静态转交互</td><td>3</td><td>4</td></tr><tr><td>N1 样例</td><td><code>L7-03</code> 标量场：Klein–Gordon 方程与能动张量</td><td>现代物理/波包</td><td>3</td><td>3</td></tr><tr><td>卷一探针</td><td><code>L0-01</code> 负号管到哪儿</td><td>只验外壳/公式/术语，不加 demo</td><td>0</td><td>1</td></tr><tr><td>卷一探针</td><td><code>L0-02</code> 球什么时候到 15 米</td><td>P0；验 demo + 旧内联脚本替换</td><td>2</td><td>1</td></tr><tr><td>卷一第一批</td><td><code>L0-03</code> 一根杆子的合格范围</td><td>外壳 + 题</td><td>0</td><td>1</td></tr><tr><td>卷一第一批</td><td><code>L0-04</code> 翻倍九次之后</td><td>外壳 + 题</td><td>0</td><td>1</td></tr><tr><td>卷一第一批</td><td><code>L0-05</code> 把和拆成乘积</td><td>外壳 + 题</td><td>0</td><td>1</td></tr><tr><td>卷一第一批</td><td><code>L0-06</code> 两条直线什么时候不相交</td><td>外壳 + 题</td><td>0</td><td>1</td></tr></tbody></table></div>
+<p><strong>2 个探针 ID 就是 <code>L0-01</code>、<code>L0-02</code>。</strong> <code>L0-01</code> 不加 demo，专门验"壳是否能不改正文就成立"；<code>L0-02</code> 必须有 demo，因为它是 P0 且带旧内联脚本。</p>
+<hr class="rule">
+<h2 id="sec-4">2. 新建 / 修改文件</h2>
+<h3 id="sec-5">2.1 新建</h3>
+<pre class="code"><code>assets/v4/
+├── lab.js                         # 演示运行时（若 N0 未含）
+├── quiz.js                        # 诊断题引擎
+├── lab.css                        # 只放 demo/quiz 组件，不动 shell.css
+├── demos/
+│   ├── complete-square.js         # L0-02
+│   ├── toss-heights.js            # L0-02
+│   ├── limit-table.js             # L1-01
+│   ├── limit-epsilon.js           # L1-01
+│   ├── limit-counterexample.js    # L1-01
+│   ├── precession.js              # L6-13
+│   ├── light-deflection.js         # L6-13
+│   ├── radar-delay.js             # L6-13
+│   ├── kg-dispersion.js           # L7-03
+│   ├── kg-wavepacket.js           # L7-03
+│   └── kg-energy.js               # L7-03
+├── demo-registry.js               # 仅当 N0 用显式注册表时新增
+└── ../data/quiz/
+    ├── vol01.js
+    ├── vol02.js
+    ├── vol07.js
+    └── vol08.js</code></pre>
+<pre class="code"><code>proposal-v4/prototype/lessons/
+├── L1-01.html
+├── L6-13.html
+└── L7-03.html
+probe/v4/
+├── n1.spec.mjs                    # 外壳/公式/术语/demo/quiz 六组断言
+└── goldens.json                   # 43.0″、1.75″ 等基准</code></pre>
+<h3 id="sec-6">2.2 修改</h3>
+<div class="tablewrap"><table><thead><tr><th>路径</th><th>改什么</th><th>谁</th></tr></thead><tbody><tr><td><code>assets/v4/boot.js</code></td><td>追加 <code>data-quiz</code> 加载与 registry 条目；不动外壳结构</td><td>B</td></tr><tr><td><code>sample/L0-01.html</code></td><td>head 2 行 + body 1 行 + 1 个 quiz 挂载点</td><td>W1</td></tr><tr><td><code>sample/L0-02.html</code></td><td>同上；2 个 <code>data-demo</code>；删除旧内联 IIFE</td><td>W1</td></tr><tr><td><code>sample/L0-03..06.html</code></td><td>head 2 行 + body 1 行 + 1 个 quiz 挂载点</td><td>W1</td></tr><tr><td><code>sample/index.html</code></td><td>head/body 接入；卷首屏"继续 L0-02"</td><td>W1</td></tr><tr><td><code>proposal-v4/prototype/lessons/*.html</code></td><td>三样例副本接入与 demo/quiz</td><td>W2/W7/W8</td></tr><tr><td><code>assets/v4/lab.css</code></td><td>demo 控件、quiz 卡片样式；不碰正文对比度</td><td>V</td></tr><tr><td><code>probe/v4/n1.spec.mjs</code></td><td>六组断言与截图</td><td>Q</td></tr></tbody></table></div>
+<h3 id="sec-7">2.3 不动</h3>
+<p><code>vol2/L1-01.html</code>、<code>vol7/L6-13.html</code>、<code>vol8/L7-03.html</code> 的真实页在 N1 不改；只改 <code>proposal-v4/prototype/lessons/</code> 副本。N2 过门后才回填。</p>
+<hr class="rule">
+<h2 id="sec-8">3. 每页接入表</h2>
+<p><strong>相对路径规则</strong>：<code>sample/</code> 与 <code>volN/</code> 用 <code>../assets/v4/</code>；<code>proposal-v4/prototype/lessons/</code> 用 <code>../../../assets/v4/</code>。</p>
+<div class="tablewrap"><table><thead><tr><th>页面</th><th>head 末尾追加</th><th>body 末尾追加</th><th>demo 挂载</th><th>quiz 挂载</th></tr></thead><tbody><tr><td><code>sample/L0-01.html</code></td><td><code>tokens.css</code>、<code>shell.css</code></td><td><code>boot.js</code></td><td>无</td><td><code>&lt;!-- glossary:start --&gt;</code> 前加 <code>&lt;div class="ld-quiz" data-quiz="vol01/L0-01"&gt;&lt;/div&gt;</code></td></tr><tr><td><code>sample/L0-02.html</code></td><td>同上</td><td>同上</td><td><code>#fig-complete-square</code> 加 <code>data-demo="complete-square"</code>；<code>#fig-toss-heights</code> 加 <code>data-demo="toss-heights"</code></td><td>同上，键 <code>vol01/L0-02</code></td></tr><tr><td><code>sample/L0-03.html</code></td><td>同上</td><td>同上</td><td>无</td><td>键 <code>vol01/L0-03</code></td></tr><tr><td><code>sample/L0-04.html</code></td><td>同上</td><td>同上</td><td>无</td><td>键 <code>vol01/L0-04</code></td></tr><tr><td><code>sample/L0-05.html</code></td><td>同上</td><td>同上</td><td>无</td><td>键 <code>vol01/L0-05</code></td></tr><tr><td><code>sample/L0-06.html</code></td><td>同上</td><td>同上</td><td>无</td><td>键 <code>vol01/L0-06</code></td></tr><tr><td>原型 <code>L1-01</code></td><td><code>tokens.css</code>、<code>shell.css</code></td><td><code>boot.js</code></td><td><code>#fig-secant</code>→<code>limit-table</code>；<code>#fig-epsn</code>→<code>limit-epsilon</code>；<code>#s-L1-01-04</code> 后插 <code>&lt;div data-demo="limit-counterexample"&gt;&lt;/div&gt;</code></td><td><code>vol02/L1-01</code>，2 题</td></tr><tr><td>原型 <code>L6-13</code></td><td>同上</td><td>同上</td><td><code>#fig-mercury</code>→<code>precession</code>；<code>#fig-deflect</code>→<code>light-deflection</code>；<code>#fig-shapiro</code>→<code>radar-delay</code></td><td><code>vol07/L6-13</code>，4 题</td></tr><tr><td>原型 <code>L7-03</code></td><td>同上</td><td>同上</td><td><code>#fig-kg</code>→<code>kg-dispersion</code>；<code>#fig-prof</code>→<code>kg-wavepacket</code>；<code>#fig-imp</code>→<code>kg-energy</code></td><td><code>vol08/L7-03</code>，3 题</td></tr></tbody></table></div>
+<h3 id="sec-9">3.1 L0-02 必须删的旧脚本</h3>
+<p>删除 <code>#fig-toss-heights</code> 之后、<code>glossary.js</code> 之前的内联 IIFE：</p>
+<pre class="code"><code>(function(){
+  var L = window.Lab;
+  ...
+  L.bind('s-h', draw);
+})();</code></pre>
+<p>新 demo 复用现有 <code>#s-h</code> 滑杆与 <code>#toss-read</code> 读数区，不重写控件；否则会出现两套事件、滑杆不同步。<strong>这条不过，整页判失败。</strong></p>
+<hr class="rule">
+<h2 id="sec-10">4. 数据契约</h2>
+<h3 id="sec-11">4.1 demo 模块</h3>
+<pre class="code"><code>// assets/v4/demos/toss-heights.js
+LD_LAB.register('toss-heights', function (ctx) {
+  // ctx.root = figure 元素；ctx.svg；ctx.num()；ctx.el()；ctx.clock
+  return {
+    start() {}, pause() {}, step(dt) {}, reset() {}, destroy() {},
+    state: { t: 0, H: 15 }
+  };
+});</code></pre>
+<div class="tablewrap"><table><thead><tr><th>要求</th><th>判据</th></tr></thead><tbody><tr><td>命名</td><td>文件名 = <code>data-demo</code> 值</td></tr><tr><td>时钟</td><td>只用 <code>ctx.clock</code>，不另起 <code>setInterval</code></td></tr><tr><td>离屏</td><td>不可见时 <code>pause()</code>，rAF 归零</td></tr><tr><td>单步</td><td><code>step(0.05)</code> 固定步长</td></tr><tr><td>状态</td><td><code>state</code> 暴露 <code>t</code>、关键参数，供探针断言</td></tr><tr><td>销毁</td><td><code>destroy()</code> 后无监听器、无 rAF</td></tr></tbody></table></div>
+<h3 id="sec-12">4.2 quiz 数据</h3>
+<pre class="code"><code>// data/quiz/vol01.js
+window.LD_QUIZ = window.LD_QUIZ || {};
+LD_QUIZ['L0-01'] = {
+  lesson: 'L0-01',
+  items: [{
+    id: 'L0-01-Q1',
+    stem: '$-20^2$ 等于多少？',
+    options: ['400', '−400', '−40', '40'],
+    answer: 1,
+    why: { 0: '把括号当成了整体', 2: '把平方算成了乘 2', 3: '漏了负号' },
+    hints: ['先看平方咬住谁', '括号只包住 −20 时才是 400', '负号在平方之后动手'],
+    ref: '#s-L0-01-01'
+  }]
+};</code></pre>
+<div class="tablewrap"><table><thead><tr><th>字段</th><th>必填</th><th>判据</th></tr></thead><tbody><tr><td><code>id</code></td><td>是</td><td>全局唯一</td></tr><tr><td><code>stem</code></td><td>是</td><td>题干可含 KaTeX</td></tr><tr><td><code>options</code></td><td>是</td><td>恰好 4 个</td></tr><tr><td><code>answer</code></td><td>是</td><td>0–3</td></tr><tr><td><code>why</code></td><td>是</td><td>三个错误选项各有解释</td></tr><tr><td><code>hints</code></td><td>是</td><td>3 条，逐级</td></tr><tr><td><code>ref</code></td><td>是</td><td>页内锚点存在</td></tr></tbody></table></div>
+<hr class="rule">
+<h2 id="sec-13">5. 验收命令与通过标准</h2>
+<h3 id="sec-14">5.1 命令</h3>
+<pre class="code"><code># 1 结构/挂载/锚点
+node tools/v4-check.mjs --scope=n1 \
+  --lessons=sample/L0-01.html,sample/L0-02.html,sample/L0-03.html,sample/L0-04.html,sample/L0-05.html,sample/L0-06.html
+
+# 2 浏览器巡检（390/1280、壳/公式/术语/demo/quiz）
+node probe/v4/n1.spec.mjs \
+  --lessons=sample/L0-01.html,sample/L0-02.html \
+  --widths=390,1280 --assert=shell,formula,term,demo,quiz
+
+# 3 三样例
+node probe/v4/n1.spec.mjs \
+  --lessons=proposal-v4/prototype/lessons/L1-01.html,proposal-v4/prototype/lessons/L6-13.html,proposal-v4/prototype/lessons/L7-03.html \
+  --goldens=probe/v4/goldens.json --assert=demo,golden,quiz
+
+# 4 预算
+for f in assets/v4/lab.js assets/v4/demos/*.js; do
+  printf '%-46s %6s\n' "$f" "$(gzip -9c "$f" | wc -c)"
+done
+
+# 5 语法
+node --check assets/v4/lab.js
+for f in assets/v4/demos/*.js data/quiz/*.js; do node --check "$f" || exit 1; done
+
+# 6 HTML 体积
+stat -c '%s %n' sample/L0-0{1,2,3,4,5,6}.html
+
+# 7 旧脚本残留（应无输出）
+grep -n "L.bind('s-h'" sample/L0-02.html || true
+
+# 8 外链（应无输出）
+grep -RIn "https\\?://" assets/v4/demos data/quiz | grep -v '^\s*//' || true</code></pre>
+<h3 id="sec-15">5.2 通过标准</h3>
+<div class="tablewrap"><table><thead><tr><th>编号</th><th>项</th><th>阈值</th></tr></thead><tbody><tr><td>N1-01</td><td>六个卷一页有壳</td><td><code>html.ld-ready</code> 6/6；左栏收起可用</td></tr><tr><td>N1-02</td><td>三样例有壳</td><td>3/3；原型页 0 断链</td></tr><tr><td>N1-03</td><td>公式</td><td><code>.eq</code> 点击开面板；Esc 关闭；焦点回原式</td></tr><tr><td>N1-04</td><td>术语</td><td>点击开 popover/sheet；CLS ≤0.01；热区 ≥44×44</td></tr><tr><td>N1-05</td><td>demo 数量</td><td>L0-02 2；L1-01 3；L6-13 3；L7-03 3</td></tr><tr><td>N1-06</td><td>暂停</td><td>暂停 1 s，<code>state.t</code> 变化 ≤0.001</td></tr><tr><td>N1-07</td><td>单步</td><td>每次 <code>0.05±0.001</code></td></tr><tr><td>N1-08</td><td>离屏</td><td>滚出视口后 rAF 计数 =0</td></tr><tr><td>N1-09</td><td>预算</td><td><code>lab.js</code> ≤9 KB；单 demo ≤18 KB；单页新增 ≤30 KB；HTML ≤120 KB</td></tr><tr><td>N1-10</td><td>移动</td><td>390 <code>scrollWidth ≤ innerWidth+1</code>；插图 0 溢出</td></tr><tr><td>N1-11</td><td>外链</td><td>运行时请求 0 个非 <code>file:</code>/同源资源</td></tr><tr><td>N1-12</td><td>quiz</td><td>4 选项；3 提示；答错给 <code>why</code>；刷新后进度在</td></tr><tr><td>N1-13</td><td>基准</td><td>43.0″±0.1；1.75″±0.01；ε-N 单调；<code>vg=dω/dk</code> 2% 内</td></tr><tr><td>N1-14</td><td>性能</td><td>4G LCP ≤2.5 s；reduced-motion 无动画</td></tr><tr><td>N1-15</td><td>内容</td><td>无"拖动/滑动"图注配静态图；0 假交互</td></tr></tbody></table></div>
+<h3 id="sec-16">5.3 卷一探针的额外判据</h3>
+<div class="tablewrap"><table><thead><tr><th>探针</th><th>必须证明</th></tr></thead><tbody><tr><td><code>L0-01</code></td><td>不改正文也能套壳；3 幅静态图不破；公式/术语/quiz 可用；页面 ≤120 KB</td></tr><tr><td><code>L0-02</code></td><td>旧内联脚本已删；2 个 demo 用同一时钟；<code>H=15</code> 得 <code>t=1 s</code>、<code>3 s</code>、<code>Δ=100</code>；<code>H=25</code> 无交点；quiz 回链 <code>#s-L0-02-01</code></td></tr></tbody></table></div>
+<hr class="rule">
+<h2 id="sec-17">6. 派工顺序与阻断</h2>
+<div class="tablewrap"><table><thead><tr><th>顺序</th><th>谁</th><th>做什么</th><th>产出</th></tr></thead><tbody><tr><td>1</td><td>B/Q</td><td>§0 预检 + 填 §0.1</td><td>接口登记表</td></tr><tr><td>2</td><td>B/I</td><td><code>lab.js</code>、<code>quiz.js</code>、<code>lab.css</code> 空跑</td><td>空白页能挂 1 个 demo/1 题</td></tr><tr><td>3</td><td>W1</td><td><code>L0-01</code> 接壳 + quiz</td><td>探针 1</td></tr><tr><td>4</td><td>W1/I</td><td><code>L0-02</code> 接壳 + 2 demo + 删旧脚本</td><td>探针 2</td></tr><tr><td>5</td><td>W1</td><td><code>L0-03..06</code> 接壳 + quiz</td><td>第一批 4 页</td></tr><tr><td>6</td><td>W2/W7/W8</td><td>三样例原型 + 9 demo + 9 题</td><td>3 个原型页</td></tr><tr><td>7</td><td>Q</td><td>跑 §5 全部命令</td><td>报告 + 截图</td></tr><tr><td>8</td><td>A/U</td><td>评审</td><td>放行 N2</td></tr></tbody></table></div>
+<p><strong>阻断规则</strong></p>
+<ul><li>§0 任一 FAIL：停，不改页面。</li><li><code>L0-02</code> 旧 IIFE 未删：停，整页重做。</li><li>任一 demo &gt;18 KB 或 <code>lab.js</code> &gt;9 KB：停，先瘦身。</li><li>任一页 390 横滚：停，先修布局。</li><li>任一"拖动/滑动"图注仍配静态图：停，补 demo 或改图注。</li><li>三样例任一不过：不进 N2；卷一可继续做外壳，但不得发布。</li></ul>
+<hr class="rule">
+<p><strong>收口</strong>：N1 只证明两件事——壳能不改正文套上 178 页；demo/quiz 的接口能稳定复用。两件都过了，卷二到卷八才是复制，不是重做。</p></main></div></body></html>
