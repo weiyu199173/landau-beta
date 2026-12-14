@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className = 'js';</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型 · 课页引入（Overture）｜数理炼气篇 第四版</title>
+<meta name="description" content="影视级课页引入与卷课转场原型：离线、无外部依赖、带加载策略与降级。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23f4efe4'/><circle cx='8' cy='8' r='3' fill='%231f5c5f'/></svg>">
+<style>
+/* ==========================================================================
+   原型 A · 课页引入（Overture）+ 卷/课转场
+   设计约束：离线可用、无外部字体、无第三方库、仅本地视频（可缺省）
+   ========================================================================== */
+:root{
+  /* --- 语义色（沿用第二版纸面体系，暗场为新增） --- */
+  --paper:#f4efe4; --page:#fffdf6; --ink:#1c1b18; --ink-2:#454137;
+  --muted:#7c7566; --rule:#d5ccb9; --teal:#1f5c5f; --gold:#a9853f;
+  --stage:#06080a; --stage-2:#0b1013;
+
+  /* --- 动效令牌：时长 --- */
+  --t-instant:120ms; --t-fast:220ms; --t-base:320ms; --t-slow:520ms;
+  --t-overture:5200ms;      /* 桌面完整引入 */
+  --t-overture-mobile:3600ms;
+  --t-curtain:720ms;        /* 纸幕擦除 */
+  --t-cover:560ms;          /* 暗幕合拢 */
+
+  /* --- 动效令牌：缓动 --- */
+  --e-out:cubic-bezier(.16,1,.3,1);        /* 入场，快起慢收 */
+  --e-in:cubic-bezier(.7,0,.84,0);         /* 退场 */
+  --e-inout:cubic-bezier(.65,0,.35,1);
+  --e-paper:cubic-bezier(.22,.61,.36,1);   /* 纸面元素 */
+
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:17px; line-height:1.9;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+body.is-locked{overflow:hidden}
+
+/* ============================ 暗场舞台 ============================ */
+#stage{
+  position:fixed; inset:0; z-index:90; background:var(--stage);
+  color:#f2ece0; overflow:hidden;
+  contain:layout paint style;
+}
+#stage[hidden]{display:none}
+
+/* 视频底片：poster 先到，video 后置 */
+.plate{position:absolute; inset:0; width:100%; height:100%}
+.plate video,.plate img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:.92;
+}
+.plate img{opacity:1}
+.plate::after{ /* 压暗，保证文字对比度 */
+  content:""; position:absolute; inset:0;
+  background:
+    radial-gradient(120% 90% at 26% 34%, rgba(6,8,10,0) 0%, rgba(6,8,10,.55) 62%, rgba(6,8,10,.86) 100%),
+    linear-gradient(to bottom, rgba(6,8,10,.55), rgba(6,8,10,.15) 30%, rgba(6,8,10,.75));
+}
+/* 灯带扫光（纯 CSS 变换，GPU） */
+.sweep{
+  position:absolute; left:-30%; top:-20%; width:80%; height:140%;
+  background:radial-gradient(closest-side, rgba(255,231,186,.16), rgba(255,231,186,0) 70%);
+  transform:translate3d(0,0,0) rotate(-12deg);
+  animation:sweep 11s var(--e-inout) infinite alternate;
+  pointer-events:none;
+}
+@keyframes sweep{from{transform:translate3d(0,0,0) rotate(-12deg)}to{transform:translate3d(52vw,0,0) rotate(-12deg)}}
+
+/* 细网格 + 胶片颗粒 + 暗角 */
+.gridlines{
+  position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:
+    repeating-linear-gradient(to right, rgba(233,214,180,.055) 0 1px, transparent 1px 12.5%),
+    repeating-linear-gradient(to bottom, rgba(233,214,180,.045) 0 1px, transparent 1px 25%);
+  mask-image:linear-gradient(to bottom, transparent, #000 18%, #000 78%, transparent);
+}
+.grain{
+  position:absolute; inset:0; pointer-events:none; opacity:.16; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.55'/></svg>");
+}
+.vig{position:absolute; inset:0; pointer-events:none;
+  box-shadow:inset 0 0 220px 60px rgba(0,0,0,.72)}
+
+/* 取景框 */
+.gate{position:absolute; inset:20px; border:1px solid rgba(233,214,180,.14); pointer-events:none}
+.gate i{position:absolute; width:14px; height:14px; border:1px solid rgba(233,214,180,.5)}
+.gate i:nth-child(1){left:-1px; top:-1px; border-right:0; border-bottom:0}
+.gate i:nth-child(2){right:-1px; top:-1px; border-left:0; border-bottom:0}
+.gate i:nth-child(3){left:-1px; bottom:-1px; border-right:0; border-top:0}
+.gate i:nth-child(4){right:-1px; bottom:-1px; border-left:0; border-top:0}
+
+.stage-inner{
+  position:relative; z-index:3; height:100%;
+  display:flex; flex-direction:column;
+  padding:clamp(28px,5vw,64px) clamp(24px,6vw,88px) clamp(26px,4vw,52px);
+}
+.stage-top{
+  display:flex; align-items:center; gap:16px;
+  font-family:var(--sans); font-size:11.5px; letter-spacing:.16em;
+  color:rgba(240,232,218,.62); text-transform:uppercase;
+}
+.stage-top .sep{width:26px; height:1px; background:rgba(233,214,180,.28)}
+.stage-top .right{margin-left:auto; display:flex; align-items:center; gap:8px; letter-spacing:.08em}
+.btn-ghost{
+  font-family:var(--sans); font-size:11.5px; letter-spacing:.1em;
+  color:rgba(245,238,226,.86); background:transparent;
+  border:1px solid rgba(233,214,180,.26); border-radius:2px;
+  padding:7px 12px; cursor:pointer;
+  transition:background var(--t-fast) var(--e-paper), border-color var(--t-fast) var(--e-paper), color var(--t-fast);
+}
+.btn-ghost:hover{background:rgba(233,214,180,.1); border-color:rgba(233,214,180,.5)}
+.btn-ghost:focus-visible{outline:2px solid #e7d3a6; outline-offset:2px}
+.btn-ghost[aria-pressed="true"]{background:rgba(233,214,180,.16); color:#fff8e8}
+
+.stage-main{
+  margin-top:auto; margin-bottom:clamp(26px,7vh,68px); max-width:920px;
+}
+.kicker{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.28em;
+  color:#c8a970; text-transform:uppercase; margin-bottom:26px;
+  display:flex; align-items:center; gap:14px;
+}
+.kicker .dot{width:5px; height:5px; background:#c8a970; border-radius:50%}
+.overture-title{
+  font-size:clamp(30px,6.2vw,74px); line-height:1.22; margin:0 0 22px;
+  font-weight:400; letter-spacing:.01em; color:#fbf5e8;
+  text-wrap:balance;
+}
+/* 逐字遮罩上浮 */
+.overture-title .ch{display:inline-block; overflow:hidden; vertical-align:bottom}
+.overture-title .ch > span{
+  display:inline-block; transform:translateY(112%);
+  transition:transform 900ms var(--e-out);
+}
+.is-in .overture-title .ch > span{transform:translateY(0)}
+.stage-rule{
+  width:min(560px,72vw); height:1px; background:linear-gradient(to right, rgba(201,169,112,.9), rgba(201,169,112,.05));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 1100ms var(--e-out) 260ms;
+}
+.is-in .stage-rule{transform:scaleX(1)}
+.overture-sub{
+  margin:26px 0 0; max-width:33em; font-size:clamp(14px,1.35vw,17px);
+  line-height:1.95; color:rgba(246,240,229,.84);
+  text-shadow:0 1px 18px rgba(0,0,0,.45);
+  opacity:0; transform:translateY(10px);
+  transition:opacity 700ms var(--e-paper) 520ms, transform 700ms var(--e-paper) 520ms;
+}
+.is-in .overture-sub{opacity:1; transform:none}
+.overture-meta{
+  display:flex; gap:22px; flex-wrap:wrap; margin-top:26px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:rgba(233,214,180,.45);
+  opacity:0; transition:opacity 600ms var(--e-paper) 760ms;
+}
+.is-in .overture-meta{opacity:1}
+
+.stage-foot{display:flex; flex-direction:column; gap:14px}
+.techline{
+  display:flex; gap:18px; align-items:center;
+  font-family:var(--mono); font-size:10px; letter-spacing:.16em;
+  color:rgba(233,214,180,.38); font-variant-numeric:tabular-nums;
+}
+.techline #tc{min-width:11ch}
+.foot-row{display:flex; align-items:flex-end; gap:20px}
+.progress{flex:1; height:1px; background:rgba(233,214,180,.16); position:relative; overflow:hidden; margin-bottom:9px}
+.progress i{position:absolute; inset:0 auto 0 0; width:0%; background:linear-gradient(to right,#8a6f3c,#e9d6b4)}
+.enter{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--sans); font-size:12.5px; letter-spacing:.14em;
+  color:#0b0d0f; background:#e9d6b4; border:0; border-radius:2px;
+  padding:12px 18px; cursor:pointer; white-space:nowrap;
+  opacity:0; transform:translateY(8px); pointer-events:none;
+  transition:opacity var(--t-base) var(--e-paper), transform var(--t-base) var(--e-paper), background var(--t-fast);
+}
+.enter.is-ready{opacity:1; transform:none; pointer-events:auto}
+.enter:hover{background:#f4e6c6}
+.enter:focus-visible{outline:2px solid #fff; outline-offset:3px}
+.enter svg{width:13px; height:13px}
+
+/* ============================ 纸幕 / 暗幕 ============================ */
+.curtain{
+  position:fixed; inset:0; z-index:95; pointer-events:none;
+  transform:translateY(101%);
+  background:
+    linear-gradient(to bottom, #fffdf6 0%, var(--paper) 62%, #efe7d6 100%);
+  box-shadow:0 -24px 60px rgba(0,0,0,.35);
+}
+.curtain::before{ /* 纸幕前缘的一道压痕 */
+  content:""; position:absolute; left:0; right:0; top:0; height:18px;
+  background:linear-gradient(to bottom, rgba(28,27,24,.20), rgba(28,27,24,0));
+}
+.curtain::after{ /* 前缘金线，给"高档纸张"的暗示 */
+  content:""; position:absolute; left:0; right:0; top:-1px; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(169,133,63,.55), transparent);
+}
+.curtain.is-cover{animation:cover var(--t-cover) var(--e-inout) forwards}
+.curtain.is-exit{animation:exit var(--t-curtain) var(--e-inout) forwards}
+@keyframes cover{from{transform:translateY(101%)}to{transform:translateY(0)}}
+@keyframes exit{from{transform:translateY(0)}to{transform:translateY(-101%)}}
+
+/* 暗幕：换课时自上而下合拢 */
+.darkcurtain{
+  position:fixed; inset:0; z-index:96; pointer-events:none;
+  background:linear-gradient(to bottom,#05070a,#0a0f12);
+  transform:translateY(-101%);
+}
+.darkcurtain.is-cover{animation:darkCover 520ms var(--e-inout) forwards}
+.darkcurtain.is-exit{animation:darkExit 620ms var(--e-inout) forwards}
+@keyframes darkCover{from{transform:translateY(-101%)}to{transform:translateY(0)}}
+@keyframes darkExit{from{transform:translateY(0)}to{transform:translateY(101%)}}
+
+/* ============================ 正文（第二版纸面） ============================ */
+.topbar{
+  position:sticky; top:0; z-index:40; height:58px;
+  display:flex; align-items:center; gap:18px;
+  padding:0 max(20px, calc((100vw - 1180px)/2));
+  background:rgba(244,239,228,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+  font-family:var(--sans);
+}
+.brand{display:flex; align-items:baseline; gap:10px; white-space:nowrap}
+.brand b{font-size:14px; letter-spacing:.04em}
+.brand span{font-size:11.5px; color:var(--muted); letter-spacing:.12em}
+.topnav{margin-left:auto; display:flex; gap:14px; font-size:12.5px; color:var(--muted)}
+.topnav a{color:inherit; text-decoration:none}
+.topnav a:hover{color:var(--teal)}
+
+.wrap{max-width:44rem; margin:0 auto; padding:0 24px}
+.lesson{padding:64px 0 40px}
+.lesson-head .kicker{font-family:var(--mono); font-size:11.5px; letter-spacing:.18em; color:var(--muted); text-transform:uppercase}
+.lesson-head h1{font-size:clamp(26px,4.2vw,38px); line-height:1.3; margin:14px 0 18px; font-weight:400}
+.standfirst{font-size:17.5px; line-height:1.95; color:var(--ink-2); margin:0 0 22px}
+.byline{display:flex; gap:18px; flex-wrap:wrap; font-family:var(--sans); font-size:12px; color:var(--muted); border-top:1px solid var(--rule); padding-top:14px}
+.byline b{color:var(--ink)}
+
+/* 纸面元素的入场（错峰） */
+.reveal{opacity:0; transform:translateY(14px)}
+body.is-lit .reveal{opacity:1; transform:none; transition:opacity 620ms var(--e-paper), transform 620ms var(--e-paper)}
+body.is-lit .lesson-head .reveal:nth-child(1){transition-delay:0ms}
+body.is-lit .lesson-head .reveal:nth-child(2){transition-delay:80ms}
+body.is-lit .lesson-head .reveal:nth-child(3){transition-delay:150ms}
+body.is-lit .lesson-head .reveal:nth-child(4){transition-delay:220ms}
+
+.eq{
+  margin:26px 0; padding:18px 20px; background:var(--page);
+  border:1px solid var(--rule); border-left:3px solid var(--teal);
+  font-size:19px; line-height:2;
+  display:flex; flex-wrap:wrap; align-items:center; gap:0 .3em;
+}
+.lab{margin:30px 0; border:1px solid var(--rule); background:var(--page)}
+.lab-head{display:flex; align-items:center; gap:12px; padding:12px 16px; border-bottom:1px solid var(--rule)}
+.fig-no{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--muted)}
+.lab-head h3{font-size:14px; margin:0; font-weight:700}
+.lab-stage{padding:8px}
+
+/* 公式逐项点亮（滚动触发） */
+.eq-term{opacity:.32; transition:opacity 420ms var(--e-paper), color 420ms}
+.eq-term.on{opacity:1}
+.eq-term.on.hot{color:var(--teal)}
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; margin:0 .12em; line-height:1.35}
+.frac .num{border-bottom:1px solid currentColor; padding:0 .3em .08em}
+.frac .den{padding:.08em .3em 0}
+
+/* 下一节卡片 */
+.next-card{
+  margin:46px 0 30px; padding:20px 22px; background:var(--page);
+  border:1px solid var(--rule); display:flex; align-items:center; gap:16px;
+  font-family:var(--sans); text-decoration:none; color:inherit; cursor:pointer;
+  transition:border-color var(--t-fast), transform var(--t-fast) var(--e-paper);
+}
+.next-card:hover{border-color:var(--teal); transform:translateY(-1px)}
+.next-card .n{font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:var(--muted)}
+.next-card .t{font-family:var(--serif); font-size:17px}
+.next-card .arrow{margin-left:auto; color:var(--teal)}
+
+/* ============================ 自定义光标 ============================ */
+.cursor{
+  position:fixed; left:0; top:0; width:26px; height:26px; z-index:120;
+  border:1px solid rgba(28,27,24,.45); border-radius:50%;
+  transform:translate3d(-100px,-100px,0); pointer-events:none;
+  transition:width 180ms var(--e-paper), height 180ms var(--e-paper), border-color 180ms, background 180ms;
+  mix-blend-mode:normal;
+}
+.cursor.is-hot{width:40px; height:40px; border-color:rgba(31,92,95,.7); background:rgba(31,92,95,.06)}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* ============================ 调试 HUD ============================ */
+.hud{
+  position:fixed; right:12px; bottom:12px; z-index:130;
+  font-family:var(--mono); font-size:10.5px; line-height:1.6;
+  background:rgba(12,14,16,.86); color:#d8e3df; padding:10px 12px;
+  border:1px solid rgba(216,227,223,.18); border-radius:3px; max-width:min(300px,80vw);
+  display:none; white-space:pre-wrap;
+}
+.hud.on{display:block}
+.hud b{color:#e9d6b4; font-weight:400}
+
+/* ============================ 降级 ============================ */
+@media (max-width:640px){
+  .stage-inner{padding:22px 20px 20px}
+  .stage-top{font-size:10px; gap:10px}
+  .stage-top .hide-sm{display:none}
+  .overture-title{font-size:clamp(26px,8.6vw,40px); line-height:1.28}
+  .overture-sub{font-size:14px; margin-top:18px}
+  .overture-meta{font-size:10px; gap:12px}
+  .gate{inset:10px}
+  .lesson{padding:40px 0 30px}
+  .topnav a:not(:first-child){display:none}
+  .eq{font-size:17px; padding:14px 15px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms !important; animation-iteration-count:1 !important; transition-duration:1ms !important}
+  .sweep{display:none}
+  .overture-title .ch > span{transform:none}
+  .overture-sub,.overture-meta{opacity:1; transform:none}
+  .stage-rule{transform:scaleX(1)}
+}
+
+/* 无 JS：撤掉所有"幕"与入场遮罩，正文照常可读 */
+.no-js #stage,.no-js .curtain,.no-js .darkcurtain,.no-js .cursor,.no-js .hud{display:none !important}
+.no-js body.is-locked{overflow:auto}
+.no-js .reveal{opacity:1 !important; transform:none !important}
+.no-js .eq-term{opacity:1}
+</style>
+</head>
+<body class="is-locked">
+
+<!-- ===================== 暗场舞台（课页引入） ===================== -->
+<div id="stage" role="presentation">
+  <div class="plate">
+    <img id="plateImg" alt="暗场氛围底片：暖金色光雾、青色边缘与浮尘，作为课页引入的背景" width="1280" height="720" src="media/poster.jpg" decoding="async" fetchpriority="high">
+    <video id="plateVid" muted playsinline preload="none" poster="media/poster.jpg" aria-hidden="true"></video>
+  </div>
+  <div class="sweep" aria-hidden="true"></div>
+  <div class="gridlines" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vig" aria-hidden="true"></div>
+  <div class="gate" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <div class="stage-inner">
+    <div class="stage-top">
+      <span>致雨工作室</span><span class="sep"></span>
+      <span class="hide-sm">数理炼气篇 · 第四版</span>
+      <div class="right">
+        <button class="btn-ghost" id="soundBtn" type="button" aria-pressed="false">声音 关</button>
+        <button class="btn-ghost" id="skipBtn" type="button">跳过</button>
+      </div>
+    </div>
+
+    <div class="stage-main">
+      <div class="kicker"><span class="dot"></span><span id="kVol">第 2 卷 · 第 1 章 · L1-01</span></div>
+      <h1 class="overture-title" id="oTitle"></h1>
+      <div class="stage-rule"></div>
+      <p class="overture-sub" id="oSub"></p>
+      <div class="overture-meta" id="oMeta"></div>
+    </div>
+
+    <div class="stage-foot">
+      <div class="techline">
+        <span id="tc">00:00:00:00</span>
+        <span class="hide-sm">LIMIT · ε-N · VOL.02</span>
+      </div>
+      <div class="foot-row">
+        <div class="progress"><i id="prog"></i></div>
+        <button class="enter" id="enterBtn" type="button">
+          进入正文
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v12M3.5 9.5 8 14l4.5-4.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 幕 ===================== -->
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+<div class="darkcurtain" id="darkcurtain" aria-hidden="true"></div>
+
+<!-- ===================== 正文 ===================== -->
+<header class="topbar">
+  <div class="brand"><b>从初中到朗道场论</b><span>第二版 · 第 2 卷</span></div>
+  <nav class="topnav">
+    <a href="#overture">重看引入</a><a href="#next">下一节</a><a href="#">目录</a>
+  </nav>
+</header>
+
+<main class="wrap">
+<article class="lesson">
+  <header class="lesson-head">
+    <div class="kicker reveal"><span id="aVol">第 2 卷 · 第 1 章 · L1-01</span></div>
+    <h1 class="reveal" id="aTitle">越来越近，算不上一句话</h1>
+    <p class="standfirst reveal" id="aSub">第一卷每次写瞬时速度，都要在“平均速度”后面补一个括号：时间很短时近似相等。括号里的“很短”从来没被定义过。这一节不打算把 <i>Δt</i> 再取小一点，而是立一条规矩。</p>
+    <div class="byline reveal">
+      <span><b>朱纯</b> 著</span><span>建议 3 学时</span><span>这一节解决：ε-N 定义 · 量词顺序</span>
+    </div>
+  </header>
+
+  <p style="margin-top:34px">自由落体，位移 <i>s</i>(<i>t</i>)=<i>t</i>² m，<i>t</i> 以秒计。问 <i>t</i>=1 s 时的速度。从 1 到 1+<i>Δt</i>，平均速度是</p>
+
+  <div class="eq">
+    <span class="eq-term" data-step="1">v̄ =</span>
+    <span class="eq-term frac" data-step="2"><span class="num">(1+<i>Δt</i>)² − 1</span><span class="den"><i>Δt</i></span></span>
+    <span class="eq-term" data-step="3">=</span>
+    <span class="eq-term frac" data-step="3"><span class="num">2<i>Δt</i> + <i>Δt</i>²</span><span class="den"><i>Δt</i></span></span>
+    <span class="eq-term" data-step="4">= 2 + <i>Δt</i> m/s</span>
+  </div>
+
+  <p>代三个数：<i>Δt</i>=1 得 3；0.1 得 2.1；0.001 得 2.001。趋势很扎眼，谁都能说“趋向 2”。可“趋向”是日常词，它没有门槛。</p>
+
+  <figure class="lab">
+    <div class="lab-head"><span class="fig-no">图 1-01</span><h3>割线往切线靠，靠的不是“看着像”</h3></div>
+    <div class="lab-stage">
+      <svg viewBox="0 0 720 300" role="img" style="display:block;width:100%;height:auto" aria-label="割线随间隔缩小逼近切线">
+        <g stroke="#d5ccb9" stroke-width="1" fill="none">
+          <path d="M40 20V270H690"/>
+        </g>
+        <path d="M60 250 C 240 250, 430 40, 660 30" stroke="#1f5c5f" stroke-width="1.6" fill="none"/>
+        <path d="M520 78 L 660 34" stroke="#a8442c" stroke-width="1.2" stroke-dasharray="5 4" fill="none"/>
+        <circle cx="520" cy="78" r="3.2" fill="#a8442c"/>
+        <text x="404" y="26" font-family="monospace" font-size="11" fill="#7c7566">s(t)=t²</text>
+        <text x="560" y="100" font-family="monospace" font-size="11" fill="#a8442c">割线</text>
+      </svg>
+    </div>
+  </figure>
+
+  <p>数学要的不是趋势，是保证。保证得写成一句谁都能逐字核对的话，这句话就是本节的主角。</p>
+
+  <a class="next-card" id="nextCard" href="#next">
+    <span class="n">L1-02</span>
+    <span class="t">“保证”要写成一句话</span>
+    <span class="arrow">→</span>
+  </a>
+</article>
+</main>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="hud" id="hud"></div>
+
+<script>
+/* ==========================================================================
+   状态机：reading → overture → curtain → reading
+   降级链：reduced-motion / save-data / 3G / 无视频 → 静态图 + 缩短引入
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const LESSONS = [
+    {vol:'第 2 卷 · 第 1 章 · L1-01', title:'越来越近，算不上一句话',
+     sub:'括号里的“很短”从来没被定义过。这一节不打算把 Δt 再取小一点，而是立一条规矩：抬杠的人报一个精度，你得拿出一个起点，从这个起点往后，所有项都被关在精度里。'},
+    {vol:'第 2 卷 · 第 1 章 · L1-02', title:'“保证”要写成一句话',
+     sub:'ε 是别人给的，N 是你找的。量词顺序一换，命题就换了一个意思——这一节把顺序钉死。'}
+  ];
+  let idx = 0;
+
+  const $ = (s, r=document) => r.querySelector(s);
+  const stage = $('#stage'), curtain = $('#curtain'), dark = $('#darkcurtain');
+  const vid = $('#plateVid'), img = $('#plateImg');
+  const titleEl = $('#oTitle'), subEl = $('#oSub'), metaEl = $('#oMeta');
+  const prog = $('#prog'), enterBtn = $('#enterBtn'), tcEl = $('#tc');
+  const soundBtn = $('#soundBtn'), skipBtn = $('#skipBtn');
+  const hud = $('#hud'), cursor = $('#cursor');
+
+  const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrowMQ = matchMedia('(max-width: 640px)');
+  const fineMQ   = matchMedia('(hover:hover) and (pointer:fine)');
+
+  const state = {
+    lit:false, playing:false, sound:false, startedAt:0,
+    duration:5200, raf:0, timers:[], audio:null, videoOK:false, reason:''
+  };
+
+  /* ---------- 环境判定 ---------- */
+  const conn = navigator.connection || {};
+  const saveData = !!conn.saveData;
+  const slowNet = ['slow-2g','2g','3g'].includes(conn.effectiveType || '');
+  const reduced = reduceMQ.matches;
+  const SRC = () => narrowMQ.matches ? 'media/overture-540.mp4' : 'media/overture-720.mp4';
+
+  function pickDuration(){
+    if (saveData || slowNet) return 2600;
+    return narrowMQ.matches ? 3600 : 5200;
+  }
+
+  const pad = n => String(Math.floor(n)).padStart(2, '0');
+  function timecode(ms){
+    const f = Math.floor(ms / 1000 * 24);
+    return `${pad(f / 86400)}:${pad(f / 1440 % 60)}:${pad(f / 24 % 60)}:${pad(f % 24)}`;
+  }
+
+  /* ---------- 字数与元信息 ---------- */
+  function paint(lesson){
+    $('#kVol').textContent = lesson.vol;
+    $('#aVol').textContent = lesson.vol;
+    $('#aTitle').textContent = lesson.title;
+    const html = lesson.sub.replace(/Δt/g, '<i>Δt</i>');
+    $('#aSub').innerHTML = html;
+    subEl.innerHTML = html;
+
+    // 逐字遮罩：按字数分组，标点并前
+    titleEl.innerHTML = '';
+    const chars = [...lesson.title];
+    chars.forEach((c, i) => {
+      const w = document.createElement('span');
+      w.className = 'ch';
+      const s = document.createElement('span');
+      s.textContent = c === ' ' ? '\u00a0' : c;
+      s.style.transitionDelay = (i * 42) + 'ms';
+      w.appendChild(s); titleEl.appendChild(w);
+    });
+
+    metaEl.innerHTML = '<span>建议 3 学时</span><span>前置 L0-07 · L0-23</span><span>ε-N 定义</span>';
+  }
+
+  /* ---------- 视频加载（首屏之后） ---------- */
+  function loadVideo(){
+    if (state.videoOK || reduced || saveData || slowNet) {
+      state.reason = reduced ? 'reduced-motion' : saveData ? 'save-data' : slowNet ? 'slow-network' : '';
+      return;
+    }
+    const run = () => {
+      vid.src = SRC();
+      vid.addEventListener('canplay', () => {
+        state.videoOK = true;
+        vid.play().catch(() => {});
+      }, {once:true});
+      vid.load();
+    };
+    ('requestIdleCallback' in window) ? requestIdleCallback(run, {timeout:1200}) : setTimeout(run, 400);
+  }
+
+  /* ---------- 引入计时 ---------- */
+  function startOverture(maxMs){
+    state.playing = true;
+    state.startedAt = performance.now();
+    const manual = reduced;                 // 降低动效偏好：只给静态片头，由用户点“进入”
+    state.duration = manual ? Infinity : Math.min(pickDuration(), maxMs || Infinity);
+    stage.hidden = false;
+    document.body.classList.remove('is-lit');
+    document.body.classList.add('is-locked');
+    requestAnimationFrame(() => stage.classList.add('is-in'));
+
+    if (manual) {
+      prog.style.display = 'none';
+      enterBtn.classList.add('is-ready');
+      tcEl.textContent = 'STATIC';
+      return;
+    }
+    prog.style.display = '';
+    cancelAnimationFrame(state.raf);
+    const tick = () => {
+      const ms = performance.now() - state.startedAt;
+      const p = Math.min(1, ms / state.duration);
+      prog.style.width = (p * 100).toFixed(2) + '%';
+      tcEl.textContent = timecode(ms);
+      if (p < 1) state.raf = requestAnimationFrame(tick);
+    };
+    state.raf = requestAnimationFrame(tick);
+
+    // 入场按钮在 78% 处出现；片长结束后 400ms 自动进入
+    const revealAt = Math.max(900, state.duration * 0.78);
+    state.timers.push(setTimeout(() => enterBtn.classList.add('is-ready'), revealAt));
+    state.timers.push(setTimeout(finish, state.duration + 400));
+
+    if (state.sound) startAudio();
+  }
+
+  /* ---------- 收幕：纸幕上行 ---------- */
+  function finish(){
+    if (!state.playing) return;
+    state.playing = false;
+    cancelAnimationFrame(state.raf);
+    state.timers.forEach(clearTimeout); state.timers = [];
+    enterBtn.classList.remove('is-ready');
+
+    // 纸幕自下而上盖住暗场（暗场先不淡出，避免先露出一片白）
+    runCurtain(curtain, 'cover', () => {
+      stage.hidden = true;
+      stage.style.opacity = '';
+      stage.style.transition = '';
+      stage.classList.remove('is-in');
+      document.body.classList.remove('is-locked');
+      document.body.classList.add('is-lit');
+      stopAudio();
+    });
+    state.timers.push(setTimeout(() => runCurtain(curtain, 'exit'), 560));
+  }
+
+  /* ---------- 幕的通用驱动（cover → exit → 隐藏） ---------- */
+  function runCurtain(el, phase, done){
+    el.hidden = false;
+    el.classList.remove('is-cover', 'is-exit');
+    el.style.transform = phase === 'cover' ? 'translateY(101%)' : 'translateY(0)';
+    void el.offsetWidth;             // 强制回流，重启动画
+    el.style.transform = '';
+    el.classList.add(phase === 'cover' ? 'is-cover' : 'is-exit');
+    if (phase === 'cover') {
+      setTimeout(done, 560);
+    } else {
+      setTimeout(() => { el.hidden = true; el.classList.remove('is-exit'); }, 740);
+    }
+  }
+
+  /* ---------- 卷/课转场 ---------- */
+  function goLesson(i){
+    if (state.playing) return;
+    idx = (i + LESSONS.length) % LESSONS.length;
+
+    runCurtain(dark, 'cover', () => {
+      paint(LESSONS[idx]);
+      document.body.classList.remove('is-lit');
+      startOverture(2200);                               // 快速版：2.2s
+      runCurtain(dark, 'exit');                          // 暗幕下移，露出新的片头
+    });
+  }
+
+  /* ---------- 声音（默认关，点击后合成） ---------- */
+  function startAudio(){
+    if (state.audio) { state.audio.ctx.resume(); return; }
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const master = ctx.createGain(); master.gain.value = 0.0;
+    master.connect(ctx.destination);
+
+    // 低频 drone：两个微失谐正弦
+    const oscs = [55, 55.6].map(f => {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = ctx.createGain(); g.gain.value = 0.12;
+      o.connect(g).connect(master); o.start(); return o;
+    });
+    // 一层极轻的滤波噪声
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * 0.3;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+    const ng = ctx.createGain(); ng.gain.value = 0.05;
+    src.connect(lp).connect(ng).connect(master); src.start();
+
+    master.gain.linearRampToValueAtTime(0.16, ctx.currentTime + 2.4);
+    state.audio = {ctx, master, oscs, src};
+  }
+  function stopAudio(){
+    if (!state.audio) return;
+    const {ctx, master} = state.audio;
+    master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
+    setTimeout(() => { ctx.close().catch(()=>{}); state.audio = null; }, 700);
+  }
+  function tick(){
+    if (!state.sound || !state.audio) return;
+    const {ctx, master} = state.audio;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = 1180;
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.05, ctx.currentTime + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
+    o.connect(g).connect(master); o.start(); o.stop(ctx.currentTime + 0.14);
+  }
+  soundBtn.addEventListener('click', () => {
+    state.sound = !state.sound;
+    soundBtn.setAttribute('aria-pressed', String(state.sound));
+    soundBtn.textContent = state.sound ? '声音 开' : '声音 关';
+    if (state.sound) startAudio(); else stopAudio();
+  });
+
+  /* ---------- 交互：跳过 / 进入 ---------- */
+  skipBtn.addEventListener('click', finish);
+  enterBtn.addEventListener('click', finish);
+  window.addEventListener('keydown', e => {
+    if (state.playing && ['Enter','Escape',' ','ArrowDown','PageDown'].includes(e.key)) {
+      e.preventDefault(); finish();
+    }
+    if (e.key === 'd' || e.key === 'D') hud.classList.toggle('on');
+  });
+  window.addEventListener('wheel', () => { if (state.playing) finish(); }, {passive:true});
+  let touchY = 0;
+  window.addEventListener('touchstart', e => touchY = e.touches[0].clientY, {passive:true});
+  window.addEventListener('touchmove', e => {
+    if (state.playing && Math.abs(e.touches[0].clientY - touchY) > 18) finish();
+  }, {passive:true});
+
+  // 重看
+  document.querySelectorAll('a[href="#overture"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); startOverture();
+  }));
+  $('#nextCard').addEventListener('click', e => { e.preventDefault(); goLesson(idx + 1); });
+
+  /* ---------- 自定义光标 + 磁吸反馈 ---------- */
+  if (fineMQ.matches) {
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+    document.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; });
+    const loop = () => {
+      const k = reduced ? 1 : 0.22;
+      cx += (tx - cx) * k; cy += (ty - cy) * k;
+      cursor.style.transform = `translate3d(${cx - 13}px,${cy - 13}px,0)`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+    document.addEventListener('pointerover', e => {
+      const hot = e.target.closest('a,button,.next-card,.eq-term');
+      cursor.classList.toggle('is-hot', !!hot);
+    });
+  }
+
+  /* ---------- 公式逐项点亮 ---------- */
+  const terms = [...document.querySelectorAll('.eq-term')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target, step = +el.dataset.step;
+        setTimeout(() => { el.classList.add('on'); if (step === 4) el.classList.add('hot'); }, reduced ? 0 : step * 220);
+        io.unobserve(el);
+      });
+    }, {threshold:.6});
+    terms.forEach(t => io.observe(t));
+  } else terms.forEach(t => t.classList.add('on'));
+
+  /* ---------- 悬停音 ---------- */
+  document.addEventListener('pointerover', e => {
+    if (e.target.closest('button,a,.next-card')) tick();
+  });
+
+  /* ---------- HUD ---------- */
+  let frames = 0, fpsT = performance.now(), fps = 0;
+  (function loopHud(){
+    frames++;
+    const now = performance.now();
+    if (now - fpsT > 1000) {
+      fps = Math.round(frames * 1000 / (now - fpsT)); frames = 0; fpsT = now;
+      if (hud.classList.contains('on')) renderHud();
+    }
+    requestAnimationFrame(loopHud);
+  })();
+  function bytes(){
+    const r = performance.getEntriesByType('resource');
+    return r.reduce((s, x) => s + (x.transferSize || x.encodedBodySize || 0), 0);
+  }
+  function renderHud(){
+    const kb = (bytes() / 1024).toFixed(0);
+    hud.innerHTML =
+      `<b>HUD</b>  (D 键开关)\n` +
+      `FPS        ${fps}\n` +
+      `已传输      ${kb} KB\n` +
+      `视频        ${state.videoOK ? '播放中' : (state.reason || '未启用')}\n` +
+      `引入时长    ${state.duration} ms\n` +
+      `reduced    ${reduced}\n` +
+      `saveData   ${saveData} / ${conn.effectiveType || '-'}\n` +
+      `视口        ${innerWidth}×${innerHeight}`;
+  }
+
+  /* ---------- 启动 ---------- */
+  paint(LESSONS[idx]);
+  const seen = sessionStorage.getItem('v4-overture');
+  if (reduced || seen || location.search.includes('skip')) {
+    // 降低动效 / 已看过 / 带 skip 参数：直接给正文，零等待
+    stage.hidden = true;
+    document.body.classList.remove('is-locked');
+    document.body.classList.add('is-lit');
+    state.reason = reduced ? 'reduced-motion：跳过片头' : '本会话已播放';
+  } else {
+    startOverture();
+    try { sessionStorage.setItem('v4-overture', '1'); } catch(e) {}
+    loadVideo();
+  }
+
+  reduceMQ.addEventListener?.('change', e => {
+    if (e.matches && state.playing) finish();
+  });
+})();
+</script>
+</body>
+</html>
