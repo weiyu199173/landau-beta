@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>landau-v3 第四版 · UX 审计与体验架构</title>
+<style>
+  :root{
+    --paper:#F7F2E7; --page:#FFFDF7; --ink:#1B1A17; --ink2:#3E3A33;
+    --muted:#6E6759; --rule:#DCD3C1; --rule2:#EBE4D6; --term:#F0EADC;
+    --accent:#1E5B5E; --accent2:#2C7A7D; --accent-soft:#DCE9E7;
+    --red:#A8432B; --red-soft:#F6E3DD; --warm:#8A6428; --warm-soft:#F2E8D2;
+    --sans:"PingFang SC","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+    --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+    --rail:236px; --maxw:900px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:24px}
+  body{
+    margin:0; background:var(--paper); color:var(--ink2);
+    font-family:var(--sans); font-size:15.5px; line-height:1.78;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid color-mix(in srgb,var(--accent) 32%,transparent)}
+  a:hover{border-bottom-color:var(--accent)}
+  code{font-family:var(--mono); font-size:.88em; background:var(--term); padding:.1em .35em; border-radius:2px}
+  h1,h2,h3,h4{font-family:var(--serif); color:var(--ink); font-weight:700; line-height:1.35; margin:0}
+  h1{font-size:clamp(30px,4vw,46px); letter-spacing:.02em}
+  h2{font-size:27px; margin:0 0 14px; padding-top:8px}
+  h3{font-size:20px; margin:32px 0 8px}
+  h4{font-family:var(--sans); font-size:15px; margin:20px 0 6px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 14px; padding-left:1.35em}
+  li{margin:3px 0}
+  strong{color:var(--ink)}
+  small{font-size:12.5px}
+
+  .layout{display:grid; grid-template-columns:var(--rail) minmax(0,1fr); gap:0; max-width:1460px; margin:0 auto}
+  .rail{
+    position:sticky; top:0; align-self:start; height:100vh; overflow:auto;
+    padding:26px 18px 40px 28px; border-right:1px solid var(--rule2);
+    font-size:12.5px; line-height:1.6;
+  }
+  .rail .mark{display:flex; gap:8px; align-items:baseline; margin-bottom:18px; font-family:var(--serif); font-size:16px; color:var(--ink)}
+  .rail .mark i{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block}
+  .rail nav a{display:block; padding:4px 0 4px 10px; border-left:2px solid transparent; color:var(--muted); border-bottom:0}
+  .rail nav a:hover{color:var(--ink); border-left-color:var(--rule)}
+  .rail nav a.sub{padding-left:22px; font-size:12px}
+  .rail .meta{margin-top:22px; padding-top:14px; border-top:1px solid var(--rule2); color:var(--muted); font-size:11.5px; line-height:1.7}
+
+  main{min-width:0; padding:0 clamp(22px,4vw,64px) 90px}
+  .wrap{max-width:var(--maxw); margin:0 auto}
+  .wide{max-width:1120px; margin-left:auto; margin-right:auto}
+
+  .cover{padding:64px 0 40px; border-bottom:1px solid var(--rule)}
+  .cover .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.18em; color:var(--accent); margin-bottom:18px}
+  .cover .sub{font-family:var(--serif); font-size:19px; color:var(--ink2); margin:12px 0 26px; letter-spacing:.04em}
+  .cover .meta{display:flex; flex-wrap:wrap; gap:10px 26px; font-size:12.5px; color:var(--muted)}
+  .cover .meta b{color:var(--ink2); font-weight:600}
+
+  section{padding:52px 0 8px; border-bottom:1px solid var(--rule2)}
+  section:last-of-type{border-bottom:0}
+  .kicker{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:10.5px; letter-spacing:.18em; color:var(--accent); margin-bottom:10px}
+  .kicker::before{content:""; width:22px; height:1px; background:currentColor; opacity:.6}
+  .lead{font-size:17px; line-height:1.85; color:var(--ink2); margin:6px 0 22px}
+
+  .kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); margin:22px 0 26px}
+  .kpi{background:var(--page); padding:14px 16px}
+  .kpi b{display:block; font-family:var(--mono); font-size:23px; color:var(--ink); letter-spacing:-.02em; line-height:1.25}
+  .kpi span{font-size:11.5px; color:var(--muted); letter-spacing:.04em}
+  .kpi em{font-style:normal; color:var(--red)}
+
+  .verdict{background:var(--page); border:1px solid var(--rule); border-left:3px solid var(--accent); padding:18px 20px; margin:0 0 20px}
+  .verdict p:last-child{margin-bottom:0}
+  .verdict .t{font-family:var(--serif); font-size:18px; color:var(--ink); margin-bottom:6px}
+
+  .grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px}
+  .grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+  @media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+
+  .card{background:var(--page); border:1px solid var(--rule); padding:16px 17px}
+  .card .h{display:flex; align-items:baseline; gap:8px; margin-bottom:6px}
+  .card .h b{font-family:var(--serif); font-size:17px; color:var(--ink)}
+  .card p{margin:0; font-size:13.5px; line-height:1.75; color:var(--ink2)}
+  .card ul{margin:6px 0 0; font-size:13px}
+
+  .issue{border-top:2px solid var(--ink); padding:20px 0 24px; display:grid; grid-template-columns:64px minmax(0,1fr); gap:0 18px}
+  .issue .no{font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.08em; padding-top:5px}
+  .issue .no b{display:block; font-family:var(--serif); font-size:26px; color:var(--ink); letter-spacing:0}
+  .issue h3{margin:0 0 4px; font-size:21px}
+  .issue .sev{display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.08em; padding:1px 7px; border:1px solid; margin-left:8px; vertical-align:2px}
+  .sev.p0{color:var(--red); border-color:color-mix(in srgb,var(--red) 45%,var(--rule))}
+  .sev.p1{color:var(--warm); border-color:color-mix(in srgb,var(--warm) 40%,var(--rule))}
+  .sev.ok{color:var(--accent); border-color:color-mix(in srgb,var(--accent) 40%,var(--rule))}
+  .issue .fact{font-size:12.5px; color:var(--muted); margin:4px 0 10px}
+  .issue p{font-size:14.5px}
+  .issue ul{font-size:14px}
+  .issue .fix{background:var(--page); border-left:2px solid var(--accent); padding:10px 14px; margin-top:8px; font-size:13.5px}
+  .issue .fix b{color:var(--ink)}
+
+  figure{margin:16px 0 22px; border:1px solid var(--rule); background:var(--page)}
+  figure img{display:block; width:100%; height:auto}
+  figcaption{font-size:12px; color:var(--muted); padding:9px 12px; border-top:1px solid var(--rule2); line-height:1.6}
+  figcaption b{color:var(--ink2)}
+  .fig-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start}
+  @media (max-width:760px){.fig-row{grid-template-columns:1fr}}
+  .shot-phone{max-width:390px; margin:0 auto}
+
+  table{width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px; line-height:1.6}
+  th,td{text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--rule2)}
+  th{background:var(--term); color:var(--ink); font-weight:600; font-size:12px; letter-spacing:.04em}
+  td b{color:var(--ink)}
+  .tnum{font-family:var(--mono); white-space:nowrap; font-size:12px}
+
+  .flow{border:1px solid var(--rule); background:var(--page); padding:16px 18px; margin:12px 0 18px}
+  .flow .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:12.5px}
+  .flow .step{border:1px solid var(--rule); background:var(--paper); padding:5px 10px}
+  .flow .step b{font-family:var(--mono); font-size:10px; color:var(--accent); margin-right:6px}
+  .flow .arr{color:var(--muted); font-size:12px}
+  .flow .bad{border-color:color-mix(in srgb,var(--red) 35%,var(--rule)); background:var(--red-soft)}
+  .flow .good{border-color:color-mix(in srgb,var(--accent) 35%,var(--rule)); background:var(--term)}
+  .flow .cap{font-size:11.5px; color:var(--muted); margin-top:10px}
+
+  .beforeafter{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media (max-width:760px){.beforeafter{grid-template-columns:1fr}}
+  .ba{border:1px solid var(--rule); background:var(--page); padding:13px 15px}
+  .ba .tag{font-family:var(--mono); font-size:10px; letter-spacing:.1em; color:var(--muted)}
+  .ba h4{margin:3px 0 8px; font-size:14px}
+  .ba ol{margin:0; padding-left:1.25em; font-size:13px}
+  .ba.bad{border-top:2px solid var(--red)}
+  .ba.good{border-top:2px solid var(--accent)}
+
+  .principles{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule)}
+  .principles div{background:var(--page); padding:15px 17px}
+  .principles b{display:block; font-family:var(--serif); font-size:17px; color:var(--ink); margin-bottom:3px}
+  .principles span{font-size:12.5px; color:var(--muted)}
+  @media (max-width:760px){.principles{grid-template-columns:1fr}}
+
+  .check td:first-child{font-family:var(--mono); white-space:nowrap; color:var(--accent); font-size:11.5px}
+  .check td:nth-child(4){font-size:12px; color:var(--muted)}
+
+  .note{font-size:12.5px; color:var(--muted); border-left:2px solid var(--rule); padding-left:12px; margin:14px 0}
+  .tagline{display:inline-block; font-family:var(--mono); font-size:10px; letter-spacing:.06em; color:var(--muted); border:1px solid var(--rule); padding:1px 6px; margin-right:4px}
+
+  .wirebox{border:1px solid var(--rule); background:#fff; overflow:hidden; margin:16px 0}
+  .wirebox .bar{display:flex; gap:6px; align-items:center; height:26px; padding:0 10px; background:var(--term); border-bottom:1px solid var(--rule)}
+  .wirebox .bar i{width:7px; height:7px; border-radius:50%; background:var(--rule)}
+  .wirebox .bar span{font-family:var(--mono); font-size:10px; color:var(--muted); margin-left:6px}
+  .wire{padding:10px; background:#FBFBF8}
+  .wtop{display:flex; align-items:center; gap:8px; height:34px; border-bottom:1px solid #ddd; font-size:9.5px; color:#666}
+  .wtop .logo{font-weight:700; color:#222; font-size:11px}
+  .wtop .spacer{flex:1}
+  .wchip{height:16px; width:42px; background:#e8e6df; border-radius:2px; display:inline-block}
+  .wbtn{height:20px; padding:0 8px; background:#1E5B5E; color:#fff; font-size:9px; display:inline-flex; align-items:center}
+  .wgrid{display:grid; grid-template-columns:150px 1fr 190px; gap:8px; padding-top:8px}
+  .wcol{border:1px dashed #d8d4c8; min-height:250px; padding:8px; font-size:9px; color:#777; background:#fff}
+  .wline{height:6px; background:#e9e6dd; margin:6px 0}
+  .wline.s{width:60%}
+  .wline.m{width:82%}
+  .wtitle{height:14px; width:55%; background:#cfcab9; margin:8px 0 10px}
+  .wcard{border:1px solid #e2ded2; padding:7px; margin:7px 0; background:#fff}
+  .wmini{font-size:9px; color:#888; line-height:1.5}
+  .wcontext{border-left:2px solid #1E5B5E; background:#fff; padding:8px}
+  .wphone{width:230px; margin:0 auto; border:6px solid #222; border-radius:18px; overflow:hidden; background:#FBFBF8}
+  .wphone .wtop{height:28px; font-size:8px; padding:0 6px}
+  .wphone .body{height:360px; overflow:hidden; position:relative; padding:8px 9px}
+  .wphone .bottom{height:34px; border-top:1px solid #ddd; display:flex; align-items:center; justify-content:space-around; font-size:8px; color:#555; background:#fff}
+  .wphone .bar2{height:3px; background:#1E5B5E; width:38%}
+  .weq{border:1px solid #e4e0d4; background:#fff; padding:8px; text-align:center; font-family:Georgia,serif; font-size:12px; color:#333; margin:8px 0}
+  .wterm{display:inline-block; border-bottom:1px solid #1E5B5E; color:#1E5B5E}
+  .wfig{border:1px solid #e4e0d4; background:#fff; height:110px; display:flex; align-items:center; justify-content:center; color:#aaa; font-size:8px; margin:8px 0}
+
+  .srcs{font-size:12px; line-height:1.7}
+  .srcs li{margin:7px 0}
+  .srcs a{word-break:break-all}
+
+  footer{padding:34px 0 10px; font-size:11.5px; color:var(--muted)}
+
+  @media (max-width:1080px){
+    .layout{grid-template-columns:1fr}
+    .rail{position:static; height:auto; border-right:0; border-bottom:1px solid var(--rule); padding:14px 22px}
+    .rail nav{display:none}
+    .rail .meta{display:none}
+    .cover{padding-top:34px}
+  }
+  @media (max-width:620px){
+    body{font-size:15px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .issue{grid-template-columns:1fr}
+    .issue .no{display:none}
+    .fig-row{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    table{table-layout:fixed; width:100%; font-size:12px}
+    th,td{padding:6px 6px; overflow-wrap:anywhere; word-break:break-word}
+    .srcs a{word-break:break-all}
+    .wirebox.desk{overflow-x:auto}
+    .wirebox.desk .wire{min-width:880px}
+  }
+  @media print{
+    .rail{display:none} .layout{display:block} main{padding:0}
+    section{page-break-inside:auto} figure{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="rail">
+    <div class="mark"><i></i><span>第四版 · 体验设计</span></div>
+    <nav>
+      <a href="#summary">0 结论摘要</a>
+      <a href="#method">1 方法与证据</a>
+      <a href="#asis">2 现状地图</a>
+      <a href="#audit">3 逐面审计</a>
+      <a class="sub" href="#a-home">3.1 首页</a>
+      <a class="sub" href="#a-volume">3.2 卷页</a>
+      <a class="sub" href="#a-lesson">3.3 课页</a>
+      <a class="sub" href="#a-term">3.4 词条面板</a>
+      <a class="sub" href="#a-formula">3.5 公式卡</a>
+      <a class="sub" href="#a-practice">3.6 练习与反馈</a>
+      <a class="sub" href="#a-search">3.7 搜索</a>
+      <a class="sub" href="#a-progress">3.8 进度</a>
+      <a class="sub" href="#a-mobile">3.9 移动端</a>
+      <a class="sub" href="#a-a11y">3.10 可访问性</a>
+      <a href="#bench">4 一流产品对标</a>
+      <a href="#principles">5 第四版原则</a>
+      <a href="#ia">6 信息架构</a>
+      <a href="#flows">7 关键流程</a>
+      <a href="#skeleton">8 页面骨架</a>
+      <a class="sub" href="wireframes.html">线框稿（8 屏）</a>
+      <a href="#spec">9 交互规范</a>
+      <a href="#accept">10 体验验收标准</a>
+      <a href="#collab">11 视觉与动效分工</a>
+      <a href="#roadmap">12 落地顺序</a>
+      <a href="#evidence">13 证据与口径</a>
+    </nav>
+    <div class="meta">
+      审计对象：landau-v3<br>
+      提交 9c56eb0 · 2026-12-15<br>
+      视口 1280×900 / 390×844<br>
+      本报告只读审计，未改动站点文件。
+    </div>
+  </aside>
+
+  <main>
+    <div class="cover wrap">
+      <div class="eyebrow">LANDAU-V3 → V4 / UX AUDIT &amp; EXPERIENCE ARCHITECTURE</div>
+      <h1>从内部白皮书<br>到可卖的课程产品</h1>
+      <p class="sub">第三版体验审计、第四版信息架构与验收标准</p>
+      <div class="meta">
+        <span><b>范围</b> 首页 / 卷页 / 课页 / 词条 / 公式卡 / 练习 / 搜索 / 进度 / 移动端</span>
+        <span><b>依据</b> 真实页面度量与截图，非印象</span>
+        <span><b>版本</b> v1.0 · 2026-12-15</span>
+      </div>
+    </div>
+
+    <section id="summary" class="wrap">
+      <div class="kicker">0 结论摘要</div>
+      <h2>内容已经够好，产品还没有成形</h2>
+      <p class="lead">第三版最稀缺的不是内容，而是“下一步做什么”。它把一个高质量的物理书库，装进了一套维护者视角的导航里：入口是总目录，课页是长文档，词条与公式是两种不同的浮层，练习是“看解答”，进度是另一个页面。读者每次都要自己决定去哪、读什么、算不算学会。</p>
+
+      <div class="kpis">
+        <div class="kpi"><b>9,456<span style="font-size:14px"> px</span></b><span>单课页高度（1280）</span></div>
+        <div class="kpi"><b>2,603<span style="font-size:14px"> px</span></b><span>手机卷页首个目录项位置</span></div>
+        <div class="kpi"><b>416<span style="font-size:14px"> px</span></b><span>手机每张图横向溢出（抽样）</span></div>
+        <div class="kpi"><b>2<span style="font-size:14px"> %</span></b><span>词条出处完整率（vol01 6/301）</span></div>
+      </div>
+
+      <div class="verdict">
+        <div class="t">判定：第三版是“可信的内容库 + 内部工具导航”，不是“课程产品”</div>
+        <p>视觉气质已经脱离模板：纸感、宋体、细线、克制配色都成立，课页正文 688px / 19px / 1.75 行高也达到长文阅读标准。问题集中在产品层：没有学习路径、没有课内导航、没有作答与反馈、没有跨页状态，移动端只是把桌面竖过来。</p>
+      </div>
+
+      <div class="grid2">
+        <div class="card"><div class="h"><b>六个结构性问题</b></div>
+          <ul>
+            <li><strong>入口没有“开始/继续”。</strong>首屏 CTA 只滚到目录；八卷等权，无路径、无进度、无样课。</li>
+            <li><strong>课页没有导航骨架。</strong>11 个 h2、9.4k px，无本节目录；下一课在页尾，须穿过 943px 词条区。</li>
+            <li><strong>辅助信息打断阅读。</strong>词条是“推挤式”面板（正文横移 190px），公式是“覆盖式”面板（压住正文），两套逻辑。</li>
+            <li><strong>公式卡把推导埋在第三屏。</strong>顺序是来源→符号→推导，手机首屏看不到任何一步。</li>
+            <li><strong>练习没有闭环。</strong>只有“看解答”，无输入、无判分、无提示、无记录、无回看。</li>
+            <li><strong>移动端物理性损坏。</strong>顶栏 108px 三行；插图 748px 塞进 332px；词条热区最小 19×24。</li>
+          </ul>
+        </div>
+        <div class="card"><div class="h"><b>三个可信度问题</b></div>
+          <ul>
+            <li><strong>数字口径混用。</strong>首页“1,431 词条”实为可标注出现次数；词典实际 2,566 条。商业页面这样写会被读者抓。</li>
+            <li><strong>“来源待考”刷屏。</strong>vol01 301 条中 295 条无出处，卡片一次出现 4 次“来源待考”。</li>
+            <li><strong>内部文档占据主导航。</strong>“规范 / 基座说明 / 第二版 / 断网可读”是维护者语言，不是学习者语言。</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="note">已复核：旧问题记录里的“词条卡与公式卡同时打开”在当前提交已不复现——打开公式会自动收起词条。本报告不把它列为现存缺陷。</p>
+    </section>
+
+    <section id="method" class="wrap">
+      <div class="kicker">1 方法与证据</div>
+      <h2>怎么审的，证据在哪</h2>
+      <p>本地静态服务 + 无头 Chrome 157（CDP），在 1280×900 与 390×844、DPR 1、未登录状态下逐页度量；同时用 DOM 计算热区、位移、溢出、字体与对比度。每条结论都对应可复算的数字或截图。</p>
+      <table>
+        <thead><tr><th>项</th><th>口径</th></tr></thead>
+        <tbody>
+          <tr><td>抽样页面</td><td>index.html、vol2/index.html、sample/L0-01、L0-20、vol2/L1-01、vol6/L5-01、search.html、progress.html、symbols.html、spec.html</td></tr>
+          <tr><td>交互状态</td><td>词条打开（桌面/手机）、公式打开（桌面/手机）、练习区、搜索结果、进度页</td></tr>
+          <tr><td>度量项</td><td>元素盒模型、滚动高度、横向溢出、字号/行高、可交互目标尺寸、面板位移、DOM 语义属性、资源体积</td></tr>
+          <tr><td>数据核对</td><td><code>data/curriculum.json</code>、<code>glossary/summary.json</code>、<code>glossary/volNN.json</code>、<code>formulas/content-volNN/*.json</code></td></tr>
+        </tbody>
+      </table>
+      <p class="note">局限：未做真机触控、读屏软件与低端安卓实测；移动端结论基于 CDP 触控模拟与 DOM 度量。发布闸门绑定 macOS 钥匙串，本环境只做只读审计，未运行 <code>tools/publish.sh</code>。</p>
+    </section>
+
+    <section id="asis" class="wide">
+      <div class="kicker">2 现状地图</div>
+      <h2>第三版的信息架构：八个平行入口，三种导航语言</h2>
+      <p class="wrap">首页、卷页、课页各自维护一套顶栏：首页是“八卷 + 规范 + 进度 + 基座说明”，卷页是“章段 + 上一卷 + 总目录 + 规范”，课页是“当前课后 4 节 + 目录 + 总目录 + 搜索 + 符号 + 笔记”。读者每进一层，都要重新认一次导航。</p>
+      <figure>
+        <img src="shots/home-top-1280.png" alt="首页首屏：星场、书名、开始阅读按钮，顶栏 11 项">
+        <figcaption><b>图 1</b> 首页 1280。首屏 842px，目录从 y=900 开始；顶部 11 项导航里有 3 项是内部文档。</figcaption>
+      </figure>
+      <div class="wrap">
+        <table>
+          <thead><tr><th>层级</th><th>页面</th><th>顶栏实际内容</th><th>问题</th></tr></thead>
+          <tbody>
+            <tr><td>L0</td><td>index.html</td><td>8 卷 + 规范 + 进度 + 基座说明</td><td>内部文档进主导航；无搜索框入口</td></tr>
+            <tr><td>L1</td><td>volN/index.html</td><td>章段跳转 + 上一卷 + 总目录 + 规范</td><td>无八卷切换、无下一卷；各卷不一致</td></tr>
+            <tr><td>L2</td><td>L*-*.html</td><td>当前课 + 后 4 课 + 目录 + 总目录 + 搜索 + 符号 + 笔记</td><td>缺上一课；当前课后截断；11 项 12px</td></tr>
+            <tr><td>L2</td><td>search / symbols / progress</td><td>各自一套极简导航</td><td>与课页不互链；从课页到进度不可达</td></tr>
+          </tbody>
+        </table>
+        <p>结果是路径长度不可预期：从第三卷某课去第四卷，需要“总目录 → 第四卷行 → 卷目录 → 课”，4 次操作且丢失阅读位置；从课页看进度，没有入口；从词条查同一术语在别卷的用法，要走“搜索 → 课 → 再点词”。</p>
+      </div>
+    </section>
+
+    <section id="audit" class="wide">
+      <div class="kicker">3 逐面审计</div>
+      <h2 class="wrap">九个面，逐条给出证据与影响</h2>
+      <p class="wrap">以下每条都标了严重度：<span class="sev p0">P0</span> 阻断核心任务，<span class="sev p1">P1</span> 明显损害体验，<span class="sev ok">保持</span> 是做得对、第四版不要改坏的部分。</p>
+
+      <div class="wrap">
+        <div id="a-home" class="issue">
+          <div class="no"><b>3.1</b>HOME</div>
+          <div>
+            <h3>首页：气质对了，但不知道从哪儿开始<span class="sev p0">P0</span></h3>
+            <p class="fact">1280×900：hero 842px；目录 y=900；首个卷行 y=1209；“开始阅读”指向 #catalog。</p>
+            <p>首屏只回答“这是什么书”，没有回答“我该从哪一节开始”。CTA 名为“开始阅读”，实际只是向下滚动 842px 到目录；目录里八个卷等权，每行给出章/节/词条/公式卡四个统计，却没有“已读/继续/预计”。新读者要做两次决策：选哪卷、选哪课，而页面不提供任何依据。</p>
+            <ul>
+              <li><b>路径长度：</b>进入第一课 = 1 次点击（滚动）+ 1 次选择卷 + 1 次选择课，实际 3 步。</li>
+              <li><b>口径问题：</b>“1,431 词条”是卷一的<em>可标注出现次数</em>；词典实际 301 条。八个数字相加 14,540，与“2,566 词条”矛盾。</li>
+              <li><b>干扰：</b>主导航含“规范 / 基座说明 / 进度”；页脚写“版本 2.0 / 最近更新 / 视觉与图文规范”，像项目首页而非课程首页。</li>
+              <li><b>缺少试读：</b>没有一节样课、没有一张真实课页截图、没有“读完能做什么”。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>首屏改为“一个主行动 + 一个继续卡 + 一条路径”。主按钮直接进第 1 课；有本地进度时变为“继续 L0-07（第 3 章 · 12%）”。八卷改为“学习路径”而非并列书目，每卷显示进度与下一课；内部文档全部移入页脚“关于本站”。</div>
+          </div>
+        </div>
+      </div>
+      <figure class="wrap">
+        <img src="shots/home-top-390.png" alt="手机首页：巨大书名与横向滚动导航">
+        <figcaption><b>图 2</b> 首页 390。顶栏两行、8 卷横向滚动；首屏只有书名与两段自述，卷列表要到 y≈1187 才出现。</figcaption>
+      </figure>
+
+      <div class="wrap">
+        <div id="a-volume" class="issue">
+          <div class="no"><b>3.2</b>VOLUME</div>
+          <div>
+            <h3>卷页：目录页把目录埋在三屏之后<span class="sev p0">P0</span></h3>
+            <p class="fact">390×844：h1 y=215，导语 241px，首章标题之后才是目录；第一个 <code>.toc-item</code> 在 y=2,603。桌面 1280：y=1,479。</p>
+            <p>卷页承担“选课”任务，但手机上前 2,600px 全是封面叙事：四段导语、一张大图、“本卷目录”标题、章说明。新读者要滑三次才看到第 1 课。目录列出 28 项，全部同权：没有已读、没有难度、没有“建议先读”，也没有前置关系（L1-16 用到 Γ 函数，但 L1-03 不会提示）。</p>
+            <ul>
+              <li><b>跨卷断头：</b>vol2 只链“第一卷”，vol3 只链“第二卷”……没有下一卷，也没有八卷切换器；想从第三卷去第四卷必须回总目录。</li>
+              <li><b>导航语言不统一：</b>“01–08 / 09–16”是页码范围，不说明章名；“规范”仍在主导航。</li>
+              <li><b>教学说明位置错：</b>“怎么用这一卷 / 图怎么用 / 离线可读”放在目录末尾，本该在卷首或折叠在“本卷导读”。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>手机首屏 = 卷名 + 一句目标 + “继续第 12 课” + 章列表（可折叠）；封面叙事收进“本卷导读”折叠块。目录项显示“已读/在读 + 节数 + 建议学时”，章头提供“本章学完能做什么”。顶栏加卷切换器（1–8）与上一卷/下一卷。</div>
+          </div>
+        </div>
+      </div>
+      <div class="fig-row wrap">
+        <figure class="shot-phone">
+          <img src="shots/vol2-390.png" alt="手机卷页首屏：书名、两段导语，目录未出现">
+          <figcaption><b>图 3</b> 卷页 390 首屏。直到第 3 屏（y≈2603）才出现第一课。</figcaption>
+        </figure>
+        <figure>
+          <img src="shots/lesson-top-1280.png" alt="课页桌面首屏：顶栏、标题区、正文与公式">
+          <figcaption><b>图 4</b> 课页 1280 首屏。正文比例与留白是优点；顶栏 11 项、12px，教学信息（前置）不可点。</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <div id="a-lesson" class="issue">
+          <div class="no"><b>3.3</b>LESSON</div>
+          <div>
+            <h3>课页：一篇好文章，不是一个好课时<span class="sev p0">P0</span></h3>
+            <p class="fact">L0-01 @1280：总高 9,456px；正文 688×19px；11 个 h2；32 个术语；8 个公式；3 张图；页尾词条区 943px。</p>
+            <p>单课信息量足够，但页面没有“位置感”：不显示第几节/共几节，没有本节目录，滚动 9,000px 只有顶栏 2px 进度条。读者读到第 6 节时，无法知道还剩几节、下一节是什么；想回看“指数律”那一节，只能长滚。</p>
+            <ul>
+              <li><b>下一课在页尾：</b><code>.lesson-nav</code> 位于 9,456px 处，前面还压着 32 条折叠词条（943px）。</li>
+              <li><b>上一课缺失：</b>L0-20 顶栏只显示 20–24，19 不在；唯一的上一课链接在页尾。</li>
+              <li><b>前置不可达：</b>byline 写“前置：L0-12 三角比、L0-17 坐标、L0-19 参数与极坐标”，全是纯文本，不能点。</li>
+              <li><b>阅读状态不落盘：</b>退出即丢失位置；进度页要手动标“未读/在读/已掌握”，与阅读行为无关。</li>
+              <li><b>手机同一篇长文：</b>没有聊天式/分段式阅读实现，也没有“继续”节奏；图还被裁切（见 3.9）。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>桌面左栏常驻卷内目录（当前课高亮），右栏“本节目录 + 检查点”；手机顶部 52px + 3px 阅读进度，正文按 h2 分节，节末一张“本节小结 / 下一节”卡。顶栏固定“上一课 / 第 12/30 / 下一课”，前置改为可点链接。滚动位置与阅读状态自动记录。</div>
+          </div>
+        </div>
+
+        <div id="a-term" class="issue">
+          <div class="no"><b>3.4</b>TERM</div>
+          <div>
+            <h3>“三栏词典”其实是推挤式浮层，读者会丢失位置<span class="sev p0">P0</span></h3>
+            <p class="fact">1280：打开词条，正文 x 从 296 → 486（+190px）；1024：正文 688 → 588，发生重排。关闭后回原位。</p>
+            <p>左 380px 面板本身信息结构清楚（这是什么/谁提出/什么时候/用在哪里 + 出处 + 本节其他出现），深链接与 Esc 回焦也做了。问题在“打开的方式”：它给 <code>main</code> 加 408px 左内边距，整个正文被推向右侧 190px。你点的那句话在 300ms 内横移，眼睛必须重新定位；在 1024 笔记本上还会触发换行重排。</p>
+            <ul>
+              <li><b>不是三栏：</b>是“浮层 + 推挤”，没有稳定的第三栏；关闭后版面又跳回。</li>
+              <li><b>触控热区过小：</b>术语最小 19×24，平均高 32；32 个术语里 30 个小于 44×44。全页 136 个可交互元素，109 个小于 44。</li>
+              <li><b>读屏不识别：</b><code>span.term</code> 只有 <code>tabindex=0</code>，没有 <code>role</code>、<code>aria-expanded</code>、<code>aria-haspopup</code>；键盘可开，但语义上仍是普通文本。</li>
+              <li><b>内容可信度：</b>vol01 的 301 条中 295 条无出处；卡片 4 个字段里 3 个“来源待考”，再加出处行，一次看到 4 次同样的灰字。</li>
+              <li><b>二级展开：</b>“谁提出/什么时候”的历史信息藏在“+ 拓展”里，需要第二次点击。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>1280 用真正的右栏（320px），正文宽度不变；词条卡固定在右栏顶部，不遮正文。手机用半屏 sheet（默认 52vh，可上拉 88vh），保留上方正文可见。术语热区上下扩到 44px（行内用伪元素扩热区，不改行高）。术语语义改为 <code>role="button" aria-expanded</code>。出处缺失时合并为一行状态，不重复四次。</div>
+          </div>
+        </div>
+      </div>
+      <figure class="wrap">
+        <img src="shots/term-1280.png" alt="桌面打开词条后的状态：左侧 380px 面板，正文整体右移">
+        <figcaption><b>图 5</b> 词条打开态 1280。正文从 x=296 移到 486，点击位置在动画中移走；面板下方约 300px 空白。</figcaption>
+      </figure>
+
+      <div class="wrap">
+        <div id="a-formula" class="issue">
+          <div class="no"><b>3.5</b>FORMULA</div>
+          <div>
+            <h3>公式卡：点开是为了看推导，首屏却给了出处和符号表<span class="sev p0">P0</span></h3>
+            <p class="fact">桌面 400px 覆盖式面板：正文 x 仍为 296，面板压住正文 104px；手机 65vh 首屏只显示“1 从哪来 / 2 符号是什么”。</p>
+            <p>数据质量很高：每张卡有 question、given、unknown、symbols、带 basis 与 note 的 steps、result、代入与验算。但渲染顺序是“1 从哪来（来源/题面/已知/待求）→ 2 符号是什么 → 3 为什么能写（steps）”。手机上打开公式，第一屏是“来源：自编”和符号释义，真正想看的推导在第二屏以后。</p>
+            <ul>
+              <li><b>与词条面板两套逻辑：</b>词条推正文，公式盖正文；同一个手势，两种空间行为。公式面板还正好盖住被点的那个式子，读者无法对照原式看推导。</li>
+              <li><b>层级倒置：</b>“来源”是可信度元信息，不是学习主线；“结论”在步骤末尾，未置顶。</li>
+              <li><b>没有步骤操作：</b>不能折叠已完成步骤、不能复制某一步、不能从“依据：物理定律”跳到该定律词条。</li>
+              <li><b>关闭目标小：</b>30×30 的 ×；手机下滑关闭没有提示，只有一根 40×4 把手。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>首屏顺序改为“结论（sticky）→ 步骤 1–3 → 其余步骤”；“来源 / 符号 / 代入 / 验算”折叠在底部。公式面板与词条共用右栏（桌面）/同一 sheet 容器（手机），不再遮住原式。每步的 basis 可点，跳到对应词条；提供“复制这一步”。</div>
+          </div>
+        </div>
+      </div>
+      <div class="fig-row wrap">
+        <figure>
+          <img src="shots/eq-panel-1280.png" alt="桌面公式卡面板细节：来源与符号占据首屏，推导在下方">
+          <figcaption><b>图 6</b> 公式卡面板 1280（裁切到面板）。覆盖正文 104px；顺序把“来源/符号”放在推导前。</figcaption>
+        </figure>
+        <figure class="shot-phone">
+          <img src="shots/eq-390.png" alt="手机公式卡：首屏只有来源和符号，没有推导步骤">
+          <figcaption><b>图 7</b> 公式卡 390。65vh 首屏结束于“符号是什么”，推导一步未出现。</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <div id="a-practice" class="issue">
+          <div class="no"><b>3.6</b>PRACTICE</div>
+          <div>
+            <h3>练习：只有“看解答”，没有作答与反馈闭环<span class="sev p0">P0</span></h3>
+            <p class="fact">每课 3–5 题（L0-01 为 4 题：基础 / 变形 / 反例 / 变形）；DOM 结构为 <code>&lt;details class="sol"&gt;&lt;summary&gt;看解答&lt;/summary&gt;</code>，无输入控件。</p>
+            <p>题面质量不差：有梯度标签，有反例题，解答写了依据。但交互只有一个“看解答”折叠。读者不需要产出任何东西，也无法知道自己是否真的会；页面不知道你做了没有，进度页也不知道。商业课程最核心的“练习—反馈—回看”在这里是断的。</p>
+            <ul>
+              <li><b>一次点击就给答案：</b>没有“先写后对”的强制，也没有“提示 → 再试 → 看解答”的梯度。</li>
+              <li><b>反馈没有定位：</b>解答是整段文本，不指出“你错在哪一步”，也不回链到对应小节或术语。</li>
+              <li><b>没有记录：</b>答题结果不落盘；进度页的“自测/答对”只对极少数带 <code>landau.quiz</code> 的页面有效。</li>
+              <li><b>与正文脱节：</b>练习在 8 个 h2 之后，没有“学完这一段就做一题”的检查点。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>两层练习。节内“理解检查”1 题（单选/填空，做完立即反馈）；课末“过关练习”3–5 题（可输入 LaTeX 或选项），提交后逐项反馈“对/错 + 依据 + 回看第 N 节”。答错先给第一步提示，再给完整解答。结果写本地进度，驱动“已掌握”。</div>
+          </div>
+        </div>
+      </div>
+      <figure class="wrap">
+        <img src="shots/practice-1280.png" alt="课页练习区：题号、难度标签、看解答链接">
+        <figcaption><b>图 8</b> 练习区 1280。四题结构一致，唯一的操作是“+ 看解答”。</figcaption>
+      </figure>
+
+      <div class="wrap">
+        <div id="a-search" class="issue">
+          <div class="no"><b>3.7</b>SEARCH</div>
+          <div>
+            <h3>搜索：独立页面、只搜小节、公式被剥离成病句<span class="sev p0">P0</span></h3>
+            <p class="fact">索引 1,280 条（每个 h2 一条），1,027KB raw / 366KB gzip；只检索 t/h/x 三个字段；结果上限 80，无分页、无分组。</p>
+            <p>搜索本应是“查词”的主入口，但它只覆盖 1,280 个小节标题与片段，不覆盖 2,566 条词条，也不覆盖符号。索引生成时把 KaTeX 公式剥掉，于是结果出现“就是是总导数，再丢掉只含的（它也是总导数）”这类无法阅读的句子。搜“拉格朗日”返回 88 处，前 4 条来自同一课，用户要自己分辨。</p>
+            <ul>
+              <li><b>入口不在手边：</b>课页顶栏的“搜索”由 JS 注入，关 JS 即消失；手机在横向滚动的第 9 项。</li>
+              <li><b>没有筛选：</b>不能按卷、按类型（词条/公式/课节）过滤；没有“最近搜索”。</li>
+              <li><b>摘要不可读：</b>公式被删，句子残缺；高亮只标关键词，不标公式占位。</li>
+              <li><b>性能：</b>打开页面即加载 366KB gzip 索引，手机首屏代价高。</li>
+              <li><b>与文档不符：</b>需求文档承诺搜索收录全部符号词条，实际未实现。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>全局命令面板（<code>⌘K</code> / <code>/</code> / 顶栏搜索），按卷分片懒加载；结果分三组：课节、词条、符号。公式在摘要中保留为 <code>⟨式 3.2⟩</code> 占位并带 aria-label，不再删成病句。每课只出一条主结果，其余命中折叠为“本课还有 6 处”。</div>
+          </div>
+        </div>
+      </div>
+      <figure class="wrap">
+        <img src="shots/search-1280.png" alt="搜索结果页：整段文字、公式缺失、同课重复">
+        <figcaption><b>图 9</b> 搜索 1280。公式消失后句子断裂；同一课连续 4 条；无筛选、无分组。</figcaption>
+      </figure>
+      <figure class="shot-phone">
+        <img src="shots/search-390.png" alt="手机搜索结果：三行顶栏、结果卡片很高">
+        <figcaption><b>图 10</b> 搜索 390。顶栏 108px；每屏只能看到 1.5 条结果。</figcaption>
+      </figure>
+
+      <div class="wrap">
+        <div id="a-progress" class="issue">
+          <div class="no"><b>3.8</b>PROGRESS</div>
+          <div>
+            <h3>进度：一个和阅读无关的独立页面，而且样式漏了<span class="sev p0">P0</span></h3>
+            <p class="fact">汇总区没有生效样式：<code>notes/notes.css</code> 里有 <code>.prog-chip</code>，但 <code>progress.html</code> 只引了 <code>base.css</code>，未加载该表；页面渲染成“共 178 节已掌握 0在读 0未读 178笔记 9自测 7答对 0”。</p>
+            <p>进度页读取笔记与本地状态，能把 178 节平铺出来，但它是孤岛：课页顶栏没有“进度”入口；读一节课不会自动变“在读”；“继续”不存在；没有按卷折叠与筛选。178 行在同一页，手机上要滑很久。</p>
+            <ul>
+              <li><b>视觉断裂：</b>页面只引 <code>sample/assets/base.css</code>，未引纸感主题；chips 无间距、无边框，数字连成一句。</li>
+              <li><b>状态语义弱：</b>“未读/在读/已掌握”靠手动点按循环，不与阅读、练习联动。</li>
+              <li><b>无下一步：</b>没有“继续学习”“今天建议”，也没有薄弱点。</li>
+              <li><b>导航不一致：</b>顶栏只链第五至第八卷，一至四卷没有。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>进度模型收敛为一条：课状态由行为推导（打开=在读，做完节内检查=在读+，课末练习≥80%=已掌握），允许手动覆盖。进度出现在三处：首页继续卡、卷页目录点、课页顶栏。进度页改为“继续 + 八卷进度条 + 待复习”，默认折叠到当前卷。</div>
+          </div>
+        </div>
+      </div>
+      <figure class="wrap">
+        <img src="shots/progress-1280.png" alt="进度页：汇总数字连成一句，178 行平铺">
+        <figcaption><b>图 11</b> 进度页 1280。汇总区样式缺失；178 行无分组折叠；顶部导航只覆盖后四卷。</figcaption>
+      </figure>
+
+      <div class="wrap">
+        <div id="a-mobile" class="issue">
+          <div class="no"><b>3.9</b>MOBILE</div>
+          <div>
+            <h3>移动端：不是“手机阅读”，是把桌面竖过来<span class="sev p0">P0</span></h3>
+            <p class="fact">390：顶栏 108px（品牌行 + 导航行 + 主题按钮行）；导航内容宽 436px，最后一项“笔记”在视口外；抽样三卷的每张图舞台 748px，容器 332px，溢出 416px。</p>
+            <p>手机是这套书的主场景（通勤、床上），但当前实现没有为单手和小屏做设计：三层顶栏吃掉 13% 屏幕；11 个 12px 链接横向滚动且无渐隐提示；插图保持约 748px 的固定画布，读者只能看到左侧 44%，箭头和标签在屏幕外；术语热区 19–32px；词条 sheet 关闭按钮 30×30。</p>
+            <ul>
+              <li><b>图不可读：</b>不是个别页，抽样三卷每张图都溢出 416px；渐变提示极弱，多数读者不会发现可以横滑。</li>
+              <li><b>顶栏过高：</b>108px 常驻；滚动时占据首屏 1/8。</li>
+              <li><b>单手不可达：</b>没有底部操作栏；搜索/目录/下一课都在顶部或页尾。</li>
+              <li><b>弹层手感：</b>底部 sheet 65vh，内容少时下半屏空白；关闭只有 30×30 的 × 或下滑 80px。</li>
+              <li><b>无阅读节奏：</b>没有“本节 3/8”“继续”的推进感；长文一滚到底。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>52px 单行顶栏 + 56px 底部操作栏（目录 / 查词 / 练习 / 进度），主操作右下 56px。图为响应式：390 下重排为竖版或分页（带 1/3 指示与左右按钮），不允许“盲横滑”。正文 18px/1.75，左右 20px。sheet 默认 52vh、可上拉全屏，关闭按钮 44×44，支持下滑与 Esc。按 h2 分节，节末“继续”衔接下一节。</div>
+            <p class="note">说明：委派背景提到第三版有“手机聊天式阅读”，但在当前提交中检索不到 chat/bubble/对话式 的实现，390 下课页仍是单栏文章；本报告按实际页面审计。若该形态存在于其他分支，需要提供样页后再评。</p>
+          </div>
+        </div>
+      </div>
+      <div class="fig-row wrap">
+        <figure class="shot-phone">
+          <img src="shots/lesson-top-390.png" alt="手机课页首屏：三行顶栏与正文">
+          <figcaption><b>图 12</b> 课页 390。顶栏 108px；“笔记”在横向滚动区外。</figcaption>
+        </figure>
+        <figure class="shot-phone">
+          <img src="shots/fig-390.png" alt="手机插图被裁切，只显示左侧部分">
+          <figcaption><b>图 13</b> 插图 390。748px 画布只露出 332px，箭头上标与结果都在屏幕外。</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <div id="a-a11y" class="issue">
+          <div class="no"><b>3.10</b>A11Y</div>
+          <div>
+            <h3>可访问性：基础不差，但“可操作”的语义没交出去<span class="sev p1">P1</span></h3>
+            <p class="fact">无 skip link；<code>.term</code> 无 role；L0-01 有 36 个 svg 缺 aria-label/title（未区分装饰与信息图）；页尾上一/下一课 nav 无 aria-label；低对比暖色 3.38:1 用于 11px 徽标。</p>
+            <p>做得好的部分：<code lang="zh-CN"></code>、<code>.eq</code> 有 role/tabindex/aria-label、面板有 dialog/labelledby、Esc 回焦、prefers-reduced-motion 有分支、正文对比度 10:1、强调色 6.9:1。缺的是把“可点”的语义和焦点秩序补齐。</p>
+            <ul>
+              <li><b>术语：</b>可 Tab 到，但读屏只读文字，不报“按钮/已展开”。</li>
+              <li><b>焦点：</b>链接与按钮依赖浏览器默认 outline；主题切换、面板关闭、练习选项没有统一 focus-visible。</li>
+              <li><b>面板：</b><code>aria-modal=false</code> 且无焦点陷阱，Tab 会跑到背后的正文；打开时未把背景设为 inert。</li>
+              <li><b>对比：</b>“部分待考”徽标 11px + #A67C3D on #F7F2E7 = 3.38:1，低于 4.5。</li>
+              <li><b>目标尺寸：</b>WCAG 2.2 AA 要求 24×24；单字术语 19px 宽，按尺寸判据不满足，需逐处用“间距例外”证明；44×44 的 AAA 目标差距更大。</li>
+              <li><b>过时文案：</b>符号页写“正文里带下划虚线的符号”，但第三版已取消符号勾画，承诺失效。</li>
+            </ul>
+            <div class="fix"><b>第四版：</b>术语改 <code>button</code> 语义（或 role=button + aria-expanded）；加 skip link；抽屉焦点陷阱 + 背景 inert；统一 2px focus-visible；所有正文徽标对比 ≥4.5；交互目标 ≥44×44（行内术语用伪元素扩热区）；删除符号页过时文案。</div>
+          </div>
+        </div>
+        <p class="note">可保留的优点（第四版不要改坏）：688px 正文 + 19px/1.75 的中文行宽；纸感令牌与夜读；三类术语“颜色 + 线型”双编码；公式的 basis/note 数据；词条的“本节其他出现”；图的 SVG 内联与无外链；断网可读。</p>
+
+        <h3 id="issues">审计问题总表</h3>
+        <table>
+          <thead><tr><th>#</th><th>页面</th><th>问题</th><th>关键证据</th><th>级别</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>首页</td><td>没有“开始/继续”，八卷等权</td><td>目录 y=900；CTA 仅滚动；进课 3 步</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>2</td><td>首页</td><td>“词条”口径混用，规模数字失真</td><td>14,540 处标注 vs 2,566 条词条</td><td><span class="sev p1">P1</span></td></tr>
+            <tr><td>3</td><td>卷页</td><td>目录页把目录埋在三屏后，跨卷无切换</td><td>手机首项 y=2,603；只有上一卷链接</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>4</td><td>课页</td><td>9,456px 长文无本节目录，下一课在页尾</td><td>11 个 h2；词条区 943px；上一课缺失</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>5</td><td>词条</td><td>打开即推挤正文；热区过小；语义缺失</td><td>正文 +190px；最小 19×24；无 role</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>6</td><td>公式</td><td>首屏给来源与符号，推导在第二屏；覆盖正文</td><td>面板 400px 压正文 104px；手机 65vh 无步骤</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>7</td><td>练习</td><td>只有“看解答”，无作答、反馈、记录</td><td>details.sol；每课 3–5 题；无输入</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>8</td><td>搜索</td><td>只搜 1,280 小节；公式被剥离成病句；无分组</td><td>366KB gz；同课 4 条；无词条/符号</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>9</td><td>进度</td><td>与阅读脱节，样式未生效，178 行平铺</td><td>notes.css 未加载；课页无入口</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>10</td><td>移动</td><td>插图裁切、顶栏 108px、热区不足</td><td>748→332；导航 436px；109/136 &lt;44</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>11</td><td>内容</td><td>“来源待考”刷屏，出处完整率约 2%</td><td>vol01 295/301 无 source；单卡 4 次</td><td><span class="sev p0">P0</span></td></tr>
+            <tr><td>12</td><td>可访问性</td><td>术语无按钮语义、无 skip link、徽标低对比</td><td>3.38:1；无焦点陷阱</td><td><span class="sev p1">P1</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="bench" class="wide">
+      <div class="kicker">4 一流产品对标</div>
+      <h2 class="wrap">八个产品，七种可以直接借的模式</h2>
+      <p class="wrap">对标只看“学习行为如何被界面支持”，不看视觉风格。选择标准：有大规模真实学习者、有明确的练习/反馈/进度模型、或在线性长文之外给出了另一种阅读单位。</p>
+      <div class="wrap">
+        <table>
+          <thead><tr><th>产品</th><th>它解决的核心问题</th><th>可观察的界面模式</th><th>借到第四版</th></tr></thead>
+          <tbody>
+            <tr><td><b>清华 OpenMAIC</b></td><td>把静态材料变成可互动的课堂</td><td>主题/文档 → 交互幻灯片 + 测验 + 模拟实验 + 实时讨论；AI 教师、助教、同学分工；按学习者表现调整讲解与难度</td><td>每 3–5 分钟一个交互检查点；课内“提问/讨论”入口；按答题表现推荐回看（不照搬 AI 角色）</td></tr>
+            <tr><td><b>Khan Academy</b></td><td>让“学会”可见、可积累</td><td>Course / Unit Mastery 百分比、mastery points、Familiar→Proficient→Mastered、课程挑战</td><td>课/章/卷三层掌握度；课程末尾“综合挑战”；用掌握度而非“已读”驱动继续</td></tr>
+            <tr><td><b>Brilliant</b></td><td>用问题本身完成讲解</td><td>交互题先于规则；即时反馈；分步提示；答错不直接给答案；每概念后有 skill check</td><td>节内理解检查；三级提示（方向→第一步→完整解答）；练习后“独立再做一题”</td></tr>
+            <tr><td><b>Duolingo</b></td><td>让用户永远知道下一步</td><td>单一路径、一个高亮节点、continue 按钮、每日目标/连续天数、移动端底部导航</td><td>首页“继续”唯一主行动；手机底部四栏；路径可视化（克制使用 streak）</td></tr>
+            <tr><td><b>Coursera</b></td><td>长课程的可导航性</td><td>左侧按周导航、Resume 按钮、视频内测验、可搜索文字稿</td><td>左栏卷内目录 + 当前课高亮；课内检查点；正文全文可搜</td></tr>
+            <tr><td><b>MIT OCW</b></td><td>课程资源的稳定分类</td><td>课程主页固定分区：Syllabus / Lecture Notes / Assignments / Exams</td><td>每课固定四槽：正文 / 公式 / 练习 / 延伸；不因内容类型改变页面骨架</td></tr>
+            <tr><td><b>PhET</b></td><td>交互图的无障碍与学习目标</td><td>每个模拟有 learning goals；键盘导航 + 听觉描述； inclusive design 以“模态等价”衡量</td><td>每张图配“这张图要你看什么”；图为键盘可操作；提供文字替代描述</td></tr>
+            <tr><td><b>Wikipedia Page Previews</b></td><td>查词不离开上下文</td><td>悬停/点击链接就地弹出摘要，决定是否深入；不打开新页面</td><td>词条就地预览（我们已有）但改为不推挤正文；加“展开完整词条”二级动作</td></tr>
+          </tbody>
+        </table>
+
+        <p class="note">来源：OpenMAIC 官网与开源仓库；Khan Academy 帮助中心 Mastery 文档；Brilliant FAQ 与教学说明；Duolingo 官方设计博客；Coursera Learner Guide 与 Stanford HCI 的视频内测验研究；MIT OCW 课程结构说明；PhET 无障碍声明；Wikimedia Page Previews 公告。完整链接见 <a href="#evidence">13 证据与口径</a>。</p>
+
+        <div class="grid3">
+          <div class="card"><div class="h"><b>① 单一下一步</b></div><p>Duolingo / Khan 的共同点：首页只强调一个动作。第四版首屏必须回答“现在读哪一节”，而不是“有哪八卷”。</p></div>
+          <div class="card"><div class="h"><b>② 掌握度而非完成度</b></div><p>Khan 把“看过”与“掌握”分开。第四版用“练习结果 + 回看”推导掌握，不让人手动点“已掌握”。</p></div>
+          <div class="card"><div class="h"><b>③ 练习即讲解</b></div><p>Brilliant 让用户在规则出现前先操作。第四版在 h2 之后插入 1 题检查，而不是把 4 题全堆到课末。</p></div>
+          <div class="card"><div class="h"><b>④ 就地预览</b></div><p>Wikipedia 的预览证明“查词不该离开上下文”。第四版把词条放在稳定右栏 / 半屏 sheet，正文不动。</p></div>
+          <div class="card"><div class="h"><b>⑤ 长课导航</b></div><p>Coursera 的左栏 + Resume 是长课程的标准解。第四版用左栏目录 + 顶栏上一课/下一课解决 9.4k px 的迷失。</p></div>
+          <div class="card"><div class="h"><b>⑥ 资源固定槽位</b></div><p>MIT OCW 的课程主页分区稳定。第四版每课固定“正文 / 推导 / 练习 / 延伸”，读者不用猜内容在哪。</p></div>
+          <div class="card"><div class="h"><b>⑦ 交互单元化</b></div><p>OpenMAIC 把一节课拆成幻灯片、测验、模拟、讨论。第四版不改成聊天，而是把 h2 当作“可完成单元”，每单元一个检查点。</p></div>
+          <div class="card"><div class="h"><b>不借的部分</b></div><p>不做连续天数、不做排行榜、不做 AI 角色对话。这本书的读者是自学者，激励应来自“看懂了”，不是损失厌恶。</p></div>
+          <div class="card"><div class="h"><b>可度量的对标目标</b></div><p>首屏 1 次点击开读；任意课 1 次点击换课；查词 0 次页面跳转；练习提交后 1 次看到依据。</p></div>
+        </div>
+
+        <h3>模式覆盖到六个环节</h3>
+        <table>
+          <thead><tr><th>环节</th><th>主要参照</th><th>第四版落点</th></tr></thead>
+          <tbody>
+            <tr><td>导航</td><td>Duolingo 单一路径、Coursera 左侧周导航、MIT OCW 固定资源分区</td><td>首页“继续”、左栏卷内目录、每课固定四槽（正文/推导/练习/延伸）</td></tr>
+            <tr><td>阅读</td><td>Wikipedia Page Previews、Coursera 可搜索文字稿、OpenMAIC 交互单元</td><td>词条就地预览不推正文；正文按 h2 分节；节内 1 个检查点</td></tr>
+            <tr><td>练习</td><td>Brilliant 交互题与 skill check、Khan 课程挑战、OpenMAIC 测验</td><td>节内检查 + 课末 3–5 题 + 卷末综合挑战</td></tr>
+            <tr><td>反馈</td><td>Brilliant 分步提示、Khan 掌握度、Coursera 视频内测验</td><td>对错 + 依据 + 回看；提示梯度；课末掌握度</td></tr>
+            <tr><td>进度</td><td>Khan Course/Unit Mastery、Duolingo 每日目标</td><td>课/章/卷三层掌握度；只做“继续”，不做损失厌恶式 streak</td></tr>
+            <tr><td>移动端</td><td>Duolingo 底部导航、PhET 触控与键盘等价</td><td>52px 顶栏 + 56px 底栏；sheet 手势；44px 热区；图重排</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="principles" class="wrap">
+      <div class="kicker">5 第四版体验原则</div>
+      <h2>六条原则，用来裁决后面的每个设计</h2>
+      <div class="principles">
+        <div><b>01 一个下一步</b><span>任何页面都要有且只有一个主行动：开始第 1 课、继续 L0-07、做本节检查、看下一节。其余动作降为次要。</span></div>
+        <div><b>02 阅读不被打断</b><span>词条、公式、练习都在“旁边”打开，不移动正文、不遮住被点的对象、不跳页；关闭后回到原位置。</span></div>
+        <div><b>03 先给结论，再给依据</b><span>公式先给结论与前三步，来源与符号折叠；词条先给一句话解释，历史与出处后置。学习主线优先于元信息。</span></div>
+        <div><b>04 学会要能证明</b><span>每节至少一个可作答的检查点；反馈必须包含“对/错、依据、回看哪里”；掌握度由行为推导，不靠自报。</span></div>
+        <div><b>05 手机是主场景</b><span>390 不是 1280 的缩小版：单行顶栏、底部操作栏、图重排、半屏 sheet、44px 热区、单手可达。</span></div>
+        <div><b>06 可信优先于热闹</b><span>数字口径统一；无出处就明确标“待考”但不刷屏；内部文档退出主导航；不编造进度与来源。</span></div>
+      </div>
+    </section>
+
+    <section id="ia" class="wide">
+      <div class="kicker">6 信息架构</div>
+      <h2 class="wrap">五个目的地，三层深度，一套导航</h2>
+      <p class="wrap">从“八个平行入口”收敛为五个稳定目的地：课程、搜索、词条库、我的进度、关于。课程内部保持“卷 → 章 → 课 → 小节”三层；所有辅助内容（词条、公式、练习）不再是一级页面，而是课内的“情境层”。</p>
+
+      <figure class="wrap" style="padding:18px 10px; background:var(--page)">
+        <svg viewBox="0 0 980 560" role="img" aria-label="第四版信息架构图" style="width:100%;height:auto;font-family:var(--sans)">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" fill="#8b8476"/>
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="980" height="560" fill="#FFFDF7"/>
+          <!-- top level -->
+          <g font-size="13">
+            <rect x="40" y="30" width="150" height="46" fill="#1E5B5E"/>
+            <text x="115" y="58" fill="#fff" text-anchor="middle" font-size="14">课程</text>
+            <rect x="215" y="30" width="150" height="46" fill="#F0EADC" stroke="#DCD3C1"/>
+            <text x="290" y="58" fill="#3E3A33" text-anchor="middle" font-size="14">搜索 ⌘K</text>
+            <rect x="390" y="30" width="150" height="46" fill="#F0EADC" stroke="#DCD3C1"/>
+            <text x="465" y="58" fill="#3E3A33" text-anchor="middle" font-size="14">词条库</text>
+            <rect x="565" y="30" width="150" height="46" fill="#F0EADC" stroke="#DCD3C1"/>
+            <text x="640" y="58" fill="#3E3A33" text-anchor="middle" font-size="14">我的进度</text>
+            <rect x="740" y="30" width="150" height="46" fill="#F0EADC" stroke="#DCD3C1"/>
+            <text x="815" y="58" fill="#3E3A33" text-anchor="middle" font-size="14">关于 / 规范</text>
+          </g>
+          <!-- course tree -->
+          <g stroke="#8b8476" fill="none" marker-end="url(#ar)">
+            <path d="M115 76 L115 112"/>
+          </g>
+          <g font-size="12">
+            <rect x="40" y="112" width="150" height="34" fill="#FFFDF7" stroke="#1E5B5E"/>
+            <text x="115" y="134" fill="#1E5B5E" text-anchor="middle">首页 / 学习路径</text>
+            <path d="M115 146 L115 176" stroke="#8b8476" marker-end="url(#ar)"/>
+            <rect x="40" y="176" width="150" height="34" fill="#FFFDF7" stroke="#DCD3C1"/>
+            <text x="115" y="198" fill="#3E3A33" text-anchor="middle">八卷 · 卷页</text>
+            <path d="M115 210 L115 240" stroke="#8b8476" marker-end="url(#ar)"/>
+            <rect x="40" y="240" width="150" height="34" fill="#FFFDF7" stroke="#DCD3C1"/>
+            <text x="115" y="262" fill="#3E3A33" text-anchor="middle">章 · 课列表</text>
+            <path d="M115 274 L115 304" stroke="#8b8476" marker-end="url(#ar)"/>
+            <rect x="40" y="304" width="150" height="34" fill="#FFFDF7" stroke="#1E5B5E" stroke-width="2"/>
+            <text x="115" y="326" fill="#1E5B5E" text-anchor="middle" font-weight="700">课页</text>
+            <path d="M115 338 L115 368" stroke="#8b8476" marker-end="url(#ar)"/>
+            <rect x="40" y="368" width="150" height="34" fill="#FFFDF7" stroke="#DCD3C1"/>
+            <text x="115" y="390" fill="#3E3A33" text-anchor="middle">小节（h2）</text>
+          </g>
+          <!-- lesson context layer -->
+          <g>
+            <rect x="260" y="290" width="680" height="230" fill="#F7F2E7" stroke="#DCD3C1"/>
+            <text x="280" y="316" font-size="12" fill="#6E6759" font-family="var(--mono)" letter-spacing="1">课页内的“情境层” · 不换页</text>
+            <g font-size="12">
+              <rect x="282" y="334" width="140" height="60" fill="#FFFDF7" stroke="#DCD3C1"/>
+              <text x="352" y="358" fill="#3E3A33" text-anchor="middle">本节目录</text>
+              <text x="352" y="378" fill="#6E6759" text-anchor="middle" font-size="10">3/8 · 点击跳转</text>
+              <rect x="440" y="334" width="140" height="60" fill="#FFFDF7" stroke="#DCD3C1"/>
+              <text x="510" y="358" fill="#3E3A33" text-anchor="middle">词条</text>
+              <text x="510" y="378" fill="#6E6759" text-anchor="middle" font-size="10">右栏 / 半屏 sheet</text>
+              <rect x="598" y="334" width="140" height="60" fill="#FFFDF7" stroke="#DCD3C1"/>
+              <text x="668" y="358" fill="#3E3A33" text-anchor="middle">公式推导</text>
+              <text x="668" y="378" fill="#6E6759" text-anchor="middle" font-size="10">结论 → 步骤</text>
+              <rect x="756" y="334" width="160" height="60" fill="#FFFDF7" stroke="#DCD3C1"/>
+              <text x="836" y="358" fill="#3E3A33" text-anchor="middle">练习与反馈</text>
+              <text x="836" y="378" fill="#6E6759" text-anchor="middle" font-size="10">作答 → 依据 → 回看</text>
+            </g>
+            <g font-size="11" fill="#6E6759">
+              <text x="282" y="432">四条规则：</text>
+              <text x="282" y="454">· 同一时刻只开一个情境层，互斥；</text>
+              <text x="282" y="474">· 桌面在右栏，手机在底部 sheet；</text>
+              <text x="282" y="494">· 关闭后焦点与滚动位置回到触发点；</text>
+              <text x="282" y="514">· 全部支持键盘与深链接。</text>
+            </g>
+          </g>
+          <!-- search/term/progress -->
+          <g font-size="11" fill="#3E3A33">
+            <rect x="215" y="112" width="300" height="120" fill="#FFFDF7" stroke="#DCD3C1"/>
+            <text x="232" y="136" font-weight="700">搜索（命令面板）</text>
+            <text x="232" y="158">· 课节 / 词条 / 符号三组结果</text>
+            <text x="232" y="178">· 按卷分片，懒加载</text>
+            <text x="232" y="198">· 公式以 ⟨式⟩ 占位保留</text>
+            <text x="232" y="218">· ⌘K / 顶栏 / 手机底栏可达</text>
+
+            <rect x="545" y="112" width="200" height="120" fill="#FFFDF7" stroke="#DCD3C1"/>
+            <text x="562" y="136" font-weight="700">词条库</text>
+            <text x="562" y="158">· 2,566 条，按卷/类筛选</text>
+            <text x="562" y="178">· 概念 / 定理 / 人物 / 符号</text>
+            <text x="562" y="198">· 词条 → 出现位置</text>
+
+            <rect x="765" y="112" width="175" height="120" fill="#FFFDF7" stroke="#DCD3C1"/>
+            <text x="782" y="136" font-weight="700">我的进度</text>
+            <text x="782" y="158">· 继续卡</text>
+            <text x="782" y="178">· 八卷掌握度</text>
+            <text x="782" y="198">· 待复习</text>
+          </g>
+        </svg>
+        <figcaption><b>图 14</b> 第四版信息架构。课程是唯一主线，搜索/词条/进度是三条横切入口；词条、公式、练习降为课内情境层。</figcaption>
+      </figure>
+
+      <div class="wrap">
+        <table>
+          <thead><tr><th>页面</th><th>任务</th><th>主行动</th><th>关键模块</th></tr></thead>
+          <tbody>
+            <tr><td><b>首页 /</b></td><td>决定从哪开始</td><td>继续 / 开始第 1 课</td><td>继续卡、三步路径、八卷进度、样课试读</td></tr>
+            <tr><td><b>卷页 /v3/</b></td><td>选章选课</td><td>继续本卷下一课</td><td>卷目标、章折叠列表、每课状态、卷切换器</td></tr>
+            <tr><td><b>课页 /v3/l0-07/</b></td><td>读完并检查</td><td>下一节 / 做检查</td><td>左目录、正文、右情境栏、节末检查、课末练习</td></tr>
+            <tr><td><b>词条库 /terms/</b></td><td>系统查词</td><td>打开词条</td><td>卷/类筛选、字母/拼音索引、出现位置</td></tr>
+            <tr><td><b>搜索 /search/</b></td><td>定位任意内容</td><td>打开结果</td><td>三组结果、卷筛选、最近搜索</td></tr>
+            <tr><td><b>进度 /me/</b></td><td>知道学了什么</td><td>继续</td><td>掌握度、待复习、练习记录</td></tr>
+            <tr><td><b>关于 /about/</b></td><td>建立信任</td><td>读方法 / 反馈</td><td>作者、方法论、数据口径、勘误、许可</td></tr>
+          </tbody>
+        </table>
+
+        <h3>导航模型</h3>
+        <table>
+          <thead><tr><th></th><th>桌面 ≥1200</th><th>平板 768–1199</th><th>手机 &lt;768</th></tr></thead>
+          <tbody>
+            <tr><td><b>顶栏</b></td><td>56px：品牌 / 面包屑（卷·章·课）/ 上一课·第 12/30·下一课 / 搜索 / 进度 / 主题</td><td>56px：品牌 / 当前课 / 上一课·下一课 / 搜索</td><td>52px：返回 / 课号·标题 / 更多</td></tr>
+            <tr><td><b>左栏</b></td><td>248px 卷内目录，当前课高亮，章可折叠</td><td>抽屉（汉堡）</td><td>全屏目录（从底部栏进入）</td></tr>
+            <tr><td><b>右栏</b></td><td>320px 情境栏：本节目录 / 词条 / 公式 / 练习</td><td>抽屉（从右侧）</td><td>底部 sheet 52vh→88vh</td></tr>
+            <tr><td><b>底栏</b></td><td>无</td><td>无</td><td>56px：目录 / 查词 / 练习 / 进度</td></tr>
+            <tr><td><b>搜索</b></td><td>⌘K / 顶栏</td><td>顶栏</td><td>底栏“查词” + 顶栏更多</td></tr>
+          </tbody>
+        </table>
+        <p class="note">URL 保持静态可分享：<code>/v3/l0-07/</code>、<code>/v3/l0-07/#s-03</code>、<code>/v3/l0-07/?term=t-vol01-0001</code>。深链接打开词条/公式时，右栏或 sheet 自动展开，正文不滚动。</p>
+      </div>
+    </section>
+
+    <section id="flows" class="wrap">
+      <div class="kicker">7 关键流程</div>
+      <h2>八条流程，从“几步”压到“一步”</h2>
+      <p>每条流程都给出第三版实际步数与第四版目标步数。步数按“需要用户做出的独立决定/点击”计，滚动不计，但“必须滚过三屏才看到”计为一次迷失。</p>
+
+      <h3>7.1 进入课程</h3>
+      <div class="beforeafter">
+        <div class="ba bad"><div class="tag">第三版 · 3 步 + 2 次迷失</div>
+          <ol><li>首页点“开始阅读”</li><li>滚到目录，选一卷（八个等权）</li><li>进卷页，滚 1,479px（手机 2,603px）找第 1 课</li><li>点课进入</li></ol>
+        </div>
+        <div class="ba good"><div class="tag">第四版 · 1 步</div>
+          <ol><li>首页主按钮“开始第 1 课 / 继续 L0-07”直接进课</li><li>想选卷：点“查看全部八卷”，卷页首屏即目录</li></ol>
+        </div>
+      </div>
+
+      <h3>7.2 阅读</h3>
+      <div class="beforeafter">
+        <div class="ba bad"><div class="tag">第三版 · 无位置感</div>
+          <ol><li>进入 9,456px 长文</li><li>只有 2px 进度条与 11 个无目录的 h2</li><li>想回看某节只能长滚</li><li>下一课在页尾，需穿过 943px 词条区</li></ol>
+        </div>
+        <div class="ba good"><div class="tag">第四版 · 随时知道在哪</div>
+          <ol><li>左栏目录高亮当前节，点击跳转</li><li>顶栏“第 3/8 节” + 3px 进度</li><li>每节末“本节小结 / 下一节”卡</li><li>顶栏常驻“下一课”，页尾再给一次</li></ol>
+        </div>
+      </div>
+
+      <h3>7.3 查词</h3>
+      <div class="beforeafter">
+        <div class="ba bad"><div class="tag">第三版 · 正文横移 190px</div>
+          <ol><li>点术语</li><li>正文被推右 190px（1024 下重排）</li><li>读卡；想回看别处先关面板</li><li>要查同词别卷用法：去搜索页再找</li></ol>
+        </div>
+        <div class="ba good"><div class="tag">第四版 · 0 次页面跳转</div>
+          <ol><li>点术语（热区 44px）</li><li>右栏/半屏显示卡片，正文不动</li><li>卡内“本节还出现 3 次 / 相关词 4 个 / 在别卷的用法”</li><li>Esc 或点正文关闭，焦点回到原词</li></ol>
+        </div>
+      </div>
+
+      <h3>7.4 看公式推导</h3>
+      <div class="beforeafter">
+        <div class="ba bad"><div class="tag">第三版 · 首屏无推导</div>
+          <ol><li>点式子</li><li>左侧 400px 面板盖住原式</li><li>先读“来源/已知/待求/符号”</li><li>滚过一屏才看到第一步</li></ol>
+        </div>
+        <div class="ba good"><div class="tag">第四版 · 首屏就是推导</div>
+          <ol><li>点式子（原式保持在视野内）</li><li>右栏顶部 sticky 结论</li><li>步骤 1–3 首屏可见，basis 可点跳词条</li><li>来源/符号/代入/验算折叠在底部</li></ol>
+        </div>
+      </div>
+
+      <h3>7.5 做练习</h3>
+      <div class="beforeafter">
+        <div class="ba bad"><div class="tag">第三版 · 看解答</div>
+          <ol><li>滚到课末练习区</li><li>读题</li><li>点“+ 看解答”，直接看到完整答案</li><li>没有输入，也没有“我是否会”的判断</li></ol>
+        </div>
+        <div class="ba good"><div class="tag">第四版 · 先作答</div>
+          <ol><li>节内检查：1 题，选项/填空</li><li>提交 → 立即对错 + 一句依据</li><li>答错：提示 → 再试 → 看完整解答</li><li>课末 3–5 题，结果写入进度</li></ol>
+        </div>
+      </div>
+
+      <h3>7.6 看反馈</h3>
+      <div class="beforeafter">
+        <div class="ba bad"><div class="tag">第三版 · 三层断裂</div>
+          <ol><li>题内：只有整段解答</li><li>课后：没有掌握度</li><li>全局：进度页手动标状态</li></ol>
+        </div>
+        <div class="ba good"><div class="tag">第四版 · 一条反馈链</div>
+          <ol><li>题内：对/错 + 依据 + “回看第 3 节”</li><li>节末：本节 2/2，可“再练一题”</li><li>课末：掌握度 78%，列出错题</li><li>进度页：同一数据，可跳到错题所在节</li></ol>
+        </div>
+      </div>
+
+      <h3>7.7 跨节跳转</h3>
+      <div class="beforeafter">
+        <div class="ba bad"><div class="tag">第三版 · 4 步且丢位置</div>
+          <ol><li>前置是纯文本，不可点</li><li>去别卷：总目录 → 卷行 → 卷页 → 课</li><li>没有“相关课”</li><li>回来需重新找位置</li></ol>
+        </div>
+        <div class="ba good"><div class="tag">第四版 · ≤2 步</div>
+          <ol><li>前置/相关课/词条出现位置都是链接</li><li>⌘K 输入“L1-16”或“Γ 函数”直达</li><li>跨卷用卷切换器（1–8）</li><li>面包屑保留来源，返回原位</li></ol>
+        </div>
+      </div>
+
+      <h3>7.8 移动端单手操作</h3>
+      <div class="beforeafter">
+        <div class="ba bad"><div class="tag">第三版 · 拇指够不到</div>
+          <ol><li>顶栏 108px，搜索在第 9 个横滑项</li><li>下一课在页尾</li><li>词条关闭按钮 30×30 在右上</li><li>图需要盲横滑 416px</li></ol>
+        </div>
+        <div class="ba good"><div class="tag">第四版 · 底部可达</div>
+          <ol><li>底栏四项：目录 / 查词 / 练习 / 进度</li><li>主行动按钮在右下 56px</li><li>sheet 顶部把手 + 44px 关闭 + 下滑</li><li>图在 390 重排或分页，带 1/3 指示</li></ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="skeleton" class="wide">
+      <div class="kicker">8 页面骨架</div>
+      <h2 class="wrap">先定骨架，再谈视觉</h2>
+      <p class="wrap">下面是三张关键屏的低保真骨架：桌面课页（三栏稳定）、手机课页（单栏 + 底栏）、手机词条与练习（半屏情境层）。完整八屏可切换线框见 <a href="wireframes.html">wireframes.html</a>（独立文件，内联 CSS，无外部资源）。</p>
+
+      <div class="wide" style="max-width:1060px">
+        <h3>8.1 桌面课页 1280：左目录 / 中正文 / 右情境栏</h3>
+        <div class="wirebox desk">
+          <div class="bar"><i></i><i></i><i></i><span>1280 × 800 · 课页</span></div>
+          <div class="wire">
+            <div class="wtop"><span class="logo">数理炼气篇</span><span>第二卷 / 第 1 章 / L1-03</span><span class="spacer"></span><span>← L1-02</span><span>第 12 / 28 课</span><span>L1-04 →</span><span class="wchip"></span><span class="wbtn">⌘K</span></div>
+            <div class="wgrid">
+              <div class="wcol">
+                <div class="wmini" style="color:#1E5B5E;font-weight:700">第二卷 · 28 节</div>
+                <div class="wline"></div>
+                <div class="wmini">第 1 章 极限与微分</div>
+                <div style="border-left:2px solid #1E5B5E;padding-left:6px;margin:5px 0">
+                  <div class="wmini" style="color:#1E5B5E;font-weight:700">03 切线从哪儿来</div>
+                  <div class="wmini">04 四则运算的导数账本</div>
+                  <div class="wmini">05 再导一次</div>
+                </div>
+                <div class="wmini">第 2 章 级数与积分</div>
+                <div class="wline s"></div><div class="wline s"></div>
+                <div class="wmini" style="margin-top:12px">● 已掌握 12</div>
+                <div class="wmini">◐ 在读 3</div>
+                <div class="wmini">○ 未读 13</div>
+              </div>
+              <div class="wcol" style="border-style:solid">
+                <div class="wmini">第 1 章 · L1-03 · 建议 3 学时</div>
+                <div class="wtitle" style="width:46%"></div>
+                <div class="wline m"></div><div class="wline"></div>
+                <div class="wmini" style="margin:8px 0">前置：<span class="wterm">极限</span> · <span class="wterm">函数</span> · 可点</div>
+                <div style="font-weight:700;font-size:10px;color:#333;margin:12px 0 4px">03 切线从哪儿来</div>
+                <div class="wline"></div><div class="wline"></div><div class="wline s"></div>
+                <div class="weq">v = lim<sub>Δt→0</sub> Δs / Δt &nbsp;&nbsp;<span style="font-size:8px;color:#1E5B5E">点开看推导 ›</span></div>
+                <div class="wline"></div><div class="wline m"></div>
+                <div class="wfig">响应式插图（390 下重排，不横滑）</div>
+                <div class="wline"></div><div class="wline"></div><div class="wline s"></div>
+                <div style="border:1px solid #1E5B5E;background:#DCE9E7;padding:7px;margin-top:10px">
+                  <div class="wmini" style="color:#1E5B5E;font-weight:700">检查点 1/1 · 导数与切线</div>
+                  <div class="wmini">先作答，再看依据 →</div>
+                </div>
+                <div style="border:1px solid #ddd;padding:7px;margin-top:8px" class="wmini">下一节 · L1-04 四则运算的导数账本 →</div>
+              </div>
+              <div class="wcol" style="border-style:solid;background:#FBFBF8">
+                <div style="display:flex;gap:4px;font-size:8px;border-bottom:1px solid #ddd;padding-bottom:5px">
+                  <span style="border-bottom:2px solid #1E5B5E;padding-bottom:3px">本节目录</span><span>词条</span><span>公式</span>
+                </div>
+                <div class="wmini" style="margin-top:8px">01 一个负号能把 40 变 −40</div>
+                <div class="wmini" style="color:#1E5B5E;font-weight:700">02 切线从哪儿来 ← 当前</div>
+                <div class="wmini">03 四则运算的账本</div>
+                <div class="wmini">04 再导一次</div>
+                <div class="wmini">05 练习</div>
+                <div style="border-top:1px solid #ddd;margin:10px 0;padding-top:8px" class="wmini">阅读进度 62%</div>
+                <div style="height:3px;background:#e6e2d6"><div style="height:3px;width:62%;background:#1E5B5E"></div></div>
+                <div class="wcontext" style="margin-top:12px">
+                  <div class="wmini" style="color:#1E5B5E;font-weight:700">切线</div>
+                  <div class="wmini">曲线在某点附近最贴近的那条直线。</div>
+                  <div class="wmini" style="margin-top:6px">本节还出现 3 次 · 相关 4 个</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="note">骨架规则：左 248 / 中 704 / 右 320，间距 24；正文宽度不随情境层开关变化；右栏与正文各自滚动；顶栏常驻上一课/下一课。</p>
+
+        <h3>8.2 手机课页 390：单栏 + 底部操作栏</h3>
+        <div class="fig-row">
+          <div class="wirebox" style="margin:0">
+            <div class="bar"><i></i><i></i><i></i><span>390 × 760 · 阅读</span></div>
+            <div class="wire" style="padding:8px">
+              <div class="wphone">
+                <div class="wtop"><span>‹</span><span style="font-weight:700;color:#222">L1-03 切线从哪儿来</span><span class="spacer"></span><span>⋯</span></div>
+                <div class="bar2"></div>
+                <div class="body">
+                  <div class="wmini">第 1 章 · 3/8 节</div>
+                  <div style="height:14px;width:70%;background:#cfcab9;margin:7px 0"></div>
+                  <div class="wline"></div><div class="wline"></div><div class="wline m"></div>
+                  <div style="font-size:10px;font-weight:700;color:#333;margin:10px 0 4px">02 切线从哪儿来</div>
+                  <div class="wline"></div><div class="wline m"></div>
+                  <div class="weq" style="font-size:10px">v = lim Δs/Δt</div>
+                  <div class="wfig" style="height:88px">竖版图 / 1–3 分页</div>
+                  <div class="wline"></div><div class="wline s"></div>
+                  <div style="position:absolute;left:9px;right:9px;bottom:8px;border:1px solid #1E5B5E;background:#DCE9E7;padding:6px">
+                    <div class="wmini" style="color:#1E5B5E;font-weight:700">检查点 · 这题的切线斜率是？</div>
+                    <div class="wmini">作答 →</div>
+                  </div>
+                </div>
+                <div class="bottom"><span>☰ 目录</span><span>⌕ 查词</span><span>✎ 练习</span><span>◔ 进度</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="wirebox" style="margin:0">
+            <div class="bar"><i></i><i></i><i></i><span>390 × 760 · 词条 sheet</span></div>
+            <div class="wire" style="padding:8px">
+              <div class="wphone">
+                <div class="wtop"><span>‹</span><span style="font-weight:700;color:#222">L1-03 切线从哪儿来</span><span class="spacer"></span><span>⋯</span></div>
+                <div class="bar2"></div>
+                <div class="body" style="height:360px">
+                  <div class="wline"></div><div class="wline m"></div><div class="wline"></div>
+                  <div style="position:absolute;left:0;right:0;bottom:0;height:230px;background:#fff;border-top:1px solid #ccc;border-radius:12px 12px 0 0;padding:8px 10px">
+                    <div style="width:40px;height:4px;background:#ccc;border-radius:2px;margin:0 auto 8px"></div>
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                      <div style="font-size:11px;font-weight:700;color:#222">切线 <span style="font-weight:400;font-size:8px;color:#888">概念</span></div>
+                      <div style="width:22px;height:22px;border:1px solid #ccc;text-align:center;line-height:20px;font-size:10px">×</div>
+                    </div>
+                    <div class="wmini" style="margin-top:6px">曲线在某点附近最贴近的那条直线。</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px">
+                      <div class="wmini">谁提出：<br>牛顿 / 莱布尼茨</div>
+                      <div class="wmini">什么时候：<br>17 世纪</div>
+                    </div>
+                    <div class="wmini" style="margin-top:6px">本节还出现 3 次 · 相关词 4 个</div>
+                    <div style="margin-top:8px;background:#1E5B5E;color:#fff;text-align:center;font-size:9px;padding:6px">回到正文</div>
+                  </div>
+                </div>
+                <div class="bottom"><span>☰ 目录</span><span>⌕ 查词</span><span>✎ 练习</span><span>◔ 进度</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="note">sheet 默认 52vh，可上拉至 88vh；把手与关闭区合计 ≥44px；背景正文保留可见，不整页遮黑。</p>
+
+        <h3>8.3 练习与反馈：先作答，再给依据</h3>
+        <div class="wirebox">
+          <div class="bar"><i></i><i></i><i></i><span>390 · 课末练习</span></div>
+          <div class="wire" style="padding:14px 16px;font-size:12px;color:#3E3A33">
+            <div style="display:flex;justify-content:space-between;color:#6E6759;font-size:10px"><span>练习 2 / 4 · 变形</span><span>已对 1</span></div>
+            <div style="font-weight:700;margin:8px 0 4px">把 1/(√6−√2) 分母有理化，乘的是什么？</div>
+            <div style="border:1px solid #DCD3C1;padding:8px;margin:6px 0">A. √6−√2</div>
+            <div style="border:1.5px solid #1E5B5E;background:#DCE9E7;padding:8px;margin:6px 0">B. √6+√2 &nbsp; ✓</div>
+            <div style="border:1px solid #DCD3C1;padding:8px;margin:6px 0">C. 6−2</div>
+            <div style="background:#DCE9E7;border-left:3px solid #1E5B5E;padding:8px;margin-top:8px">
+              <b>对。</b>乘共轭式才能造出平方差 (√6)²−(√2)²=4。<br>
+              <a href="#" style="font-size:11px">回看第 4 节 · 平方差 ›</a>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <div style="flex:1;text-align:center;border:1px solid #ccc;padding:7px;font-size:11px">看提示</div>
+              <div style="flex:1;text-align:center;background:#1E5B5E;color:#fff;padding:7px;font-size:11px">下一题 →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="spec" class="wrap">
+      <div class="kicker">9 交互规范</div>
+      <h2>把“怎么做”写死，避免每个人一套</h2>
+
+      <h3>9.1 情境层（词条 / 公式 / 练习）</h3>
+      <table>
+        <thead><tr><th>场景</th><th>桌面 ≥1200</th><th>手机 &lt;768</th></tr></thead>
+        <tbody>
+          <tr><td>容器</td><td>右栏 320px，固定于顶栏下，独立滚动；不改变正文宽度</td><td>底部 sheet：默认 52vh，可上拉 88vh</td></tr>
+          <tr><td>打开</td><td>点击/Enter/Space；右栏切到对应 tab；触发词加 2px 描边</td><td>点击；sheet 180ms 上滑；正文保留可见</td></tr>
+          <tr><td>关闭</td><td>Esc / 关闭按钮 / 点正文；焦点回触发元素</td><td>下滑 &gt;80px / 点遮罩 / 44px 关闭 / 返回键</td></tr>
+          <tr><td>互斥</td><td colspan="2">同一时刻只开一个情境层；打开新的先关旧的，不叠影</td></tr>
+          <tr><td>滚动</td><td>正文与右栏独立；打开不改变 scrollY</td><td>锁 body；关闭恢复原 scrollY（±8px）</td></tr>
+          <tr><td>深链接</td><td colspan="2"><code>#t-&lt;id&gt;</code> / <code>#eq-&lt;id&gt;</code> / <code>#ex-&lt;id&gt;</code> 直接展开；不新增历史项</td></tr>
+        </tbody>
+      </table>
+
+      <h3>9.2 术语与公式触发</h3>
+      <ul>
+        <li><b>热区：</b>术语可见尺寸可小于 44，但用伪元素向上下各扩 8px，确保命中区 ≥44px 高；相邻术语热区不重叠。</li>
+        <li><b>视觉：</b>默认细下划线 + 颜色/线型双编码；hover 底色 8% 强调色；focus-visible 2px 外描边；已读词条不改变线型。</li>
+        <li><b>语义：</b><code>role="button" aria-expanded="false" aria-controls="term-panel"</code>；打开后 <code>aria-expanded="true"</code>。</li>
+        <li><b>公式：</b>整式可点，右上角 12px 角标常显；<code>role="button"</code> + <code>aria-label="展开式 1-1-1-01 的推导"</code>；推导卡顶部 sticky 结论，步骤默认展开，可折叠已完成项。</li>
+      </ul>
+
+      <h3>9.3 练习与反馈状态机</h3>
+      <table>
+        <thead><tr><th>状态</th><th>界面</th><th>可用动作</th><th>写入</th></tr></thead>
+        <tbody>
+          <tr><td>未作答</td><td>题干 + 输入/选项 + “提交”</td><td>提交、看提示（不计对错）</td><td>—</td></tr>
+          <tr><td>答错 1 次</td><td>红色边 + “再看一步提示”</td><td>重试、看提示、看解答</td><td>attempt=1</td></tr>
+          <tr><td>答错 ≥2 次</td><td>展开完整解答，标出关键一步</td><td>看解答、回看、下一题</td><td>attempt=n, solved=false</td></tr>
+          <tr><td>答对</td><td>绿色边 + 依据 + “回看第 N 节”</td><td>下一题、再练一题</td><td>solved=true</td></tr>
+          <tr><td>课末完成</td><td>掌握度 = 答对/总题；错题列表</td><td>重做错题、下一课</td><td>mastery 0–100</td></tr>
+        </tbody>
+      </table>
+      <p class="note">反馈文案规范：先判对错（≤6 字），再给依据（1 句），再给去处（1 个链接）。不写“很棒/再接再厉”，不写“显然/易得”。</p>
+
+      <h3>9.4 阅读状态定义</h3>
+      <table>
+        <thead><tr><th>状态</th><th>判定（自动）</th><th>页面表现</th></tr></thead>
+        <tbody>
+          <tr><td>未读</td><td>从未打开</td><td>空心圆</td></tr>
+          <tr><td>在读</td><td>打开且滚动 &lt;80% 或未做检查</td><td>半环</td></tr>
+          <tr><td>已练</td><td>完成课末练习但正确率 &lt;80%</td><td>半环 + 数字</td></tr>
+          <tr><td>已掌握</td><td>课末练习 ≥80% 且看过错题依据</td><td>实心圆</td></tr>
+        </tbody>
+      </table>
+      <p class="note">允许手动覆盖，但覆盖后显示“手动标记”，不伪装成自动掌握。</p>
+
+      <h3>9.5 动效规范</h3>
+      <ul>
+        <li>时长 180–240ms；只动 <code>transform</code> / <code>opacity</code>；不使用会改变布局的宽度/边距动画。</li>
+        <li>词条/公式：右栏内容 120ms 淡入，不横向滑动；手机 sheet 180ms 上滑，关闭 160ms。</li>
+        <li>步骤反馈：答对时底色 200ms 淡入，不加抖动/彩带；答错不震动。</li>
+        <li><code>prefers-reduced-motion</code> 下全部改为即时切换，保留状态颜色。</li>
+      </ul>
+    </section>
+
+    <section id="accept" class="wide">
+      <div class="kicker">10 体验验收标准</div>
+      <h2 class="wrap">能落到检查项的 48 条</h2>
+      <p class="wrap">分六组：任务路径（T）、可发现性（D）、可访问性（A）、移动端（M）、性能（P）、内容可信（C）。每条都给判据与验法；标“脚本”的可用 Playwright/CDP 自动跑，标“人工”的按清单走查。</p>
+      <div class="wrap">
+        <h3>10.1 任务完成路径</h3>
+        <table class="check">
+          <thead><tr><th>ID</th><th>标准</th><th>判据</th><th>验法</th></tr></thead>
+          <tbody>
+            <tr><td>T1</td><td>首页进入第 1 课</td><td>1 次点击；不经过卷页</td><td>脚本</td></tr>
+            <tr><td>T2</td><td>继续上次阅读</td><td>有进度时首屏出现“继续 Lx-xx”，1 次点击到课</td><td>脚本 + 人工</td></tr>
+            <tr><td>T3</td><td>课页换课</td><td>上一课/下一课各 1 次点击，顶栏常驻</td><td>脚本</td></tr>
+            <tr><td>T4</td><td>任意课到任意课</td><td>≤2 次操作（左目录或 ⌘K）</td><td>脚本</td></tr>
+            <tr><td>T5</td><td>查词</td><td>1 次点击；0 次页面跳转；正文位移 ≤2px</td><td>脚本</td></tr>
+            <tr><td>T6</td><td>看公式推导</td><td>打开后 1280 右栏首屏可见步骤 1；390 sheet 首屏可见步骤 1</td><td>脚本</td></tr>
+            <tr><td>T7</td><td>做练习</td><td>提交 1 次；反馈含对错 + 依据 + 回看链接</td><td>脚本</td></tr>
+            <tr><td>T8</td><td>跨卷</td><td>卷切换器 1 次；或 ⌘K 输入课号直达</td><td>脚本</td></tr>
+          </tbody>
+        </table>
+
+        <h3>10.2 可发现性</h3>
+        <table class="check">
+          <thead><tr><th>ID</th><th>标准</th><th>判据</th><th>验法</th></tr></thead>
+          <tbody>
+            <tr><td>D1</td><td>首屏三件事</td><td>5 秒测试中 5/5 被试能找到“开始/继续”“搜索”“目录”</td><td>人工（≥5 人）</td></tr>
+            <tr><td>D2</td><td>一级导航克制</td><td>顶栏一级项 ≤5；内部文档不在主导航</td><td>脚本</td></tr>
+            <tr><td>D3</td><td>位置感</td><td>课页始终显示“卷·章·第 N/M 课”；当前节在目录高亮</td><td>脚本</td></tr>
+            <tr><td>D4</td><td>下一步唯一</td><td>每屏主按钮 ≤1 个；颜色/尺寸显著高于次要动作</td><td>人工</td></tr>
+            <tr><td>D5</td><td>数字口径</td><td>“词条”只指去重条数（2,566）；出现次数另称“标注处”</td><td>脚本/人工</td></tr>
+            <tr><td>D6</td><td>练习可见</td><td>课页顶栏或底栏可 1 次到达练习；节末有检查点入口</td><td>脚本</td></tr>
+          </tbody>
+        </table>
+
+        <h3>10.3 可访问性与键盘</h3>
+        <table class="check">
+          <thead><tr><th>ID</th><th>标准</th><th>判据</th><th>验法</th></tr></thead>
+          <tbody>
+            <tr><td>A1</td><td>目标尺寸</td><td>所有可交互目标 ≥24×24；主要操作 ≥44×44</td><td>脚本</td></tr>
+            <tr><td>A2</td><td>对比度</td><td>正文 ≥4.5:1；大字 ≥3:1；徽标 ≥4.5:1</td><td>脚本 + 人工</td></tr>
+            <tr><td>A3</td><td>跳转链接</td><td>Tab 第一站是“跳到正文”，回车后焦点在 h1</td><td>脚本</td></tr>
+            <tr><td>A4</td><td>术语语义</td><td><code>.term</code> 有 role=button、aria-expanded、可读名称</td><td>脚本</td></tr>
+            <tr><td>A5</td><td>抽屉焦点</td><td>打开后焦点入内、背景 inert、Tab 不逃逸、Esc 回触发点</td><td>脚本</td></tr>
+            <tr><td>A6</td><td>键盘全流程</td><td>8 条关键流程可仅用键盘完成</td><td>脚本 + 人工</td></tr>
+            <tr><td>A7</td><td>顺序与标题</td><td>标题层级不跳级；面板标题不进入正文大纲</td><td>脚本</td></tr>
+            <tr><td>A8</td><td>图的可访问性</td><td>每图有 title/desc 或 aria-label；交互图有键盘路径与文字读数</td><td>脚本 + 人工</td></tr>
+            <tr><td>A9</td><td>不只靠颜色</td><td>术语三类有颜色 + 线型；对错有图标 + 文案</td><td>人工</td></tr>
+            <tr><td>A10</td><td>缩放</td><td>200% 缩放无内容丢失、无横向滚动</td><td>脚本</td></tr>
+            <tr><td>A11</td><td>减少动效</td><td><code>prefers-reduced-motion</code> 下无位移动画，状态仍可辨</td><td>脚本</td></tr>
+            <tr><td>A12</td><td>读屏</td><td>NVDA/VoiceOver 能读出“术语，按钮，已折叠”；公式可读 aria-label</td><td>人工</td></tr>
+          </tbody>
+        </table>
+
+        <h3>10.4 移动端</h3>
+        <table class="check">
+          <thead><tr><th>ID</th><th>标准</th><th>判据</th><th>验法</th></tr></thead>
+          <tbody>
+            <tr><td>M1</td><td>无横向滚动</td><td><code>scrollWidth − innerWidth ≤ 1</code></td><td>脚本</td></tr>
+            <tr><td>M2</td><td>图完整</td><td>所有图在 390 完整可见，或分页且显示 1/3 与左右按钮</td><td>脚本 + 人工</td></tr>
+            <tr><td>M3</td><td>顶栏高度</td><td>≤56px，单行；不换行、不横向滚动</td><td>脚本</td></tr>
+            <tr><td>M4</td><td>底部操作栏</td><td>56px，四项；正文 <code>padding-bottom</code> ≥ 栏高 + 16px</td><td>脚本</td></tr>
+            <tr><td>M5</td><td>热区</td><td>术语 ≥44px 高；按钮/选项 ≥44×44</td><td>脚本</td></tr>
+            <tr><td>M6</td><td>sheet 手感</td><td>52vh 默认、上拉 88vh、下滑关闭、关闭按钮 44×44</td><td>人工</td></tr>
+            <tr><td>M7</td><td>单手</td><td>主操作位于屏幕右下 1/4；不依赖顶部</td><td>人工</td></tr>
+            <tr><td>M8</td><td>字号与行高</td><td>正文 ≥18px；行高 ≥1.7；左右边距 ≥20px</td><td>脚本</td></tr>
+            <tr><td>M9</td><td>安全区</td><td>iPhone 刘海/底部条不遮挡顶栏与底栏</td><td>人工</td></tr>
+            <tr><td>M10</td><td>断网</td><td>飞行模式下打开已缓存课页，正文、公式、图、词条可用</td><td>人工</td></tr>
+          </tbody>
+        </table>
+
+        <h3>10.5 性能与稳定</h3>
+        <table class="check">
+          <thead><tr><th>ID</th><th>标准</th><th>判据</th><th>验法</th></tr></thead>
+          <tbody>
+            <tr><td>P1</td><td>首屏资源</td><td>关键 CSS+JS ≤300KB gzip（现状课页 1,055KB）</td><td>脚本</td></tr>
+            <tr><td>P2</td><td>搜索索引</td><td>按卷分片，单片 ≤80KB gzip；首屏不加载全量</td><td>脚本</td></tr>
+            <tr><td>P3</td><td>LCP</td><td>4G 模拟 ≤2.5s</td><td>脚本</td></tr>
+            <tr><td>P4</td><td>CLS</td><td>≤0.1；面板开关不引起正文重排</td><td>脚本</td></tr>
+            <tr><td>P5</td><td>无 JS 降级</td><td>正文纯文本 ≥95%；词条 details 可展开</td><td>脚本</td></tr>
+            <tr><td>P6</td><td>零错误</td><td>console error 0、KaTeX error 0、404 = 0</td><td>脚本</td></tr>
+            <tr><td>P7</td><td>深链接</td><td>#t/#eq/#ex 直达并展开；刷新后仍成立</td><td>脚本</td></tr>
+          </tbody>
+        </table>
+
+        <h3>10.6 内容可信</h3>
+        <table class="check">
+          <thead><tr><th>ID</th><th>标准</th><th>判据</th><th>验法</th></tr></thead>
+          <tbody>
+            <tr><td>C1</td><td>出处完整率</td><td>≥90% 词条有可定位出处；未达标前页面不得宣称“带出处”</td><td>脚本 + 抽检</td></tr>
+            <tr><td>C2</td><td>不刷屏</td><td>一张卡最多一处“来源待考”，其余缺失合并为状态徽标</td><td>脚本</td></tr>
+            <tr><td>C3</td><td>统计口径</td><td>词条 / 标注处 / 公式卡 / 图 四个数字定义写在同一处</td><td>人工</td></tr>
+            <tr><td>C4</td><td>过时文案</td><td>“符号带下划线”“第二版”等失效/内部表述命中 0</td><td>脚本</td></tr>
+            <tr><td>C5</td><td>勘误与反馈</td><td>每页可 2 次点击内提交勘误；关于页列出更新日期与范围</td><td>人工</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="collab" class="wrap">
+      <div class="kicker">11 视觉与动效分工</div>
+      <h2>哪些必须等视觉/动效，哪些现在就能做</h2>
+      <p>为避免“等视觉稿才动工”，把工作分成三类：UX 可独立落地（结构/流程/语义/验收脚本）、需要视觉定稿（颜色/字体/组件外观）、需要动效配合（过渡/反馈节奏）。</p>
+      <table>
+        <thead><tr><th>工作项</th><th>体验设计（可独立）</th><th>需要视觉</th><th>需要动效</th></tr></thead>
+        <tbody>
+          <tr><td>信息架构与导航</td><td>五目的地、三层深度、顶栏/左栏/底栏结构、URL</td><td>图标与品牌位</td><td>—</td></tr>
+          <tr><td>课页三栏</td><td>栅格、断点、面板互斥、滚动策略</td><td>栏宽比例、分隔线、密度</td><td>面板切换</td></tr>
+          <tr><td>词条卡</td><td>字段顺序、来源折叠、相关词、热区</td><td>徽标、类别色、卡片排版</td><td>展开/关闭、跳转高亮</td></tr>
+          <tr><td>公式卡</td><td>结论置顶、步骤、basis 链接、复制</td><td>步骤排版、公式与文字混排</td><td>步骤折叠、结论 sticky</td></tr>
+          <tr><td>练习与反馈</td><td>状态机、提示梯度、反馈文案、回看链接</td><td>对错色、选项态、进度点</td><td>提交反馈、答对过渡</td></tr>
+          <tr><td>搜索</td><td>分组、筛选、公式占位、空结果</td><td>结果卡层级、高亮样式</td><td>命令面板开合</td></tr>
+          <tr><td>进度</td><td>状态定义、继续卡、掌握度公式</td><td>进度环/条、卷封面</td><td>进度变化</td></tr>
+          <tr><td>移动端</td><td>52/56px 栏、sheet 断点、图重排规则、热区</td><td>图标、底部栏、图的分页控件</td><td>sheet 手势、翻页</td></tr>
+          <tr><td>可访问性</td><td>语义、焦点、对比阈值、键盘路径、验收脚本</td><td>焦点环样式</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p class="note">建议协作顺序：UX 先交“骨架 + 状态机 + 验收表”→ 视觉在同一骨架上做组件与令牌 → 动效只在已确定的转场上加时间曲线。避免先出视觉稿再倒推结构。</p>
+    </section>
+
+    <section id="roadmap" class="wrap">
+      <div class="kicker">12 落地顺序</div>
+      <h2>先修“读得下去”，再做“学得会”</h2>
+      <table>
+        <thead><tr><th>批次</th><th>内容</th><th>对应验收</th><th>为什么先做</th></tr></thead>
+        <tbody>
+          <tr><td><b>P0</b><br><span class="tagline">体验地基</span></td><td>手机插图重排；顶栏 52/56px；课内左目录 + 上一/下一课；词条改右栏不推挤；公式卡结论置顶；搜索结果可读；练习最小闭环；进度回写</td><td>T1–T8、M1–M8、A1–A5</td><td>这些直接决定“能不能读完一节课”，且不依赖视觉定稿</td></tr>
+          <tr><td><b>P1</b><br><span class="tagline">产品化</span></td><td>首页继续卡与学习路径；卷页首屏目录；八卷切换器；命令面板；词条库页；进度页重做；出处完整度提升</td><td>D1–D6、C1–C5、P1–P4</td><td>把“能读”变成“知道下一步”，建立商业级完整度</td></tr>
+          <tr><td><b>P2</b><br><span class="tagline">增强</span></td><td>节内检查点自动插入；掌握度推荐；错题本；图的可操作无障碍；AI 答疑（可选）</td><td>A6–A12、P5–P7</td><td>在稳定骨架上增加个性化，不改变主流程</td></tr>
+        </tbody>
+      </table>
+      <p>不建议在 P0 之前做“聊天式阅读”。聊天会把线性论证拆成碎片，而物理教材的主线依赖前后照应；更稳的做法是“分节卡片流 + 节末继续”，保留论证完整，又给手机节奏。</p>
+    </section>
+
+    <section id="evidence" class="wrap">
+      <div class="kicker">13 证据与口径</div>
+      <h2>数字从哪来</h2>
+      <table>
+        <thead><tr><th>结论</th><th>数字/证据</th><th>来源</th></tr></thead>
+        <tbody>
+          <tr><td>课页长度与正文规格</td><td>9,456px；688px；19px/33.25px；11 h2；32 term；8 eq；3 图</td><td>CDP 度量 <code>sample/L0-01.html</code> @1280</td></tr>
+          <tr><td>词条打开导致正文横移</td><td>296→486（+190）；1024 下 688→588 重排</td><td>CDP 度量，<code>assets/glossary.css</code> 第 36–38 行</td></tr>
+          <tr><td>手机顶栏</td><td>108px；导航内容 436px；末项 x=414</td><td>CDP 度量 @390</td></tr>
+          <tr><td>手机插图溢出</td><td>stage 748 / client 332 / overflow 416（L0-01、L1-01、L5-01 全部命中）</td><td>CDP 度量 @390</td></tr>
+          <tr><td>热区</td><td>term 最小 19×24，平均高 32；136 可交互 / 109 &lt;44</td><td>CDP 度量 @390</td></tr>
+          <tr><td>词条出处</td><td>vol01 301 条：295 pending、6 partial；vol02 317/318 pending；vol08 238/238</td><td><code>glossary/volNN.json</code></td></tr>
+          <tr><td>搜索</td><td>1,280 条；1,027KB raw / 366KB gz；80 条上限</td><td><code>data/search-index.js</code>、<code>search.html</code></td></tr>
+          <tr><td>资源体积</td><td>课页 17 个子资源 1,850KB raw / 1,055KB gz；KaTeX CSS 1,424KB</td><td>本地文件与 gzip 计算</td></tr>
+          <tr><td>规模口径</td><td>2,566 条词条；14,540 处可标注出现；2,051 式；2,104 卡；178 课</td><td><code>glossary/summary.json</code>、<code>curriculum.json</code>、<code>docs/versions.md</code></td></tr>
+          <tr><td>进度页样式失效</td><td><code>notes/notes.css</code> 有 <code>.prog-chip</code> 规则，但 <code>progress.html</code> 未加载该样式表</td><td><code>progress.html</code> + <code>notes/notes.css</code> 第 195–208 行</td></tr>
+          <tr><td>符号页文案失效</td><td>写“正文里带下划虚线的符号”，第三版已取消符号勾画</td><td><code>symbols.html</code> 第 27 行；需求 H13</td></tr>
+        </tbody>
+      </table>
+
+      <h3>对标来源</h3>
+      <ul class="srcs">
+        <li>OpenMAIC（清华 THU-MAIC）：<a href="https://openmaic.chat/zh">openmaic.chat/zh</a>；开源仓库 <a href="https://github.com/THU-MAIC/OpenMAIC">github.com/THU-MAIC/OpenMAIC</a>。交互幻灯片、测验、模拟实验、实时讨论，AI 教师/助教/同学分工。</li>
+        <li>Khan Academy：<a href="https://support.khanacademy.org/hc/en-us/articles/360007253831-What-is-self-paced-Mastery">What is self-paced Mastery?</a>（Course/Unit Mastery、mastery points、Familiar→Proficient→Mastered）。</li>
+        <li>Brilliant：<a href="https://brilliant.org/faq/">FAQ</a>、<a href="https://brilliant.org/resources/choosing-brilliant/how-brilliant-teaches-math/">How Brilliant teaches math</a>（交互题、即时反馈、分步提示、skill check）。</li>
+        <li>Duolingo：<a href="https://blog.duolingo.com/new-duolingo-home-screen-design/">The Science Behind Duolingo’s Home Screen Redesign</a>（单一路径、单元分组）。</li>
+        <li>Coursera：<a href="https://onlinelearning.utoronto.ca/wp-content/uploads/2020/05/Coursera-Learner-Guide-2020-SGS.pdf">Learner Guide</a>（左侧周导航、Resume、可搜索文字稿）；视频内测验效果见 <a href="https://hci.stanford.edu/publications/2016/invideo/invideo-las2016.pdf">Stanford HCI 研究</a>。</li>
+        <li>MIT OpenCourseWare：<a href="https://support.learn.mit.edu/hc/en-us/articles/44087971648539-How-do-I-find-courses-on-MIT-OpenCourseWare">课程结构说明</a>（Syllabus / Lecture Notes / Assignments / Exams）。</li>
+        <li>PhET：<a href="https://phet.colorado.edu/si/inclusive-design/accessibility-statement">Accessibility Statement</a>（键盘导航、听觉描述、模态等价）。</li>
+        <li>Wikipedia：<a href="https://wikimediafoundation.org/news/2018/04/17/wikipedia-page-previews/">Page Previews</a>（就地预览，减少来回跳转）。</li>
+        <li>WCAG 2.2：<a href="https://www.w3.org/WAI/content-assets/wcag-act-rules/testcases/0ssw9k/349a8b4b881ab5380ed63e4e0d8e26d8bd1ad025.html">2.5.8 Target Size (Minimum)</a>；44×44 说明见 <a href="https://www.wcag.com/developers/2-5-8-target-size-minimum-level-aa/">WCAG.com</a>。</li>
+        <li>行宽与可读性：<a href="https://accessibility.umn.edu/creating-accessible-content/create-accessible-documents-messages/text">University of Minnesota · Text</a>（45–75 字符/行）。</li>
+      </ul>
+
+      <h3>边界声明</h3>
+      <ul>
+        <li>本报告与 <a href="wireframes.html">wireframes.html</a> 是审计与方案交付物，放在 <code>ux-audit-v4/</code>，不参与站点构建、不进入 GitHub Pages、未修改任何现有页面与数据文件。</li>
+        <li>所有截图来自当前工作区提交 <code>9c56eb0</code> 的本地渲染；1280×900、390×844、DPR 1、未登录、默认主题。</li>
+        <li>未做真实用户测试；D1 的可发现性指标需在第四版原型上补做 5 人测试。</li>
+      </ul>
+    </section>
+
+    <footer class="wrap">
+      <p>landau-v3 第四版 · UX 审计与体验架构 · 2026-12-15 · 体验设计（致雨工作室）</p>
+      <p>配套文件：<a href="wireframes.html">八屏线框稿</a> · 截图目录 <code>shots/</code></p>
+    </footer>
+</main>
+</div>
+</body>
+</html>

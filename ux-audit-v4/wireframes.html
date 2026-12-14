@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四版线框稿 · 8 屏</title>
+<style>
+  :root{
+    --paper:#F7F2E7; --page:#FFFDF7; --ink:#1B1A17; --ink2:#3E3A33;
+    --muted:#6E6759; --rule:#DCD3C1; --rule2:#EBE4D6; --term:#F0EADC;
+    --accent:#1E5B5E; --red:#A8432B; --warm:#8A6428;
+    --sans:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    --serif:"Songti SC","Noto Serif SC",Georgia,serif;
+    --mono:Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink2);font-family:var(--sans);font-size:14px;line-height:1.7}
+  header.top{padding:26px clamp(18px,4vw,54px) 14px;border-bottom:1px solid var(--rule);background:var(--page)}
+  header.top h1{font-family:var(--serif);font-size:26px;margin:0 0 4px;color:var(--ink)}
+  header.top p{margin:0;color:var(--muted);font-size:13px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:14px clamp(18px,4vw,54px);background:var(--page);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:20}
+  .tabs button{font-family:var(--sans);font-size:12.5px;padding:6px 12px;border:1px solid var(--rule);background:var(--paper);color:var(--muted);cursor:pointer;border-radius:2px}
+  .tabs button[aria-selected="true"]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+  .stage{padding:26px clamp(12px,3vw,40px) 60px}
+  .screen{display:none}
+  .screen.active{display:block}
+  .canvas{width:100%;overflow:hidden;position:relative}
+  .frame{transform-origin:top left;background:#fff;border:1px solid #cfcabb;box-shadow:0 10px 30px rgba(30,25,15,.08);position:relative}
+  .frame.desktop{width:1280px;height:800px}
+  .frame.mobile{width:390px;height:844px;margin:0 auto;border-radius:20px;border:7px solid #23211d;overflow:hidden}
+  .annot{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:22px 0 0;font-size:12.5px}
+  .annot div{border-top:1px solid var(--rule);padding-top:8px;color:var(--ink2)}
+  .annot b{color:var(--accent);font-family:var(--mono);font-size:11px;margin-right:6px}
+  .cap{font-size:12px;color:var(--muted);margin-top:10px}
+  .mono{font-family:var(--mono)}
+  .note{font-size:12px;color:var(--muted);border-left:2px solid var(--rule);padding-left:10px;margin:12px 0}
+
+  /* ---- wire primitives ---- */
+  .tb{height:56px;display:flex;align-items:center;gap:14px;padding:0 28px;border-bottom:1px solid #e3ded1;font-size:12px;color:#6b6456;background:#fff}
+  .tb .logo{font-family:var(--serif);font-weight:700;font-size:17px;color:#1B1A17;letter-spacing:.04em}
+  .tb .crumb{color:#8a8273}
+  .tb .sp{flex:1}
+  .tb .ico{width:30px;height:30px;border:1px solid #d9d3c4;display:grid;place-items:center;font-size:12px;color:#6b6456}
+  .tb .nav{padding:6px 8px;border:1px solid transparent}
+  .tb .nav:hover{border-color:#d9d3c4}
+  .tb .prim{background:#1E5B5E;color:#fff;padding:7px 12px;font-size:11.5px}
+  .prog{height:3px;background:#eae5d8}
+  .prog i{display:block;height:3px;background:#1E5B5E;width:44%}
+  .cols{display:grid;grid-template-columns:248px minmax(0,1fr) 320px;height:741px}
+  .left{border-right:1px solid #e8e2d4;padding:18px 14px;overflow:hidden;background:#fff}
+  .center{padding:30px 44px;overflow:hidden;background:#fff}
+  .right{border-left:1px solid #e8e2d4;padding:14px 16px;background:#fcfbf7;overflow:hidden}
+  .lt{font-size:11px;letter-spacing:.08em;color:#8a8273;margin:12px 0 6px}
+  .li{font-size:12px;color:#5e584c;padding:5px 6px;border-left:2px solid transparent;margin:1px 0}
+  .li.on{color:#1E5B5E;border-left-color:#1E5B5E;background:#f0f6f4;font-weight:700}
+  .li.sub{padding-left:16px;color:#7a7365}
+  .dot{display:inline-block;width:6px;height:6px;border-radius:50%;border:1px solid #b9b09c;margin-right:6px;vertical-align:1px}
+  .dot.f{background:#1E5B5E;border-color:#1E5B5E}
+  .dot.h{border-color:#1E5B5E;border-top-color:transparent;transform:rotate(45deg)}
+  .h1{font-family:var(--serif);font-size:40px;line-height:1.2;color:#1B1A17;margin:10px 0 12px;letter-spacing:.02em}
+  .kick{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:#1E5B5E}
+  .sub{font-family:var(--serif);font-size:18px;color:#3E3A33;line-height:1.7;margin:0 0 12px}
+  .meta{font-size:11px;color:#8a8273;display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:10px;border-top:1px solid #e8e2d4;margin-bottom:18px}
+  .meta a{color:#1E5B5E;text-decoration:none;border-bottom:1px solid rgba(30,91,94,.3)}
+  .h2{font-family:var(--sans);font-weight:700;font-size:20px;color:#1B1A17;margin:26px 0 8px;padding-top:10px;border-top:1px solid #e8e2d4;display:flex;gap:10px;align-items:baseline}
+  .h2 span{font-family:var(--mono);font-size:10px;color:#a39a87;letter-spacing:.1em}
+  .p{font-family:var(--serif);font-size:17px;line-height:1.9;color:#3E3A33;margin:0 0 10px}
+  .p .ln{display:block;height:9px;background:#e7e2d5;margin:7px 0;border-radius:1px}
+  .p .ln.s{width:62%}
+  .p .ln.m{width:84%}
+  .term{border-bottom:1px solid #1E5B5E;color:#1E5B5E;padding-bottom:1px}
+  .eq{border:1px solid #e6e0d2;background:#fff;padding:12px;text-align:center;font-family:Georgia,serif;font-size:17px;color:#2b2822;margin:12px 0;position:relative}
+  .eq:after{content:"↗ 推导";position:absolute;right:8px;top:6px;font-family:var(--sans);font-size:9px;color:#1E5B5E;border:1px solid #cfe0dc;padding:1px 4px;background:#f2f8f6}
+  .fig{border:1px solid #e6e0d2;background:#fbfaf6;height:150px;display:grid;place-items:center;color:#a39a87;font-size:11px;margin:12px 0;position:relative}
+  .fig:before{content:"图 1-03 · 竖版重排 / 1–3 分页";position:absolute;left:8px;top:6px;font-family:var(--mono);font-size:9px;color:#8a8273}
+  .check{border:1px solid #1E5B5E;background:#f2f8f6;padding:12px 14px;margin:16px 0}
+  .check b{color:#1E5B5E;font-size:13px}
+  .check p{margin:2px 0 0;font-size:11.5px;color:#5e584c}
+  .next{border:1px solid #ddd7c8;background:#fff;padding:10px 12px;font-size:12px;display:flex;justify-content:space-between;margin-top:10px}
+  .next b{color:#1B1A17}
+  .tabs2{display:flex;gap:12px;font-size:11.5px;border-bottom:1px solid #e3ddcf;padding-bottom:7px;color:#8a8273}
+  .tabs2 b{color:#1E5B5E;border-bottom:2px solid #1E5B5E;padding-bottom:7px;margin-bottom:-8px}
+  .cardw{border:1px solid #e3ddcf;background:#fff;padding:10px 11px;margin-top:10px}
+  .cardw h4{margin:0 0 4px;font-size:13px;color:#1B1A17}
+  .cardw p{margin:0;font-size:11.5px;color:#6b6456;line-height:1.65}
+  .cardw .k{font-size:12px;color:#3E3A33;margin-top:6px}
+  .btnw{display:inline-block;background:#1E5B5E;color:#fff;font-size:11.5px;padding:6px 12px}
+  .btnw.ghost{background:#fff;color:#5e584c;border:1px solid #d9d3c4}
+  .roww{display:flex;gap:8px;align-items:center}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chip{font-size:10px;border:1px solid #d9d3c4;padding:2px 7px;color:#6b6456;background:#fff}
+  .chip.on{border-color:#1E5B5E;color:#1E5B5E}
+  .volrow{display:grid;grid-template-columns:44px 1fr 120px 110px;gap:12px;align-items:center;border-top:1px solid #e8e2d4;padding:12px 2px}
+  .volrow b{font-family:var(--serif);font-size:17px;color:#1B1A17;display:block}
+  .volrow .sm{font-size:11px;color:#8a8273}
+  .bar{height:4px;background:#eae5d8}
+  .bar i{display:block;height:4px;background:#1E5B5E}
+  .badge{display:inline-block;font-size:9px;border:1px solid #d9d3c4;padding:1px 5px;color:#8a8273}
+  .badge.ok{color:#1E5B5E;border-color:#bcd4cf}
+
+  /* mobile */
+  .mtb{height:52px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid #e6e0d2;font-size:11.5px;color:#6b6456;background:#fff}
+  .mtb .t{font-weight:700;color:#1B1A17;font-size:12px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .mbody{padding:16px 20px 70px;background:#fff;height:calc(100% - 119px);overflow:hidden;position:relative}
+  .mtitle{font-family:var(--serif);font-size:26px;line-height:1.3;color:#1B1A17;margin:6px 0 8px}
+  .mh2{font-weight:700;font-size:16px;color:#1B1A17;margin:18px 0 6px;padding-top:8px;border-top:1px solid #e8e2d4}
+  .mp{font-family:var(--serif);font-size:15px;line-height:1.85;color:#3E3A33;margin:0 0 8px}
+  .mbar{position:absolute;left:0;right:0;bottom:0;height:56px;padding-bottom:6px;border-top:1px solid #e6e0d2;background:#fff;display:flex;align-items:center;justify-content:space-around;font-size:10px;color:#5e584c}
+  .mbar div{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .mbar i{width:18px;height:18px;border:1px solid #c9c2b2;display:block;border-radius:3px}
+  .mbar .on{color:#1E5B5E}
+  .mbar .on i{border-color:#1E5B5E;background:#eaf4f1}
+  .fab{position:absolute;right:14px;bottom:70px;width:52px;height:52px;border-radius:50%;background:#1E5B5E;color:#fff;display:grid;place-items:center;font-size:11px;box-shadow:0 6px 16px rgba(30,91,94,.3)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;height:56%;background:#fff;border-top:1px solid #cfc8b8;border-radius:14px 14px 0 0;box-shadow:0 -8px 24px rgba(30,25,15,.12);padding:8px 16px 14px;z-index:5}
+  .sheet .handle{width:44px;height:4px;background:#cfc8b8;border-radius:2px;margin:0 auto 10px}
+  .sheet .sh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+  .sheet .sh b{font-family:var(--serif);font-size:19px;color:#1B1A17}
+  .sheet .x{width:32px;height:32px;border:1px solid #d9d3c4;display:grid;place-items:center;color:#6b6456}
+  .dl{display:grid;grid-template-columns:64px 1fr;gap:6px;font-size:11.5px;margin:6px 0}
+  .dl dt{color:#8a8273}
+  .dl dd{margin:0;color:#3E3A33}
+  .src{background:#f7f5ee;border-left:2px solid #d9d3c4;padding:6px 8px;font-size:10.5px;color:#8a8273;margin:8px 0}
+  .qopt{border:1px solid #d9d3c4;padding:9px 10px;font-size:12px;margin:6px 0;background:#fff}
+  .qopt.ok{border:1.5px solid #1E5B5E;background:#f2f8f6}
+  .fb{border-left:3px solid #1E5B5E;background:#f2f8f6;padding:8px 10px;font-size:11.5px;margin-top:8px}
+  .fb b{color:#1E5B5E}
+  .overlay{position:absolute;inset:0;background:rgba(27,26,23,.18);z-index:4}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>第四版线框稿 · 8 屏</h1>
+  <p>低保真，只表达结构与状态，不表达最终视觉。桌面 1280×800、手机 390×844；缩放以适配窗口。对应报告：<a href="index.html">UX 审计与体验架构</a>。</p>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-t="home">① 首页 1280</button>
+  <button role="tab" aria-selected="false" data-t="volume">② 卷页 1280</button>
+  <button role="tab" aria-selected="false" data-t="lesson">③ 课页 1280</button>
+  <button role="tab" aria-selected="false" data-t="formula">④ 公式 1280</button>
+  <button role="tab" aria-selected="false" data-t="phone">⑤ 课页 390</button>
+  <button role="tab" aria-selected="false" data-t="term">⑥ 词条 390</button>
+  <button role="tab" aria-selected="false" data-t="practice">⑦ 练习 390</button>
+  <button role="tab" aria-selected="false" data-t="progress">⑧ 进度 1280</button>
+</nav>
+
+<div class="stage">
+  <!-- 1 HOME -->
+  <section class="screen active" id="s-home">
+    <div class="canvas"><div class="frame desktop">
+      <div class="tb">
+        <span class="logo">数理炼气篇</span><span class="crumb">从初中到朗道场论</span><span class="sp"></span>
+        <span class="nav">课程</span><span class="nav">词条库</span><span class="nav">我的进度</span><span class="nav">关于</span>
+        <span class="ico">⌕</span><span class="ico">◐</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:48px;padding:64px 56px 36px">
+        <div>
+          <div class="kick">八卷 · 178 课 · 从数轴到场论</div>
+          <div class="h1" style="font-size:58px;margin-top:16px">先把地基打实，<br>再谈场论</div>
+          <p class="sub" style="max-width:30em">一套写给愿意动笔、也愿意被追问的自学者的物理课。每节一页，术语可点，公式可推，练习要你先作答。</p>
+          <div class="roww" style="margin-top:22px">
+            <span class="btnw" style="font-size:14px;padding:12px 22px">继续 L0-07 · 第 3 章 42%</span>
+            <span class="btnw ghost" style="font-size:13px;padding:11px 18px">从第 1 课开始</span>
+            <span style="font-size:12px;color:#8a8273">或 <u>先读一节样课</u></span>
+          </div>
+          <div class="chips" style="margin-top:18px">
+            <span class="chip">不需要微积分基础</span><span class="chip">断网可读</span><span class="chip">2,566 条词条</span><span class="chip">2,051 张公式卡</span>
+          </div>
+        </div>
+        <div class="cardw" style="align-self:start;padding:16px">
+          <div class="kick">你的路径 · 3 步</div>
+          <div style="margin-top:12px">
+            <div class="roww" style="justify-content:space-between"><b style="font-size:13px">1 代数与图像</b><span class="badge ok">已掌握 24/30</span></div>
+            <div class="bar" style="margin:6px 0 14px"><i style="width:80%"></i></div>
+            <div class="roww" style="justify-content:space-between"><b style="font-size:13px">2 极限与微积分</b><span class="badge">在读 12/28</span></div>
+            <div class="bar" style="margin:6px 0 14px"><i style="width:42%"></i></div>
+            <div class="roww" style="justify-content:space-between"><b style="font-size:13px">3 力学与场</b><span class="badge">未开始</span></div>
+            <div class="bar" style="margin:6px 0 4px"><i style="width:0"></i></div>
+          </div>
+          <div style="border-top:1px solid #e8e2d4;margin-top:16px;padding-top:12px;font-size:11.5px;color:#6b6456">下一课：L1-03 切线从哪儿来 · 建议 3 学时</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid #e8e2d4;padding:26px 56px">
+        <div class="roww" style="justify-content:space-between"><b style="font-family:var(--serif);font-size:20px;color:#1B1A17">八卷 · 按依赖顺序</b><span style="font-size:11.5px;color:#8a8273">按你的进度排序 · 可切换完整书目</span></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px">
+          <div class="cardw"><div class="roww" style="justify-content:space-between"><span class="mono" style="font-size:10px;color:#a39a87">01</span><span class="badge ok">80%</span></div><b style="font-family:var(--serif);font-size:16px">从数轴到波</b><p>代数 · 函数 · 三角 · 矢量 · 波</p><div class="bar" style="margin-top:8px"><i style="width:80%"></i></div></div>
+          <div class="cardw"><div class="roww" style="justify-content:space-between"><span class="mono" style="font-size:10px;color:#a39a87">02</span><span class="badge">42%</span></div><b style="font-family:var(--serif);font-size:16px">从极限到方程</b><p>极限 · 积分 · 场 · 微分方程</p><div class="bar" style="margin-top:8px"><i style="width:42%"></i></div></div>
+          <div class="cardw"><div class="roww" style="justify-content:space-between"><span class="mono" style="font-size:10px;color:#a39a87">03</span><span class="badge">未开始</span></div><b style="font-family:var(--serif);font-size:16px">从约束到相空间</b><p>拉格朗日 · 对称性 · 刚体</p><div class="bar" style="margin-top:8px"><i style="width:0"></i></div></div>
+          <div class="cardw"><div class="roww" style="justify-content:space-between"><span class="mono" style="font-size:10px;color:#a39a87">04</span><span class="badge">未开始</span></div><b style="font-family:var(--serif);font-size:16px">从复平面到特殊函数</b><p>复变 · 变换 · 偏微分方程</p><div class="bar" style="margin-top:8px"><i style="width:0"></i></div></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="annot">
+      <div><b>①</b>唯一主行动：继续上次阅读；没有进度时才显示“从第 1 课开始”。</div>
+      <div><b>②</b>首屏右卡把“八卷”变成“我的三步路径”，回答“我现在在哪”。</div>
+      <div><b>③</b>卷卡片显示掌握度，不再用“词条/公式卡”等维护者统计做卖点。</div>
+      <div><b>④</b>一级导航收敛为 4 项 + 搜索/进度图标；规范与说明移到“关于”。</div>
+    </div>
+  </section>
+
+  <!-- 2 VOLUME -->
+  <section class="screen" id="s-volume">
+    <div class="canvas"><div class="frame desktop">
+      <div class="tb">
+        <span class="logo">数理炼气篇</span><span class="crumb">第二卷 · 从极限到方程</span><span class="sp"></span>
+        <span class="nav">‹ 第一卷</span><span class="nav">卷 2 / 8 ▾</span><span class="nav">第三卷 ›</span><span class="ico">⌕</span>
+      </div>
+      <div class="prog"><i style="width:42%"></i></div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;padding:34px 56px">
+        <div>
+          <div class="kick">第 2 卷 · 4 章 · 28 课 · 建议 84 学时</div>
+          <div class="h1" style="font-size:44px">从极限<br>到方程</div>
+          <p class="sub" style="max-width:34em">把“变化”算清楚：先用 ε-N 与 ε-δ 把“越来越近”写成能逐字核对的话，再把导数、积分、场与微分方程依次接上。</p>
+          <div class="roww" style="margin:16px 0 24px">
+            <span class="btnw">继续 L1-13 · 第 2 章</span><span class="btnw ghost">本卷导读</span>
+            <span style="font-size:12px;color:#8a8273">已掌握 8 / 28</span>
+          </div>
+          <div class="roww" style="justify-content:space-between;border-bottom:1px solid #1B1A17;padding-bottom:6px">
+            <b style="font-family:var(--serif);font-size:18px">第 1 章 · 极限与微分</b><span style="font-size:11.5px;color:#8a8273">8 课 · 读完能自己算切线</span>
+          </div>
+          <div class="volrow"><span class="mono" style="font-size:12px;color:#a39a87">01</span><div><b>越来越近，算不上一句话</b><div class="sm">ε-N · 量词顺序 · 极限四则 · 单调有界</div></div><div class="sm"><span class="dot f"></span>已掌握</div><span class="sm">3 学时</span></div>
+          <div class="volrow"><span class="mono" style="font-size:12px;color:#a39a87">02</span><div><b>在哪儿断，就在哪儿补</b><div class="sm">ε-δ · 夹逼 · 连续 · 三类间断</div></div><div class="sm"><span class="dot f"></span>已掌握</div><span class="sm">3 学时</span></div>
+          <div class="volrow" style="background:#f2f8f6"><span class="mono" style="font-size:12px;color:#1E5B5E">03</span><div><b style="color:#1E5B5E">切线从哪儿来 ← 继续</b><div class="sm">差商 · 导数定义 · 可导与连续 · 切线方程</div></div><div class="sm" style="color:#1E5B5E"><span class="dot h"></span>在读 60%</div><span class="sm">3 学时</span></div>
+          <div class="volrow"><span class="mono" style="font-size:12px;color:#a39a87">04</span><div><b>四则运算的导数账本</b><div class="sm">和差 · 乘积 · 商 · 链式法则</div></div><div class="sm"><span class="dot"></span>未读</div><span class="sm">3 学时</span></div>
+          <div class="volrow"><span class="mono" style="font-size:12px;color:#a39a87">05</span><div><b>再导一次</b><div class="sm">二阶导数 · 弯曲方向 · 高阶规律</div></div><div class="sm"><span class="dot"></span>未读</div><span class="sm">3 学时</span></div>
+        </div>
+        <aside>
+          <div class="cardw"><div class="kick">本卷进度</div><div style="font-family:var(--serif);font-size:34px;color:#1B1A17;margin:6px 0">42<span style="font-size:14px">%</span></div><div class="bar"><i style="width:42%"></i></div><div style="font-size:11.5px;color:#8a8273;margin-top:8px">已掌握 8 · 在读 3 · 未读 17</div></div>
+          <div class="cardw"><h4>读完这一卷，你能</h4><p>· 用 ε-δ 写出极限并判断连续<br>· 独立完成常见导数与积分<br>· 把一维工具抬到三维场<br>· 解二阶线性方程与共振问题</p></div>
+          <div class="cardw"><h4>本卷导读</h4><p>怎么用这一卷 · 图怎么用 · 前置知识 · 离线阅读</p></div>
+        </aside>
+      </div>
+    </div></div>
+    <div class="annot">
+      <div><b>①</b>首屏即目录：封面叙事压到一句 + 右栏“读完能做什么”。</div>
+      <div><b>②</b>每课显示状态与学时；当前课整行高亮，并提供“继续”。</div>
+      <div><b>③</b>顶栏出现卷切换器与上一卷/下一卷，跨卷不再回总目录。</div>
+      <div><b>④</b>“本卷导读”折叠，不再占据目录前的三屏。</div>
+    </div>
+  </section>
+
+  <!-- 3 LESSON -->
+  <section class="screen" id="s-lesson">
+    <div class="canvas"><div class="frame desktop">
+      <div class="tb">
+        <span class="logo">数理炼气篇</span><span class="crumb">第二卷 / 第 1 章 / L1-03</span><span class="sp"></span>
+        <span class="nav">‹ L1-02</span><span class="nav">第 12 / 28 课</span><span class="nav">L1-04 ›</span><span class="ico">⌕</span><span class="ico">◐</span>
+      </div>
+      <div class="prog"><i style="width:44%"></i></div>
+      <div class="cols">
+        <aside class="left">
+          <div class="kick">第二卷 · 28 课</div>
+          <div class="lt">第 1 章 极限与微分</div>
+          <div class="li"><span class="dot f"></span>01 越来越近</div>
+          <div class="li"><span class="dot f"></span>02 在哪儿断</div>
+          <div class="li on">03 切线从哪儿来</div>
+          <div class="li"><span class="dot"></span>04 四则运算的账本</div>
+          <div class="li"><span class="dot"></span>05 再导一次</div>
+          <div class="li"><span class="dot"></span>06 山顶在哪儿</div>
+          <div class="lt">第 2 章 级数与积分</div>
+          <div class="li sub">07 用多项式冒充一切</div>
+          <div class="li sub">08 近似值能信到第几位</div>
+          <div class="li sub">09 一直加下去会怎样</div>
+          <div style="border-top:1px solid #e8e2d4;margin-top:14px;padding-top:10px;font-size:11px;color:#8a8273">
+            <div style="margin:3px 0">● 已掌握 8</div><div style="margin:3px 0">◐ 在读 3</div><div style="margin:3px 0">○ 未读 17</div>
+          </div>
+        </aside>
+        <main class="center">
+          <div class="kick">第 1 章 · L1-03 · 建议 3 学时</div>
+          <div class="h1" style="font-size:36px">切线从哪儿来</div>
+          <p class="sub" style="font-size:16px">把“某一瞬间有多快”写成一句话，再把它算成一个数。</p>
+          <div class="meta"><span>朱纯 著</span><span>前置：<a href="#">极限</a> · <a href="#">函数</a> · <a href="#">斜率</a></span><span>本节 8 小节</span></div>
+          <div class="h2"><span>01</span>差商：先算一段的平均</div>
+          <div class="p">先看一段路。车在 <span class="term">Δt</span> 里走了 <span class="term">Δs</span>，平均速度就是两者相除。把这段话说成式子：</div>
+          <div class="eq">v̄ = Δs / Δt</div>
+          <div class="p"><span class="ln m"></span><span class="ln"></span><span class="ln s"></span></div>
+          <div class="h2"><span>02</span>让 Δt 越来越小</div>
+          <div class="p">平均速度依赖你选的时间段。要让“某一瞬间”有意义，就得让 <span class="term">Δt</span> 趋近 0，看比值趋向哪个数。</div>
+          <div class="fig"></div>
+          <div class="p"><span class="ln"></span><span class="ln m"></span></div>
+          <div class="check"><b>检查点 · 1 / 1</b><p>先选一个答案，再看依据。答错会先给提示，不直接给答案。</p><div class="roww" style="margin-top:8px"><span class="btnw" style="font-size:11px">作答 →</span><span style="font-size:10.5px;color:#8a8273">约 1 分钟</span></div></div>
+          <div class="next"><span><b>下一节</b> · L1-04 四则运算的导数账本</span><span>→</span></div>
+        </main>
+        <aside class="right">
+          <div class="tabs2"><b>本节目录</b><span>词条</span><span>公式</span><span>练习</span></div>
+          <div style="margin-top:10px;font-size:11px">
+            <div class="li">01 差商：一段的平均</div>
+            <div class="li on">02 让 Δt 越来越小</div>
+            <div class="li">03 导数是什么</div>
+            <div class="li">04 切线方程</div>
+            <div class="li">05 可导与连续</div>
+            <div class="li">06 练习</div>
+          </div>
+          <div style="border-top:1px solid #e3ddcf;margin:12px 0;padding-top:10px;font-size:11px;color:#8a8273">阅读进度 62%</div>
+          <div class="bar"><i style="width:62%"></i></div>
+          <div class="cardw" style="background:#f7fbfa;border-color:#cfe0dc">
+            <div class="kick">词条 · 概念</div>
+            <h4 style="margin-top:4px">导数</h4>
+            <p>函数在某一点的瞬时变化率，也就是切线斜率。</p>
+            <div style="font-size:10.5px;color:#1E5B5E;margin-top:6px">本节还出现 4 次 · 相关 3 个 ›</div>
+            <div style="font-size:10px;color:#a39a87;margin-top:6px">按 Esc 关闭 · 焦点回到原词</div>
+          </div>
+        </aside>
+      </div>
+    </div></div>
+    <div class="annot">
+      <div><b>①</b>左栏常驻卷内目录，当前课高亮；滚动不改位置。</div>
+      <div><b>②</b>顶栏固定“上一课 / 第 12/28 / 下一课”，页尾再给一次。</div>
+      <div><b>③</b>右栏是稳定第三栏：目录 / 词条 / 公式 / 练习，正文宽度不变。</div>
+      <div><b>④</b>节末检查点把“读”变成“做”，并接到下一节。</div>
+    </div>
+  </section>
+
+  <!-- 4 FORMULA -->
+  <section class="screen" id="s-formula">
+    <div class="canvas"><div class="frame desktop">
+      <div class="tb">
+        <span class="logo">数理炼气篇</span><span class="crumb">第二卷 / 第 1 章 / L1-03</span><span class="sp"></span>
+        <span class="nav">‹ L1-02</span><span class="nav">第 12 / 28 课</span><span class="nav">L1-04 ›</span><span class="ico">⌕</span>
+      </div>
+      <div class="prog"><i style="width:44%"></i></div>
+      <div class="cols" style="grid-template-columns:248px minmax(0,1fr) 360px">
+        <aside class="left">
+          <div class="kick">第二卷 · 28 课</div>
+          <div class="lt">第 1 章 极限与微分</div>
+          <div class="li"><span class="dot f"></span>01 越来越近</div>
+          <div class="li"><span class="dot f"></span>02 在哪儿断</div>
+          <div class="li on">03 切线从哪儿来</div>
+          <div class="li"><span class="dot"></span>04 四则运算的账本</div>
+          <div class="li"><span class="dot"></span>05 再导一次</div>
+        </aside>
+        <main class="center">
+          <div class="h2" style="margin-top:0"><span>03</span>导数是什么</div>
+          <div class="p">让时间段缩到 0，平均速度就变成瞬时速度。这个极限就是导数。</div>
+          <div class="eq" style="box-shadow:inset 0 0 0 1px #1E5B5E">f′(x) = lim<sub>h→0</sub> [f(x+h) − f(x)] / h</div>
+          <div class="p"><span class="ln"></span><span class="ln m"></span><span class="ln"></span></div>
+          <div class="p"><span class="ln s"></span></div>
+          <div class="check"><b>检查点</b><p>这题考的是“极限存在”还是“函数连续”？</p></div>
+        </main>
+        <aside class="right" style="padding:0;background:#fff">
+          <div style="padding:12px 16px;border-bottom:1px solid #e3ddcf;display:flex;justify-content:space-between;align-items:center">
+            <div><div class="kick">公式推导 · 定义</div><div style="font-family:var(--serif);font-size:16px;color:#1B1A17;margin-top:3px">导数的差商定义</div></div>
+            <div style="width:32px;height:32px;border:1px solid #d9d3c4;display:grid;place-items:center;color:#6b6456">×</div>
+          </div>
+          <div style="padding:12px 16px">
+            <div style="background:#f2f8f6;border-left:3px solid #1E5B5E;padding:8px 10px;margin-bottom:12px">
+              <div style="font-size:9.5px;letter-spacing:.1em;color:#1E5B5E">结论</div>
+              <div style="font-family:Georgia,serif;font-size:15px;color:#1B1A17;margin-top:3px">f′(x) = lim<sub>h→0</sub> Δy / h</div>
+            </div>
+            <div style="font-size:10.5px;color:#8a8273;letter-spacing:.1em;margin-bottom:6px">步骤 · 4 步</div>
+            <div class="cardw" style="margin-top:0"><div class="roww" style="justify-content:space-between"><span class="mono" style="font-size:10px;color:#1E5B5E">S1</span><span class="badge">定义</span></div><p style="margin-top:4px">先写差商：一段的平均变化率。</p></div>
+            <div class="cardw"><div class="roww" style="justify-content:space-between"><span class="mono" style="font-size:10px;color:#1E5B5E">S2</span><span class="badge">代数变形</span></div><p style="margin-top:4px">把 f(x+h)−f(x) 代入，消去公共项。</p></div>
+            <div class="cardw"><div class="roww" style="justify-content:space-between"><span class="mono" style="font-size:10px;color:#1E5B5E">S3</span><span class="badge">极限</span></div><p style="margin-top:4px">令 h→0，看比值趋向的数。</p></div>
+            <div class="cardw" style="opacity:.55"><div class="roww" style="justify-content:space-between"><span class="mono" style="font-size:10px;color:#1E5B5E">S4</span><span class="badge">结论</span></div><p style="margin-top:4px">得到导数定义式。</p></div>
+            <div style="border-top:1px solid #e3ddcf;margin-top:12px;padding-top:8px;font-size:10.5px;color:#8a8273">
+              <div style="display:flex;justify-content:space-between"><span>来源与验算</span><span>展开 ▾</span></div>
+              <div style="display:flex;justify-content:space-between;margin-top:6px"><span>符号 3 个</span><span>展开 ▾</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div></div>
+    <div class="annot">
+      <div><b>①</b>结论 sticky 置顶，先给答案再看过程。</div>
+      <div><b>②</b>步骤 1–3 首屏可见；已读步骤可折叠，不抢注意力。</div>
+      <div><b>③</b>“来源/符号/验算”折叠到底部，不再占据首屏。</div>
+      <div><b>④</b>原式仍在正文中可见，面板不遮挡被点的公式。</div>
+    </div>
+  </section>
+
+  <!-- 5 PHONE LESSON -->
+  <section class="screen" id="s-phone">
+    <div class="canvas"><div class="frame mobile">
+      <div class="mtb"><span>‹</span><span class="t">L1-03 切线从哪儿来</span><span>⋯</span></div>
+      <div class="prog" style="height:3px"><i style="width:38%"></i></div>
+      <div class="mbody">
+        <div class="kick">第 1 章 · 3 / 8 节</div>
+        <div class="mtitle">02 让 Δt<br>越来越小</div>
+        <p class="mp">平均速度依赖你选的时间段。要让“某一瞬间”有意义，就得让 <span class="term">Δt</span> 趋近 0，看比值趋向哪个数。</p>
+        <div class="eq" style="font-size:15px">v = lim<sub>Δt→0</sub> Δs / Δt</div>
+        <p class="mp">把 <span class="term">Δt</span> 拖小，比值会靠近一个固定值；这个值就是瞬时速度。</p>
+        <div class="fig" style="height:180px"></div>
+        <p class="mp">图中三条割线随 Δt 变小而贴近切线。</p>
+        <div style="border:1px solid #1E5B5E;background:#f2f8f6;padding:10px;margin-top:12px">
+          <b style="font-size:12px;color:#1E5B5E">检查点 · 这题考什么？</b>
+          <p style="margin:3px 0 0;font-size:11px;color:#5e584c">先作答，再看依据。答错先给提示。</p>
+          <span class="btnw" style="margin-top:8px;font-size:11px">作答 →</span>
+        </div>
+        <div class="next" style="margin-top:14px"><span><b>下一节</b> · 03 导数是什么</span><span>→</span></div>
+      </div>
+      <div class="mbar">
+        <div class="on"><i></i><span>目录</span></div><div><i></i><span>查词</span></div><div><i></i><span>练习</span></div><div><i></i><span>进度</span></div>
+      </div>
+    </div></div>
+    <div class="annot">
+      <div><b>①</b>顶栏 52px 单行：返回、课号+标题、更多；不再三行。</div>
+      <div><b>②</b>3px 阅读进度 + “3/8 节”，随时知道在哪。</div>
+      <div><b>③</b>插图在 390 下重排/分页，完整可见，不要求盲横滑。</div>
+      <div><b>④</b>底部四栏 + 右下“继续”，单手可达。</div>
+    </div>
+  </section>
+
+  <!-- 6 TERM -->
+  <section class="screen" id="s-term">
+    <div class="canvas"><div class="frame mobile">
+      <div class="mtb"><span>‹</span><span class="t">L1-03 切线从哪儿来</span><span>⋯</span></div>
+      <div class="prog" style="height:3px"><i style="width:38%"></i></div>
+      <div class="mbody">
+        <div class="kick">第 1 章 · 3 / 8 节</div>
+        <div class="mh2" style="border-top:0;padding-top:0">02 让 Δt 越来越小</div>
+        <p class="mp">平均速度依赖你选的时间段。要让“某一瞬间”有意义，就得让 <span class="term" style="background:#eaf4f1">Δt</span> 趋近 0，看比值趋向哪个数。</p>
+        <div class="eq" style="font-size:15px">v = lim<sub>Δt→0</sub> Δs / Δt</div>
+        <p class="mp" style="opacity:.35">把 Δt 拖小，比值会靠近一个固定值；这个值就是瞬时速度。</p>
+        <div class="overlay" style="top:0;bottom:0"></div>
+        <div class="sheet" style="height:auto">
+          <div class="handle"></div>
+          <div class="sh"><div><b>Δt</b> <span class="badge">符号</span></div><div class="x">×</div></div>
+          <div style="font-size:10px;color:#8a8273;margin-bottom:6px">读作“德尔塔 t” · 时间间隔 · 秒（s）</div>
+          <dl class="dl"><dt>这是什么</dt><dd>一段时间的长短。从某一刻起，往后经过多久。</dd><dt>用在哪里</dt><dd>算平均速度、平均变化率时，用它作分母。</dd></dl>
+          <div class="src">出处：待考 · 本卡仅 1 处状态提示，不重复四次</div>
+          <div style="display:flex;gap:8px;margin:8px 0;font-size:10.5px;color:#1E5B5E"><span>本节还出现 6 次 ›</span><span>相关符号 3 个 ›</span></div>
+          <div style="display:flex;gap:8px"><span class="btnw" style="flex:1;text-align:center">回到正文</span><span class="btnw ghost" style="flex:1;text-align:center">完整词条 ›</span></div>
+          <div style="font-size:9.5px;color:#a39a87;margin-top:8px">上拉看完整释义 · 下滑关闭 · Esc</div>
+        </div>
+      </div>
+      <div class="mbar">
+        <div class="on"><i></i><span>目录</span></div><div><i></i><span>查词</span></div><div><i></i><span>练习</span></div><div><i></i><span>进度</span></div>
+      </div>
+    </div></div>
+    <div class="annot">
+      <div><b>①</b>sheet 默认 52–56vh，上方正文仍可见，不整页遮黑。</div>
+      <div><b>②</b>字段按“一句话解释 → 用在哪里 → 出处”排序，出处只出现一次。</div>
+      <div><b>③</b>“本节还出现 / 相关符号 / 完整词条”三个去处，支持继续探索。</div>
+      <div><b>④</b>关闭 32×32 视觉、44×44 热区；支持下滑与 Esc。</div>
+    </div>
+  </section>
+
+  <!-- 7 PRACTICE -->
+  <section class="screen" id="s-practice">
+    <div class="canvas"><div class="frame mobile">
+      <div class="mtb"><span>‹</span><span class="t">练习 · L1-03</span><span>⋯</span></div>
+      <div class="prog" style="height:3px"><i style="width:50%"></i></div>
+      <div class="mbody">
+        <div class="roww" style="justify-content:space-between;font-size:11px;color:#8a8273"><span>第 2 / 4 题 · 变形</span><span>已对 1</span></div>
+        <div style="font-family:var(--serif);font-size:19px;line-height:1.5;color:#1B1A17;margin:10px 0 4px">把 1/(√6−√2) 分母有理化，乘的是什么？</div>
+        <div style="font-size:10.5px;color:#8a8273;margin-bottom:8px">考的是“平方差”的使用条件</div>
+        <div class="qopt">A. √6 − √2</div>
+        <div class="qopt ok">B. √6 + √2 &nbsp;（正确）</div>
+        <div class="qopt">C. 6 − 2</div>
+        <div class="fb"><b>对。</b>乘共轭式才能造出平方差 (√6)²−(√2)²=4，分母变成有理数。<div style="margin-top:5px;color:#1E5B5E">回看第 4 节 · 平方差 ›</div></div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <span class="btnw ghost" style="flex:1;text-align:center;padding:10px">看提示</span>
+          <span class="btnw" style="flex:1;text-align:center;padding:10px">下一题 →</span>
+        </div>
+        <div style="border-top:1px solid #e8e2d4;margin-top:18px;padding-top:10px;font-size:11px;color:#8a8273">课末掌握度将在第 4 题后给出，并写入进度。</div>
+      </div>
+      <div class="mbar">
+        <div><i></i><span>目录</span></div><div><i></i><span>查词</span></div><div class="on"><i></i><span>练习</span></div><div><i></i><span>进度</span></div>
+      </div>
+    </div></div>
+    <div class="annot">
+      <div><b>①</b>先作答：选项/输入 + 提交；不自动跳下一题。</div>
+      <div><b>②</b>反馈三段：对错（≤6 字）→ 依据（1 句）→ 回看（1 链接）。</div>
+      <div><b>③</b>答错走“提示 → 重试 → 完整解答”，不一次给答案。</div>
+      <div><b>④</b>结果写本地进度，课末汇总为掌握度与错题。</div>
+    </div>
+  </section>
+
+  <!-- 8 PROGRESS -->
+  <section class="screen" id="s-progress">
+    <div class="canvas"><div class="frame desktop">
+      <div class="tb">
+        <span class="logo">数理炼气篇</span><span class="crumb">我的进度</span><span class="sp"></span>
+        <span class="nav">课程</span><span class="nav">词条库</span><span class="nav">关于</span><span class="ico">⌕</span>
+      </div>
+      <div style="padding:34px 56px">
+        <div class="kick">我的进度 · 本地保存</div>
+        <div class="h1" style="font-size:40px;margin:8px 0 6px">继续，从 L1-03 开始</div>
+        <p class="sub" style="font-size:15px">八卷 178 课，已掌握 24 课 · 在读 3 课 · 待复习 5 题。数据只存在这台设备，不上传。</p>
+        <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:18px">
+          <div>
+            <div class="cardw" style="display:flex;justify-content:space-between;align-items:center;padding:16px">
+              <div><div class="badge ok">继续</div><div style="font-family:var(--serif);font-size:23px;color:#1B1A17;margin:6px 0 2px">L1-03 切线从哪儿来</div><div style="font-size:11.5px;color:#8a8273">第二卷 · 第 1 章 · 读到 02 节 · 上次 12 月 14 日</div></div>
+              <span class="btnw" style="padding:12px 18px">继续阅读 →</span>
+            </div>
+            <div style="font-family:var(--serif);font-size:18px;color:#1B1A17;margin:22px 0 8px">八卷掌握度</div>
+            <div class="volrow" style="grid-template-columns:36px 1fr 160px 60px"><span class="mono" style="font-size:11px;color:#a39a87">01</span><b style="font-size:15px">从数轴到波</b><div class="bar"><i style="width:80%"></i></div><span class="sm">24/30</span></div>
+            <div class="volrow" style="grid-template-columns:36px 1fr 160px 60px"><span class="mono" style="font-size:11px;color:#a39a87">02</span><b style="font-size:15px">从极限到方程</b><div class="bar"><i style="width:42%"></i></div><span class="sm">12/28</span></div>
+            <div class="volrow" style="grid-template-columns:36px 1fr 160px 60px"><span class="mono" style="font-size:11px;color:#a39a87">03</span><b style="font-size:15px">从约束到相空间</b><div class="bar"><i style="width:0"></i></div><span class="sm">0/19</span></div>
+            <div class="volrow" style="grid-template-columns:36px 1fr 160px 60px"><span class="mono" style="font-size:11px;color:#a39a87">04</span><b style="font-size:15px">从复平面到特殊函数</b><div class="bar"><i style="width:0"></i></div><span class="sm">0/23</span></div>
+          </div>
+          <div>
+            <div class="cardw"><h4>待复习 · 5 题</h4><p>L0-18 三角恒等变换 · 2 题<br>L1-01 极限定义 · 1 题<br>L1-03 导数与切线 · 2 题</p><div style="font-size:11px;color:#1E5B5E;margin-top:6px">开始复习 →</div></div>
+            <div class="cardw"><h4>本周</h4><p>读完 4 节 · 练习 12 题 · 正确率 83%</p><div class="bar" style="margin-top:8px"><i style="width:83%"></i></div></div>
+            <div class="cardw"><h4>掌握度怎么算</h4><p>课末练习 ≥80% 记为已掌握；只看不练记为在读；可手动覆盖，但会标注“手动”。</p></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <div class="annot">
+      <div><b>①</b>进度页的第一屏是“继续”，不是统计报表。</div>
+      <div><b>②</b>八卷用掌握度条，与卷页、首页同源同口径。</div>
+      <div><b>③</b>待复习直接指向错题所在课，不在本页做题。</div>
+      <div><b>④</b>写明数据只存本地，给出掌握度定义，避免“假进度”。</div>
+    </div>
+  </section>
+
+  <p class="note" style="max-width:1100px;margin:30px auto 0">线框只表达结构。颜色、字体、图标、插画、动效由视觉与动效设计在此骨架上完成；交互状态与验收标准见 <a href="index.html#spec">报告第 9–10 节</a>。</p>
+</div>
+
+<script>
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  const screens = [...document.querySelectorAll('.screen')];
+  function fit(){
+    document.querySelectorAll('.canvas').forEach(c=>{
+      const frame = c.querySelector('.frame');
+      if(!frame) return;
+      const isMobile = frame.classList.contains('mobile');
+      const w = isMobile ? 390 : 1280;
+      const s = Math.min(1, (c.clientWidth - 8) / w);
+      frame.style.transform = 'scale(' + s + ')';
+      c.style.height = (frame.offsetHeight * s) + 'px';
+    });
+  }
+  tabs.forEach(b=>b.addEventListener('click',()=>{
+    tabs.forEach(x=>x.setAttribute('aria-selected', String(x===b)));
+    screens.forEach(s=>s.classList.toggle('active', s.id === 's-' + b.dataset.t));
+    requestAnimationFrame(fit);
+  }));
+  window.addEventListener('resize', fit);
+  requestAnimationFrame(fit);
+  window.addEventListener('load', fit);
+</script>
+</body>
+</html>
