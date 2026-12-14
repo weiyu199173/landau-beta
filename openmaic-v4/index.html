@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第四版 · 交互与动效方案 · 从 OpenMAIC 到可操作的物理课件</title>
+<style>
+:root{
+  --paper:#F7F2E7; --page:#FFFDF7; --ink:#1B1A17; --ink-2:#3E3A33; --muted:#736C5E;
+  --rule:#DCD3C1; --rule-soft:#EBE4D6; --term:#F0EADC;
+  --accent:#1E5B5E; --accent-2:#2C7A7D; --accent-soft:#DCE9E7;
+  --warm:#A67C3D; --warm-soft:#F2E8D2; --red:#A8432B; --red-soft:#F6E3DD;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --dur-1:80ms; --dur-2:120ms; --dur-3:180ms; --dur-4:240ms; --dur-5:320ms; --dur-6:480ms;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  font-size:17px;line-height:1.85;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 26%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+b,strong{font-weight:700;color:var(--ink)}
+sub,sup{line-height:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.topbar{position:sticky;top:0;z-index:50;height:56px;display:flex;align-items:center;gap:18px;
+  padding:0 max(20px,calc((100vw - 1120px)/2));
+  background:color-mix(in srgb,var(--paper) 94%,transparent);
+  backdrop-filter:blur(8px) saturate(1.1);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:baseline;gap:10px;border:0;color:var(--ink);white-space:nowrap}
+.brand b{font-family:var(--sans);font-size:13.5px;letter-spacing:.04em}
+.brand span{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.12em}
+.topnav{display:flex;gap:2px;margin-left:auto;overflow:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:0;padding:6px 9px;border-radius:3px;white-space:nowrap}
+.topnav a:hover{background:var(--term);color:var(--ink)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:transparent}
+.progress i{display:block;height:100%;width:0;background:var(--accent)}
+
+/* ---------- HERO ---------- */
+.hero{padding:58px 0 18px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:46px;align-items:start}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.13em;
+  color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.kicker::after{content:"";height:1px;flex:1;background:var(--rule)}
+h1{font-size:clamp(33px,4.9vw,53px);line-height:1.22;letter-spacing:.01em;margin:0 0 16px;font-weight:700}
+.standfirst{font-size:19px;line-height:1.8;color:var(--ink-2);margin:0 0 18px;max-width:34em}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:14px;border-top:1px solid var(--rule);
+  font-family:var(--sans);font-size:12px;color:var(--muted)}
+.hero-meta b{color:var(--ink-2);font-weight:600}
+.spec-sheet{background:var(--page);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:4px 18px 10px}
+.spec-sheet h2{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);
+  font-weight:400;margin:12px 0 8px;text-transform:uppercase}
+.stat{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule-soft)}
+.stat:last-child{border-bottom:0}
+.stat b{font-family:var(--mono);font-size:23px;font-weight:400;letter-spacing:-.02em}
+.stat span{font-family:var(--sans);font-size:11.5px;color:var(--muted);text-align:right;line-height:1.5}
+.stat small{font-family:var(--sans);font-size:10px;color:var(--muted)}
+
+.verdict{margin:34px 0 0;background:var(--page);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:18px 22px 16px}
+.verdict h2{font-family:var(--sans);font-size:14px;margin:0 0 10px;letter-spacing:.02em}
+.verdict ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 32px}
+.verdict li{display:flex;gap:10px;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.verdict li b{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:400;padding-top:3px}
+
+.toc{margin:26px 0 0;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  display:flex;flex-wrap:wrap;gap:6px 4px;font-family:var(--mono);font-size:11.5px}
+.toc a{border:0;color:var(--muted);padding:5px 10px;border-radius:3px}
+.toc a:hover{background:var(--term);color:var(--ink)}
+.toc a b{color:var(--accent);font-weight:400;margin-right:6px}
+
+/* ---------- SECTIONS ---------- */
+.sec{padding:62px 0 10px;border-top:1px solid var(--rule);margin-top:46px}
+.sec-head{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start;margin-bottom:26px}
+.sec-no{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em;padding-top:7px;
+  border-top:2px solid var(--accent);margin-top:6px}
+.sec-head h2{font-family:var(--sans);font-size:clamp(24px,3vw,30px);line-height:1.35;margin:0 0 6px;font-weight:700}
+.dek{margin:0;color:var(--ink-2);font-size:16px;line-height:1.8;max-width:46em}
+h3{font-family:var(--sans);font-size:16px;line-height:1.5;margin:0 0 8px;font-weight:700}
+h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px;font-weight:400}
+p{margin:0 0 1em}
+.muted{color:var(--muted)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--page);border:1px solid var(--rule);padding:18px 20px 16px}
+.card.good{border-left:3px solid var(--accent)}
+.card.bad{border-left:3px solid var(--red)}
+.card ul{margin:0;padding-left:1.15em}
+.card li{margin:.38em 0;font-size:14.5px;line-height:1.72;color:var(--ink-2)}
+.card li b{color:var(--ink)}
+.card p{font-size:14.5px;line-height:1.75;color:var(--ink-2)}
+.card p:last-child{margin-bottom:0}
+.small{font-size:13px;line-height:1.7}
+.note{margin:20px 0 0;padding:14px 18px;background:color-mix(in srgb,var(--term) 55%,var(--page));
+  border:1px solid var(--rule);font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.note b{color:var(--ink)}
+
+/* ---------- TABLE ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--rule);background:var(--page);margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.65;min-width:620px}
+th{font-family:var(--sans);font-size:11px;letter-spacing:.04em;color:var(--muted);font-weight:600;
+  text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--term) 45%,var(--page));white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--rule-soft);vertical-align:top;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink)}
+td.mono,th.mono{font-family:var(--mono);font-size:12px}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.03em;padding:1px 6px;
+  border:1px solid var(--rule);border-radius:2px;color:var(--muted);white-space:nowrap}
+.tag.t{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,var(--rule))}
+.tag.w{color:var(--warm);border-color:color-mix(in srgb,var(--warm) 40%,var(--rule))}
+.tag.r{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,var(--rule))}
+
+/* ---------- FLOW ---------- */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:0 0 22px;padding:0;list-style:none;
+  border:1px solid var(--rule);background:var(--page)}
+.flow li{padding:14px 14px 16px;border-right:1px solid var(--rule-soft);position:relative}
+.flow li:last-child{border-right:0}
+.flow b{display:block;font-family:var(--mono);font-size:10px;color:var(--accent);font-weight:400;margin-bottom:5px}
+.flow strong{display:block;font-family:var(--sans);font-size:12.5px;line-height:1.5;margin-bottom:3px}
+.flow span{font-size:12px;line-height:1.6;color:var(--muted);display:block}
+
+/* ---------- SCENE CARDS ---------- */
+.scene-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.scene{background:var(--page);border:1px solid var(--rule);padding:14px 14px 12px}
+.scene .ico{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.08em}
+.scene h4{margin:6px 0 4px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);font-family:var(--sans);font-weight:700}
+.scene p{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0}
+
+/* ---------- PRINCIPLES ---------- */
+.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--rule);background:var(--page)}
+.principles div{padding:15px 18px;border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.principles div:nth-child(2n){border-right:0}
+.principles div:nth-last-child(-n+2){border-bottom:0}
+.principles b{display:block;font-family:var(--sans);font-size:13px;margin-bottom:3px}
+.principles b i{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--accent);margin-right:7px}
+.principles p{margin:0;font-size:13px;line-height:1.7;color:var(--muted)}
+
+/* ---------- PLAYGROUND ---------- */
+.play{background:var(--page);border:1px solid var(--rule);padding:18px 20px 14px;margin:18px 0}
+.play-track{position:relative;height:58px;border-bottom:1px solid var(--rule);margin-bottom:14px;
+  background:repeating-linear-gradient(to right,transparent 0 9px,var(--rule-soft) 9px 10px)}
+.play-chip{position:absolute;left:0;top:7px;width:42px;height:42px;background:var(--accent);color:#fffdf7;
+  font-family:var(--mono);font-size:11px;display:flex;align-items:center;justify-content:center;
+  border-radius:3px;transform:translateX(0);will-change:transform}
+.play-controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;border:0;background:transparent;color:var(--muted);
+  padding:7px 9px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+.btn{font-family:var(--sans);font-size:12px;color:var(--ink);background:transparent;border:1px solid var(--rule);
+  border-radius:3px;padding:7px 12px;cursor:pointer;min-height:34px}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.switch{display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);font-size:12px;color:var(--ink-2);cursor:pointer}
+.play-note{margin:12px 0 0;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.7}
+
+.curves{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.curve{border:1px solid var(--rule);background:var(--page);padding:8px 8px 6px}
+.curve svg{display:block;width:100%;height:auto}
+.curve b{display:block;font-family:var(--mono);font-size:10px;color:var(--ink-2);font-weight:400;margin-top:2px}
+.curve span{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+
+/* ---------- BEATS ---------- */
+.beatsheet{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--rule);background:var(--page);margin:0 0 18px}
+.beat{padding:12px 13px 14px;border-right:1px solid var(--rule-soft)}
+.beat:last-child{border-right:0}
+.beat em{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--accent);display:block;margin-bottom:5px}
+.beat b{display:block;font-family:var(--sans);font-size:12.5px;margin-bottom:3px}
+.beat span{font-size:11.5px;line-height:1.6;color:var(--muted);display:block}
+
+/* ---------- CODE ---------- */
+pre{margin:0 0 18px;padding:15px 17px;background:var(--term);border:1px solid var(--rule);
+  overflow-x:auto;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:var(--ink-2);tab-size:2}
+pre b{color:var(--accent);font-weight:400}
+pre i{color:var(--warm);font-style:normal}
+pre u{color:var(--muted);text-decoration:none}
+code{font-family:var(--mono);font-size:.9em;background:color-mix(in srgb,var(--term) 70%,transparent);padding:1px 4px;border-radius:2px}
+pre code{background:transparent;padding:0}
+
+/* ---------- SPEC GRID ---------- */
+.spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:18px 0}
+.spec-grid .card h3{font-size:14px}
+.spec-grid .card p{font-size:13.5px}
+.life{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--rule);background:var(--page);margin:12px 0 18px}
+.life div{padding:11px 10px 13px;border-right:1px solid var(--rule-soft)}
+.life div:last-child{border-right:0}
+.life b{display:block;font-family:var(--mono);font-size:9.5px;color:var(--accent);font-weight:400;margin-bottom:3px}
+.life span{font-size:11.5px;line-height:1.55;color:var(--muted);display:block}
+
+/* ---------- PROTO CARDS ---------- */
+.proto-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0}
+.proto{display:flex;flex-direction:column;background:var(--page);border:1px solid var(--rule);border-top:2px solid var(--ink);
+  padding:16px 18px 15px;transition:transform var(--dur-3) var(--ease),box-shadow var(--dur-3) var(--ease)}
+.proto:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(27,26,23,.06)}
+.proto .no{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.08em}
+.proto h3{font-size:16px;margin:7px 0 4px}
+.proto .q{font-size:13px;line-height:1.7;color:var(--ink-2);margin:0 0 10px}
+.proto ul{margin:0 0 14px;padding-left:1.1em;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.proto li{margin:.25em 0}
+.proto .go{margin-top:auto;font-family:var(--mono);font-size:11.5px;border:0;border-top:1px solid var(--rule-soft);padding-top:9px;display:flex;justify-content:space-between}
+.proto .go span{color:var(--muted)}
+
+/* ---------- CHECK ---------- */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--rule);background:var(--page)}
+.check div{padding:10px 16px;border-bottom:1px solid var(--rule-soft);font-size:13px;line-height:1.65;color:var(--ink-2)}
+.check div:nth-child(2n){border-left:1px solid var(--rule-soft)}
+.check div:nth-last-child(-n+2){border-bottom:0}
+.check b{font-family:var(--mono);font-size:10.5px;color:var(--accent);margin-right:7px;font-weight:400}
+
+/* ---------- SOURCES ---------- */
+.sources{margin:0;padding:0;list-style:none;counter-reset:src;border-top:1px solid var(--rule)}
+.sources li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--rule-soft)}
+.sources li::before{counter-increment:src;content:counter(src);font-family:var(--mono);font-size:10.5px;color:var(--accent);padding-top:4px}
+.sources b{display:block;font-family:var(--sans);font-size:13px;font-weight:600;line-height:1.55}
+.sources a{display:inline-block;font-family:var(--mono);font-size:10.5px;line-height:1.5;word-break:break-all;border:0;color:var(--muted)}
+.sources a:hover{color:var(--accent)}
+.sources span{display:block;font-size:12px;line-height:1.6;color:var(--muted);margin-top:2px}
+.foot{margin:40px 0 54px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:10px 20px;
+  font-family:var(--sans);font-size:11.5px;color:var(--muted)}
+
+/* ---------- REDUCED ---------- */
+html.rm *{transition-duration:1ms !important;animation-duration:1ms !important;animation-iteration-count:1 !important}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:1ms !important;animation-duration:1ms !important}
+}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:22px}
+  .spec-sheet{max-width:520px}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .flow li{border-bottom:1px solid var(--rule-soft)}
+  .flow li:nth-child(2n){border-right:0}
+  .scene-grid{grid-template-columns:repeat(2,1fr)}
+  .beatsheet{grid-template-columns:repeat(3,1fr)}
+  .beat:nth-child(3n){border-right:0}
+  .life{grid-template-columns:repeat(3,1fr)}
+  .proto-grid{grid-template-columns:1fr}
+  .curves{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .topbar{padding:0 16px;gap:10px}
+  .brand span{display:none}
+  .topnav{display:none}
+  .hero{padding-top:34px}
+  h1{font-size:clamp(30px,9vw,40px)}
+  .standfirst{font-size:17px}
+  .verdict ol{grid-template-columns:1fr}
+  .sec{padding-top:44px;margin-top:34px}
+  .sec-head{grid-template-columns:34px 1fr;gap:12px}
+  .grid-2,.grid-3,.principles,.spec-grid,.check{grid-template-columns:1fr}
+  .principles div{border-right:0}
+  .principles div:nth-last-child(-n+2){border-bottom:1px solid var(--rule-soft)}
+  .principles div:last-child{border-bottom:0}
+  .check div:nth-child(2n){border-left:0}
+  .check div:nth-last-child(-n+2){border-bottom:1px solid var(--rule-soft)}
+  .check div:last-child{border-bottom:0}
+  .flow,.scene-grid,.beatsheet,.life{grid-template-columns:1fr}
+  .flow li,.scene-grid .scene,.beatsheet .beat,.life div{border-right:0;border-bottom:1px solid var(--rule-soft)}
+  .flow li:last-child,.beatsheet .beat:last-child,.life div:last-child{border-bottom:0}
+  .curves{grid-template-columns:repeat(2,1fr)}
+  .play-controls{gap:8px}
+  .sources li{grid-template-columns:24px 1fr}
+  .table-wrap{border:0;background:transparent;overflow:visible}
+  table{min-width:0}
+  thead{display:none}
+  tbody,tr,td{display:block;width:100%}
+  tr{background:var(--page);border:1px solid var(--rule);border-top:2px solid var(--ink);margin:0 0 10px}
+  td{border-bottom:1px solid var(--rule-soft);padding:8px 12px 9px;font-size:13px}
+  tr td:last-child{border-bottom:0}
+  td::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);margin-bottom:1px}
+  td.mono{font-size:12px}
+  pre{white-space:pre-wrap;word-break:break-word}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top"><b>从初中到朗道场论 · 第四版</b><span>交互与动效方案</span></a>
+  <nav class="topnav" aria-label="章节导航">
+    <a href="#research">研究</a><a href="#bench">对标</a><a href="#motion">动效</a>
+    <a href="#component">组件</a><a href="#budget">预算</a><a href="#proto">原型</a><a href="#sources">来源</a>
+  </nav>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span>LANDAU-V3 · V4 · 交互与动效设计</span></div>
+        <h1>把静态图版，变成可按、可停、可测量的课堂</h1>
+        <p class="standfirst">第三版有 308 个滑块、207 个带控件图版，时间型动画几乎为零，虚拟实验台为零。这份方案先拆开清华 OpenMAIC 的真实交互模型，再给出第四版的动效语言、组件契约与三个可运行原型——不接 AI API，不依赖外网，不改现有仓库文件。</p>
+        <div class="hero-meta">
+          <span><b>核实来源</b> 14 条</span>
+          <span><b>可运行原型</b> 3 个</span>
+          <span><b>双宽验证</b> 390 / 1280</span>
+          <span><b>日期</b> 2026-12</span>
+        </div>
+      </div>
+      <aside class="spec-sheet" aria-label="方案速览">
+        <h2>Spec sheet</h2>
+        <div class="stat"><b>≤ 9 KB</b><span>共享运行时<br><small>gzip，含按需加载器</small></span></div>
+        <div class="stat"><b>≤ 18 KB</b><span>单个交互<br><small>gzip，无第三方库</small></span></div>
+        <div class="stat"><b>5 拍</b><span>讲解编排<br><small>静帧→指认→操控→测量→反例</small></span></div>
+        <div class="stat"><b>0</b><span>默认自动播放<br><small>所有时间型演示首帧静止</small></span></div>
+      </aside>
+    </div>
+
+    <div class="verdict">
+      <h2>结论先行</h2>
+      <ol>
+        <li><b>01</b><span>学 OpenMAIC 的“场景化、可暂停、可导出”，不学它的实时生成。</span></li>
+        <li><b>02</b><span>第四版的动效只做三件事：把时间、参数、测量显式化。</span></li>
+        <li><b>03</b><span>交互统一走 <code>data-demo</code> 契约：共享时钟、按需加载、静态降级。</span></li>
+        <li><b>04</b><span>默认静止；播放、单步、拖动时间轴三种控制必须同时存在。</span></li>
+      </ol>
+    </div>
+
+    <nav class="toc" aria-label="本页目录">
+      <a href="#research"><b>01</b>OpenMAIC 核实</a>
+      <a href="#bench"><b>02</b>四个对标</a>
+      <a href="#motion"><b>03</b>动效语言</a>
+      <a href="#component"><b>04</b>组件模型</a>
+      <a href="#budget"><b>05</b>性能预算</a>
+      <a href="#proto"><b>06</b>三个原型</a>
+      <a href="#accept"><b>07</b>验收与风险</a>
+      <a href="#sources"><b>08</b>来源</a>
+    </nav>
+  </section>
+
+  <!-- ================= 01 ================= -->
+  <section class="wrap sec" id="research">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <div>
+        <h2>先核实：OpenMAIC 到底是什么</h2>
+        <p class="dek">它不是一个“物理动画库”，而是一套把主题或文档转成多智能体课堂的生成系统。真正值得迁移的是它的内容单元与学习节奏，不是它的模型调用。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:16%">核实项</th><th>结果</th><th style="width:8%">来源</th></tr></thead>
+        <tbody>
+          <tr><td><b>官方全称</b></td><td>Open Multi-Agent Interactive Classroom，开发方为清华大学 MAIC 团队，MIT 许可，仓库 <code>THU-MAIC/OpenMAIC</code>。</td><td><a href="#s1">1</a></td></tr>
+          <tr><td><b>概念来源</b></td><td>论文《From MOOC to MAIC: Reimagine Online Teaching and Learning through LLM-driven Agents》，JCST，DOI <code>10.1007/s11390-025-6000-0</code>。论文里的 MAIC 指 <b>Massive AI-empowered Course</b>。</td><td><a href="#s4">4</a></td></tr>
+          <tr><td><b>命名关系</b></td><td>“Massive AI-empowered Course”是论文概念；“Open Multi-Agent Interactive Classroom”是开源产品名。同一团队的两个阶段，不是两个项目。</td><td><a href="#s1">1</a><a href="#s4">4</a></td></tr>
+          <tr><td><b>产品定位</b></td><td>上传 PDF 或描述主题，自动编排 AI 教师、助教与同学，生成幻灯、测验、交互模拟、项目式学习，并带 TTS 旁白、白板板书与实时讨论。</td><td><a href="#s1">1</a><a href="#s2">2</a></td></tr>
+          <tr><td><b>四类场景</b></td><td>幻灯片（讲解 + 板书）、测验、交互模拟、PBL（项目式学习）。四类场景由 AI 统筹编排，形成“讲授—检验—动手—创造”的节奏。</td><td><a href="#s2">2</a></td></tr>
+          <tr><td><b>技术栈</b></td><td>Next.js 16、React 19、TypeScript 5、Tailwind CSS 4、PostgreSQL 16、Node ≥ 22.19、pnpm workspace、Docker；提供 <code>@openmaic/*</code> SDK。</td><td><a href="#s1">1</a><a href="#s3">3</a></td></tr>
+          <tr><td><b>验证规模</b></td><td>官网称经 700 多名真实学生验证；论文的初步实验为 500 多名学生、10 万+ 条学习记录。两个数字口径不同，引用时需注明。</td><td><a href="#s2">2</a><a href="#s4">4</a></td></tr>
+          <tr><td><b>导出能力</b></td><td>可导出可编辑 PPTX、单文件离线 HTML、课堂 ZIP。离线 HTML 保留旁白字幕、聚光灯、视频与互动场景；测验与互动会停下来等学习者继续。单个 HTML 超过 400 MB 时改为 ZIP。</td><td><a href="#s3">3</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>它怎样把一节课组织起来</h3>
+    <ol class="flow">
+      <li><b>STEP 01</b><strong>描述或上传</strong><span>一句话、教材章节、PDF、Office 文档。</span></li>
+      <li><b>STEP 02</b><strong>可编辑大纲</strong><span>先给结构，再生成内容，允许人改。</span></li>
+      <li><b>STEP 03</b><strong>整节课生成</strong><span>幻灯、测验、交互模拟、课堂对话脚本。</span></li>
+      <li><b>STEP 04</b><strong>多智能体课堂</strong><span>教师讲、同学讨论、举手、答题、白板。</span></li>
+      <li><b>STEP 05</b><strong>导出与复用</strong><span>PPTX / 离线 HTML / ZIP，脱离平台也能放。</span></li>
+    </ol>
+
+    <div class="scene-grid" aria-label="OpenMAIC 的四类场景">
+      <div class="scene"><div class="ico">SLIDE</div><h4>会讲的幻灯片</h4><p>TTS 配音与白板批注同步，导出可编辑 PPTX。</p></div>
+      <div class="scene"><div class="ico">QUIZ</div><h4>测验</h4><p>在课堂中间停下来，等学习者作答，再继续。</p></div>
+      <div class="scene"><div class="ico">SIM</div><h4>交互模拟</h4><p>生成可独立打开的网页，支持 3D、模拟、游戏、思维导图。</p></div>
+      <div class="scene"><div class="ico">PBL</div><h4>项目式学习</h4><p>按里程碑做一个能跑的项目，AI 导师逐步陪跑。</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card good">
+        <h3>可借鉴：四种“结构性”做法</h3>
+        <ul>
+          <li><b>场景即单元。</b>每个场景有类型、目标、交互动作与完成条件，而不是一页排版。</li>
+          <li><b>交互可独立成页。</b>每个互动场景能单独导出为网页，这与静态站的课节结构天然同构。</li>
+          <li><b>停下来等学习者。</b>测验与互动不自动推进，把节奏交回给人。</li>
+          <li><b>多表征同源。</b>图、式、数值、讲解共享同一状态；改一个参数，四种表征一起变。</li>
+        </ul>
+      </div>
+      <div class="card bad">
+        <h3>不可照搬：四条硬边界</h3>
+        <ul>
+          <li><b>运行时 LLM 生成。</b>需要 API、数据库与联网，结果不确定；物理教材的错误代价太高。</li>
+          <li><b>多智能体语音/视频/白板演出。</b>制作与审校成本高，页面体积大，和“离线可读”冲突。</li>
+          <li><b>云端课程库与账号体系。</b>landau-v3 是 GitHub Pages 静态托管，没有后端。</li>
+          <li><b>生成式 UI。</b>样式漂移会破坏八卷统一的纸感版式与 KaTeX 引入规则。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note"><b>我们的替代路线：</b>保留“场景化 + 可暂停 + 可导出”的骨架，把“生成”换成“作者预先编排 + 参数锁定 + 数值校验”。交互仍然是可独立打开的静态网页，但每一帧都可复现、可审校、断网可跑。</div>
+  </section>
+
+  <!-- ================= 02 ================= -->
+  <section class="wrap sec" id="bench">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <div>
+        <h2>四个对标：把“好看”拆成可迁移的交互动作</h2>
+        <p class="dek">PhET 给的是学习设计，Manim 与 3b1b 给的是时间编排，ScienceClic 给的是视觉语汇，Brilliant 给的是反馈节奏。四者都不是拿来即用的组件库。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:15%">参照</th><th style="width:30%">核心做法</th><th style="width:30%">迁移到第四版</th><th>不照搬</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>PhET</b><sup><a href="#s6">6</a></sup></td>
+            <td>以探究为导向：交互、把不可见变可见、多表征、真实世界连接、隐式脚手架（用控件范围引导探索）、即时反馈。</td>
+            <td>每个 demo 只暴露 3–5 个控件；图、式、数值同屏联动；用控件边界而不是说明文字来约束探索。</td>
+            <td>数百个 sim 的工程规模与教师指南体系；我们只做课节里的“一个实验台”。</td>
+          </tr>
+          <tr>
+            <td><b>Manim / 3b1b</b><sup><a href="#s8">8</a><a href="#s9">9</a></sup></td>
+            <td>用代码生成精确的数学动画；以连续变换（transform）而不是切镜来解释结构；标注跟随对象。</td>
+            <td>能用“同一个对象的连续变形”就不用淡入淡出；公式项与图形元素一一对应，参数变化时追踪同一标记。</td>
+            <td>离线渲染的线性视频；我们把同一条时间轴做成可回拖、可暂停、可换参数。</td>
+          </tr>
+          <tr>
+            <td><b>ScienceClic</b><sup><a href="#s10">10</a></sup></td>
+            <td>高信息密度的视觉隐喻：光锥、时空网格、场线、波前；镜头运动服务于“换参照系”。</td>
+            <td>为相对论、场论课节建立统一的时空图语汇；用视角变化表达参照系变换，而不是装饰性运镜。</td>
+            <td>After Effects 预渲染与固定镜头；我们需要可交互、可嵌入的 Canvas/SVG。</td>
+          </tr>
+          <tr>
+            <td><b>Brilliant</b><sup><a href="#s11">11</a></sup></td>
+            <td>小步互动、即时反馈、先让学习者预测再讲解；把抽象概念拆成可操作的一步。</td>
+            <td>引入 POE 循环：先预测 → 播放/操作 → 对照 → 解释；反馈在 100 ms 内出现。</td>
+            <td>积分、连胜、排行榜等游戏化外壳；教材需要的是理解，不是留存指标。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>提炼出的五种模式，以及它们的反模式</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:14%">模式</th><th style="width:31%">第四版的做法</th><th style="width:31%">反模式</th><th>原型落点</th></tr></thead>
+        <tbody>
+          <tr><td><b>时间演化</b></td><td>时间轴 + 播放/暂停 + 单步 + 0.25×–2×；时间戳常驻；状态可回拖。</td><td>自动循环播放；动画与数据脱节；只能看不能停。</td><td>波包、受迫共振</td></tr>
+          <tr><td><b>参数操控</b></td><td>1–3 个参数，实时重算；参数值、图形、读数三处同步。</td><td>一屏十个滑块；改参数后要点“计算”；参数无单位。</td><td>三个原型全部</td></tr>
+          <tr><td><b>测量</b></td><td>可拖阈值/探针/时间标尺；理论值与样本值并列；读数带单位与有效位。</td><td>只显示公式算出的数；没有不确定度；测量点不可移动。</td><td>波包（速度）、麦克斯韦（尾占比）</td></tr>
+          <tr><td><b>分步讲解</b></td><td>3–5 拍，每拍只聚焦一层；不自动推进；说明两行以内。</td><td>一次点亮所有标注；自动轮播；讲解与画面不同步。</td><td>三个原型的“下一步”</td></tr>
+          <tr><td><b>即时反馈</b></td><td>输入到视觉变化 ≤ 100 ms；数值与图形同时变；错误状态可恢复。</td><td>先弹窗再计算；反馈延迟到下一帧之后；只变颜色不变数值。</td><td>麦克斯韦阈值、共振相位盘</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 03 ================= -->
+  <section class="wrap sec" id="motion">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <div>
+        <h2>第四版动效语言：动效是时间上的标注</h2>
+        <p class="dek">不为炫技，不为“显得高级”。每一次位移、每一次淡入，都必须指向一个物理量、一个状态变化，或一个需要被注意的差异。</p>
+      </div>
+    </div>
+
+    <div class="principles">
+      <div><b><i>P1</i>动效是标注</b><p>如果一个动画不能用一句话说出“它在指什么”，删掉它。</p></div>
+      <div><b><i>P2</i>一屏一变量</b><p>同一时刻只让一个量变化，其余量冻结；比较时用并排静帧，不用同时动。</p></div>
+      <div><b><i>P3</i>状态连续，视角稳定</b><p>优先 morph 同一对象；不要用切镜、缩放跳变或重新布局来“换场景”。</p></div>
+      <div><b><i>P4</i>可停、可退、可单步</b><p>时间型交互必须同时有播放、暂停、单步与可拖时间轴。</p></div>
+      <div><b><i>P5</i>默认静止</b><p>首帧必须是一张能独立读懂的图；自动播放是一种冒犯。</p></div>
+      <div><b><i>P6</i>速度可控</b><p>0.25×–2×，时间戳常驻；慢速用于观察相位，快速用于看长期趋势。</p></div>
+      <div><b><i>P7</i>反馈先于解释</b><p>操作后 100 ms 内必须看到变化；解释文字可以晚半拍出现。</p></div>
+      <div><b><i>P8</i>尊重 reduced-motion</b><p>减少动效不是“关掉物理”，而是把连续运动换成可按步的离散状态。</p></div>
+    </div>
+
+    <h3>时长与缓动令牌</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:18%">令牌</th><th style="width:12%">值</th><th style="width:34%">用途</th><th>禁止</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">--dur-1</td><td class="mono">80 ms</td><td>按钮按下、1 px 位移、即时状态确认</td><td>任何需要被看清的信息变化</td></tr>
+          <tr><td class="mono">--dur-2</td><td class="mono">120 ms</td><td>滑块拇指、悬停、焦点、读数闪变</td><td>布局移动</td></tr>
+          <tr><td class="mono">--dur-3</td><td class="mono">180 ms</td><td>控件状态切换、图层显隐、图表交叉淡入</td><td>整块画布重排</td></tr>
+          <tr><td class="mono">--dur-4</td><td class="mono">240 ms</td><td>面板开合、讲解拍切换、数值滚动</td><td>物理量本身的运动</td></tr>
+          <tr><td class="mono">--dur-5</td><td class="mono">320 ms</td><td>视图转场、响应式重排</td><td>连续数据更新</td></tr>
+          <tr><td class="mono">--dur-6</td><td class="mono">480 ms</td><td>叙事强调，一次只出现一次</td><td>循环、自动、背景动画</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="play" id="playground">
+      <div class="play-track" id="track"><span class="play-chip" id="chip">x(t)</span></div>
+      <div class="play-controls">
+        <div class="seg" role="group" aria-label="时长">
+          <button data-ms="120" aria-pressed="false">120 ms</button>
+          <button data-ms="240" aria-pressed="true">240 ms</button>
+          <button data-ms="480" aria-pressed="false">480 ms</button>
+        </div>
+        <div class="seg" role="group" aria-label="缓动">
+          <button data-ease="standard" aria-pressed="true">标准</button>
+          <button data-ease="enter" aria-pressed="false">进入</button>
+          <button data-ease="exit" aria-pressed="false">退出</button>
+          <button data-ease="emphasis" aria-pressed="false">强调</button>
+        </div>
+        <button class="btn" id="replay">重播</button>
+        <label class="switch"><input type="checkbox" id="rm"> 减少动效</label>
+      </div>
+      <p class="play-note" id="play-note">点击“重播”查看当前令牌。页面不会自动播放任何动画。</p>
+    </div>
+
+    <div class="curves" id="curves" aria-label="四条缓动曲线"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>转场与数据更新</h3>
+        <ul>
+          <li><b>讲解拍之间：</b>只动说明文字与高亮层，180 ms 透明度 + 4 px 位移；画布不动。</li>
+          <li><b>参数改变：</b>图形直接重算，不做补间；补间会让学生误以为中间状态也有物理意义。</li>
+          <li><b>数值变化：</b>240 ms 滚动；拖动滑块时数字直接跟随，不滚动。</li>
+          <li><b>图表换量：</b>同一坐标轴内 180 ms 交叉淡入；换量纲时先清空再画，不 morph。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>微交互与手感</h3>
+        <ul>
+          <li><b>滑块：</b>拇指 1.0→1.12 缩放 120 ms；轨道填充 1:1 跟随，不加缓动。</li>
+          <li><b>按钮：</b>按下 translateY(1px) 80 ms；释放 120 ms；不做弹跳。</li>
+          <li><b>读数：</b>背景 warm-soft 240 ms 淡出；数字 120 ms 换字，不闪整块。</li>
+          <li><b>指针：</b>可拖区域 grab / grabbing；触摸目标 ≥ 44 px（390 宽）。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>演示编排：五拍，不自动推进</h3>
+    <div class="beatsheet">
+      <div class="beat"><em>BEAT 0</em><b>静帧</b><span>首帧就是一张完整、可读的图；只给一个主操作。</span></div>
+      <div class="beat"><em>BEAT 1</em><b>指认</b><span>只点亮一个对象：包络、相位盘、阈值线。</span></div>
+      <div class="beat"><em>BEAT 2</em><b>操控</b><span>提示唯一可动参数，并给出变化方向。</span></div>
+      <div class="beat"><em>BEAT 3</em><b>测量</b><span>读数出现，理论值与实测值并列。</span></div>
+      <div class="beat"><em>BEAT 4</em><b>反例</b><span>推到边界：强色散、极小阻尼、极大样本。</span></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>编排规则</h3>
+        <ul>
+          <li>每个 demo ≤ 4 拍，单拍说明 ≤ 2 行；不自动轮播，不用计时旁白。</li>
+          <li>第一拍永远是静帧；进入页面不播放、不循环、不脉冲。</li>
+          <li>“下一步”是唯一推进方式；Esc 退出演示，不改变参数。</li>
+          <li>支持 <code>#beat=2</code> 深链，方便教师直接跳到测量拍。</li>
+          <li>POE 变体：先给预测按钮（A/B），再播放，最后对照。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>默认不自动播放，怎么写进代码</h3>
+        <ul>
+          <li>所有 demo 初始 <code>playing = false</code>，首帧由 <code>draw(staticFrame)</code> 生成。</li>
+          <li>只有 <code>click</code> / <code>keydown</code> / 指针拖动可以启动时钟。</li>
+          <li>页面不可见（<code>visibilitychange</code>）或滚出视口（IntersectionObserver）立即暂停。</li>
+          <li>不用 <code>autoplay</code>、<code>setInterval</code>、CSS 无限动画做物理演化。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>reduced-motion 与性能降级</h3>
+    <div class="grid-2">
+      <div class="card good">
+        <h3>减少动效（系统设置或页内开关）</h3>
+        <ul>
+          <li>不自动播放、不循环、不做视差与滚动动画。</li>
+          <li>转场只保留 ≤ 120 ms 的透明度变化，不做位移与缩放。</li>
+          <li>时间型 demo 默认进入“单步模式”，播放按钮保留，速度降为 0.6×。</li>
+          <li>读数、阴影、阈值线等状态变化照常，用数值与线型补足动效信息。</li>
+          <li>依据：WCAG 2.2.2（可暂停/停止/隐藏）与 2.3.3（交互触发的动画）<sup><a href="#s12">12</a><a href="#s13">13</a></sup>。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>三级降级</h3>
+        <ul>
+          <li><b>A 完整：</b>Canvas + rAF 60 fps，全采样，DPR ≤ 2。</li>
+          <li><b>B 轻量：</b>30 fps、采样数减半、关闭阴影/发光、包络每两帧算一次。</li>
+          <li><b>C 静态：</b>只画首帧；参数改变后松手重算，不跑连续时钟。</li>
+          <li>触发：<code>hardwareConcurrency ≤ 4</code>、<code>deviceMemory ≤ 4</code>、连续 120 帧均值 &gt; 22 ms、reduced-motion。</li>
+          <li>用户可在图注里手动切回 A；选择写入 <code>localStorage</code>，按课节记忆。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 ================= -->
+  <section class="wrap sec" id="component">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <div>
+        <h2>组件模型：一个契约，三种加载状态，零框架</h2>
+        <p class="dek">不引入 React，不改 <code>core.js</code> / <code>widgets.js</code>。课节页面只写一个 <code>data-demo</code> 占位，运行时按需加载对应模块，并在失败时退回静态图。</p>
+      </div>
+    </div>
+
+    <h3>课节里的写法</h3>
+<pre><code>&lt;figure class="lab demo" data-demo="wave-packet"
+        data-demo-version="1"
+        data-demo-aspect="16/9"
+        data-demo-options='{"k0":4.2,"dk":0.62}'&gt;
+  &lt;div class="lab-head"&gt;…图号与标题…&lt;/div&gt;
+  &lt;div class="demo-skeleton"&gt;…首帧 SVG 或骨架…&lt;/div&gt;
+  &lt;figcaption class="lab-foot"&gt;…读法与结论…&lt;/figcaption&gt;
+  &lt;noscript&gt;…静态说明与公式…&lt;/noscript&gt;
+&lt;/figure&gt;
+
+&lt;link rel="stylesheet" href="../assets/lab/lab-demo.css"&gt;
+&lt;script type="module" src="../assets/lab/lab-demo.js"&gt;&lt;/script&gt;</code></pre>
+
+    <h3>模块契约</h3>
+<pre><code><b>export default</b> {
+  meta: {
+    id: <i>'wave-packet'</i>, version: <i>1</i>,
+    budgetKB: <i>16</i>, aspect: <i>16 / 9</i>, minWidth: <i>320</i>
+  },
+  <b>mount</b>(el, opts, ctx) {
+    <u>// ctx: clock / palette / controls / a11y / reducedMotion / tier / onResize</u>
+    <b>const</b> stop = ctx.clock.subscribe(<b>function</b> (dt) { advance(dt); render(); });
+    <b>return</b> {
+      <b>destroy</b>() { stop(); observer.disconnect(); },
+      <b>staticFrame</b>() { render(0); },
+      <b>setTier</b>(tier) { … }
+    };
+  }
+};</code></pre>
+
+    <h3>生命周期</h3>
+    <div class="life">
+      <div><b>1 SCAN</b><span>扫描 <code>[data-demo]</code>，不执行模块。</span></div>
+      <div><b>2 RESERVE</b><span>按 aspect 预留高度，CLS = 0。</span></div>
+      <div><b>3 OBSERVE</b><span>rootMargin 300 px，进入视口才加载。</span></div>
+      <div><b>4 IMPORT</b><span>动态 <code>import()</code> 同源模块，失败走 fallback。</span></div>
+      <div><b>5 MOUNT</b><span>挂到共享时钟；不可见即暂停。</span></div>
+      <div><b>6 DESTROY</b><span>移除监听、清空画布、释放 buffer。</span></div>
+    </div>
+
+    <div class="spec-grid">
+      <div class="card">
+        <h3>共享运行时做什么</h3>
+        <ul>
+          <li>一个 rAF 驱动所有可见 demo，避免每图一个时钟。</li>
+          <li><code>document.hidden</code> 与 IntersectionObserver 双重暂停。</li>
+          <li>统一 DPR 上限 2、ResizeObserver 重算、主题令牌读取。</li>
+          <li>统一控件工厂：原生 range、44 px 触摸目标、键盘与 aria。</li>
+          <li>统一降级判定与 <code>prefers-reduced-motion</code> 响应。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>失败与离线策略</h3>
+        <ul>
+          <li>模块 404 / 语法错误 / 超时 8 s：显示 <code>data-demo-fallback</code> 的静态 SVG，并在控制台给出 demo id。</li>
+          <li>永不留下空白框；图注与公式仍然可读。</li>
+          <li>所有依赖同源打包，无 CDN、无外部字体、无 API；断网可用。</li>
+          <li>不改 KaTeX 引入顺序；demo 不依赖 KaTeX 渲染。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>390 / 1280 双宽</h3>
+        <ul>
+          <li>用容器宽度而不是视口宽度判断布局（<code>ResizeObserver</code>）。</li>
+          <li>390：单列控制、读数 2 列、画布高度 ≤ 300 px、隐藏次要标注。</li>
+          <li>1280：画布 ≤ 420 px、读数 3 列、图注与演示并排可读。</li>
+          <li>重绘而不是重载；参数状态跨断点保留。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>无障碍与语义</h3>
+        <ul>
+          <li><code>canvas</code> 有 <code>role="img"</code> 与随状态更新的 aria-label；关键结论另有文字版。</li>
+          <li>滑块用原生 <code>input[type=range]</code>；空格播放、方向键单步、Home 重置。</li>
+          <li>读数区 <code>aria-live="polite"</code>，节流到 1 次/秒，只在暂停或松手时播报。</li>
+          <li>颜色 + 线型 + 文字三重编码；对比度 ≥ 4.5:1。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>目录与体积</h3>
+<pre><code>assets/lab/
+  lab-demo.js          <u># 9 KB gzip：扫描、加载、共享时钟、降级</u>
+  lab-demo.css         <u># 5 KB gzip：骨架、控件、读数、图注</u>
+  demos/
+    wave-packet.js     <u># 14 KB gzip</u>
+    resonance.js       <u># 16 KB gzip</u>
+    maxwell.js         <u># 12 KB gzip</u>
+  fallback/
+    wave-packet.svg    <u># 6 KB，首帧静态图</u></code></pre>
+  </section>
+
+  <!-- ================= 05 ================= -->
+  <section class="wrap sec" id="budget">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <div>
+        <h2>性能预算：先定不可越过的线</h2>
+        <p class="dek">静态站的课节已经带着 KaTeX 与词典脚本；交互不能再叠加一个大依赖。预算按 gzip 计，按 4G 移动端测。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:34%">指标</th><th style="width:24%">预算</th><th>测量与说明</th></tr></thead>
+        <tbody>
+          <tr><td><b>共享运行时 JS</b></td><td class="mono">≤ 9 KB gzip</td><td>扫描 + 动态 import + 时钟 + 降级 + 控件工厂，全部内聚。</td></tr>
+          <tr><td><b>共享 CSS</b></td><td class="mono">≤ 5 KB gzip</td><td>只含骨架、控件、读数、图注；复用 base.css 令牌。</td></tr>
+          <tr><td><b>单 demo JS</b></td><td class="mono">≤ 18 KB gzip</td><td>物理 + 绘制 + 交互；无第三方库，无 polyfill。</td></tr>
+          <tr><td><b>首屏（1 个 demo）</b></td><td class="mono">≤ 32 KB gzip</td><td>运行时 + CSS + 首个 demo + 首帧 SVG。</td></tr>
+          <tr><td><b>一课 3 个 demo</b></td><td class="mono">≤ 70 KB gzip</td><td>按需加载，不阻塞正文；未进入视口的 demo 为 0 请求。</td></tr>
+          <tr><td><b>外部请求</b></td><td class="mono">0</td><td>无 CDN、无字体、无统计、无 API；DevTools Offline 必须可跑。</td></tr>
+          <tr><td><b>LCP / INP</b></td><td class="mono">≤ 2.0 s / ≤ 200 ms</td><td>正文先出；demo 加载不改变首屏布局。</td></tr>
+          <tr><td><b>CLS</b></td><td class="mono">≤ 0.02</td><td>aspect 预留高度；骨架与首帧同尺寸。</td></tr>
+          <tr><td><b>帧率</b></td><td class="mono">60 / ≥ 50 fps</td><td>1280 桌面 60；390 移动 ≥ 50；后台标签页 0。</td></tr>
+          <tr><td><b>单帧 JS</b></td><td class="mono">≤ 8 ms</td><td>p95；无 &gt; 50 ms 长任务；空闲时 0 rAF。</td></tr>
+          <tr><td><b>内存 / 画布</b></td><td class="mono">≤ 60 MB / ≤ 2.2 M px</td><td>DPR 上限 2；离开视口释放大 buffer。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>A · 完整</h3>
+        <p>Canvas 2D，60 fps，全采样，DPR 2。只在通过帧率探测后启用。</p>
+        <p class="small muted">适用：桌面、近三年手机。</p>
+      </div>
+      <div class="card">
+        <h3>B · 轻量</h3>
+        <p>30 fps 上限，采样数减半，关闭阴影与发光，包络隔帧计算，文字标注保留。</p>
+        <p class="small muted">适用：中低端手机、4 核以下。</p>
+      </div>
+      <div class="card">
+        <h3>C · 静态</h3>
+        <p>只画首帧；参数变化在 <code>change</code> 时重算一次；没有连续时钟。</p>
+        <p class="small muted">适用：reduced-motion、旧设备、省电模式。</p>
+      </div>
+    </div>
+
+    <div class="note"><b>降级判定：</b>启动后先用 120 帧的滑动平均帧时判断；&gt; 22 ms 连续两次降为 B，&gt; 33 ms 或 reduced-motion 降为 C。所有降级都保留“播放/单步”按钮——降级的是流畅度，不是可操作性。</div>
+  </section>
+
+  <!-- ================= 06 ================= -->
+  <section class="wrap sec" id="proto">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <div>
+        <h2>三个原型：各打一个教学难点</h2>
+        <p class="dek">全部为单文件 HTML，CSS/JS 内联，无外部资源；桌面与 390 宽手机均可操作。它们不是成品课件，是三种交互签名的最小可运行证明。</p>
+      </div>
+    </div>
+
+    <div class="proto-grid">
+      <article class="proto">
+        <div class="no">PROTOTYPE 01</div>
+        <h3>波包实验室</h3>
+        <p class="q">相速度与群速度，到底谁在动？</p>
+        <ul>
+          <li>拖时间轴 / 播放 / 单步，看包络与载波分离</li>
+          <li>改 Δk 看波包长度，改 D 看色散展宽</li>
+          <li>速度跑道把 v<sub>p</sub> 与 v<sub>g</sub> 并排测量</li>
+        </ul>
+        <a class="go" href="prototypes/wave-packet.html"><span>难点：两种速度 / 色散</span>打开原型 →</a>
+      </article>
+      <article class="proto">
+        <div class="no">PROTOTYPE 02</div>
+        <h3>受迫共振台</h3>
+        <p class="q">峰为什么略低于 1，相位为什么恰在 90°？</p>
+        <ul>
+          <li>从静止释放，看瞬态怎样衰减成稳态</li>
+          <li>拖频率比与阻尼，实时读振幅、相位、Q、τ</li>
+          <li>扫频让工作点沿共振曲线移动</li>
+        </ul>
+        <a class="go" href="prototypes/resonance.html"><span>难点：瞬态 / 共振峰 / 相位</span>打开原型 →</a>
+      </article>
+      <article class="proto">
+        <div class="no">PROTOTYPE 03</div>
+        <h3>麦克斯韦速率分布</h3>
+        <p class="q">三个速度为什么不是同一个量？</p>
+        <ul>
+          <li>4000 个分子真实抽样，直方图压在理论曲线上</li>
+          <li>拖温度与阈值，读尾占比的理论值与样本值</li>
+          <li>切 500 / 4000 / 16000，看 1/√N 涨落收敛</li>
+        </ul>
+        <a class="go" href="prototypes/maxwell.html"><span>难点：统计分布 / 三个特征速率</span>打开原型 →</a>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>三个原型共用的解剖结构</h3>
+        <ul>
+          <li><b>首帧：</b>静止但完整，直接能读出“横轴是什么、竖轴是什么、当前参数”。</li>
+          <li><b>主操作：</b>一个播放/拖动动作，不需要先读说明。</li>
+          <li><b>读数：</b>4–6 个量，带单位；公式值与画面读数分开。</li>
+          <li><b>讲解：</b>3–5 拍，焦点在画布上，不在侧栏。</li>
+          <li><b>降级：</b>首帧本身是图；reduced-motion 下改为单步。</li>
+          <li><b>注记：</b>页脚写模型、步长、采样方式，便于审校。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>为什么是这三个</h3>
+        <p>第三版已有的 207 个图版，绝大多数是“参数 → 曲线”的静态映射。第四版最缺的三种能力分别是：<b>时间演化</b>（波包）、<b>瞬态到稳态</b>（共振）、<b>统计抽样</b>（麦克斯韦）。</p>
+        <p>它们分别代表三类教学难点：概念区分、过程理解、概率直觉。把这三类跑通，其余课节可以按同一骨架复制，而不是每个图都从零写。</p>
+        <p class="small muted">三个原型都把“公式值”与“画面里读到的量”分开呈现；有抽样的地方再并列理论值与样本值。这是虚拟实验台与动画的分界线。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 ================= -->
+  <section class="wrap sec" id="accept">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <div>
+        <h2>验收清单与已知风险</h2>
+        <p class="dek">每个 demo 进入课节前，必须逐条通过；任何一条不过，就先回到原型阶段。</p>
+      </div>
+    </div>
+
+    <div class="check">
+      <div><b>01</b>390 宽无横向滚动；所有控件触摸目标 ≥ 44 px。</div>
+      <div><b>02</b>仅用键盘可完成播放、暂停、单步、调参、拖阈值。</div>
+      <div><b>03</b>开启 reduced-motion 后不自动播放，转场 ≤ 120 ms 且无位移。</div>
+      <div><b>04</b>1280 下 60 fps，390 下 ≥ 50 fps；无 &gt; 50 ms 长任务。</div>
+      <div><b>05</b>CLS ≤ 0.02；demo 未加载时布局不塌。</div>
+      <div><b>06</b>DevTools Offline 刷新后，正文、公式、首帧、交互全部可用。</div>
+      <div><b>07</b>控制台 0 error；模块失败时显示静态 fallback，不留白框。</div>
+      <div><b>08</b>数值与解析解对照通过；参数范围、单位、有效位写清。</div>
+      <div><b>09</b>首帧信息完整；进入页面 3 秒内没有任何自动运动。</div>
+      <div><b>10</b>图注说明“看什么、怎么操作、应得什么结论”，不只写公式。</div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <thead><tr><th style="width:18%">风险</th><th style="width:34%">表现</th><th>对策</th></tr></thead>
+        <tbody>
+          <tr><td><b>物理正确性</b></td><td>为了好看改参数、加阻尼、截断积分，导致结论错。</td><td>解析解对照 + 数值复验脚本；参数范围写进 meta；作者签核后才进课节。</td></tr>
+          <tr><td><b>过度动画</b></td><td>每个图都在动，学生只看热闹。</td><td>一屏一变量；每课最多 3 个时间型 demo；默认静止；评审时删掉不能指出物理量的动画。</td></tr>
+          <tr><td><b>体积回潮</b></td><td>后来者引入图表库、物理引擎、图标字体。</td><td>运行时预算写进 CI 闸门；单 demo 超 18 KB 直接失败；禁止新增外部请求。</td></tr>
+          <tr><td><b>维护成本</b></td><td>178 课节各写一套交互，无法统一修 bug。</td><td>共享运行时 + 控件工厂 + 三个参考实现；新 demo 必须复用契约与令牌。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 08 ================= -->
+  <section class="wrap sec" id="sources">
+    <div class="sec-head">
+      <div class="sec-no">08</div>
+      <div>
+        <h2>来源</h2>
+        <p class="dek">以下链接在 2026-12 核实可访问。OpenMAIC 的事实以官方仓库、官网与论文为准；对标案例以项目官网为准。</p>
+      </div>
+    </div>
+    <ol class="sources">
+      <li id="s1"><div><b>THU-MAIC/OpenMAIC · GitHub</b><a href="https://github.com/THU-MAIC/OpenMAIC" target="_blank" rel="noopener">github.com/THU-MAIC/OpenMAIC</a><span>官方仓库：MIT 许可、Next.js 16 / React 19 / TypeScript 5 / Tailwind 4、四类场景、PPTX 与离线 HTML 导出。</span></div></li>
+      <li id="s2"><div><b>OpenMAIC 官网首页</b><a href="https://open.maic.chat/home" target="_blank" rel="noopener">open.maic.chat/home</a><span>产品定位、四类场景、多智能体课堂、白板与 TTS、“700 多名学生验证”的官方表述。</span></div></li>
+      <li id="s3"><div><b>OpenMAIC 文档 · 快速上手</b><a href="https://open.maic.chat/docs/zh-cn/getting-started" target="_blank" rel="noopener">open.maic.chat/docs/zh-cn/getting-started</a><span>Node 22.19 / pnpm 10 / PostgreSQL 16 要求；导出 PPTX、单文件 HTML、ZIP 的细节与 400 MB 上限。</span></div></li>
+      <li id="s4"><div><b>From MOOC to MAIC（JCST 论文）</b><a href="https://jcst.ict.ac.cn/en/article/doi/10.1007/s11390-025-6000-0" target="_blank" rel="noopener">jcst.ict.ac.cn · DOI 10.1007/s11390-025-6000-0</a><span>MAIC = Massive AI-empowered Course；500+ 学生、10 万+ 学习记录的初步实验。</span></div></li>
+      <li id="s5"><div><b>清华大学新闻网 · OpenMAIC 亮相 UNESCO 数字学习周</b><a href="https://www.tsinghua.edu.cn/info/1182/128194.htm" target="_blank" rel="noopener">tsinghua.edu.cn/info/1182/128194.htm</a><span>团队归属、开源共享与本地化部署的官方表述。</span></div></li>
+      <li id="s6"><div><b>PhET · What is PhET?</b><a href="https://phet.colorado.edu/en/about" target="_blank" rel="noopener">phet.colorado.edu/en/about</a><span>设计原则：鼓励探究、交互、把不可见变可见、多表征、真实世界连接、隐式脚手架。</span></div></li>
+      <li id="s7"><div><b>PhET · Research</b><a href="https://phet.colorado.edu/en/research" target="_blank" rel="noopener">phet.colorado.edu/en/research</a><span>基于研究的仿真设计与课堂验证方法。</span></div></li>
+      <li id="s8"><div><b>Manim Community</b><a href="https://www.manim.community/" target="_blank" rel="noopener">manim.community</a><span>用 Python 生成精确数学动画；MIT 许可；Grant Sanderson 原创、社区维护。</span></div></li>
+      <li id="s9"><div><b>3Blue1Brown</b><a href="https://www.3blue1brown.com/" target="_blank" rel="noopener">3blue1brown.com</a><span>以视觉解释与连续变换组织数学叙述的代表性频道。</span></div></li>
+      <li id="s10"><div><b>ScienceClic / Alessandro Roussel</b><a href="https://www.alessandroroussel.com/" target="_blank" rel="noopener">alessandroroussel.com</a><span>ScienceClic 项目主页：用简洁清晰的动画解释物理概念。</span></div></li>
+      <li id="s11"><div><b>Brilliant · About</b><a href="https://brilliant.org/about/" target="_blank" rel="noopener">brilliant.org/about</a><span>互动、自适应、小步练习与即时反馈的学习设计表述。</span></div></li>
+      <li id="s12"><div><b>WCAG 2.2.2 · Pause, Stop, Hide</b><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" target="_blank" rel="noopener">w3.org/WAI/WCAG22</a><span>自动移动/闪烁内容的暂停、停止、隐藏要求。</span></div></li>
+      <li id="s13"><div><b>WCAG 2.3.3 · Animation from Interactions</b><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html" target="_blank" rel="noopener">w3.org/WAI/WCAG22</a><span>交互触发动画应可关闭，除非对功能必要。</span></div></li>
+      <li id="s14"><div><b>MDN · prefers-reduced-motion</b><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener">developer.mozilla.org</a><span>系统级减少动效偏好的 CSS 与 JS 用法。</span></div></li>
+    </ol>
+
+    <div class="foot">
+      <span>致雨工作室 · 动效设计</span>
+      <span>landau-v3 第四版 · 研究与原型</span>
+      <span>未修改仓库既有文件；新增内容位于 <code>openmaic-v4/</code></span>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* 窄屏表格转为卡片：把表头写进每个单元格的 data-label */
+  document.querySelectorAll('table').forEach(function (t) {
+    var heads = [];
+    t.querySelectorAll('thead th').forEach(function (th) { heads.push(th.textContent.trim()); });
+    t.querySelectorAll('tbody tr').forEach(function (tr) {
+      Array.prototype.forEach.call(tr.children, function (td, i) {
+        if (!td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i] || '');
+      });
+    });
+  });
+
+  /* 阅读进度 */
+  var bar = document.getElementById('bar');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* 缓动曲线 */
+  var EASES = [
+    { key: 'standard', name: '标准', v: [.2, .7, .2, 1] },
+    { key: 'enter', name: '进入', v: [.05, .7, .1, 1] },
+    { key: 'exit', name: '退出', v: [.3, 0, .8, .15] },
+    { key: 'emphasis', name: '强调', v: [.2, 0, 0, 1] }
+  ];
+  var host = document.getElementById('curves');
+  EASES.forEach(function (e) {
+    var fig = document.createElement('div');
+    fig.className = 'curve';
+    var p = e.v;
+    var d = 'M0 100 C' + (p[0] * 100).toFixed(1) + ' ' + (100 - p[1] * 100).toFixed(1) +
+      ' ' + (p[2] * 100).toFixed(1) + ' ' + (100 - p[3] * 100).toFixed(1) + ' 100 0';
+    fig.innerHTML = '<svg viewBox="0 0 100 108" aria-hidden="true">' +
+      '<path d="M0 100 H100 M0 100 V0" fill="none" stroke="#EBE4D6" stroke-width="1"/>' +
+      '<path d="' + d + '" fill="none" stroke="#1E5B5E" stroke-width="2"/>' +
+      '<circle cx="0" cy="100" r="2.4" fill="#A67C3D"/><circle cx="100" cy="0" r="2.4" fill="#A67C3D"/>' +
+      '</svg><b>' + e.name + '</b><span>cubic-bezier(' + p.join(',') + ')</span>';
+    host.appendChild(fig);
+  });
+
+  /* 动效令牌演示 */
+  var track = document.getElementById('track');
+  var chip = document.getElementById('chip');
+  var note = document.getElementById('play-note');
+  var ms = 240, ease = EASES[0], rm = document.getElementById('rm');
+  var easeMap = {
+    standard: 'cubic-bezier(.2,.7,.2,1)',
+    enter: 'cubic-bezier(.05,.7,.1,1)',
+    exit: 'cubic-bezier(.3,0,.8,.15)',
+    emphasis: 'cubic-bezier(.2,0,0,1)'
+  };
+
+  function replay() {
+    var d = rm.checked ? 1 : ms;
+    var e = rm.checked ? 'linear' : easeMap[ease.key];
+    var dist = Math.max(0, track.clientWidth - chip.offsetWidth);
+    chip.style.transition = 'none';
+    chip.style.transform = 'translateX(0)';
+    void chip.offsetWidth;
+    chip.style.transition = 'transform ' + d + 'ms ' + e;
+    chip.style.transform = 'translateX(' + dist + 'px)';
+    note.textContent = rm.checked
+      ? '减少动效：只保留 1 ms 的状态切换，位置变化仍然可见但不做补间。'
+      : '当前：' + ms + ' ms · ' + ease.name + '（cubic-bezier(' + ease.v.join(',') + ')）。';
+  }
+
+  document.querySelectorAll('[data-ms]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      ms = parseInt(b.getAttribute('data-ms'), 10);
+      document.querySelectorAll('[data-ms]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      replay();
+    });
+  });
+  document.querySelectorAll('[data-ease]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-ease');
+      ease = EASES.filter(function (x) { return x.key === k; })[0];
+      document.querySelectorAll('[data-ease]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      replay();
+    });
+  });
+  document.getElementById('replay').addEventListener('click', replay);
+  rm.addEventListener('change', function () {
+    document.documentElement.classList.toggle('rm', rm.checked);
+    replay();
+  });
+  window.addEventListener('resize', function () {
+    chip.style.transition = 'none';
+    chip.style.transform = 'translateX(0)';
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

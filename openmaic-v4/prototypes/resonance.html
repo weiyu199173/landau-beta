@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型 02 · 受迫共振台：瞬态、稳态与相位 · 第四版交互方案</title><style>
+:root{
+  --paper:#F7F2E7; --page:#FFFDF7; --ink:#1B1A17; --ink-2:#3E3A33; --muted:#736C5E;
+  --rule:#DCD3C1; --rule-soft:#EBE4D6; --term:#F0EADC;
+  --accent:#1E5B5E; --accent-2:#2C7A7D; --accent-soft:#DCE9E7;
+  --warm:#A67C3D; --warm-soft:#F2E8D2; --red:#A8432B;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.8}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+b,strong{font-weight:700}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:9px 20px;
+  background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px) saturate(1.1);
+  border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:baseline;gap:9px;border:0;color:var(--ink);white-space:nowrap}
+.brand b{font-family:var(--sans);font-size:13px;letter-spacing:.04em}
+.brand span{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.12em}
+.topbar .back{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);border:0;white-space:nowrap}
+.topbar .back:hover{color:var(--ink)}
+.hero{padding:30px 0 6px}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  color:var(--accent);text-transform:uppercase}
+.kicker::after{content:"";height:1px;flex:1;background:var(--rule)}
+h1{font-size:clamp(26px,4.2vw,37px);line-height:1.32;margin:12px 0 10px;letter-spacing:.01em}
+.lede{font-size:17px;color:var(--ink-2);line-height:1.78;margin:0 0 6px;max-width:40em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
+.meta b{color:var(--ink-2);font-weight:600}
+.bench{background:var(--page);border:1px solid var(--rule);border-top:2px solid var(--ink);margin:20px 0 0}
+.bench-head{display:flex;align-items:baseline;gap:10px;padding:12px 16px 9px;border-bottom:1px solid var(--rule-soft);flex-wrap:wrap}
+.bench-head .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--accent)}
+.bench-head h2{font-family:var(--sans);font-size:14.5px;font-weight:700;margin:0}
+.pill{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--muted);
+  border:1px solid var(--rule);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pill[data-live="1"]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--rule));background:var(--accent-soft)}
+.stage{padding:6px 8px 0}
+canvas{display:block;width:100%;touch-action:pan-y}
+#cv{height:clamp(300px,42vw,420px)}
+.substage{padding:2px 8px 6px;border-top:1px dashed var(--rule);margin-top:4px}
+.subhead{display:flex;align-items:baseline;gap:8px;padding:4px 6px 0;font-family:var(--sans);font-size:11px;color:var(--muted)}
+.subhead b{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);font-weight:400;margin-left:auto}
+#cv2{height:clamp(150px,21vw,192px)}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);margin:0;
+  border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);
+  background:color-mix(in srgb,var(--term) 42%,var(--page))}
+.hud>div{padding:7px 12px 8px;border-right:1px solid var(--rule-soft);min-width:0}
+.hud>div:nth-child(3n){border-right:0}
+.hud dt{font-family:var(--sans);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin:0}
+.hud dd{margin:1px 0 0;font-family:var(--mono);font-size:14.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud dd small{font-family:var(--sans);font-size:10px;color:var(--muted)}
+.hud dd.teal{color:var(--accent)} .hud dd.warm{color:var(--warm)}
+.controls{padding:10px 14px 2px}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.ctrl{flex:1 1 210px;min-width:0}
+.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font-family:var(--sans);font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.ctrl .lab output{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
+input[type=range]{display:block;width:100%;height:30px;margin:0;accent-color:var(--accent);background:transparent;cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.btn{font-family:var(--sans);font-size:12.5px;line-height:1;color:var(--ink);background:transparent;
+  border:1px solid var(--rule);border-radius:3px;padding:10px 13px;min-height:38px;cursor:pointer;
+  transition:background-color 120ms var(--ease),border-color 120ms var(--ease),transform 80ms var(--ease)}
+.btn:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#fffdf7}
+.btn--primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn:focus-visible,input[type=range]:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.beats{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:10px 14px 12px;
+  border-top:1px dashed var(--rule);background:color-mix(in srgb,var(--page) 86%,var(--term))}
+.dots{display:flex;gap:6px;padding-top:6px}
+.dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:var(--rule);cursor:pointer;transition:background-color 180ms var(--ease),transform 180ms var(--ease)}
+.dot[aria-current="true"]{background:var(--accent);transform:scale(1.3)}
+.beat-text{flex:1;min-width:220px;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink-2);margin:0}
+.beat-nav{display:flex;gap:6px}
+.beat-nav .btn{min-height:32px;padding:7px 10px;font-size:11.5px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-top:0;background:var(--page)}
+.notes section{padding:12px 16px 14px;border-right:1px solid var(--rule-soft)}
+.notes section:last-child{border-right:0}
+.notes h3{font-family:var(--sans);font-size:11.5px;letter-spacing:.05em;color:var(--accent);margin:0 0 4px}
+.notes p{margin:0;font-size:13.5px;line-height:1.72;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.page-foot{margin:26px 0 46px;padding-top:14px;border-top:1px solid var(--rule);
+  font-family:var(--sans);font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+.page-foot a{color:var(--muted)}
+@media (max-width:720px){
+  body{font-size:16px}
+  .hero{padding-top:22px}
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .hud>div:nth-child(3n){border-right:1px solid var(--rule-soft)}
+  .hud>div:nth-child(2n){border-right:0}
+  .notes{grid-template-columns:1fr}
+  .notes section{border-right:0;border-bottom:1px solid var(--rule-soft)}
+  .notes section:last-child{border-bottom:0}
+  .ctrl{flex:1 1 100%}
+  .bench-head h2{font-size:13.5px}
+  #cv{height:clamp(260px,66vw,330px)}
+  #cv2{height:clamp(140px,38vw,170px)}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><b>从初中到朗道场论 · 第四版</b><span>交互原型</span></a>
+  <a class="back" href="../index.html#proto">← 返回方案</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kicker"><span>原型 02 / 振动与波</span></div>
+    <h1>受迫共振台：峰略低于 1，相位恰在 90°</h1>
+    <p class="lede">“共振时振幅最大、相位差 90°”这句话，学生往往只记住结论，没见过过程。这个原型把质量块、驱动箭头、相位盘、x(t) 示波器和共振曲线放在同一屏：先看瞬态怎样衰减，再把阻尼调小，看峰怎样变高变窄、稳态怎样来得更慢。</p>
+    <div class="meta">
+      <span><b>服务难点</b> 瞬态与稳态的叠加；共振峰位置与阻尼；相位滞后</span>
+      <span><b>交互签名</b> 参数操控 / 实时反馈 / 扫频 / 相位盘</span>
+      <span><b>实现</b> RK4 积分 + 解析稳态曲线，Canvas 2D，无依赖</span>
+    </div>
+  </div>
+
+  <section class="bench" aria-labelledby="bench-title">
+    <div class="bench-head">
+      <span class="no">实验台 02</span>
+      <h2 id="bench-title">阻尼受迫振子：F(t) = F₀cos ωt</h2>
+      <span class="pill" id="status" data-live="0">已暂停</span>
+    </div>
+
+    <div class="stage">
+      <canvas id="cv" tabindex="0" role="img"
+        aria-label="受迫阻尼振子：质量块在弹簧上往复运动，金色箭头表示驱动力，右上角相位盘显示驱动力与位移的相位差，下方示波器显示最近十秒的位移曲线。"></canvas>
+    </div>
+
+    <div class="substage">
+      <div class="subhead"><span>共振曲线 A(ω)</span><b>纵轴 A/A_st，横轴 r = ω/ω₀</b></div>
+      <canvas id="cv2" role="img" aria-label="振幅随驱动频率变化的共振曲线，标出当前工作点与峰值位置。"></canvas>
+    </div>
+
+    <dl class="hud">
+      <div><dt>驱动频率</dt><dd id="h-f">1.00 <small>Hz</small></dd></div>
+      <div><dt>振幅 A / A<sub>st</sub></dt><dd class="teal" id="h-amp">—</dd></div>
+      <div><dt>相位滞后 φ</dt><dd class="warm" id="h-phi">—</dd></div>
+      <div><dt>品质因数 Q</dt><dd id="h-q">—</dd></div>
+      <div><dt>稳态时间 τ = 1/γ</dt><dd id="h-tau">—</dd></div>
+      <div><dt>时间 t</dt><dd id="h-t">0.00 <small>秒</small></dd></div>
+    </dl>
+
+    <div class="controls">
+      <div class="row">
+        <div class="ctrl">
+          <div class="lab"><label for="r">驱动频率比 r</label><output id="r-out" for="r">1.00 × f₀</output></div>
+          <input id="r" type="range" min="0.2" max="2.2" step="0.01" value="1">
+        </div>
+        <div class="ctrl">
+          <div class="lab"><label for="g">阻尼 γ</label><output id="g-out" for="g">0.45 s⁻¹</output></div>
+          <input id="g" type="range" min="0.15" max="1.2" step="0.01" value="0.45">
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px;justify-content:space-between">
+        <div class="btns">
+          <button class="btn btn--primary" id="play" aria-pressed="false">播放</button>
+          <button class="btn" id="step">单步 +0.05 s</button>
+          <button class="btn" id="reset">重置</button>
+          <button class="btn" id="sweep" aria-pressed="false">扫频</button>
+        </div>
+        <span class="tlabel" style="font-family:var(--mono);font-size:10.5px;color:var(--muted)">从静止释放，t = 0 开始驱动</span>
+      </div>
+    </div>
+
+    <div class="beats">
+      <div class="dots" role="tablist" aria-label="讲解步骤">
+        <button class="dot" data-beat="0" aria-label="第 1 步"></button>
+        <button class="dot" data-beat="1" aria-label="第 2 步"></button>
+        <button class="dot" data-beat="2" aria-label="第 3 步"></button>
+        <button class="dot" data-beat="3" aria-label="第 4 步"></button>
+        <button class="dot" data-beat="4" aria-label="第 5 步"></button>
+      </div>
+      <p class="beat-text" id="beat-text" aria-live="polite"></p>
+      <div class="beat-nav">
+        <button class="btn" id="prev" aria-label="上一步">上一步</button>
+        <button class="btn" id="next" aria-label="下一步">下一步</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="教学说明">
+    <section>
+      <h3>教学难点</h3>
+      <p>学生把“共振”记成 <i>ω</i>=<i>ω</i><sub>0</sub> 时振幅无穷大，也说不清为什么共振点相位差是 90°、为什么阻尼越小建立越慢。真实过程是瞬态解与稳态解叠加，前几秒的波形既不是正弦，也不能直接用稳态公式读。</p>
+    </section>
+    <section>
+      <h3>建议操作</h3>
+      <p>保持 <b>γ = 0.45</b> 按播放，先看 3 秒内的瞬态；再把 <b>r</b> 从 0.6 拖到 1.4，观察振幅与相位盘；最后把 <b>γ</b> 降到 0.2，比较峰值高度、宽度和建立时间。</p>
+    </section>
+    <section>
+      <h3>应得出的结论</h3>
+      <p>稳态振幅 <i>A</i>(<i>ω</i>) = <i>F</i><sub>0</sub>/√[(<i>ω</i><sub>0</sub>²−<i>ω</i>²)² + (2<i>γω</i>)²]；位移共振峰在 <i>ω</i><sub>r</sub>=√(<i>ω</i><sub>0</sub>²−2<i>γ</i>²)，略低于 <i>ω</i><sub>0</sub>；在 <i>ω</i>=<i>ω</i><sub>0</sub> 处 φ 恰为 90°，与阻尼大小无关。</p>
+    </section>
+  </section>
+
+  <div class="page-foot">
+    <span>模型：<i>ẍ</i> + 2<i>γẋ</i> + <i>ω</i><sub>0</sub>²<i>x</i> = <i>F</i><sub>0</sub>cos <i>ωt</i>，<i>ω</i><sub>0</sub>=2π rad/s，RK4，步长 1/240 s。</span>
+    <span><a href="../index.html#proto">方案主页</a></span>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var W0 = 2 * Math.PI, F0 = 1, STATIC = F0 / (W0 * W0);
+  var st = { r: 1, g: 0.45, x: 0, v: 0, t: 0, playing: false, sweep: false, beat: 0 };
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d', { alpha: false });
+  var cv2 = document.getElementById('cv2'), ctx2 = cv2.getContext('2d', { alpha: false });
+  var W = 0, H = 0, W2 = 0, H2 = 0, DPR = 1;
+  var raf = 0, lastTs = 0, acc = 0, trace = [], lastTraceT = -1;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var C = {
+    paper: '#FFFDF7', ink: '#1B1A17', ink2: '#3E3A33', muted: '#736C5E',
+    rule: '#DCD3C1', ruleSoft: '#EBE4D6', accent: '#1E5B5E', accentSoft: '#DCE9E7',
+    warm: '#A67C3D', warmSoft: '#F2E8D2'
+  };
+  var FM = '11px "SFMono-Regular","SF Mono",Menlo,Consolas,monospace';
+  var FS = '11px -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif';
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function fmt(v, d) { var s = Number(v).toFixed(d); return s === '-0.00' ? '0.00' : s; }
+
+  function omega() { return st.r * W0; }
+  function amp() { var w = omega(); return F0 / Math.hypot(W0 * W0 - w * w, 2 * st.g * w); }
+  function phase() { var w = omega(); return Math.atan2(2 * st.g * w, W0 * W0 - w * w); }
+  function qFactor() { return W0 / (2 * st.g); }
+  function peakR() { var q = 1 - 2 * (st.g / W0) * (st.g / W0); return q > 0 ? Math.sqrt(q) : 0; }
+
+  function accel(x, v, t) {
+    return F0 * Math.cos(omega() * t) - 2 * st.g * v - W0 * W0 * x;
+  }
+
+  function rk4(h) {
+    var x = st.x, v = st.v, t = st.t;
+    var k1x = v, k1v = accel(x, v, t);
+    var k2x = v + 0.5 * h * k1v, k2v = accel(x + 0.5 * h * k1x, v + 0.5 * h * k1v, t + 0.5 * h);
+    var k3x = v + 0.5 * h * k2v, k3v = accel(x + 0.5 * h * k2x, v + 0.5 * h * k2v, t + 0.5 * h);
+    var k4x = v + h * k3v, k4v = accel(x + h * k3x, v + h * k3v, t + h);
+    st.x = x + h / 6 * (k1x + 2 * k2x + 2 * k3x + k4x);
+    st.v = v + h / 6 * (k1v + 2 * k2v + 2 * k3v + k4v);
+    st.t = t + h;
+  }
+
+  function fit() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var r1 = cv.getBoundingClientRect(), r2 = cv2.getBoundingClientRect();
+    W = Math.max(280, r1.width); H = Math.max(240, r1.height);
+    W2 = Math.max(280, r2.width); H2 = Math.max(120, r2.height);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cv2.width = Math.round(W2 * DPR); cv2.height = Math.round(H2 * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx2.setTransform(DPR, 0, 0, DPR, 0, 0);
+    draw();
+  }
+
+  /* ================= 主画布 ================= */
+  function draw() {
+    ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+    var padL = W < 520 ? 26 : 38, padR = 14;
+    var oscB = Math.round(H * 0.60);
+    var oscY = Math.round((20 + oscB) / 2) + 4;
+    var scopeT = oscB + 8;
+    var plotW = W - padL - padR;
+    var center = padL + plotW * (W < 520 ? 0.40 : 0.43);
+
+    drawOscillator(padL, padR, oscY, center, plotW);
+    drawDial(W - (W < 520 ? 52 : 66), 54, W < 520 ? 24 : 30);
+    drawScope(padL, padR, scopeT, H - 18, plotW);
+    drawCurve();
+    updateHud();
+  }
+
+  function drawOscillator(padL, padR, y, center, plotW) {
+    var A = amp() / STATIC;
+    var visMax = 70;
+    var unit = visMax / (STATIC * Math.max(2.5, A));
+    var xVis = clamp(st.x * unit, -visMax * 1.15, visMax * 1.15);
+    var massX = center + xVis;
+    var wallX = padL + 4;
+
+    /* 导轨 */
+    ctx.strokeStyle = C.ruleSoft; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(wallX, y + 34.5); ctx.lineTo(W - padR - 4, y + 34.5); ctx.stroke();
+
+    /* 墙 */
+    ctx.strokeStyle = C.ink2; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(wallX, y - 38); ctx.lineTo(wallX, y + 38); ctx.stroke();
+    ctx.lineWidth = 1;
+    for (var wy = y - 34; wy < y + 38; wy += 8) {
+      ctx.beginPath(); ctx.moveTo(wallX, wy); ctx.lineTo(wallX - 5, wy + 6); ctx.stroke();
+    }
+
+    /* 弹簧 */
+    ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    var s0 = wallX + 1, s1 = massX - 17, n = 14, ampS = 9;
+    ctx.moveTo(s0, y);
+    for (var i = 1; i <= n; i++) {
+      var xx = s0 + (s1 - s0) * i / n;
+      var yy = y + (i === n ? 0 : (i % 2 ? -ampS : ampS));
+      ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+
+    /* 平衡位置 */
+    ctx.strokeStyle = C.rule; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(center, y - 44); ctx.lineTo(center, y + 40); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = C.muted; ctx.font = FS; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('平衡位置', center, y + 42);
+
+    /* 位移箭头 */
+    if (Math.abs(xVis) > 2) {
+      ctx.strokeStyle = C.accent; ctx.fillStyle = C.accent; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(center, y - 22); ctx.lineTo(massX, y - 22); ctx.stroke();
+      var dir = xVis > 0 ? 1 : -1;
+      ctx.beginPath(); ctx.moveTo(massX, y - 22); ctx.lineTo(massX - 6 * dir, y - 26); ctx.lineTo(massX - 6 * dir, y - 18); ctx.closePath(); ctx.fill();
+      ctx.font = FM; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText('x', (center + massX) / 2, y - 26);
+    }
+
+    /* 质量块 */
+    ctx.fillStyle = C.accentSoft; ctx.strokeStyle = C.accent; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.rect(massX - 16, y - 16, 32, 32);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = C.accent; ctx.font = FM; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('m', massX, y + 1);
+
+    /* 驱动力箭头 */
+    var f = Math.cos(omega() * st.t);
+    var fx = massX + 22 + 34 * f;
+    ctx.strokeStyle = C.warm; ctx.fillStyle = C.warm; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(massX + 22, y); ctx.lineTo(fx, y); ctx.stroke();
+    var fd = f >= 0 ? 1 : -1;
+    ctx.beginPath(); ctx.moveTo(fx, y); ctx.lineTo(fx - 7 * fd, y - 4); ctx.lineTo(fx - 7 * fd, y + 4); ctx.closePath(); ctx.fill();
+    ctx.font = FM; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillText('F(t)', massX + 40, y - 6);
+
+    /* 压缩提示 */
+    if (A > 2.5) {
+      ctx.fillStyle = C.muted; ctx.font = FS; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillText('位移显示压缩 ×1/' + fmt(A / 2.5, 1), padL + 2, 2);
+    }
+  }
+
+  function drawDial(cx, cy, R) {
+    ctx.save();
+    ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, Math.PI * 2); ctx.strokeStyle = C.ruleSoft; ctx.stroke();
+
+    var thD = -omega() * st.t;
+    var phi = phase();
+    var thX = thD + phi;
+
+    function ray(th, col, len, label) {
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(th) * len, cy + Math.sin(th) * len); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + Math.cos(th) * len, cy + Math.sin(th) * len, 2.6, 0, Math.PI * 2); ctx.fill();
+      ctx.font = FS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, cx + Math.cos(th) * (len + 11), cy + Math.sin(th) * (len + 11));
+    }
+    ray(thD, C.warm, R - 7, 'F');
+    ray(thX, C.accent, R - 7, 'x');
+
+    ctx.strokeStyle = C.muted; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(cx, cy, R - 15, Math.min(thD, thX), Math.max(thD, thX)); ctx.stroke();
+
+    ctx.fillStyle = C.ink2; ctx.font = FM; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('φ ' + fmt(phi * 180 / Math.PI, 0) + '°', cx, cy + R + 14);
+    ctx.restore();
+  }
+
+  function drawScope(padL, padR, top, bottom, plotW) {
+    var h = bottom - top;
+    ctx.strokeStyle = C.ruleSoft; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (var i = 0; i <= 5; i++) {
+      var x = padL + plotW * i / 5;
+      ctx.moveTo(Math.round(x) + 0.5, top); ctx.lineTo(Math.round(x) + 0.5, bottom);
+    }
+    ctx.stroke();
+    var mid = top + h / 2;
+    ctx.strokeStyle = C.rule; ctx.beginPath(); ctx.moveTo(padL, Math.round(mid) + 0.5); ctx.lineTo(padL + plotW, Math.round(mid) + 0.5); ctx.stroke();
+
+    ctx.fillStyle = C.muted; ctx.font = FS; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText('x(t) · 最近 10 秒', padL + 2, top + 1);
+
+    /* 稳态带 */
+    var A = amp() / STATIC;
+    var yScale = 0.5 * h / (STATIC * Math.max(0.6, A));
+    var band = clamp(A * STATIC * yScale, 3, h / 2 - 3);
+    ctx.strokeStyle = C.warm; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, mid - band); ctx.lineTo(padL + plotW, mid - band);
+    ctx.moveTo(padL, mid + band); ctx.lineTo(padL + plotW, mid + band); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = C.warm; ctx.font = FS; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.fillText('稳态 ±A', padL + plotW - 2, mid - band - 1);
+
+    if (trace.length < 2) {
+      ctx.save();
+      ctx.globalAlpha = 0.3;
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(padL, mid); ctx.lineTo(padL + plotW, mid); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = C.muted; ctx.font = FS; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+      ctx.fillText('按“播放”开始记录 x(t)', padL + plotW / 2, mid - 6);
+      return;
+    }
+    var now = st.t;
+    ctx.strokeStyle = C.accent; ctx.lineWidth = 1.7; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    var started = false;
+    for (var k = 0; k < trace.length; k++) {
+      var p = trace[k], dt = now - p.t;
+      if (dt < 0 || dt > 10) continue;
+      var px = padL + plotW * (1 - dt / 10);
+      var py = mid - clamp(p.x * yScale, -h / 2 + 3, h / 2 - 3);
+      if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  }
+
+  /* ================= 共振曲线 ================= */
+  function drawCurve() {
+    ctx2.fillStyle = C.paper; ctx2.fillRect(0, 0, W2, H2);
+    var padL = W2 < 520 ? 30 : 38, padR = 12, top = 16, bottom = H2 - 24;
+    var plotW = W2 - padL - padR, plotH = bottom - top;
+    var maxA = 0, i, r, a;
+    for (i = 0; i <= 200; i++) {
+      r = 0.2 + 2 * i / 200;
+      a = F0 / Math.hypot(W0 * W0 - (r * W0) * (r * W0), 2 * st.g * r * W0) / STATIC;
+      if (a > maxA) maxA = a;
+    }
+    var yMax = Math.max(3, maxA * 1.06);
+    function X(rr) { return padL + (rr - 0.2) / 2 * plotW; }
+    function Y(aa) { return bottom - clamp(aa / yMax, 0, 1) * plotH; }
+
+    ctx2.strokeStyle = C.ruleSoft; ctx2.lineWidth = 1;
+    ctx2.beginPath();
+    [0.5, 1, 1.5, 2].forEach(function (t) {
+      ctx2.moveTo(Math.round(X(t)) + 0.5, top); ctx2.lineTo(Math.round(X(t)) + 0.5, bottom);
+    });
+    ctx2.stroke();
+    ctx2.strokeStyle = C.rule;
+    ctx2.beginPath(); ctx2.moveTo(padL, bottom + 0.5); ctx2.lineTo(padL + plotW, bottom + 0.5); ctx2.stroke();
+
+    /* 曲线 */
+    ctx2.beginPath();
+    for (i = 0; i <= 200; i++) {
+      r = 0.2 + 2 * i / 200;
+      a = F0 / Math.hypot(W0 * W0 - (r * W0) * (r * W0), 2 * st.g * r * W0) / STATIC;
+      if (i === 0) ctx2.moveTo(X(r), Y(a)); else ctx2.lineTo(X(r), Y(a));
+    }
+    ctx2.strokeStyle = C.accent; ctx2.lineWidth = 1.8; ctx2.lineJoin = 'round'; ctx2.stroke();
+
+    /* r = 1 参考线 */
+    ctx2.strokeStyle = C.rule; ctx2.setLineDash([2, 3]);
+    ctx2.beginPath(); ctx2.moveTo(X(1), top); ctx2.lineTo(X(1), bottom); ctx2.stroke();
+    ctx2.setLineDash([]);
+
+    /* 峰值 */
+    var rp = peakR();
+    if (rp > 0.2 && rp < 2.2) {
+      var ap = F0 / Math.hypot(W0 * W0 - (rp * W0) * (rp * W0), 2 * st.g * rp * W0) / STATIC;
+      ctx2.strokeStyle = C.warm; ctx2.setLineDash([2, 3]);
+      ctx2.beginPath(); ctx2.moveTo(X(rp), Y(ap)); ctx2.lineTo(X(rp), bottom); ctx2.stroke();
+      ctx2.setLineDash([]);
+      ctx2.fillStyle = C.warm; ctx2.font = FS; ctx2.textAlign = 'center'; ctx2.textBaseline = 'bottom';
+      ctx2.fillText('峰 r=' + fmt(rp, 2), clamp(X(rp), padL + 34, padL + plotW - 22), top + 11);
+    }
+
+    /* 当前点 */
+    var cur = amp() / STATIC;
+    ctx2.strokeStyle = C.accent; ctx2.setLineDash([2, 3]);
+    ctx2.beginPath(); ctx2.moveTo(X(st.r), top); ctx2.lineTo(X(st.r), bottom); ctx2.stroke();
+    ctx2.setLineDash([]);
+    ctx2.fillStyle = C.accent;
+    ctx2.beginPath(); ctx2.arc(X(st.r), Y(cur), 4.5, 0, Math.PI * 2); ctx2.fill();
+    ctx2.strokeStyle = C.paper; ctx2.lineWidth = 1.6; ctx2.stroke();
+
+    ctx2.fillStyle = C.muted; ctx2.font = FM; ctx2.textAlign = 'center'; ctx2.textBaseline = 'top';
+    [0.5, 1, 1.5, 2].forEach(function (t) { ctx2.fillText(String(t), X(t), bottom + 4); });
+    ctx2.textAlign = 'left'; ctx2.fillText('A/A_st', padL, 1);
+    ctx2.textAlign = 'right'; ctx2.fillText('r', padL + plotW, bottom + 4);
+  }
+
+  function updateHud() {
+    var A = amp() / STATIC, phi = phase();
+    $('h-f').innerHTML = fmt(omega() / (2 * Math.PI), 2) + ' <small>Hz</small>';
+    $('h-amp').textContent = fmt(A, 2);
+    $('h-phi').textContent = fmt(phi * 180 / Math.PI, 1) + '°';
+    $('h-q').textContent = fmt(qFactor(), 2);
+    $('h-tau').innerHTML = fmt(1 / st.g, 2) + ' <small>秒</small>';
+    $('h-t').innerHTML = fmt(st.t, 2) + ' <small>秒</small>';
+  }
+
+  function record() {
+    if (st.t - lastTraceT < 1 / 60) return;
+    lastTraceT = st.t;
+    trace.push({ t: st.t, x: st.x });
+    while (trace.length && st.t - trace[0].t > 10.5) trace.shift();
+  }
+
+  function setPlaying(on) {
+    st.playing = on;
+    if (!on) {
+      st.sweep = false;
+      $('sweep').setAttribute('aria-pressed', 'false');
+    }
+    var b = $('play');
+    b.textContent = on ? '暂停' : '播放';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var pill = $('status');
+    pill.textContent = on ? '演示中' : '已暂停';
+    pill.setAttribute('data-live', on ? '1' : '0');
+    if (on) { lastTs = 0; raf = requestAnimationFrame(tick); }
+    else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+
+  function tick(ts) {
+    if (!st.playing) return;
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min((ts - lastTs) / 1000, 0.05);
+    lastTs = ts;
+    if (st.sweep) {
+      st.r += dt * 0.10;
+      if (st.r >= 2.2) { st.r = 2.2; st.sweep = false; $('sweep').setAttribute('aria-pressed', 'false'); }
+      $('r').value = st.r.toFixed(2);
+      $('r-out').textContent = fmt(st.r, 2) + ' × f₀';
+    }
+    acc += dt * (reduce ? 0.6 : 1);
+    var steps = 0;
+    while (acc >= 1 / 240 && steps < 60) { rk4(1 / 240); acc -= 1 / 240; steps++; }
+    record();
+    draw();
+    if (st.playing) raf = requestAnimationFrame(tick);
+  }
+
+  function reset() {
+    setPlaying(false);
+    st.x = 0; st.v = 0; st.t = 0; acc = 0; trace = []; lastTraceT = -1;
+    draw();
+  }
+
+  /* 控件 */
+  function bindRange(id, key, fmtFn, after) {
+    var input = $(id), out = $(id + '-out');
+    function sync() { out.textContent = fmtFn(st[key]); }
+    sync();
+    input.addEventListener('input', function () {
+      st[key] = parseFloat(input.value);
+      sync();
+      if (after) after();
+      draw();
+    });
+  }
+  bindRange('r', 'r', function (v) { return fmt(v, 2) + ' × f₀'; });
+  bindRange('g', 'g', function (v) { return fmt(v, 2) + ' s⁻¹'; });
+
+  $('play').addEventListener('click', function () { setPlaying(!st.playing); });
+  $('step').addEventListener('click', function () {
+    setPlaying(false);
+    var steps = 0;
+    while (steps < 12) { rk4(1 / 240); steps++; }
+    record(); draw();
+  });
+  $('reset').addEventListener('click', reset);
+  $('sweep').addEventListener('click', function () {
+    if (!st.playing) setPlaying(true);
+    st.sweep = !st.sweep;
+    this.setAttribute('aria-pressed', st.sweep ? 'true' : 'false');
+    if (st.sweep && st.r >= 2.2) { st.r = 0.2; $('r').value = '0.20'; }
+  });
+
+  cv.addEventListener('keydown', function (e) {
+    if (e.key === ' ') { e.preventDefault(); $('play').click(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); $('step').click(); }
+    else if (e.key === 'Home') { e.preventDefault(); reset(); }
+  });
+
+  /* 讲解编排 */
+  var BEATS = [
+    { text: '先按播放，只看前 3 秒：质量块从静止被拉起来，波形不是干净的正弦。这是瞬态解，几秒后才让位给稳态。', apply: function () { st.r = 0.8; st.g = 0.45; syncParams(); reset(); } },
+    { text: '把 r 调到 1.00 再播放。稳态后读数：φ → 90°。此时驱动力每周期做的功最大，但位移并不与力同相。', apply: function () { st.r = 1; st.g = 0.45; syncParams(); reset(); } },
+    { text: '保持播放，把 r 从 0.6 慢慢拖到 1.4。振幅先升后降，峰值位置略低于 r = 1——因为阻尼把峰往左推。', apply: function () { st.r = 0.75; st.g = 0.45; syncParams(); } },
+    { text: '把 γ 降到 0.20：峰更高更窄，但 τ = 1/γ 变成 5 秒，稳态要等更久。高 Q 的代价是慢。', apply: function () { st.r = 1; st.g = 0.2; syncParams(); reset(); } },
+    { text: '点“扫频”：工作点沿曲线移动。扫得快时读数会滞后，因为瞬态还没衰减完——这正是实验里扫频要慢的原因。', apply: function () { st.g = 0.35; syncParams(); } }
+  ];
+
+  function syncParams() {
+    $('r').value = st.r.toFixed(2); $('r-out').textContent = fmt(st.r, 2) + ' × f₀';
+    $('g').value = st.g.toFixed(2); $('g-out').textContent = fmt(st.g, 2) + ' s⁻¹';
+    draw();
+  }
+
+  function setBeat(i, viaUser) {
+    st.beat = clamp(i, 0, BEATS.length - 1);
+    var b = BEATS[st.beat];
+    if (b.apply && viaUser) b.apply();
+    $('beat-text').textContent = b.text;
+    var dots = document.querySelectorAll('.dot');
+    for (var k = 0; k < dots.length; k++) dots[k].setAttribute('aria-current', k === st.beat ? 'true' : 'false');
+    $('prev').disabled = st.beat === 0;
+    $('next').disabled = st.beat === BEATS.length - 1;
+    draw();
+  }
+
+  for (var i = 0; i < document.querySelectorAll('.dot').length; i++) {
+    (function (idx) {
+      document.querySelectorAll('.dot')[idx].addEventListener('click', function () { setPlaying(false); setBeat(idx, true); });
+    })(i);
+  }
+  $('prev').addEventListener('click', function () { setPlaying(false); setBeat(st.beat - 1, true); });
+  $('next').addEventListener('click', function () { setPlaying(false); setBeat(st.beat + 1, true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setPlaying(false); });
+
+  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(cv);
+  else window.addEventListener('resize', fit);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) setPlaying(false); });
+
+  /* 启动 */
+  syncParams();
+  setBeat(0, false);
+  fit();
+  drawCurve();
+})();
+</script>
+</body>
+</html>

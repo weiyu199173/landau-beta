@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>原型 03 · 麦克斯韦速率分布实验台 · 第四版交互方案</title>
+<style>
+:root{
+  --paper:#F7F2E7; --page:#FFFDF7; --ink:#1B1A17; --ink-2:#3E3A33; --muted:#736C5E;
+  --rule:#DCD3C1; --rule-soft:#EBE4D6; --term:#F0EADC;
+  --accent:#1E5B5E; --accent-2:#2C7A7D; --accent-soft:#DCE9E7;
+  --warm:#A67C3D; --warm-soft:#F2E8D2; --red:#A8432B;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.8}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+a:hover{border-bottom-color:var(--accent)}
+b,strong{font-weight:700}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:9px 20px;
+  background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px) saturate(1.1);
+  border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:baseline;gap:9px;border:0;color:var(--ink);white-space:nowrap}
+.brand b{font-family:var(--sans);font-size:13px;letter-spacing:.04em}
+.brand span{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.12em}
+.topbar .back{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--muted);border:0;white-space:nowrap}
+.topbar .back:hover{color:var(--ink)}
+.hero{padding:30px 0 6px}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  color:var(--accent);text-transform:uppercase}
+.kicker::after{content:"";height:1px;flex:1;background:var(--rule)}
+h1{font-size:clamp(26px,4.2vw,37px);line-height:1.32;margin:12px 0 10px;letter-spacing:.01em}
+.lede{font-size:17px;color:var(--ink-2);line-height:1.78;margin:0 0 6px;max-width:40em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
+.meta b{color:var(--ink-2);font-weight:600}
+.bench{background:var(--page);border:1px solid var(--rule);border-top:2px solid var(--ink);margin:20px 0 0}
+.bench-head{display:flex;align-items:baseline;gap:10px;padding:12px 16px 9px;border-bottom:1px solid var(--rule-soft);flex-wrap:wrap}
+.bench-head .no{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--accent)}
+.bench-head h2{font-family:var(--sans);font-size:14.5px;font-weight:700;margin:0}
+.pill{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--muted);
+  border:1px solid var(--rule);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pill[data-live="1"]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--rule));background:var(--accent-soft)}
+.stage{padding:6px 8px 0}
+canvas{display:block;width:100%;height:clamp(290px,42vw,400px);touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:3px 15px;padding:2px 14px 9px;font-family:var(--sans);
+  font-size:11px;line-height:1.6;color:var(--muted);border-bottom:1px solid var(--rule-soft)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;flex:none;width:12px;height:2px;background:var(--accent)}
+.legend .l-mean{background:var(--muted)}
+.legend .l-rms{background:var(--red)}
+.legend .l-th{height:12px;width:2px;background:var(--ink)}
+.legend .legend-note{margin-left:auto;color:var(--muted);opacity:.85}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);margin:0;
+  border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft);
+  background:color-mix(in srgb,var(--term) 42%,var(--page))}
+.hud>div{padding:7px 12px 8px;border-right:1px solid var(--rule-soft);min-width:0}
+.hud>div:nth-child(3n){border-right:0}
+.hud dt{font-family:var(--sans);font-size:10.5px;color:var(--muted);letter-spacing:.03em;margin:0}
+.hud dd{margin:1px 0 0;font-family:var(--mono);font-size:14.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud dd small{font-family:var(--sans);font-size:10px;color:var(--muted)}
+.hud dd.teal{color:var(--accent)} .hud dd.warm{color:var(--warm)} .hud dd.red{color:var(--red)}
+.controls{padding:10px 14px 2px}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.ctrl{flex:1 1 210px;min-width:0}
+.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  font-family:var(--sans);font-size:11.5px;color:var(--ink-2);line-height:1.5}
+.ctrl .lab output{font-family:var(--mono);font-size:11.5px;color:var(--accent);white-space:nowrap}
+input[type=range]{display:block;width:100%;height:30px;margin:0;accent-color:var(--accent);background:transparent;cursor:pointer}
+select.btn{font-family:var(--sans);font-size:12.5px;background:transparent;border:1px solid var(--rule);
+  border-radius:3px;padding:8px 26px 8px 10px;min-height:36px;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.btn{font-family:var(--sans);font-size:12.5px;line-height:1;color:var(--ink);background:transparent;
+  border:1px solid var(--rule);border-radius:3px;padding:10px 13px;min-height:38px;cursor:pointer;
+  transition:background-color 120ms var(--ease),border-color 120ms var(--ease),transform 80ms var(--ease)}
+.btn:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#fffdf7}
+.btn--primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn:focus-visible,input[type=range]:focus-visible,canvas:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11.5px;border:0;background:transparent;color:var(--muted);
+  padding:8px 10px;min-height:36px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+.beats{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:10px 14px 12px;
+  border-top:1px dashed var(--rule);background:color-mix(in srgb,var(--page) 86%,var(--term))}
+.dots{display:flex;gap:6px;padding-top:6px}
+.dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:var(--rule);cursor:pointer;transition:background-color 180ms var(--ease),transform 180ms var(--ease)}
+.dot[aria-current="true"]{background:var(--accent);transform:scale(1.3)}
+.beat-text{flex:1;min-width:220px;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink-2);margin:0}
+.beat-nav{display:flex;gap:6px}
+.beat-nav .btn{min-height:32px;padding:7px 10px;font-size:11.5px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-top:0;background:var(--page)}
+.notes section{padding:12px 16px 14px;border-right:1px solid var(--rule-soft)}
+.notes section:last-child{border-right:0}
+.notes h3{font-family:var(--sans);font-size:11.5px;letter-spacing:.05em;color:var(--accent);margin:0 0 4px}
+.notes p{margin:0;font-size:13.5px;line-height:1.72;color:var(--ink-2)}
+.notes b{color:var(--ink)}
+.page-foot{margin:26px 0 46px;padding-top:14px;border-top:1px solid var(--rule);
+  font-family:var(--sans);font-size:12px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+.page-foot a{color:var(--muted)}
+@media (max-width:720px){
+  body{font-size:16px}
+  .hero{padding-top:22px}
+  .hud{grid-template-columns:repeat(2,1fr)}
+  .hud>div:nth-child(3n){border-right:1px solid var(--rule-soft)}
+  .hud>div:nth-child(2n){border-right:0}
+  .notes{grid-template-columns:1fr}
+  .notes section{border-right:0;border-bottom:1px solid var(--rule-soft)}
+  .notes section:last-child{border-bottom:0}
+  .ctrl{flex:1 1 100%}
+  .bench-head h2{font-size:13.5px}
+  canvas{height:clamp(280px,72vw,360px)}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><b>从初中到朗道场论 · 第四版</b><span>交互原型</span></a>
+  <a class="back" href="../index.html#proto">← 返回方案</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kicker"><span>原型 03 / 热学与统计</span></div>
+    <h1>麦克斯韦速率分布：三个速度，一条会呼吸的曲线</h1>
+    <p class="lede">最概然速率、平均速率、方均根速率三个公式并排给出时，学生很容易把它们当成同一个量的三种算法。这个实验台让 4000 个分子真的被抽出来、落进直方图，再用一条理论曲线压上去：拖动温度与阈值，看曲线怎样右移变矮，也看统计涨落怎样随着样本数增大而收敛。</p>
+    <div class="meta">
+      <span><b>服务难点</b> 分布的统计本质；三个特征速率的大小关系；阈值占比对温度的敏感性</span>
+      <span><b>交互签名</b> 参数操控 / 随机采样 / 拖动测量 / 即时反馈</span>
+      <span><b>实现</b> Box–Muller 采样 + 解析分布，Canvas 2D，无依赖</span>
+    </div>
+  </div>
+
+  <section class="bench" aria-labelledby="bench-title">
+    <div class="bench-head">
+      <span class="no">实验台 03</span>
+      <h2 id="bench-title">平衡态气体：f(v) 与抽样直方图</h2>
+      <span class="pill">可拖动阈值</span>
+    </div>
+
+    <div class="stage">
+      <canvas id="cv" tabindex="0" role="img"
+        aria-label="麦克斯韦速率分布曲线与抽样直方图。三条竖线分别标出最概然速率、平均速率和方均根速率；一条可拖动的阈值线右侧阴影表示速率大于阈值的分子占比。"></canvas>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i></i>v<sub>p</sub> 最概然</span>
+      <span><i class="l-mean"></i>v̄ 平均</span>
+      <span><i class="l-rms"></i>v<sub>rms</sub> 方均根</span>
+      <span><i class="l-th"></i>阈值 v₀</span>
+      <span class="legend-note">柱：抽样分子 · 线：理论 f(v)</span>
+    </div>
+
+    <dl class="hud">
+      <div><dt>温度 T</dt><dd id="h-T">300 <small>K</small></dd></div>
+      <div><dt>最概然速率 v<sub>p</sub></dt><dd class="teal" id="h-vp">—</dd></div>
+      <div><dt>平均速率 v̄</dt><dd id="h-vm">—</dd></div>
+      <div><dt>方均根速率 v<sub>rms</sub></dt><dd class="red" id="h-vr">—</dd></div>
+      <div><dt>P(v &gt; v₀) 理论</dt><dd class="warm" id="h-pt">—</dd></div>
+      <div><dt>同一阈值下的样本占比</dt><dd id="h-ps">—</dd></div>
+    </dl>
+
+    <div class="controls">
+      <div class="row">
+        <div class="ctrl">
+          <div class="lab"><label for="T">温度 T</label><output id="T-out" for="T">300 K</output></div>
+          <input id="T" type="range" min="100" max="1200" step="10" value="300">
+        </div>
+        <div class="ctrl" style="flex:0 1 190px">
+          <div class="lab"><label for="gas">气体</label></div>
+          <select id="gas" class="btn" aria-label="选择气体">
+            <option value="0.004">氦 He · 4 g/mol</option>
+            <option value="0.028" selected>氮 N₂ · 28 g/mol</option>
+            <option value="0.032">氧 O₂ · 32 g/mol</option>
+            <option value="0.044">二氧化碳 CO₂ · 44 g/mol</option>
+          </select>
+        </div>
+        <div class="ctrl" style="flex:0 1 auto">
+          <div class="lab"><span>样本数 N</span></div>
+          <div class="seg" role="group" aria-label="样本数">
+            <button data-n="500" aria-pressed="false">500</button>
+            <button data-n="4000" aria-pressed="true">4 000</button>
+            <button data-n="16000" aria-pressed="false">16 000</button>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:4px">
+        <div class="ctrl">
+          <div class="lab"><label for="v0">阈值 v₀（也可直接在图上拖动）</label><output id="v0-out" for="v0">600 m/s</output></div>
+          <input id="v0" type="range" min="0" max="2600" step="10" value="600">
+        </div>
+        <div class="btns" style="padding-bottom:2px">
+          <button class="btn btn--primary" id="resample">重新抽一次</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="beats">
+      <div class="dots" role="tablist" aria-label="讲解步骤">
+        <button class="dot" data-beat="0" aria-label="第 1 步"></button>
+        <button class="dot" data-beat="1" aria-label="第 2 步"></button>
+        <button class="dot" data-beat="2" aria-label="第 3 步"></button>
+        <button class="dot" data-beat="3" aria-label="第 4 步"></button>
+      </div>
+      <p class="beat-text" id="beat-text" aria-live="polite"></p>
+      <div class="beat-nav">
+        <button class="btn" id="prev" aria-label="上一步">上一步</button>
+        <button class="btn" id="next" aria-label="下一步">下一步</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes" aria-label="教学说明">
+    <section>
+      <h3>教学难点</h3>
+      <p>三个特征速率只差 10%–20%，学生看不出为什么要分三种；曲线下的面积恒为 1，但峰值高度随 <i>T</i> 变化，容易被误读成“分子变少了”。更关键的是：分布是大量分子的统计结果，单次抽样必然有涨落。</p>
+    </section>
+    <section>
+      <h3>建议操作</h3>
+      <p>先按“下一步”只认三条竖线；再把 <b>T</b> 从 300 K 拉到 900 K，看峰右移变矮；然后拖动阈值线，比较 300 K 与 900 K 下同一 <i>v</i><sub>0</sub> 的阴影面积；最后把 <b>N</b> 切到 500，反复点“重新抽一次”。</p>
+    </section>
+    <section>
+      <h3>应得出的结论</h3>
+      <p>平衡态下 <i>f</i>(<i>v</i>) ∝ <i>v</i>²e<sup>−<i>mv</i>²/2<i>kT</i></sup>；<i>v</i><sub>p</sub> : <i>v̄</i> : <i>v</i><sub>rms</sub> = 1 : 1.128 : 1.225，三者都正比于 √(<i>T</i>/<i>M</i>)。阈值占比是分布的尾积分，对温度极其敏感——这正是反应速率、蒸发与逃逸问题的共同起点。</p>
+    </section>
+  </section>
+
+  <div class="page-foot">
+    <span>模型：<i>v</i><sub>p</sub>=√(2<i>RT</i>/<i>M</i>)，<i>f</i>(<i>v</i>)=4<i>π</i>(<i>M</i>/2<i>πRT</i>)<sup>3/2</sup><i>v</i>²e<sup>−<i>Mv</i>²/2<i>RT</i></sup>；抽样用 Box–Muller。</span>
+    <span><a href="../index.html#proto">方案主页</a></span>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var R = 8.314;
+  var st = { T: 300, M: 0.028, N: 4000, v0: 600, beat: 0, focus: 'all' };
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d', { alpha: false });
+  var W = 0, H = 0, DPR = 1;
+  var bins = [], sampleMax = 0, hist = null;
+
+  var C = {
+    paper: '#FFFDF7', ink: '#1B1A17', ink2: '#3E3A33', muted: '#736C5E',
+    rule: '#DCD3C1', ruleSoft: '#EBE4D6', accent: '#1E5B5E', accentSoft: '#DCE9E7',
+    warm: '#A67C3D', warmSoft: '#F2E8D2', red: '#A8432B'
+  };
+  var FM = '11px "SFMono-Regular","SF Mono",Menlo,Consolas,monospace';
+  var FS = '11px -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif';
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function fmt(v, d) { var s = Number(v).toFixed(d); return s === '-0.00' ? '0.00' : s; }
+
+  function vp() { return Math.sqrt(2 * R * st.T / st.M); }
+  function vmax() { return 3.15 * vp(); }
+  function vmean() { return 2 * vp() / Math.sqrt(Math.PI); }
+  function vrms() { return vp() * Math.sqrt(1.5); }
+  function f(v) { var u = v / vp(); return 4 / (Math.sqrt(Math.PI) * vp()) * u * u * Math.exp(-u * u); }
+
+  function erf(x) {
+    var s = x < 0 ? -1 : 1; x = Math.abs(x);
+    var t = 1 / (1 + 0.3275911 * x);
+    var y = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-x * x);
+    return s * y;
+  }
+  function tail(v0) {
+    var u = v0 / vp(), c = erf(u) - 2 / Math.sqrt(Math.PI) * u * Math.exp(-u * u);
+    return clamp(1 - c, 0, 1);
+  }
+
+  function gauss() {
+    var u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  function resample() {
+    var n = st.N, vp0 = vp(), scale = vp0 / Math.sqrt(2);
+    var NB = 34, top = vmax(), arr = new Float64Array(NB), count = 0;
+    var speeds = new Float32Array(n);
+    for (var i = 0; i < n; i++) {
+      var g1 = gauss(), g2 = gauss(), g3 = gauss();
+      var v = scale * Math.sqrt(g1 * g1 + g2 * g2 + g3 * g3);
+      speeds[i] = v;
+      if (v < top) {
+        var bi = Math.floor(v / top * NB);
+        arr[bi < 0 ? 0 : (bi >= NB ? NB - 1 : bi)]++;
+      }
+      count++;
+    }
+    var bw = top / NB;
+    hist = new Float64Array(NB);
+    sampleMax = 0;
+    for (var k = 0; k < NB; k++) {
+      hist[k] = arr[k] / (count * bw);
+      if (hist[k] > sampleMax) sampleMax = hist[k];
+    }
+    st.speeds = speeds;
+    st.bw = bw;
+  }
+
+  function sampleTail(v0) {
+    var s = st.speeds;
+    if (!s || !s.length) return 0;
+    var c = 0;
+    for (var i = 0; i < s.length; i++) if (s[i] > v0) c++;
+    return c / s.length;
+  }
+
+  function fit() {
+    var rect = cv.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(280, rect.width); H = Math.max(240, rect.height);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    draw();
+  }
+
+  function draw() {
+    ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+    var padL = W < 520 ? 30 : 40, padR = 16, top = 22, bottom = H - (W < 520 ? 40 : 44);
+    var plotW = W - padL - padR, plotH = bottom - top;
+    var vm = vmax();
+
+    if (!hist) resample();
+
+    var peak = f(vp());
+    var yMax = Math.max(peak * 1.22, sampleMax * 1.08);
+    function X(v) { return padL + clamp(v / vm, 0, 1) * plotW; }
+    function Y(y) { return bottom - clamp(y / yMax, 0, 1) * plotH; }
+
+    /* 网格与坐标 */
+    ctx.strokeStyle = C.ruleSoft; ctx.lineWidth = 1;
+    ctx.beginPath();
+    var step = vm > 2400 ? 1000 : 500;
+    for (var v = 0; v <= vm + 1; v += step) {
+      var gx = Math.round(X(v)) + 0.5;
+      ctx.moveTo(gx, top); ctx.lineTo(gx, bottom);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = C.rule;
+    ctx.beginPath(); ctx.moveTo(padL, bottom + 0.5); ctx.lineTo(padL + plotW, bottom + 0.5); ctx.stroke();
+
+    /* 阈值阴影 */
+    if (st.v0 < vm) {
+      ctx.fillStyle = C.accentSoft;
+      ctx.globalAlpha = 0.75;
+      ctx.beginPath();
+      ctx.moveTo(X(st.v0), bottom);
+      for (var sxp = X(st.v0); sxp <= X(vm); sxp += 2) {
+        var vv = (sxp - padL) / plotW * vm;
+        ctx.lineTo(sxp, Y(f(vv)));
+      }
+      ctx.lineTo(X(vm), bottom);
+      ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    /* 直方图 */
+    var bwPx = plotW / hist.length;
+    ctx.fillStyle = C.warm;
+    ctx.globalAlpha = 0.30;
+    for (var b = 0; b < hist.length; b++) {
+      var hgt = hist[b] / yMax * plotH;
+      if (hgt <= 0) continue;
+      var bx = X(b * st.bw);
+      ctx.fillRect(bx + 0.5, bottom - hgt, Math.max(1, bwPx - 1), hgt);
+    }
+    ctx.globalAlpha = 1;
+
+    /* 理论曲线 */
+    ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (var i = 0; i <= 260; i++) {
+      var vv2 = vm * i / 260;
+      var px = X(vv2), py = Y(f(vv2));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    /* 三条特征速率 */
+    function marker(v, col, label, ly, dash) {
+      var mx = X(v);
+      ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.setLineDash(dash || [3, 4]);
+      ctx.beginPath(); ctx.moveTo(mx, top + 4); ctx.lineTo(mx, bottom); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(mx, Y(f(v)), 2.6, 0, Math.PI * 2); ctx.fill();
+      if (ly !== null) {
+        ctx.font = FS; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.fillText(label, clamp(mx, padL + 18, W - padR - 18), ly);
+      }
+    }
+    marker(vp(), C.accent, 'vₚ', W < 560 ? null : top + 5, [4, 3]);
+    marker(vmean(), C.muted, 'v̄', W < 560 ? null : top + 19, [1, 3]);
+    marker(vrms(), C.red, 'vᵣₘₛ', W < 560 ? null : top + 33, [5, 3]);
+
+    /* 阈值线 */
+    var tx = X(Math.min(st.v0, vm));
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(tx, top - 4); ctx.lineTo(tx, bottom); ctx.stroke();
+    ctx.fillStyle = C.ink;
+    ctx.beginPath(); ctx.arc(tx, top - 4, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = C.paper; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = C.ink; ctx.font = FM; ctx.textBaseline = 'bottom';
+    ctx.textAlign = tx > W - padR - 40 ? 'right' : 'left';
+    ctx.fillText('v₀', tx + (tx > W - padR - 40 ? -7 : 7), bottom - 5);
+
+    /* 轴标签 */
+    ctx.fillStyle = C.muted; ctx.font = FM; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (var vt = 0; vt <= vm + 1; vt += step) ctx.fillText(String(vt), X(vt), bottom + 4);
+    ctx.textAlign = 'left'; ctx.fillText('f(v)', padL, 2);
+    ctx.textAlign = 'right'; ctx.fillText('v / (m·s⁻¹)', W - padR, bottom + 20);
+
+    /* 抽样说明 */
+    ctx.fillStyle = C.muted; ctx.font = FS; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+    ctx.fillText('N = ' + st.N.toLocaleString('en-US') + ' · ' + fmt(sampleTail(st.v0) * 100, 1) + '% 超过阈值', W - padR, 4);
+
+    updateHud();
+  }
+
+  function updateHud() {
+    $('h-T').innerHTML = Math.round(st.T) + ' <small>K</small>';
+    $('h-vp').innerHTML = fmt(vp(), 0) + ' <small>m/s</small>';
+    $('h-vm').innerHTML = fmt(vmean(), 0) + ' <small>m/s</small>';
+    $('h-vr').innerHTML = fmt(vrms(), 0) + ' <small>m/s</small>';
+    $('h-pt').innerHTML = fmt(tail(st.v0) * 100, 1) + ' <small>%</small>';
+    $('h-ps').innerHTML = fmt(sampleTail(st.v0) * 100, 1) + ' <small>%</small>';
+  }
+
+  function syncV0() {
+    var vm = vmax();
+    if (st.v0 > vm) st.v0 = vm;
+    $('v0').max = String(Math.round(vm));
+    $('v0').value = String(Math.round(st.v0));
+    $('v0-out').textContent = Math.round(st.v0) + ' m/s';
+  }
+
+  function updateAll(resampleNow) {
+    syncV0();
+    if (resampleNow) resample();
+    draw();
+  }
+
+  /* 指针拖动阈值 */
+  var dragging = false;
+  function setFromPointer(e) {
+    var rect = cv.getBoundingClientRect();
+    var padL = W < 520 ? 30 : 40, padR = 16;
+    var x = e.clientX - rect.left;
+    var vm = vmax();
+    st.v0 = clamp((x - padL) / (W - padL - padR) * vm, 0, vm);
+    syncV0();
+    draw();
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    setFromPointer(e);
+    e.preventDefault();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    setFromPointer(e);
+  });
+  cv.addEventListener('pointerup', function () { dragging = false; });
+  cv.addEventListener('pointercancel', function () { dragging = false; });
+  cv.addEventListener('pointerleave', function () { if (!dragging) return; });
+  cv.addEventListener('keydown', function (e) {
+    var stepV = e.shiftKey ? 100 : 20;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); st.v0 = clamp(st.v0 - stepV, 0, vmax()); syncV0(); draw(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); st.v0 = clamp(st.v0 + stepV, 0, vmax()); syncV0(); draw(); }
+  });
+
+  /* 控件 */
+  $('T').addEventListener('input', function () {
+    st.T = parseFloat(this.value);
+    $('T-out').textContent = Math.round(st.T) + ' K';
+    updateAll(true);
+  });
+  $('gas').addEventListener('change', function () {
+    st.M = parseFloat(this.value);
+    updateAll(true);
+  });
+  $('v0').addEventListener('input', function () {
+    st.v0 = parseFloat(this.value);
+    $('v0-out').textContent = Math.round(st.v0) + ' m/s';
+    draw();
+  });
+  $('resample').addEventListener('click', function () { resample(); draw(); });
+
+  var nBtns = document.querySelectorAll('.seg button');
+  for (var i = 0; i < nBtns.length; i++) {
+    nBtns[i].addEventListener('click', function () {
+      st.N = parseInt(this.getAttribute('data-n'), 10);
+      for (var k = 0; k < nBtns.length; k++) nBtns[k].setAttribute('aria-pressed', nBtns[k] === this ? 'true' : 'false');
+      resample(); draw();
+    });
+  }
+
+  /* 讲解编排 */
+  var BEATS = [
+    { text: '先认三条竖线：最概然、平均、方均根三个速率依次右移，比值固定为 1 : 1.128 : 1.225。它们不是同一个速度的三种写法。', apply: null },
+    { text: '把 T 从 300 K 拉到 900 K：整条曲线右移并变矮。高度 ∝ 1/√T，但曲线下面积始终是 1。', apply: function () { setT(900); } },
+    { text: '拖动阈值线到 1.2 倍最概然速率左右，再比较 300 K 与 900 K 的阴影：同一阈值下，高温侧的占比可以大好几倍。', apply: function () { setT(300); st.v0 = 1.2 * vp(); } },
+    { text: '把 N 切到 500，反复点“重新抽一次”：直方图起伏明显；切到 16 000，涨落按 1/√N 收敛，但理论曲线不动。', apply: function () { setN(500); } }
+  ];
+
+  function setT(v) {
+    st.T = v; $('T').value = String(v); $('T-out').textContent = v + ' K';
+    updateAll(true);
+  }
+  function setN(n) {
+    st.N = n;
+    for (var k = 0; k < nBtns.length; k++) nBtns[k].setAttribute('aria-pressed', String(parseInt(nBtns[k].getAttribute('data-n'), 10) === n));
+    resample();
+  }
+
+  function setBeat(i, viaUser) {
+    st.beat = clamp(i, 0, BEATS.length - 1);
+    var b = BEATS[st.beat];
+    if (b.apply && viaUser) { b.apply(); syncV0(); draw(); }
+    $('beat-text').textContent = b.text;
+    var dots = document.querySelectorAll('.dot');
+    for (var k = 0; k < dots.length; k++) dots[k].setAttribute('aria-current', k === st.beat ? 'true' : 'false');
+    $('prev').disabled = st.beat === 0;
+    $('next').disabled = st.beat === BEATS.length - 1;
+    draw();
+  }
+
+  for (var d = 0; d < document.querySelectorAll('.dot').length; d++) {
+    (function (idx) {
+      document.querySelectorAll('.dot')[idx].addEventListener('click', function () { setBeat(idx, true); });
+    })(d);
+  }
+  $('prev').addEventListener('click', function () { setBeat(st.beat - 1, true); });
+  $('next').addEventListener('click', function () { setBeat(st.beat + 1, true); });
+
+  if (window.ResizeObserver) new ResizeObserver(function () { fit(); }).observe(cv);
+  else window.addEventListener('resize', fit);
+
+  setBeat(0, false);
+  fit();
+})();
+</script>
+</body>
+</html>
