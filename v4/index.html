@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>负号与乘方 · 数理炼气篇 IV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#182c31;font:16px/1.75 system-ui,sans-serif}header,main,footer{width:min(1080px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:21px 0;border-bottom:1px solid #ccd3ce}b.logo{letter-spacing:.16em;font: bold 22px Georgia;letter-spacing:.16em}small,.tag,footer{font-size:14px;color:#506569}.tag{color:#14665f;font-weight:bold;letter-spacing:.1em}h1,h2{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;line-height:1.35}h1{font-size:clamp(29px,4vw,49px);margin:10px 0}h2{margin:0 0 14px;font-size:23px}p{margin:8px 0 16px}.intro{padding:32px 0 12px}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}section{border-radius:20px;padding:26px;background:#fffef9;border:1px solid #dfdfd6;min-width:0}.lab{background:linear-gradient(125deg,#0c192b,#122f40);color:#f5f9fa;border:none}.lab small{color:#c1d1dc}.mint{color:#78edcf}.gold{color:#ffce82}svg{width:100%;display:block;margin:10px 0}button{cursor:pointer;background:transparent;color:inherit;border:1px solid #b5c7c4;font:inherit;padding:8px 14px;min-height:44px;border-radius:10px}button:hover{border-color:#22ac98}button:focus-visible,input:focus-visible{outline:3px solid #d78a24;outline-offset:3px}.lab button{border-color:#648394}.lab button[aria-pressed=true]{background:#82ead1;color:#0b2635;border-color:transparent}input{width:100%;accent-color:#7ce7ce;min-height:35px;margin:0 0 6px}.metrics{display:flex;gap:8%;margin:16px 0 0;padding-top:12px;border-top:1px solid #426071}.metrics strong{display:block;font:30px Georgia;font-variant-numeric:tabular-nums}.choices{display:grid;gap:9px}.choices button{text-align:left}.choices [aria-pressed=true]{background:#e2f4ee;border-color:#14665f;color:#104e48}.feedback{color:#175c59;margin-top:14px}.next{margin-top:20px}.next p{max-width:48em}.primary{background:#155c58;color:white;border:none}footer{padding:22px 0 40px}details{margin-top:18px}summary{cursor:pointer;color:#175c59;font-weight:bold}output{font-variant-numeric:tabular-nums}a{color:#155c58} [hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:1fr}section{padding:18px}.intro{padding-top:20px}.metrics strong{font-size:25px}.lab button{padding:7px 10px}header{padding:15px 0}header small{font-size:12px}}
+</style>
+<header><b class="logo">LANDAU <span style="color:#196c64">IV</span></b><small>数理炼气篇　/　第一卷　·　L0-01</small></header>
+<main>
+<div class="intro"><div class="tag">负号与乘方　 /　互动微课</div>
+<h1>车往左开，刹车距离会变成负数吗？</h1>
+<p>把向右定为正方向。一辆车向左行驶，初速度为 −20 m/s。先选一个答案，再用图验证。</p></div>
+<div class="grid">
+<section id="quiz"><small>01　先做预测</small><h2>车停下时，哪一组正确？</h2>
+<p>从原点开始制动，减速度大小恒为 5 m/s²。只算开始制动到停车的过程。</p>
+<div class="choices" id="prediction"><button>距离 −40 m，位移 −40 m</button><button>距离 40 m，位移 −40 m</button><button>距离 40 m，位移 40 m</button></div>
+<button id="read" style="margin-top:12px">直接阅读推导</button><div class="feedback" id="hint" role="status"></div></section>
+<section class="lab"><div class="row"><small>02　观察运动</small><small>一维运动　/　位置 x（m）</small></div>
+<svg viewBox="0 0 540 195" role="img" aria-labelledby="desc"><title id="desc">位置轴，汽车从原点出发</title>
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#456174" opacity=".35"/></pattern></defs>
+<rect width="540" height="170" fill="url(#grid)"/>
+<path d="M30 105H510" stroke="#658294" stroke-width="2"/><path d="M270 12V158" stroke="#dfeef7" stroke-dasharray="4 5"/>
+<g fill="#cbdae4" font-size="19" text-anchor="middle"><text x="30" y="187">−160</text><text x="150" y="187">−80</text><text x="270" y="187">0</text><text x="390" y="187">80</text><text x="510" y="187">160</text></g>
+<g id="trace" visibility="hidden"><path id="line" stroke="#78edcf" stroke-width="5"/><circle id="dot" cy="130" r="6" fill="#ffce82"/></g>
+<g id="car" transform="translate(270 102) scale(-1 1)"><path d="M-25 -7V-19L-17 -21L-9 -31H6L16 -20L26 -16V-7Z" fill="#78edcf"/><path d="M-12 -21L-6 -28H4L11 -21Z" fill="#163447"/><g stroke="#bcdad9" stroke-width="3" fill="#0d1725"><circle cx="-15" cy="-5" r="6"/><circle cx="15" cy="-5" r="6"/></g><path d="M-16 -47H16L8 -54M16 -47L8 -40" stroke="#ffce82" fill="none" stroke-width="3"/></g></svg>
+<div id="lock"><small>选好答案后，图中会标出停车位置。试试只改变方向，看哪一个量会变。</small></div>
+<div id="controls" hidden><div class="row"><label for="speed">初速大小</label><output id="value" for="speed"></output></div>
+<input id="speed" type="range" min="0" max="40" step="1" value="20">
+<div class="row"><div><button id="left">← 向左</button> <button id="right">向右 →</button></div><button id="reset">恢复初值</button></div>
+<div class="metrics" aria-live="polite"><div><small>刹车距离 s</small><strong class="mint" id="distance"></strong></div><div><small>位移 Δx</small><strong class="gold" id="delta"></strong></div></div></div>
+</section></div>
+<section class="next" hidden id="reason"><small>03　看懂括号</small><h2>平方究竟作用于谁？</h2>
+<p>用 a 表示减速度的大小。匀减速直到停止，刹车距离 s = v₀² / (2a)。向左行驶时，代入的是整个初速度，包括它的负号。</p>
+<p><b>(−20)² = (−20) × (−20) = 400</b>，而 −20² = −(20²) = −400。前者才是初速度数值的平方。</p>
+<p id="calc"></p><details><summary>为什么距离公式里要除以 2a？</summary><p>速度大小从 |v₀| 均匀降到零，平均速率为 |v₀| / 2。制动时间为 |v₀| / a。两者相乘，得到 s = v₀² / (2a)。这里忽略反应时间，且停车前不掉头。</p></details></section>
+<section class="next" id="practice" hidden><small>04　独立练习</small><h2>换一个数字，试试你能否区分这两个式子。</h2><p>(−3)² 和 −3² 的结果依次是多少？</p><div id="test" class="row"><button>9 和 9</button><button>9 和 −9</button><button>−9 和 −9</button></div><div class="feedback" role="status" id="result"></div></section>
+<footer><span id="saved"></span><button id="again">重新开始本课</button></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), key='landau.v4.demo.L0-01.v1';
+let state,available=true;
+function fresh(){return {pick:-1,speed:20,dir:-1,test:-1}}
+try{state=JSON.parse(localStorage.getItem(key))}catch{available=false}
+if(!state||![-1,0,1,2].includes(state.pick)||![-1,0,1,2].includes(state.test)||![-1,1].includes(state.dir)||!Number.isInteger(state.speed)||state.speed<0||state.speed>40)state=fresh();
+function render(){
+ const {pick,speed,dir,test}=state,open=pick>=0||state.read===true,s=speed*speed/10,x=s*dir,end=270+1.5*x;
+ const fmt=n=>String(n).replace('-','−');
+ for(const id of ['controls','practice','reason'])$(id).hidden=!open;
+ $('lock').hidden=open;$('read').hidden=open;
+ $('trace').setAttribute('visibility',open?'visible':'hidden');
+ $('line').setAttribute('d','M270 130H'+end);
+ $('dot').setAttribute('cx',end);
+ $('car').setAttribute('transform','translate('+end+' 102) scale('+dir+' 1)');
+ $('desc').textContent=open?'从原点到 '+fmt(x)+' 米，距离 '+s+' 米':'汽车在原点，向左行驶';
+ $('speed').value=speed;$('value').textContent=speed+' m/s';
+ $('left').setAttribute('aria-pressed',dir<0);$('right').setAttribute('aria-pressed',dir>0);
+ $('distance').textContent=s+' m';$('delta').textContent=fmt(x)+' m';
+ $('calc').textContent='当前实验：s = ('+fmt(speed*dir)+')² / (2 × 5) m = '+s+' m，位移为 '+fmt(x)+' m。';
+ for(const [id,v] of [['prediction',pick],['test',test]])Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',v===i));
+ $('hint').textContent=['距离记录走了多远，不能为负。初始情形中向左走了 40 m，位移是 −40 m。','判断正确。初始情形中向左走了 40 m，所以位移为 −40 m。试试切换方向。','距离算对了。初始情形中车停在原点左侧，位移应为 −40 m。'][pick]||'';
+ $('result').textContent=['看第二个式子。没有括号时，先算 3²，再取相反数。请再选一次。','本课练习已通过。括号决定负号是否参与平方。再想一步：换成立方，两式还会不同吗？','看第一个式子。两个负数相乘会得到正数。请再试一次。'][test]||'';
+ if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
+ $('saved').textContent=available?'进度仅保存在当前浏览器，清除数据后会丢失。':'当前浏览器无法保存进度，仍可完成本课。';
+}
+for(const [id,field] of [['prediction','pick'],['test','test']])Array.from($(id).children).forEach((b,i)=>b.onclick=()=>{state[field]=i;render()});
+$('read').onclick=()=>{state.read=true;render();$('reason').setAttribute('tabindex','-1');$('reason').focus()};
+$('speed').oninput=e=>{state.speed=+e.target.value;render()};
+$('left').onclick=()=>{state.dir=-1;render()};$('right').onclick=()=>{state.dir=1;render()};
+$('reset').onclick=()=>{state.speed=20;state.dir=-1;render()};
+$('again').onclick=()=>{state=fresh();render();$('prediction').firstElementChild.focus()};
+render();
+</script>
+</html>
