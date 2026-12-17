@@ -1,0 +1,25 @@
+/* Landau V5.1 · 首屏与两屏影片层（实验）
+   影片是纯背景层：绝对定位、与静帧同构、不参与布局，因此不会产生 CLS。
+   不播放时元素自身透明，任何情况下都由下面的静态图兜底。 */
+.journey-sky .journey-layer video.v51Loop{
+ position:absolute;inset:0;z-index:1;display:block;
+ width:100%;height:100%;max-width:none;max-height:none;margin:0;
+ object-fit:cover;object-position:var(--journey-focus-x,50%) var(--journey-focus-y,50%);
+ opacity:0;pointer-events:none;background:transparent;
+ transition:opacity .8s ease;
+}
+.journey-sky .journey-layer video.v51Loop[data-playing=true]{opacity:1}
+
+/* 与九幕静帧使用同一套裁切参数，切到影片时构图不跳。 */
+#home.nine-home .journey-sky .journey-layer video.v51Loop{
+ object-position:var(--cel-crop-x,var(--journey-focus-x,50%)) var(--cel-crop-y,var(--journey-focus-y,50%));
+ transform:scaleX(var(--cel-flip,1)) scale(var(--cel-fit,1.025));
+}
+/* 首屏静帧在 finale.css 里是 transform:none，影片必须同样归零才对得上 poster。 */
+#home.final-aperture.nine-home .journey-sky .journey-layer[data-journey-scene=black-hole] video.v51Loop{
+ transform:none;object-position:var(--cel-crop-x,73%) var(--cel-crop-y,42%);
+}
+
+/* 窄屏只要 poster：不加载、不占合成层。 */
+@media(max-width:767.98px){.journey-sky .journey-layer video.v51Loop{display:none}}
+@media(prefers-reduced-motion:reduce){.journey-sky .journey-layer video.v51Loop{display:none}}
