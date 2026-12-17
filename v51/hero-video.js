@@ -27,13 +27,17 @@
     var r = el.getBoundingClientRect(), h = window.innerHeight;
     return r.top < h * 1.25 && r.bottom > -h * 0.25;
   }
-  /* poster 用同一张原图：URL 与图层里的 <img> 完全一致，命中同一份缓存，不新增字节。 */
+  /* poster 优先用影片首帧导出的 webp（与本条 mp4 首帧逐像素同源），
+     没有配才退回图层里 <img> 的同一张原图（命中缓存、不新增字节）。
+     两者都只在真正要播时才写进 DOM，窄屏 / 省流 / 低动态一个字节都不下。 */
   function arm(item) {
     if (item.armed) return;
     item.armed = true;
     var layer = item.video.parentElement;
     var img = layer && layer.querySelector('img');
-    var poster = img ? (img.currentSrc || img.src) : '';
+    var poster = item.video.dataset.loopPoster
+      ? version(item.video.dataset.loopPoster)
+      : (img ? (img.currentSrc || img.src) : '');
     if (poster) item.video.poster = poster;
     item.video.src = version(item.video.dataset.loopSrc);
   }
@@ -41,7 +45,17 @@
   videos.forEach(function (video) {
     video.addEventListener('playing', function () { video.dataset.playing = 'true'; });
     video.addEventListener('pause', function () { delete video.dataset.playing; });
-    video.addEventListener('error', function () { delete video.dataset.playing; });
+    video.addEventListener('error', function () {
+      delete video.dataset.playing;
+      /* 深空素材解码失败时退回旧程序化循环；再失败就静止图，绝不黑屏。 */
+      var fb = video.dataset.loopFallback;
+      if (fb && video.dataset.loopFallbackUsed !== 'true') {
+        video.dataset.loopFallbackUsed = 'true';
+        video.src = version(fb);
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+    });
     items.push({
       video: video,
       section: document.getElementById(video.dataset.loopFor || ''),
