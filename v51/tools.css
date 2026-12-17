@@ -559,6 +559,7 @@ html:root .probe-page p{margin:0 0 .8em}
      被裁在屏幕外；符号与首次出现不折行，其余列允许换行 */
   html:root main.symbols-page .symbol-table{
     display:table;width:100%;max-width:100%;overflow:visible;white-space:normal;font-size:12.5px;
+    table-layout:fixed;
   }
   html:root main.symbols-page .symbol-table :is(td,th){min-width:0;padding-inline:4px;white-space:normal}
   html:root main.symbols-page .symbol-table :is(td,th):first-child,
@@ -570,6 +571,9 @@ html:root .probe-page p{margin:0 0 .8em}
   html:root :is(.sr-box,.sym-search,.sr-item,.pstat){transition:none}
 }
 @media print{
+  @page{margin:10mm}
+  html:root,
+  html:root body{background:#fff!important;color:#111!important}
   html:root main.spec,
   html:root main.sr-page,
   html:root main.symbols-page,
@@ -579,5 +583,16 @@ html:root .probe-page p{margin:0 0 .8em}
   }
   html:root .theme-switch,
   html:root .nm-actions,
-  html:root .sr-box{display:none!important}
+  html:root .sr-box,
+  html:root .sym-search{display:none!important}
+  /* 工具页正文用夜读底色反白，打印必须整体翻成白底黑字，否则白字印在白纸上 */
+  html:root :is(h1,h2,h3,h4,p,li,dt,dd,td,th,span,a,label,summary,code,small,b,em,strong,figcaption){
+    color:#111!important;
+  }
+  html:root :is(.sr-item,.sr-line,.sym-line,.sym-hit,.card,.panel,.pstat){
+    background:#fff!important;border-color:#ccc!important;box-shadow:none!important;
+  }
+  html:root :is(.katex,.katex *){color:#000!important}
+  html:root :is(tr,img,.sr-item,.pstat){break-inside:avoid}
+  html:root img{max-width:100%!important;height:auto}
 }
