@@ -143,3 +143,26 @@
  #home .nine-relativity .nineBench{margin-inline-start:clamp(10px,1.5vw,24px)}
  #home .nine-geometry .nineBench{margin-inline-start:clamp(8px,1.2vw,20px)}
 }
+
+/* 打印：首屏是深色全屏舞台，直接印会得到黑底浅字（关背景时整页空白）。
+   这里把九幕摊平为白底黑字的静态清单，去掉影像、画布与交互台。 */
+@media screen{
+ /* 折叠的影像署名是触控目标，命中区补到 24px（WCAG 2.5.8） */
+ html:root #home .apertureCredit summary{min-height:24px;padding-block:2px}
+}
+@media print{
+ html:root,html:root body,html:root #home{background:#fff!important;color:#111!important}
+ html:root #home *{color:#111!important;text-shadow:none!important;-webkit-text-fill-color:#111!important}
+ html:root body>footer,html:root body>footer *{color:#111!important}
+ html:root #home :is(.journey-sky,video,canvas,.nineBench,.nineSkyNote,.homeTools,.scrollCue,.coverScene,.apertureActions){display:none!important}
+ html:root body>header,html:root #saveAlert{display:none!important}
+ html:root #film .frame{background:#fff!important;height:auto!important;min-height:0!important;position:static!important}
+ html:root #film .frame::before,html:root #film .frame::after,
+ html:root #home .nineAppendix::before,html:root #home .nineAppendix::after{display:none!important}
+ html:root #home .nineChapter{
+  min-height:0!important;height:auto!important;padding:14px 0!important;
+  background:none!important;break-inside:avoid;page-break-inside:avoid;border-top:1px solid #ccc!important;
+ }
+ html:root #home .nineGrid{display:block!important}
+ html:root #home :is(h1,h2,h3){color:#000!important}
+}
