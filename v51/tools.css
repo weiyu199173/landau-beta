@@ -555,6 +555,14 @@ html:root .probe-page p{margin:0 0 .8em}
 }
 @media screen and (max-width:480px){
   html:root .theme-switch button{min-height:32px;padding:0 7px;font-size:10px}
+  /* 五列符号表在 390 宽下整表塞进 330px：不留横向滚动，避免「首次出现」列
+     被裁在屏幕外；符号与首次出现不折行，其余列允许换行 */
+  html:root main.symbols-page .symbol-table{
+    display:table;width:100%;max-width:100%;overflow:visible;white-space:normal;font-size:12.5px;
+  }
+  html:root main.symbols-page .symbol-table :is(td,th){min-width:0;padding-inline:4px;white-space:normal}
+  html:root main.symbols-page .symbol-table :is(td,th):first-child,
+  html:root main.symbols-page .symbol-table :is(td,th):nth-child(5){white-space:nowrap;padding-inline:3px}
 }
 
 /* ---------- 12. 降级与打印 -------------------------------------------- */
