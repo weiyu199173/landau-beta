@@ -126,7 +126,8 @@
     bodyEl = panel.querySelector('.fc-body');
 
     closeBtn.addEventListener('click', function () { closePanel(true); });
-    scrim.addEventListener('click', function () { closePanel(false); });
+    /* 遮罩关闭同样把焦点还给原来的 .eq；否则 activeElement 落回 BODY */
+    scrim.addEventListener('click', function () { closePanel(true); });
     bindDrag();
   }
 
@@ -475,7 +476,7 @@
       drag = null;
       panel.style.transition = '';
       panel.style.transform = '';
-      if (dy > 80) closePanel(false);
+      if (dy > 80) closePanel(true);
     }
     handle.addEventListener('pointerup', end);
     handle.addEventListener('pointercancel', end);
@@ -497,7 +498,7 @@
         return;
       }
     }
-    if (open && panel && !panel.contains(e.target)) closePanel(false);
+    if (open && panel && !panel.contains(e.target)) closePanel(true);
   }
 
   function onKeydown(e) {

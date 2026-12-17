@@ -30,9 +30,14 @@
 .symbol-table tbody tr:hover{background:var(--term)}
 .sym-cell{width:78px; white-space:nowrap}
 .sym-glyph{
+  display:inline-flex; align-items:center; justify-content:flex-start;
+  min-width:24px; min-height:24px; padding:0 2px;
   font-family:"KaTeX_Main","STIX Two Math","Apple Symbols","Segoe UI Symbol",serif;
   font-size:20px; line-height:1.2; color:var(--ink);
+  background:transparent; border:0; border-radius:4px; cursor:pointer; text-align:left;
 }
+.sym-glyph:hover{background:var(--accent-soft); color:var(--ink)}
+.sym-glyph:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .sym-first{font-family:var(--mono); font-size:12px; color:var(--accent); white-space:nowrap}
 .sym-empty{text-align:center; color:var(--muted); padding:18px !important}
 
@@ -96,6 +101,10 @@
 }
 .sym-search input::placeholder{color:var(--muted)}
 .sym-count{font-family:var(--mono); font-size:11.5px; color:var(--muted); margin:0 0 10px}
+.sym-noscript{
+  font-family:var(--sans); font-size:13px; line-height:1.7; color:var(--muted);
+  margin:0 0 14px; padding:7px 10px; background:var(--page); border-left:2px solid var(--accent);
+}
 
 @media (max-width:720px){
   .symbols-page{padding:30px 16px 70px}

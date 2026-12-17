@@ -15,28 +15,53 @@
     });
   }
 
-  function buildTable(vol, query) {
+  /* 数据里的含义列带少量排版标签（sup/sub/b）。渲染端只放行这三种，
+     其余字符一律转义；表格与卡片共用这一个函数。 */
+  var RICH_TAG = /<\/?(?:sup|sub|b)>/gi;
+  function rich(s) {
+    var held = [];
+    var t = String(s == null ? '' : s).replace(RICH_TAG, function (m) {
+      held.push(m.toLowerCase());
+      return '\u0000' + (held.length - 1) + '\u0000';
+    });
+    return esc(t).replace(/\u0000(\d+)\u0000/g, function (_, i) { return held[+i]; });
+  }
+
+  function plain(s) {
+    return String(s == null ? '' : s).replace(/<[^>]*>/g, '');
+  }
+
+  function rowsOf(vol, query) {
     var q = (query || '').trim().toLowerCase();
-    var rows = DATA.filter(function (d) {
+    return DATA.filter(function (d) {
       if (vol && d.vol !== vol) return false;
       if (!q) return true;
       return (d.disp + ' ' + d.read + ' ' + d.meaning + ' ' + d.first).toLowerCase().indexOf(q) >= 0;
     });
+  }
+
+  function emptyTable() {
+    var t = document.createElement('table');
+    t.className = 'symbol-table';
+    t.innerHTML = '<tbody><tr><td colspan="5" class="sym-empty">没有匹配的符号</td></tr></tbody>';
+    return t;
+  }
+
+  function buildTable(vol, query, opts) {
+    var rows = rowsOf(vol, query);
+    if (!rows.length) return (opts && opts.empty) ? emptyTable() : null;
     var t = document.createElement('table');
     t.className = 'symbol-table';
     t.innerHTML = '<thead><tr><th>符号</th><th>读法</th><th>手写要点</th><th>在本卷的含义</th><th>首次出现</th></tr></thead>';
     var tb = document.createElement('tbody');
-    if (!rows.length) {
-      var tr0 = document.createElement('tr');
-      tr0.innerHTML = '<td colspan="5" class="sym-empty">没有匹配的符号</td>';
-      tb.appendChild(tr0);
-    }
     rows.forEach(function (d) {
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td class="sym-cell"><span class="sym-glyph">' + d.disp + '</span></td>' +
+      tr.innerHTML = '<td class="sym-cell"><button type="button" class="sym-glyph" data-sym="' +
+        esc(d.key) + '" data-vol="' + esc(d.vol) + '" aria-expanded="false" aria-label="查看符号 ' +
+        esc(plain(d.disp)) + ' 的说明">' + rich(d.disp) + '</button></td>' +
         '<td>' + esc(d.read) + '</td>' +
         '<td>' + esc(d.hand) + '</td>' +
-        '<td>' + esc(d.meaning) + '</td>' +
+        '<td>' + rich(d.meaning) + '</td>' +
         '<td class="sym-first">' + esc(d.first) + '</td>';
       tb.appendChild(tr);
     });
@@ -71,7 +96,7 @@
     note.textContent = '符号、读法、手写要点与在本卷的含义放在一处。正文里带下划虚线的符号可以直接点开同一张卡片。';
     sec.appendChild(note);
 
-    sec.appendChild(buildTable(vol));
+    sec.appendChild(buildTable(vol, '', { empty: true }));
 
     var anchor = main.querySelector('.section-title') || main.querySelector('.toc');
     if (anchor) main.insertBefore(sec, anchor);
@@ -79,9 +104,18 @@
   }
 
   /* ---------- 点符号弹卡片 ---------- */
-  var card = null;
-  function closeCard() {
-    if (card) { card.remove(); card = null; }
+  var card = null, trigger = null;
+  function closeCard(restoreFocus) {
+    if (!card) return;
+    card.remove();
+    card = null;
+    if (trigger) {
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus && document.contains(trigger)) {
+        try { trigger.focus({ preventScroll: true }); } catch (e) {}
+      }
+      trigger = null;
+    }
   }
   function findEntry(key, vol) {
     var pool = DATA.filter(function (d) { return d.key === key; });
@@ -92,16 +126,19 @@
     return pool[0];
   }
   function openCard(el, entry) {
-    closeCard();
+    closeCard(false);
+    trigger = el;
     card = document.createElement('div');
     card.className = 'sym-card';
+    card.id = 'sym-card';
     card.setAttribute('role', 'dialog');
+    card.setAttribute('aria-label', '符号说明');
     card.innerHTML = '<button type="button" class="sym-close" aria-label="关闭">×</button>' +
-      '<div class="sym-card-glyph">' + entry.disp + '</div>' +
+      '<div class="sym-card-glyph">' + rich(entry.disp) + '</div>' +
       '<dl>' +
       '<dt>读法</dt><dd>' + esc(entry.read) + '</dd>' +
       '<dt>手写要点</dt><dd>' + esc(entry.hand) + '</dd>' +
-      '<dt>含义</dt><dd>' + esc(entry.meaning) + '</dd>' +
+      '<dt>含义</dt><dd>' + rich(entry.meaning) + '</dd>' +
       '<dt>首次出现</dt><dd>' + VOL_NAME[entry.vol] + ' · ' + esc(entry.first) + '</dd>' +
       '</dl>';
     document.body.appendChild(card);
@@ -110,7 +147,9 @@
     var left = window.scrollX + Math.min(r.left, window.innerWidth - 300);
     card.style.top = top + 'px';
     card.style.left = Math.max(12, left) + 'px';
-    card.querySelector('.sym-close').addEventListener('click', closeCard);
+    el.setAttribute('aria-expanded', 'true');
+    card.querySelector('.sym-close').addEventListener('click', function () { closeCard(true); });
+    try { card.querySelector('.sym-close').focus({ preventScroll: true }); } catch (e) {}
   }
 
   document.addEventListener('click', function (e) {
@@ -120,26 +159,33 @@
       if (entry) { e.preventDefault(); openCard(t, entry); }
       return;
     }
-    if (card && !e.target.closest('.sym-card')) closeCard();
+    if (card && !e.target.closest('.sym-card')) closeCard(false);
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCard(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && card) { e.preventDefault(); closeCard(true); }
+  });
 
   window.SymbolData = {
     all: DATA,
     hash: window.SYMBOLS_HASH || '',
     table: buildTable,
     renderAll: function (container, query) {
+      closeCard(false);
       container.innerHTML = '';
       var vols = [1, 2, 3, 4, 5, 6, 7, 8];
+      var shown = 0;
       vols.forEach(function (v) {
         var t = buildTable(v, query);
-        if (!t.querySelector('tbody tr')) return;
+        if (!t) return;
         var h = document.createElement('h2');
         h.className = 'sym-vol-title';
         h.textContent = VOL_NAME[v];
         container.appendChild(h);
         container.appendChild(t);
+        shown += 1;
       });
+      /* 一条都没命中时只给一个空态，不再给每个卷挂空表 */
+      if (!shown) container.appendChild(emptyTable());
     },
     open: function (key, el) {
       var entry = findEntry(key);

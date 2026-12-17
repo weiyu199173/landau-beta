@@ -664,7 +664,7 @@ html:root[data-mode="light"]{
   html:root .lesson-head:before{height:clamp(96px,26vw,150px);margin-bottom:16px;border-radius:3px 15px 3px 15px}
 }
 @media screen and (max-width:480px){
-  html:root .topbar .brand{max-width:34px}
+  html:root .topbar .brand{max-width:44px;min-width:44px;justify-content:center}
   html:root .topbar .brand b{display:none}
   html:root .topbar .brand::before{width:26px;height:23px}
   /* 工具页只有 4–5 个导航项，收 2px 内边距可整行放下，避免末项被日读钮切掉 */
@@ -676,6 +676,113 @@ html:root[data-mode="light"]{
   /* 折叠标题与滑杆的命中区不低于 24×24（WCAG 2.5.8 最小值） */
   html:root article.lesson summary{min-height:24px;padding-block:2px}
   html:root article.lesson input[type="range"]{min-height:24px}
+  /* 品牌入口、进度页课节链接、搜索/符号输入框补到 24px */
+  html:root .topbar .brand{min-height:44px}
+  html:root .progress-page .ptitle{display:inline-flex;align-items:center;min-height:24px}
+  html:root :is(.sr-box,.sym-search) input{min-height:24px}
+}
+
+/* ---------- 12c. 窄屏工具入口与横向滚动提示 ---------------------------- */
+/* 「搜索 / 符号 / 笔记」不再靠顶栏隐藏横滚承载，收进可见的「工具」菜单 */
+html:root .topbar .top-tools{display:none}
+html:root article.lesson .eq-swipe{display:none}
+@media screen and (max-width:760px){
+  html:root .topbar .top-tools{display:block;flex:none;position:relative}
+  html:root .topbar .top-tools>summary{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    min-width:44px;
+    min-height:40px;
+    padding:0 10px;
+    font-family:var(--ap-mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    color:var(--ap-gold);
+    background:#0d1726b8;
+    border:1px solid #a68a5f;
+    border-radius:24px;
+    list-style:none;
+    cursor:pointer;
+  }
+  html:root .topbar .top-tools>summary::-webkit-details-marker{display:none}
+  html:root .topbar .top-tools[open]>summary{color:#1a1409;background:#f0d4a4;border-color:#f0d4a4}
+  html:root[data-mode="light"] .topbar .top-tools>summary{color:#7a5a22;background:#fffdf7;border-color:#cdb98f}
+  html:root[data-mode="light"] .topbar .top-tools[open]>summary{color:#fffdf8;background:#8a6a30;border-color:#8a6a30}
+  html:root .topbar .top-tools-panel{
+    position:absolute;
+    top:calc(100% + 6px);
+    right:0;
+    z-index:70;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:4px;
+    width:min(15rem,calc(100vw - 24px));
+    padding:6px;
+    background:linear-gradient(158deg,#111c2bf7,#0b1421f2);
+    border:1px solid var(--ap-line);
+    border-radius:6px;
+    box-shadow:0 18px 40px -24px #000;
+  }
+  html:root[data-mode="light"] .topbar .top-tools-panel{background:#fffdf8f7}
+  html:root .topbar .top-tools-panel a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:0 8px;
+    font-family:var(--ap-mono);
+    font-size:12px;
+    letter-spacing:.04em;
+    color:#c3d2e2;
+    border:0;
+    border-radius:4px;
+  }
+  html:root .topbar .top-tools-panel a:hover{color:#ffe0af;background:#ffffff0a}
+  html:root[data-mode="light"] .topbar .top-tools-panel a{color:#3b4b5d}
+  html:root[data-mode="light"] .topbar .top-tools-panel a:hover{color:#7a5a22;background:#00000006}
+}
+@media screen and (max-width:560px){
+  /* 禁用 JS 时例题题干里的原始 TeX 可能比屏宽；让题干自身横滚，别把整页撑开 */
+  html:root article.lesson .ex .q{overflow-x:auto;overflow-y:hidden}
+  /* 纯静态图保留 720 设计宽，靠横滑看全；隐藏滚动条，右缘渐隐 + 文字提示。
+     实验台/动画 demo（带控件或画布）不加 data-ld-static，滚动行为保持原样。 */
+  html:root[data-shell="on"] article.lesson figure.lab[data-ld-static] .lab-stage{scrollbar-width:none}
+  html:root[data-shell="on"] article.lesson figure.lab[data-ld-static] .lab-stage::-webkit-scrollbar{display:none;width:0;height:0}
+  html:root[data-shell="on"] article.lesson figure.lab[data-ld-static] .lab-stage[data-scrollx="more"]{
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);
+  }
+  html:root[data-shell="on"] article.lesson figure.lab[data-ld-static] .fig-swipe{
+    display:block;
+    margin:0;
+    padding:2px 14px 10px;
+    font-family:var(--ap-mono);
+    font-size:11.5px;
+    letter-spacing:.04em;
+    color:var(--ap-gold);
+  }
+  html:root[data-shell="on"] article.lesson figure.lab[data-ld-static][data-figscroll="none"] .fig-swipe{display:none}
+}
+@media screen and (max-width:480px){
+  /* 显示公式同理：保留 overflow-x:auto，隐藏滚动条，超宽时给渐隐与提示 */
+  html:root[data-shell="on"] article.lesson .katex-display{scrollbar-width:none}
+  html:root[data-shell="on"] article.lesson .katex-display::-webkit-scrollbar{display:none;height:0}
+  html:root[data-shell="on"] article.lesson .katex-display[data-scrollx="more"]{
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);
+  }
+  html:root .eq-swipe{
+    display:none;
+    margin:2px 6px 0;
+    text-align:right;
+    font-family:var(--ap-mono);
+    font-size:10.5px;
+    letter-spacing:.04em;
+    color:var(--ap-gold);
+  }
+  html:root[data-shell="on"] article.lesson .katex-display[data-scrollx="more"] ~ .eq-swipe{display:block}
 }
 
 /* ---------- 13. 降级、打印、强制色彩 --------------------------------- */
