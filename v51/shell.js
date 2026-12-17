@@ -101,12 +101,24 @@
     }
   }
 
+  function updateToolsLabel() {
+    if (!toolsEl) return;
+    var sum = toolsEl.querySelector('summary');
+    if (!sum) return;
+    var labels = [], as = toolsPanel ? toolsPanel.querySelectorAll('a') : [];
+    for (var i = 0; i < as.length; i++) {
+      var t = (as[i].textContent || '').trim();
+      if (t) labels.push(t);
+    }
+    sum.setAttribute('aria-label', labels.length ? '工具菜单：' + labels.join('、') : '工具菜单：站内入口');
+  }
+
   function makeTools(bar) {
     toolsEl = document.createElement('details');
     toolsEl.className = 'top-tools';
     var sum = document.createElement('summary');
     sum.textContent = '工具';
-    sum.setAttribute('aria-label', '工具：搜索、符号、笔记、目录');
+    sum.setAttribute('aria-label', '工具菜单：站内入口');
     toolsEl.appendChild(sum);
     toolsPanel = document.createElement('div');
     toolsPanel.className = 'top-tools-panel';
@@ -161,7 +173,10 @@
       }
       links = uniq;
       if (!links.length) {
-        if (toolsEl) toolsEl.style.display = 'none';
+        if (toolsEl) {
+          toolsEl.style.display = 'none';
+          updateToolsLabel();
+        }
         return;
       }
       if (!toolsEl) makeTools(bar);
@@ -172,6 +187,7 @@
           toolsPanel.insertBefore(links[k], toolsPanel.children[k] || null);
         }
       }
+      updateToolsLabel();
     } finally {
       syncing = false;
     }
