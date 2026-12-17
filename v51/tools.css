@@ -213,6 +213,24 @@ html:root .sr-x{color:var(--ink-2)}
 html:root .sr-x mark{background:var(--gold-soft);color:#f6edda;padding:0 .1em;border-radius:2px}
 html:root[data-mode="light"] .sr-x mark{background:#f2e8d2;color:#16222f}
 html:root .sr-empty{color:var(--muted)}
+html:root .sr-retry{
+  display:inline-flex;
+  align-items:center;
+  min-height:36px;
+  padding:6px 14px;
+  font-family:var(--ap-mono);
+  font-size:11.5px;
+  letter-spacing:.04em;
+  color:#ffe0af;
+  background:var(--gold-soft);
+  border:1px solid #8a6a30;
+  border-radius:999px;
+  cursor:pointer;
+}
+html:root .sr-retry:hover{background:#3a2f1e;border-color:var(--ap-gold)}
+html:root[data-mode="light"] .sr-retry{color:#7a5a22;background:#f3ead4;border-color:#dcc48f}
+html:root[data-mode="light"] .sr-retry:hover{background:#efe2c7;border-color:#8a6a30}
+html:root .sr-retry:focus-visible{outline:2px solid var(--ap-gold);outline-offset:3px}
 
 /* ---------- 5. symbols：汇总表与分组标题 -------------------------------- */
 html:root main.symbols-page .intro{max-width:40em}
@@ -243,7 +261,9 @@ html:root .symbol-table .sym-hit{color:#eef4fa;border-bottom-color:#a7e1e78c}
 html:root[data-mode="light"] .symbol-table .sym-hit{color:inherit;border-bottom-color:#1b5b6073}
 
 /* ---------- 6. progress：摘要 chip、卷标题、条目与状态 ------------------ */
-html:root .prog-summary{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px}
+/* 首绘先把摘要与列表的高度占住：笔记数据是异步读的，不预留会让页脚整块上跳 */
+html:root .prog-summary{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px;min-height:30px}
+html:root:not([data-shell="on"]) .prog-summary{min-height:0}
 html:root .prog-chip{
   font-family:var(--ap-mono);
   font-size:11.5px;
@@ -344,6 +364,33 @@ html:root[data-mode="light"] .pstat.mastered{background:#dbe8e6;border-color:#a9
 html:root .pstat:focus-visible{outline:2px solid var(--ap-gold);outline-offset:3px}
 html:root .prog-empty{font-family:var(--ap-mono);font-size:12.5px;color:var(--muted)}
 html:root .progress-page h1{font-size:clamp(29px,4.2vw,42px)}
+
+/* 骨架：只在脚本可用时显示，行高与真实 .prow 对齐；静态无动画，reduced-motion 无需另设 */
+html:root .prog-loading,
+html:root .prog-skel{display:none}
+html:root[data-shell="on"] .prog-loading{display:block}
+html:root[data-shell="on"] .prog-skel{display:block}
+html:root .prog-skel-vol{margin:0 0 26px}
+html:root .prog-skel-h{
+  display:block;
+  width:34%;
+  height:18px;
+  /* 与真实卷标题同步缩放：h2 为 clamp(20px,2.4vw,24px)，
+     其 2.5em 上外边距 + 3.1em 行盒 + 8px 边框内边距 − 骨架自身 18px 与容器 67.25px */
+  font-size:clamp(20px,2.4vw,24px);
+  margin:0 0 calc(5.6em - 77.25px);
+  border-radius:3px;
+  background:#ffffff0f;
+  border-bottom:1px solid var(--ap-line);
+}
+html:root .prog-skel-row{
+  display:block;
+  height:51px;
+  border-bottom:1px solid var(--rule-soft);
+  background:linear-gradient(90deg,#ffffff0a 0 56%,#ffffff04 56% 72%,transparent 72%) no-repeat 4px 18px/100% 14px;
+}
+html:root[data-mode="light"] .prog-skel-h{background:#0000000a}
+html:root[data-mode="light"] .prog-skel-row{background:linear-gradient(90deg,#00000008 0 56%,#00000003 56% 72%,transparent 72%) no-repeat 4px 18px/100% 14px}
 
 /* ---------- 7. notes/manage：动作按钮、统计表、笔记块 ------------------- */
 html:root main.nm .intro{font-size:14px;color:var(--muted);line-height:1.8}
@@ -542,6 +589,10 @@ html:root .probe-page p{margin:0 0 .8em}
   html:root main.symbols-page .symbol-table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}
   html:root main.symbols-page .symbol-table :is(td,th){white-space:normal;min-width:84px}
   html:root .prog-vol h2 span{margin-left:auto}
+  html:root .prog-summary{min-height:68px}
+  html:root .prog-skel-row{height:106px;background-position:4px 30px}
+  html:root[data-mode="light"] .prog-skel-row{background-position:4px 30px}
+  html:root .sr-retry{min-height:44px}
   html:root .ptitle{flex:1 1 100%;order:2;font-size:14.5px}
   html:root .pstats{order:3;font-size:10.5px}
   html:root .pstat{order:4;margin-left:auto}
@@ -583,6 +634,7 @@ html:root .probe-page p{margin:0 0 .8em}
   }
   html:root .theme-switch,
   html:root .nm-actions,
+  html:root .prog-skel,
   html:root .sr-box,
   html:root .sym-search{display:none!important}
   /* 工具页正文用夜读底色反白，打印必须整体翻成白底黑字，否则白字印在白纸上 */

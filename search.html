@@ -48,15 +48,15 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;color:var(--muted)"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
     <input id="q" type="search" placeholder="输入关键词：拉格朗日 / 光锥 / 度规 / 双摆 …" autocomplete="off" aria-label="搜索全书">
   </label>
-  <p class="sr-meta" id="meta"></p>
+  <p class="sr-meta" id="meta" aria-live="polite"></p>
   <div id="out"></div>
+  <noscript><p class="sr-empty">搜索需要启用 JavaScript 才能加载索引；课节页内可用浏览器查找（Ctrl／⌘+F）。</p></noscript>
 </main>
 
-<script src="data/search-index.js"></script>
 <script>
 (function(){
   var q = document.getElementById('q'), out = document.getElementById('out'), meta = document.getElementById('meta');
-  var data = window.SEARCH_INDEX || [];
+  var data = null, state = 'idle', retrying = false;
   var volName = {1:'第 1 卷',2:'第 2 卷',3:'第 3 卷',4:'第 4 卷',5:'第 5 卷',6:'第 6 卷',7:'第 7 卷',8:'第 8 卷'};
   var timer = 0;
 
@@ -68,8 +68,56 @@
     return esc(s.slice(0,i)) + '<mark>' + esc(s.slice(i, i+term.length)) + '</mark>' + esc(s.slice(i+term.length));
   }
 
+  function retryButton(){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sr-retry';
+    b.textContent = '重新加载索引';
+    b.addEventListener('click', function(){ retrying = true; loadIndex(); });
+    return b;
+  }
+
+  function failLoad(){
+    if(state === 'ready') return;
+    state = 'error';
+    data = null;
+    meta.textContent = '';
+    out.innerHTML = '<p class="sr-empty">索引没有加载：data/search-index.js 没取到，可能是断网、文件缺失或浏览器拦截。点下面的“重新加载索引”再试一次。</p>';
+    out.appendChild(retryButton());
+    if(retrying) out.querySelector('.sr-retry').focus();
+  }
+
+  function loadIndex(){
+    if(state === 'loading' || state === 'ready') return;
+    state = 'loading';
+    meta.textContent = '正在加载索引……';
+    var s = document.createElement('script');
+    s.src = 'data/search-index.js';
+    s.async = true;
+    s.onload = function(){
+      if(s.parentNode) s.parentNode.removeChild(s);
+      if(window.SEARCH_INDEX && window.SEARCH_INDEX.length){
+        data = window.SEARCH_INDEX;
+        state = 'ready';
+        run();
+        if(retrying){ retrying = false; q.focus(); }
+      } else {
+        failLoad();
+      }
+    };
+    s.onerror = failLoad;
+    document.head.appendChild(s);
+  }
+
   function run(){
     var term = q.value.trim();
+    if(state === 'error'){ if(!out.querySelector('.sr-retry')) failLoad(); return; }
+    if(!data){
+      out.innerHTML = '';
+      if(term){ meta.textContent = '正在加载索引……'; loadIndex(); }
+      else if(state !== 'loading'){ meta.textContent = '共 178 节，输入关键词后加载索引'; }
+      return;
+    }
     out.innerHTML = '';
     if(!term){ meta.textContent = '共 ' + data.length + ' 个小节，等待输入'; return; }
     var lower = term.toLowerCase();
@@ -97,8 +145,8 @@
     });
   }
 
-  q.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 120); });
-  q.focus();
+  q.addEventListener('focus', loadIndex);
+  q.addEventListener('input', function(){ clearTimeout(timer); if(!data) loadIndex(); timer = setTimeout(run, 120); });
   run();
 })();
 </script>
