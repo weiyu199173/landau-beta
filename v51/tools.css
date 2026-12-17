@@ -1,0 +1,575 @@
+/* ==========================================================================
+   Landau V5.1 Beta · 工具/说明页适配层（Tool & Doc Pages）
+   适用：spec / search / symbols / progress / foundation / notes-manage /
+        probe / theme-a / theme-b。这些页没有 article.lesson 的统一骨架，
+   本文件补齐阅读面、面板、表格、表单、进度条与配色对照页的 V5.1 语言。
+   只写样式：不引入外链、不改脚本、不改正文与数据。
+   加载顺序：必须在 v51/shell.css 之后。
+   ========================================================================== */
+
+/* ---------- 1. 面板：与课页同一张毛玻璃纸 ------------------------------- */
+html:root main.spec,
+html:root main.sr-page,
+html:root main.symbols-page,
+html:root main.nm{
+  width:min(calc(100% - 2 * var(--v51-gutter)), var(--tool-max, 1120px));
+  max-width:none;
+  margin:clamp(18px,3vw,34px) auto clamp(30px,5vw,54px);
+  padding:clamp(26px,3.6vw,50px) clamp(20px,4.4vw,58px) clamp(28px,4vw,50px);
+  background:var(--v51-glass);
+  border:var(--v51-hair);
+  border-radius:var(--v51-radius-panel);
+  box-shadow:var(--v51-shadow);
+  backdrop-filter:blur(9px) saturate(1.05);
+  -webkit-backdrop-filter:blur(9px) saturate(1.05);
+}
+html:root main.spec{--tool-max:1120px}
+html:root main.sr-page{--tool-max:940px}
+html:root main.symbols-page{--tool-max:1200px}
+html:root main.nm{--tool-max:1000px}
+html:root[data-mode="light"] main.spec,
+html:root[data-mode="light"] main.sr-page,
+html:root[data-mode="light"] main.symbols-page,
+html:root[data-mode="light"] main.nm{
+  box-shadow:0 22px 46px -40px #4a3c28,inset 0 1px #fff;
+}
+
+/* 工具页没有卷底片，不显示课页的空白场景横幅 */
+html:root body.tool-page article.lesson .lesson-head::before{display:none}
+
+/* ---------- 2. 通用排版：标题、导语、链接、编号 ------------------------ */
+html:root body.tool-page :is(main.spec,main.sr-page,main.symbols-page,main.nm,.theme-head) h1{
+  font-family:var(--ap-serif);
+  font-weight:700;
+  font-size:clamp(28px,4.2vw,42px);
+  line-height:1.28;
+  letter-spacing:.005em;
+  color:#f6f1e6;
+  text-wrap:balance;
+  margin:0 0 12px;
+}
+html:root[data-mode="light"] body.tool-page :is(main.spec,main.sr-page,main.symbols-page,main.nm,.theme-head) h1{
+  color:#16222f;
+}
+html:root body.tool-page :is(.intro,.standfirst){
+  color:#cfdae7;
+  font-size:clamp(16px,1.5vw,17.5px);
+  line-height:1.8;
+  max-width:42em;
+}
+html:root[data-mode="light"] body.tool-page :is(.intro,.standfirst){color:#3b4b5d}
+
+html:root body.tool-page .kicker{
+  font-family:var(--ap-mono);
+  font-size:11px;
+  letter-spacing:.16em;
+  color:var(--ap-gold);
+  margin-bottom:12px;
+}
+html:root body.tool-page .kicker::after{background:var(--ap-line)}
+
+html:root body.tool-page main :is(p,li,dd,td) a,
+html:root body.tool-page .foot a{
+  color:var(--ap-signal);
+  border-bottom-color:#a7e1e74d;
+}
+html:root body.tool-page main :is(p,li,dd,td) a:hover{border-bottom-color:var(--ap-signal)}
+html:root[data-mode="light"] body.tool-page main :is(p,li,dd,td) a{color:#1b5b60;border-bottom-color:#1b5b6052}
+
+/* 表格：与课页一致的等宽表头、细分隔线 */
+html:root body.tool-page main :is(table) th{
+  font-family:var(--ap-mono);
+  font-size:11.5px;
+  letter-spacing:.06em;
+  font-weight:500;
+  color:var(--muted);
+  border-bottom-color:var(--ap-line);
+}
+html:root body.tool-page main table td{color:var(--ink-2)}
+html:root body.tool-page main table tbody tr:hover{background:#ffffff06}
+html:root[data-mode="light"] body.tool-page main table tbody tr:hover{background:#00000004}
+
+/* 面板内的小卡片统一圆角与描边 */
+html:root body.tool-page main :is(.read-note,.specimen,.sym-demo,.theme-hint,.nm-note){
+  border-radius:var(--v51-radius-card);
+  border-color:var(--ap-line);
+}
+
+/* ---------- 3. spec：配色卡、字体样本、代码块 -------------------------- */
+html:root main.spec h2{
+  font-family:var(--ap-serif);
+  font-size:clamp(20px,2.4vw,24px);
+  font-weight:700;
+  color:#f2ecdf;
+  border-top:1px solid var(--ap-line);
+}
+html:root[data-mode="light"] main.spec h2{color:#16222f}
+html:root main.spec h2::before{font-family:var(--ap-mono);font-size:11.5px;color:var(--ap-gold);letter-spacing:.1em}
+html:root main.spec h3{
+  font-family:var(--ap-serif);
+  font-size:17px;
+  color:#efe8da;
+  margin:1.8em 0 .6em;
+}
+html:root[data-mode="light"] main.spec h3{color:#1d2a3a}
+html:root main.spec p,html:root main.spec li{font-size:16.5px;line-height:1.88}
+html:root main.spec :is(strong,b){color:#f8f3e8}
+html:root[data-mode="light"] main.spec :is(strong,b){color:#16222f}
+
+html:root main.spec .swatches{grid-template-columns:repeat(4,minmax(0,1fr))}
+html:root main.spec .sw{
+  border:1px solid var(--ap-line);
+  border-radius:6px;
+  overflow:hidden;
+  background:#ffffff08;
+}
+html:root main.spec .sw .meta{font-family:var(--ap-mono);color:var(--muted)}
+html:root main.spec .sw .meta b{color:#f2ecdf}
+html:root[data-mode="light"] main.spec .sw{background:#fffdf8;border-color:#d9d1c1}
+html:root[data-mode="light"] main.spec .sw .meta b{color:#16222f}
+
+html:root main.spec .specimen{
+  background:#ffffff06;
+  border:1px solid var(--ap-line);
+  padding:16px 18px;
+}
+html:root[data-mode="light"] main.spec .specimen{background:#fffdf8;border-color:#d9d1c1}
+html:root main.spec .specimen .row{border-bottom-color:var(--ap-line)}
+html:root main.spec .specimen .lab2{font-family:var(--ap-mono);color:var(--muted)}
+
+html:root main.spec .read-note{
+  background:#ffffff08;
+  border:1px solid var(--ap-line);
+  border-left:2px solid var(--ap-gold);
+  color:var(--ink-2);
+  font-size:15.5px;
+}
+html:root[data-mode="light"] main.spec .read-note{background:#fffdf8;border-color:#d9d1c1;border-left-color:#8a6a30}
+html:root main.spec :is(.note,.wrong,.def){
+  border-radius:var(--v51-radius-card);
+  font-size:16px;
+}
+html:root main.spec .note{background:linear-gradient(150deg,#241f13dd,#161204d9);border-left:2px solid var(--ap-gold);border-color:#6f5a3352}
+html:root main.spec .wrong{background:linear-gradient(150deg,#2b1a1add,#1a1010d9);border-left:2px solid var(--red);border-color:#8b4a3f4d}
+html:root[data-mode="light"] main.spec .note{background:#fbf3df;border-color:#e2d3b1;border-left-color:#8a6a30}
+html:root[data-mode="light"] main.spec .wrong{background:#fbeae4;border-color:#e6c8bd;border-left-color:#a8442c}
+html:root main.spec .wrong .tag{font-family:var(--ap-mono)}
+html:root main.spec pre{
+  border:1px solid var(--ap-line);
+  border-left:2px solid var(--ap-gold);
+  border-radius:var(--v51-radius-card);
+  color:var(--ink-2);
+}
+html:root main.spec .checklist li::before{color:var(--ap-gold)}
+html:root main.spec code{background:#ffffff0d;border:1px solid var(--ap-line);border-radius:4px;padding:0 5px}
+
+/* ---------- 4. search：检索框与结果行 ---------------------------------- */
+html:root main.sr-page h1{font-size:clamp(28px,4vw,38px)}
+html:root :is(.sr-box,.sym-search){
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  background:#0d1726b8;
+  border:1px solid var(--ap-line);
+  border-radius:10px;
+  box-shadow:inset 0 1px #ffffff08;
+  transition:border-color .18s,box-shadow .18s;
+}
+html:root[data-mode="light"] :is(.sr-box,.sym-search){background:#fffdf7;border-color:#d9d1c1;box-shadow:none}
+html:root :is(.sr-box,.sym-search):focus-within{
+  border-color:var(--ap-gold);
+  box-shadow:0 0 0 2px #eacd9e4d;
+}
+html:root :is(.sr-box,.sym-search) input:focus-visible{outline:none}
+html:root :is(.sr-box,.sym-search) input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  font-family:var(--sans);
+  font-size:15.5px;
+  color:var(--ink);
+}
+html:root :is(.sr-box,.sym-search) input::placeholder{color:var(--muted)}
+html:root .sr-meta{font-family:var(--ap-mono);color:var(--muted);letter-spacing:.03em}
+html:root .sr-item{
+  display:block;
+  padding:13px 12px;
+  border:0;
+  border-bottom:1px solid var(--ap-line);
+  border-radius:6px;
+  color:var(--ink);
+  transition:background-color .16s;
+}
+html:root .sr-item:hover{background:#ffffff08}
+html:root[data-mode="light"] .sr-item:hover{background:#00000005}
+html:root .sr-badge{font-family:var(--ap-mono);color:var(--ap-gold)}
+html:root .sr-title{font-family:var(--ap-serif);font-size:16.5px;color:#f6f1e6}
+html:root[data-mode="light"] .sr-title{color:#16222f}
+html:root .sr-h{font-family:var(--ap-mono);font-size:12px;color:var(--muted)}
+html:root .sr-x{color:var(--ink-2)}
+html:root .sr-x mark{background:var(--gold-soft);color:#f6edda;padding:0 .1em;border-radius:2px}
+html:root[data-mode="light"] .sr-x mark{background:#f2e8d2;color:#16222f}
+html:root .sr-empty{color:var(--muted)}
+
+/* ---------- 5. symbols：汇总表与分组标题 -------------------------------- */
+html:root main.symbols-page .intro{max-width:40em}
+html:root .sym-count{font-family:var(--ap-mono);color:var(--muted);letter-spacing:.03em}
+html:root .sym-vol-title{
+  font-family:var(--ap-mono);
+  font-size:12px;
+  letter-spacing:.14em;
+  color:var(--ap-gold);
+  border-bottom:1px solid var(--ap-line);
+}
+html:root .symbol-table{
+  background:#ffffff05;
+  border:1px solid var(--ap-line);
+  border-radius:6px;
+  overflow:hidden;
+  font-size:14.5px;
+}
+html:root .symbol-table :is(th,td){border-bottom-color:var(--rule-soft)}
+html:root .symbol-table tbody tr:hover{background:#ffffff07}
+html:root[data-mode="light"] .symbol-table{background:#fffdf8;border-color:#d9d1c1}
+html:root[data-mode="light"] .symbol-table tbody tr:hover{background:#f4efe2}
+html:root .sym-glyph{color:#f4eedf}
+html:root[data-mode="light"] .sym-glyph{color:#16222f}
+html:root .sym-first{color:var(--ap-gold)}
+html:root .sym-empty{color:var(--muted)}
+html:root .symbol-table .sym-hit{color:#eef4fa;border-bottom-color:#a7e1e78c}
+html:root[data-mode="light"] .symbol-table .sym-hit{color:inherit;border-bottom-color:#1b5b6073}
+
+/* ---------- 6. progress：摘要 chip、卷标题、条目与状态 ------------------ */
+html:root .prog-summary{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px}
+html:root .prog-chip{
+  font-family:var(--ap-mono);
+  font-size:11.5px;
+  letter-spacing:.02em;
+  line-height:1.5;
+  color:var(--ink-2);
+  background:#ffffff08;
+  border:1px solid var(--ap-line);
+  border-radius:999px;
+  padding:5px 12px;
+}
+html:root[data-mode="light"] .prog-chip{background:#fffdf8;border-color:#d9d1c1}
+html:root .prog-chip b{color:var(--ap-gold);font-weight:600;font-variant-numeric:tabular-nums}
+html:root .prog-chip.mastered b{color:var(--ap-signal)}
+html:root .prog-chip.reading b{color:#eacd9e}
+html:root[data-mode="light"] .prog-chip b{color:#8a6a30}
+html:root[data-mode="light"] .prog-chip.mastered b{color:#1b5b60}
+
+html:root .prog-vol{margin:26px 0 6px}
+html:root .prog-vol h2{
+  font-family:var(--ap-serif);
+  font-size:17px;
+  color:#f2ecdf;
+  border-top:0;
+  padding-top:0;
+  margin:0 0 6px;
+  padding-bottom:6px;
+  border-bottom:1px solid var(--ap-line);
+}
+html:root[data-mode="light"] .prog-vol h2{color:#16222f}
+html:root .prog-vol h2 span{
+  float:none;
+  margin-left:auto;
+  font-family:var(--ap-mono);
+  font-size:11px;
+  letter-spacing:.04em;
+  color:var(--muted);
+  font-weight:400;
+}
+html:root .prog-list{display:flex;flex-direction:column}
+html:root .prow{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:5px 12px;
+  padding:9px 4px;
+  border-bottom:1px solid var(--rule-soft);
+  border-radius:6px;
+}
+html:root .prow:hover{background:#ffffff06}
+html:root[data-mode="light"] .prow:hover{background:#00000004}
+html:root .pcode{
+  flex:none;
+  width:56px;
+  font-family:var(--ap-mono);
+  font-size:11.5px;
+  color:var(--ap-gold);
+}
+html:root .ptitle{
+  flex:1 1 220px;
+  min-width:0;
+  font-family:var(--ap-serif);
+  font-size:15.5px;
+  line-height:1.5;
+  color:#f0e9db;
+  border-bottom:0;
+}
+html:root .ptitle:hover{color:#ffe0af;border-bottom:0}
+html:root[data-mode="light"] .ptitle{color:#16222f}
+html:root[data-mode="light"] .ptitle:hover{color:#8a3a1c}
+html:root .pstats{
+  flex:none;
+  font-family:var(--ap-mono);
+  font-size:11px;
+  color:var(--muted);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+html:root .pstat{
+  flex:none;
+  min-height:32px;
+  padding:3px 11px;
+  font-family:var(--ap-mono);
+  font-size:11px;
+  line-height:1.5;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid var(--ap-line);
+  border-radius:999px;
+  cursor:pointer;
+}
+html:root .pstat:hover{border-color:var(--ap-gold);color:#ffe0af}
+html:root .pstat.reading{background:#2b2419;border-color:#8a6a30;color:#eacd9e}
+html:root .pstat.mastered{background:#123a3f;border-color:#5f9c92;color:#b9efec}
+html:root[data-mode="light"] .pstat:hover{border-color:#8a6a30;color:#7a5a22}
+html:root[data-mode="light"] .pstat.reading{background:#f3ead4;border-color:#dcc48f;color:#7a5c25}
+html:root[data-mode="light"] .pstat.mastered{background:#dbe8e6;border-color:#a9c9c5;color:#1f5c5f}
+html:root .pstat:focus-visible{outline:2px solid var(--ap-gold);outline-offset:3px}
+html:root .prog-empty{font-family:var(--ap-mono);font-size:12.5px;color:var(--muted)}
+html:root .progress-page h1{font-size:clamp(29px,4.2vw,42px)}
+
+/* ---------- 7. notes/manage：动作按钮、统计表、笔记块 ------------------- */
+html:root main.nm .intro{font-size:14px;color:var(--muted);line-height:1.8}
+html:root main.nm h2{
+  font-family:var(--ap-serif);
+  color:#f2ecdf;
+  border-top:0;
+  padding-top:0;
+}
+html:root[data-mode="light"] main.nm h2{color:#16222f}
+html:root .nm-actions{gap:10px;margin:0 0 22px}
+html:root .nm-actions :is(button,label){
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:8px 16px;
+  font-family:var(--ap-mono);
+  font-size:11.5px;
+  letter-spacing:.06em;
+  color:#e7f0f8;
+  background:linear-gradient(#1c3149,#12233a);
+  border:1px solid #5a7891;
+  border-radius:10px;
+  box-shadow:0 2px 8px #02081780,inset 0 1px #b5d7f021;
+  cursor:pointer;
+}
+html:root .nm-actions :is(button,label):hover{background:#21434c;border-color:#9ae8db;color:#eafff9}
+html:root[data-mode="light"] .nm-actions :is(button,label){
+  background:#fffdf8;color:#1d2a3a;border-color:#c9bda1;box-shadow:none;
+}
+html:root[data-mode="light"] .nm-actions :is(button,label):hover{background:#f4efe2;border-color:#8a6a30;color:#7a5a22}
+html:root .nm-actions :is(button,label):focus-visible{outline:2px solid var(--ap-gold);outline-offset:3px}
+html:root .nm-log{font-family:var(--ap-mono);color:var(--ap-gold)}
+html:root .nm-table th{font-family:var(--ap-mono);color:var(--muted)}
+html:root .nm-table td{color:var(--ink-2)}
+html:root .nm-note{
+  padding:10px 14px;
+  background:#ffffff07;
+  border:1px solid var(--ap-line);
+  border-left:2px solid var(--ap-gold);
+  margin:0 0 12px;
+}
+html:root[data-mode="light"] .nm-note{background:#fffdf8;border-color:#d9d1c1;border-left-color:#8a6a30}
+html:root .nm-note .id{font-family:var(--ap-mono);color:var(--ap-gold)}
+html:root .nm-note .q{color:var(--ink-2)}
+html:root .nm-note .b{color:var(--muted)}
+
+/* ---------- 8. foundation：代码块与符号演示框 -------------------------- */
+html:root .code{
+  background:#0b1424cc;
+  border:1px solid var(--ap-line);
+  border-left:2px solid var(--ap-gold);
+  border-radius:var(--v51-radius-card);
+  color:var(--ink-2);
+}
+html:root[data-mode="light"] .code{background:#fffdf8;border-color:#d9d1c1;border-left-color:#8a6a30;color:#3b4b5d}
+html:root .sym-demo{
+  background:#0b1424b8;
+  border:1px solid var(--ap-line);
+  border-radius:var(--v51-radius-card);
+  max-height:min(60vh,520px);
+}
+html:root[data-mode="light"] .sym-demo{background:#fffdf8;border-color:#d9d1c1}
+html:root .sym-demo h2{
+  display:block;
+  border:0;
+  padding:0;
+  margin:22px 0 6px;
+  font-family:var(--ap-mono);
+  font-size:11.5px;
+  font-weight:500;
+  letter-spacing:.14em;
+  color:var(--muted);
+}
+html:root .sym-demo h2::before{content:none}
+html:root .hint{font-family:var(--sans);color:var(--muted);line-height:1.8}
+
+/* ---------- 9. theme-a / theme-b：配色对照页 --------------------------- */
+html:root .theme-page .topbar{gap:12px}
+html:root .theme-switch{
+  display:inline-flex;
+  align-items:center;
+  margin-left:auto;
+  border:1px solid var(--ap-line);
+  border-radius:999px;
+  overflow:hidden;
+  background:#0d1726b8;
+}
+html:root[data-mode="light"] .theme-switch{background:#fffdf7;border-color:#d9d1c1}
+html:root .theme-switch button{
+  font-family:var(--ap-mono);
+  font-size:11px;
+  letter-spacing:.04em;
+  min-height:34px;
+  padding:0 13px;
+  border:0;
+  background:transparent;
+  color:#c3d2e2;
+  cursor:pointer;
+  white-space:nowrap;
+}
+html:root .theme-switch button + button{border-left:1px solid var(--ap-line)}
+html:root .theme-switch button:hover{color:#ffe0af}
+html:root[data-mode="light"] .theme-switch button{color:#3b4b5d}
+html:root[data-mode="light"] .theme-switch button:hover{color:#7a5a22}
+html:root .theme-switch button[aria-pressed="true"]{background:var(--accent);color:var(--page)}
+html:root .theme-switch button:focus-visible{outline:2px solid var(--ap-gold);outline-offset:-2px}
+/* 对照页自带「夜读」，不再重复注入的开关 */
+html:root .theme-page .topbar > .theme-toggle{display:none}
+
+/* 浅色下保住 A/B 两套强调色（否则会被外壳的浅色令牌统一） */
+html:root[data-mode="light"][data-palette="a"]{
+  --accent:#1E5B5E;--accent-2:#2C7A7D;--accent-soft:#DCE9E7;
+  --teal:var(--accent);--teal-2:var(--accent-2);--teal-soft:var(--accent-soft);
+  --gold:#A67C3D;--gold-soft:#F2E8D2;--warm:var(--gold);--warm-soft:var(--gold-soft);
+}
+html:root[data-mode="light"][data-palette="b"]{
+  --accent:#9C3B26;--accent-2:#B6523A;--accent-soft:#F5E3DB;
+  --teal:var(--accent);--teal-2:var(--accent-2);--teal-soft:var(--accent-soft);
+  --gold:#2F5F63;--gold-soft:#E2EBE9;--warm:var(--gold);--warm-soft:var(--gold-soft);
+}
+/* 夜读下 朱砂 仍偏暖，黛青 走外壳青色 */
+html:root:not([data-mode="light"])[data-palette="b"]{
+  --accent:#E0896D;--accent-2:#EDA184;--accent-soft:#3A2621;
+  --teal:var(--accent);--teal-2:var(--accent-2);--teal-soft:var(--accent-soft);
+}
+
+html:root .theme-head{
+  padding:clamp(26px,4vw,46px) 0 clamp(18px,2.4vw,26px);
+  border-bottom:1px solid var(--ap-line);
+}
+html:root .theme-head .kicker{margin-bottom:12px}
+html:root .theme-head h1{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+html:root .theme-head .intro{font-size:17px;color:var(--ink-2);max-width:40em;margin:0}
+html:root .theme-head .swatches{margin:24px 0 0}
+html:root .theme-head .sw{
+  border:1px solid var(--ap-line);
+  border-radius:6px;
+  overflow:hidden;
+  background:#ffffff08;
+}
+html:root[data-mode="light"] .theme-head .sw{background:#fffdf8;border-color:#d9d1c1}
+html:root .theme-head .sw .chip{height:54px}
+html:root .theme-head .sw .meta b{font-family:var(--sans);color:#f2ecdf}
+html:root .theme-head .sw .meta span{font-family:var(--ap-mono);color:var(--muted)}
+html:root[data-mode="light"] .theme-head .sw .meta b{color:#16222f}
+html:root .theme-body{padding:clamp(20px,3vw,34px) 0 0}
+html:root .theme-hint{
+  padding:14px 18px;
+  background:#ffffff07;
+  border:1px solid var(--ap-line);
+  border-left:2px solid var(--ap-gold);
+  font-family:var(--ap-mono);
+  font-size:12.5px;
+  line-height:1.75;
+  color:var(--ink-2);
+}
+html:root[data-mode="light"] .theme-hint{background:#fffdf8;border-color:#d9d1c1;border-left-color:#8a6a30}
+html:root .theme-hint b{color:#f2ecdf;font-family:var(--sans);font-size:13.5px}
+html:root[data-mode="light"] .theme-hint b{color:#16222f}
+
+/* ---------- 10. probe：探针页只套阅读面 -------------------------------- */
+html:root .probe-page{
+  font-family:var(--ap-mono);
+  font-size:13px;
+  line-height:1.85;
+  color:var(--ink-2);
+  overflow-wrap:anywhere;
+}
+html:root .probe-page p{margin:0 0 .8em}
+
+/* ---------- 11. 窄屏：760 / 480 --------------------------------------- */
+@media screen and (max-width:760px){
+  html:root main.spec,
+  html:root main.sr-page,
+  html:root main.symbols-page,
+  html:root main.nm{
+    width:calc(100% - 2 * max(12px,2.6vw));
+    margin-block:12px 26px;
+    padding:22px 16px 26px;
+    border-radius:4px 13px 4px 4px;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  html:root body.tool-page :is(main.spec,main.sr-page,main.symbols-page,main.nm,.theme-head) h1{
+    font-size:clamp(25px,7.4vw,32px);
+    line-height:1.32;
+  }
+  html:root main.spec h2{font-size:20px}
+  html:root main.spec .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html:root main.spec table{display:block;max-width:100%;overflow-x:auto;font-size:14px}
+  html:root main.spec table :is(th,td){white-space:normal;min-width:78px}
+  html:root main.spec table :is(th,td):first-child{white-space:nowrap;min-width:56px}
+  html:root main.spec .specimen{padding:12px 12px}
+  html:root main.spec .specimen .row{grid-template-columns:1fr;gap:4px}
+  html:root main.symbols-page .symbol-table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}
+  html:root main.symbols-page .symbol-table :is(td,th){white-space:normal;min-width:84px}
+  html:root .prog-vol h2 span{margin-left:auto}
+  html:root .ptitle{flex:1 1 100%;order:2;font-size:14.5px}
+  html:root .pstats{order:3;font-size:10.5px}
+  html:root .pstat{order:4;margin-left:auto}
+  html:root .nm-table{display:table;width:100%;max-width:none;white-space:normal}
+  html:root .nm-table :is(th,td){white-space:nowrap}
+  html:root .theme-head{padding-top:18px}
+  html:root .theme-switch button{padding:0 9px;font-size:10.5px}
+  html:root .theme-page .brand span{display:none}
+  html:root .theme-head .sw{min-width:0}
+  html:root .theme-head .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:480px){
+  html:root .theme-switch button{min-height:32px;padding:0 7px;font-size:10px}
+}
+
+/* ---------- 12. 降级与打印 -------------------------------------------- */
+@media (prefers-reduced-motion:reduce){
+  html:root :is(.sr-box,.sym-search,.sr-item,.pstat){transition:none}
+}
+@media print{
+  html:root main.spec,
+  html:root main.sr-page,
+  html:root main.symbols-page,
+  html:root main.nm,
+  html:root .theme-body .lesson{
+    width:auto;margin:0;padding:0;background:#fff;border:0;box-shadow:none;backdrop-filter:none;
+  }
+  html:root .theme-switch,
+  html:root .nm-actions,
+  html:root .sr-box{display:none!important}
+}
