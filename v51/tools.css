@@ -222,7 +222,7 @@ html:root .sr-retry{
   font-size:11.5px;
   letter-spacing:.04em;
   color:#ffe0af;
-  background:#2b2419;
+  background:var(--gold-soft);
   border:1px solid #8a6a30;
   border-radius:999px;
   cursor:pointer;
@@ -375,7 +375,10 @@ html:root .prog-skel-h{
   display:block;
   width:34%;
   height:18px;
-  margin:0 0 12px;
+  /* 与真实卷标题同步缩放：h2 为 clamp(20px,2.4vw,24px)，
+     其 2.5em 上外边距 + 3.1em 行盒 + 8px 边框内边距 − 骨架自身 18px 与容器 67.25px */
+  font-size:clamp(20px,2.4vw,24px);
+  margin:0 0 calc(5.6em - 77.25px);
   border-radius:3px;
   background:#ffffff0f;
   border-bottom:1px solid var(--ap-line);
@@ -588,6 +591,8 @@ html:root .probe-page p{margin:0 0 .8em}
   html:root .prog-vol h2 span{margin-left:auto}
   html:root .prog-summary{min-height:68px}
   html:root .prog-skel-row{height:106px;background-position:4px 30px}
+  html:root[data-mode="light"] .prog-skel-row{background-position:4px 30px}
+  html:root .sr-retry{min-height:44px}
   html:root .ptitle{flex:1 1 100%;order:2;font-size:14.5px}
   html:root .pstats{order:3;font-size:10.5px}
   html:root .pstat{order:4;margin-left:auto}

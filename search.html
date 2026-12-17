@@ -56,7 +56,7 @@
 <script>
 (function(){
   var q = document.getElementById('q'), out = document.getElementById('out'), meta = document.getElementById('meta');
-  var data = null, state = 'idle';
+  var data = null, state = 'idle', retrying = false;
   var volName = {1:'第 1 卷',2:'第 2 卷',3:'第 3 卷',4:'第 4 卷',5:'第 5 卷',6:'第 6 卷',7:'第 7 卷',8:'第 8 卷'};
   var timer = 0;
 
@@ -73,7 +73,7 @@
     b.type = 'button';
     b.className = 'sr-retry';
     b.textContent = '重新加载索引';
-    b.addEventListener('click', function(){ loadIndex(); });
+    b.addEventListener('click', function(){ retrying = true; loadIndex(); });
     return b;
   }
 
@@ -82,8 +82,9 @@
     state = 'error';
     data = null;
     meta.textContent = '';
-    meta.appendChild(retryButton());
-    out.innerHTML = '<p class="sr-empty">索引没有加载：data/search-index.js 没取到，可能是断网、文件缺失或浏览器拦截。点上面的“重新加载索引”再试一次。</p>';
+    out.innerHTML = '<p class="sr-empty">索引没有加载：data/search-index.js 没取到，可能是断网、文件缺失或浏览器拦截。点下面的“重新加载索引”再试一次。</p>';
+    out.appendChild(retryButton());
+    if(retrying) out.querySelector('.sr-retry').focus();
   }
 
   function loadIndex(){
@@ -99,6 +100,7 @@
         data = window.SEARCH_INDEX;
         state = 'ready';
         run();
+        if(retrying){ retrying = false; q.focus(); }
       } else {
         failLoad();
       }
@@ -109,7 +111,7 @@
 
   function run(){
     var term = q.value.trim();
-    if(state === 'error'){ if(!meta.querySelector('.sr-retry')) failLoad(); return; }
+    if(state === 'error'){ if(!out.querySelector('.sr-retry')) failLoad(); return; }
     if(!data){
       out.innerHTML = '';
       if(term){ meta.textContent = '正在加载索引……'; loadIndex(); }

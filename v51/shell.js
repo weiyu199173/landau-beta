@@ -334,28 +334,6 @@
     eqScroll();
   }
 
-  /* 延迟渲染的公式卡/静态图在接近视口时重新量一次，
-     让横滑渐隐、提示文字与 role 在真正可见后补上 */
-  function watchLazy() {
-    var article = document.querySelector('article.lesson');
-    if (!article || !window.IntersectionObserver || article.__v51LazyWatch) return;
-    article.__v51LazyWatch = 1;
-    var io = new IntersectionObserver(function (entries) {
-      var hit = false;
-      for (var i = 0; i < entries.length; i++) {
-        if (!entries[i].isIntersecting) continue;
-        hit = true;
-        io.unobserve(entries[i].target);
-      }
-      if (hit) {
-        window.clearTimeout(io._t);
-        io._t = window.setTimeout(refreshScroll, 120);
-      }
-    }, { rootMargin: '260px 0px' });
-    var nodes = article.querySelectorAll('.eq, figure.lab');
-    for (var j = 0; j < nodes.length; j++) io.observe(nodes[j]);
-  }
-
   function enhance() {
     skip();
     brandName();
@@ -366,7 +344,6 @@
     window.setTimeout(syncTools, 0);
     window.setTimeout(syncTools, 200);
     refreshScroll();
-    watchLazy();
     if (window.MutationObserver) {
       var nav = document.querySelector('.topbar .topnav');
       if (nav) new MutationObserver(syncTools).observe(nav, { childList: true });
