@@ -1,0 +1,114 @@
+/* Give each scroll chapter its own composition while the V4 opening remains untouched. */
+#home .cineIndex{display:inline-flex;align-items:center;gap:11px;color:#b6e8e1;font:600 .69rem/1.4 ui-monospace,monospace;letter-spacing:.17em}
+#home .cineIndex span{display:inline-block;width:30px;height:1px;background:linear-gradient(90deg,#9fded2,#9fded22b)}
+#home :is(.cineWords,.cineCutLead,.cinemaEntry,.cinemaAtlas,.cineEnd) h2,
+#home .cineShot h3{font-family:'Songti SC','Noto Serif CJK SC',SimSun,Georgia,serif;font-weight:500;letter-spacing:-.045em;line-height:1.1}
+#home :is(.cineWords,.cineCutLead,.cinemaEntry,.cinemaAtlas,.cineEnd) h2 span{color:#98e4d5}
+#home .cineLink{color:#cbf9ee;display:inline-flex;align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid #b9e9cd86;font-size:.97rem;min-height:44px;transition:border-color .2s,color .2s}
+#home .cineLink:hover{color:white;border-color:white}
+#home .cineLink:focus-visible,#home .cineRail a:focus-visible{outline:2px solid #9ef6e9;outline-offset:4px}
+#home .cinemaChapter{isolation:isolate;position:relative;margin:0;padding:0;max-width:none;width:100%;overflow:clip}
+#home .cinemaSignal{background:linear-gradient(0deg,#070e1a 0%,transparent 26%,transparent 72%,#060c13 100%),radial-gradient(ellipse at 86% 48%,#1f5167 0%,#122c42 22%,#091625 49%,#080f1b 80%)}
+#home .cinemaSignal::before{content:"";position:absolute;z-index:-1;inset:4% 0 0;background:repeating-linear-gradient(0deg,transparent 0 53px,#89ded415 53px 54px),repeating-linear-gradient(90deg,transparent 0 53px,#89ded414 53px 54px);mask-image:linear-gradient(105deg,transparent 6%,black 55%,transparent 96%)}
+#home .cineTake{margin:auto;display:grid;grid-template-columns:minmax(220px,.68fr) minmax(0,1.32fr);gap:clamp(25px,7vw,100px);align-items:center;min-height:min(810px,100svh);padding:clamp(58px,8vw,104px) 0}
+#home .cineWords h2{font-size:clamp(48px,6vw,92px);margin:25px 0 21px;color:#fcffff}
+#home .cineWords p{font-size:clamp(.97rem,1.4vw,1.18rem);max-width:31ch;line-height:1.78;margin:0;color:#c7dbe4}
+#home .cineFieldStamp{margin-top:clamp(20px,5vw,76px);display:flex;gap:12px;align-items:center;color:#9dc5d4}
+#home .cineFieldStamp b{display:grid;place-items:center;width:44px;height:44px;border:1px solid #85dbcf64;border-radius:50%;font:26px/1 Georgia,serif;color:#97eadc}
+#home .cineFieldStamp small{font:600 .63rem/1.45 ui-monospace,monospace;letter-spacing:.12em}
+#home .cinemaInstrument{margin:0;padding:clamp(13px,2.55vw,34px);width:100%;max-width:none;border-radius:5px;border-color:#6d94a987;background:linear-gradient(128deg,#1737517d,#091b2deb 41%,#0b1927);box-shadow:0 26px 64px #0209119e,inset 0 1px #a0d9e343}
+#home .cinemaInstrument h3{font:500 clamp(22px,3vw,38px)/1.15 'Songti SC',SimSun,Georgia,serif;letter-spacing:-.015em;margin:.45rem 0 .2rem}
+#home .cinemaInstrument #wave{height:clamp(113px,17vw,214px)}
+#home .cinemaInstrument .v5Plot{border-radius:3px}
+#home .cinemaInstrument .v5StageTop span{font:600 .67rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
+#home .cinemaInstrument .v5StageTop i{display:inline-block;width:6px;height:6px;margin-right:4px;background:#a4f6e7;border-radius:50%;box-shadow:0 0 12px #76e3d2}
+#home .cinemaInstrument .v5Evidence{min-height:0;margin:10px 0}
+#home .cinemaCuts{background:#070e19;padding:clamp(52px,7vw,108px) 0 clamp(40px,6vw,95px)}
+#home .cineCutLead{display:grid;grid-template-columns:1fr minmax(200px,.54fr);column-gap:40px;align-items:end;margin-bottom:clamp(28px,5vw,65px)}
+#home .cineCutLead .cineIndex{grid-column:1/-1}
+#home .cineCutLead h2{font-size:clamp(48px,6.6vw,92px);margin:18px 0 0}
+#home .cineCutLead p{margin:0 0 5px;color:#bed1df;font-size:clamp(.99rem,1.3vw,1.2rem);max-width:30ch}
+#home .cineShot{position:relative;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(265px,.68fr);align-items:stretch;width:min(92%,1440px);margin:0 auto 1px;min-height:clamp(330px,44vw,620px);border-block:1px solid #6d8ea551;background:#102337}
+#home .cineArt{inset:0;margin:0;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 52% 49%,#174a5d,#10293c 42%,#0a1727 77%)}
+#home .cineArt::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 75px #02091395}
+#home .cineArt svg{width:100%;height:auto;max-height:100%;padding:3% 2%;overflow:visible;z-index:0}
+#home .cineArt svg path:not([fill]){fill:none}
+#home .cineArt svg .diagramAxis{stroke:#9dc5cd80;stroke-width:1}
+#home .cineArt svg text{fill:#c4efe9;font:15px ui-monospace,monospace}
+#home .cineArt svg .mainTrace{stroke-width:3;filter:drop-shadow(0 0 6px #6bf8d7)}
+#home .cineArt svg .secant{stroke:#e0b58caa;stroke-width:1.6;stroke-dasharray:7 5}
+#home .cineArt svg .tangent{stroke:#b9ffe5;stroke-width:1.5}
+#home .cineArt svg .tracePoint{fill:#f6fffb;filter:drop-shadow(0 0 7px #aefcf3)}
+#home .cineArt svg .samplePoint{fill:#ffd8a1}
+#home .cineShotWords{display:flex;flex-direction:column;justify-content:center;align-items:start;padding:clamp(25px,5vw,80px);background:linear-gradient(136deg,#142b40,#0b1a2e 75%)}
+#home .cineShotWords h3{font-size:clamp(35px,4.1vw,65px);margin:18px 0;color:#f1fafb}
+#home .cineShotWords p{line-height:1.72;color:#c2d3df;max-width:30ch;margin:0 0 16px}
+#home .shotCharge{grid-template-columns:minmax(265px,.68fr) minmax(0,1.32fr);background:#211d38;border-color:#9182aa6b}
+#home .shotCharge .cineArt{grid-column:2;grid-row:1;background:radial-gradient(ellipse at 64% 45%,#462c5a,#241d3d 45%,#101729 90%)}
+#home .shotCharge .cineShotWords{grid-column:1;grid-row:1;background:linear-gradient(145deg,#28213c,#101b32)}
+#home .chargeArt .worldline{stroke-width:1.8;stroke-opacity:.86;filter:drop-shadow(0 0 6px #de9fc786)}
+#home .chargeArt .frameBox{stroke:#ffc99d;stroke-width:1.5;stroke-dasharray:6 5}
+#home .chargeArt .timeSlice{stroke:#ece1ff;stroke-width:1.7}
+#home .chargeArt svg text{fill:#f3dbea}
+#home .cinemaEntry,#home .cinemaAtlas{padding-top:clamp(57px,7vw,105px);padding-bottom:clamp(51px,7vw,100px)}
+#home .cinemaEntry h2,#home .cinemaAtlas h2{font-size:clamp(40px,5.5vw,80px);margin:18px 0 26px}
+#home .cinemaEntry #cards{align-items:stretch}
+#home .cinemaEntry #cards>a{border-radius:4px}
+#home .cineAtlasIntro{color:#c1d3df;max-width:45ch;margin:0 0 26px}
+#home .cinemaAtlas #atlasView{border-radius:4px;border-color:#8197aa80}
+#home .cinemaAtlas #atlasKeys button{border-radius:4px;min-height:45px}
+#home .cinemaAtlas #volumes>a{border-radius:4px}
+#home .cineEnd{width:100%;max-width:none;margin:0;padding:clamp(80px,12vw,185px) 0 26px;background:linear-gradient(0deg,#060b14 0%,#08101bbd 40%,#08101b70),radial-gradient(ellipse at 77% 32%,#285062,#141d34 35%,#080e19 71%);border-top:1px solid #628da45e;position:relative;overflow:hidden}
+#home .cineEnd::before{content:"";position:absolute;right:-22vw;top:-34vw;width:79vw;height:79vw;border-radius:50%;border:1px solid #7dd7d757;box-shadow:0 0 0 35px #78a6ba22,0 0 0 94px #78a6ba0c,0 0 0 115px #afd1dc0b}
+#home .cineEndContent{position:relative;margin:auto}
+#home .cineEnd h2{font-size:clamp(55px,7.75vw,113px);margin:20px 0 26px}
+#home .cineEndActions{display:flex;gap:24px;align-items:center;flex-wrap:wrap;margin-bottom:40px}
+#home .cineEndActions>a{min-height:44px;display:inline-flex;align-items:center}
+#home .cineEnd .v5-previewNote{width:100%;max-width:695px;margin:38px 0 28px;border-radius:4px;box-shadow:none}
+#home .cineEnd .v5-previewNote p{max-width:48ch}
+#home .cineCredits{display:flex;justify-content:space-between;border-top:1px solid #80a7b342;padding-top:17px;color:#9eb3c4;font:600 .7rem ui-monospace,monospace;letter-spacing:.13em}
+.cineRail{position:fixed;z-index:15;top:50%;right:9px;transform:translateY(-50%);display:grid;gap:6px;color:#c9eae4}
+.cineRail[hidden]{display:none}
+.cineRail a{display:grid;place-items:center;width:28px;height:30px;border:1px solid transparent;border-radius:2px;font:500 .56rem ui-monospace,monospace;background:#0a1620ba}
+.cineRail a[aria-current=location]{border-color:#a5ebdb;color:#ecfffa;background:#17414bd9}
+@media(max-width:1100px){.cineRail{display:none}}
+@media(max-width:760px){
+ #home .cineTake{grid-template-columns:minmax(0,1fr);gap:21px;min-height:0;padding:46px 0 42px}
+ #home .cineWords h2{font-size:clamp(39px,11vw,63px);margin:15px 0 11px}
+ #home .cineWords p{max-width:36ch}
+ #home .cineFieldStamp{display:none}
+ #home .cineInstrument{padding:13px}
+ #home .cineInstrument .v5Presets button{flex:1}
+ #home .cineCutLead{display:block}
+ #home .cineCutLead h2{font-size:clamp(39px,11vw,62px);margin:15px 0}
+ #home .cineCutLead p{margin:0}
+ #home .cineShot,#home .shotCharge{grid-template-columns:minmax(0,1fr);min-height:0;margin-bottom:12px}
+ #home .cineShot .cineArt{grid-column:1;grid-row:1;min-height:0;aspect-ratio:2.05}
+ #home .cineShot .cineShotWords{grid-column:1;grid-row:2;padding:23px 19px 26px}
+ #home .cineShotWords h3{font-size:clamp(33px,9vw,49px);margin:12px 0}
+ #home .cineEnd .v5-previewNote{padding-inline:12px}
+}
+@media print{.cineRail{display:none}}
+
+#home .cineWords h2{font-size:clamp(43px,5.15vw,78px)}
+#home .cineShotWords{padding:clamp(24px,3.55vw,65px)}
+#home .cineShotWords h3{font-size:clamp(35px,3.5vw,58px)}
+#home .cineEnd{background:linear-gradient(0deg,#060b14 0%,#08101b9e 40%,#08101b37),linear-gradient(90deg,#080e19 4%,#080e19ca 38%,#080e192b 73%,#080e19cc),url('../v4/scenes/8.svg') center 42%/cover no-repeat,#080e19}
+#home .cineEnd::before{border-color:#a8a5e537;box-shadow:0 0 0 35px #9b91e716,0 0 0 94px #78a6ba09}
+#home .cineEnd .v5-previewNote{position:static;inset:auto;height:auto}
+@media(max-width:760px){
+ #home .cineWords h2{font-size:clamp(40px,11vw,68px)}
+ #home .cineShotWords{padding:21px 19px 25px}
+ #home .cineShotWords h3{font-size:clamp(34px,9vw,55px)}
+ #home .cineEnd{background-position:center,center,60% 47%}
+}
+/* The first physical 3D lesson is discoverable within the home scroll. */
+#home .cineSpacetimeJump{
+ display:grid;width:fit-content;max-width:100%;gap:.35rem;margin:1.25rem 0 .75rem;padding:12px 16px;
+ color:#e9f7ff;border:1px solid #6185a4;border-radius:3px 13px 3px 13px;background:linear-gradient(151deg,#1b334b,#102034);
+ text-decoration:none;box-shadow:0 12px 27px -22px #02060b;
+}
+#home .cineSpacetimeJump span{font-size:.73rem;letter-spacing:.09em;color:#abd3eb}
+#home .cineSpacetimeJump strong{font-size:.96rem;font-weight:650}
+#home .cineSpacetimeJump small{font-size:.72rem;color:#a6e3ed}
+#home .cineSpacetimeJump:hover,#home .cineSpacetimeJump:focus-visible{border-color:#c2eafe}

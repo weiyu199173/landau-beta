@@ -1,0 +1,10 @@
+.v5-previewNote{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 18px;margin-block:18px 30px;border:1px solid #465e78;border-inline-start:3px solid #90dcd2;border-radius:12px;background:#101e31;color:#d9e6f3;box-shadow:0 12px 24px #050d19a8}
+.v5-previewNote strong{color:#bef5eb;display:block;font-size:.97rem}
+.v5-previewNote p{font-size:.86rem;line-height:1.5;margin:.3rem 0 0;color:#c0d0e1}
+.v5-previewNote a,.v5-courseFeedback a{color:#b4f7ed;text-underline-offset:.22em}
+.v5-previewNote>a{white-space:nowrap;display:inline-flex;align-items:center;min-height:36px}
+.v5-courseFeedback{margin-block:.55rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .85rem;font-size:.82rem;color:#b3c7da}
+.v5-courseFeedback a{display:inline-block;padding:5px 0}
+.v5-previewNote a:focus-visible,.v5-courseFeedback a:focus-visible{outline:2px solid #97f6e9;outline-offset:3px;border-radius:3px}
+@media(max-width:500px){.v5-previewNote{display:block;margin-inline:auto;padding:12px 14px}.v5-previewNote>a{margin-top:.35rem}}
+@media print{.v5-previewNote,.v5-courseFeedback{display:none!important}}

@@ -1,0 +1,50 @@
+{
+  "0": {
+    "title": "第一卷",
+    "lessons": 30,
+    "sections": 199,
+    "review": "VOL1-CLASSROOM-QA.md"
+  },
+  "1": {
+    "title": "第二卷",
+    "lessons": 28,
+    "sections": 197,
+    "review": "VOL2-CLASSROOM-QA.md"
+  },
+  "2": {
+    "title": "第三卷",
+    "lessons": 19,
+    "sections": 136,
+    "review": "VOL3-CLASSROOM-QA.md"
+  },
+  "3": {
+    "title": "第四卷",
+    "lessons": 23,
+    "sections": 184,
+    "review": "VOL4-CLASSROOM-QA.md"
+  },
+  "4": {
+    "title": "第五卷",
+    "lessons": 23,
+    "sections": 166,
+    "review": "VOL5-CLASSROOM-QA.md"
+  },
+  "5": {
+    "title": "第六卷",
+    "lessons": 23,
+    "sections": 182,
+    "review": "VOL6-CLASSROOM-QA.md"
+  },
+  "6": {
+    "title": "第七卷",
+    "lessons": 22,
+    "sections": 184,
+    "review": "VOL7-CLASSROOM-QA.md"
+  },
+  "7": {
+    "title": "第八卷",
+    "lessons": 10,
+    "sections": 82,
+    "review": "VOL8-CLASSROOM-QA.md"
+  }
+}

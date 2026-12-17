@@ -1,0 +1,13 @@
+#paper .v5-sectionChecks{margin:1.5rem 0;padding:1rem;border:1px solid #638094;border-radius:12px;background:#0d2035;color:#e6f4fa}
+#paper .v5-sectionChecks h2{margin-block-start:0}
+#paper .v5-sectionChecks>details{padding:.65rem 0;border-block-start:1px solid #537285}
+#paper .v5-sectionChecks summary{cursor:pointer;color:#b7f5e9;font-weight:600}
+#paper .v5-sectionChecks a{color:#a0f7e9}
+#paper .v5-sectionChecks form,#paper .v5-sectionChecks fieldset{min-width:0;margin:.6rem 0}
+#paper .v5-sectionChecks fieldset{border:1px solid #638094;border-radius:8px}
+#paper .v5-sectionChecks label{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;padding:.4rem}
+#paper .v5-sectionChecks input[type=text],#paper .v5-sectionChecks select{min-height:32px;max-width:100%}
+#paper .v5-sectionChecks [hidden]{display:none!important}
+#paper .v5-sectionChecks :focus-visible{outline:2px solid #9ef6e9;outline-offset:2px}
+
+#paper .v5-sectionLink{margin:.55rem 0 .8rem;color:#c4f8ef}

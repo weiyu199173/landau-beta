@@ -1,0 +1,152 @@
+/* V5 homepage: an observatory, not a catalogue of effect demos. */
+#home{--hobs-midnight:#080d18;--hobs-ink:#f1f5fa;--hobs-muted:#b9c8db;--hobs-teal:#9debe7;--hobs-gold:#f4ce92;--hobs-edge:#6683a577}
+#home :where(a,button,input,summary):focus-visible{outline:2px solid #ffe6ac;outline-offset:4px}
+#home :is(.hobsBay,.hobsMethods,.hobsField,.cinemaAtlas,.cineEnd){scroll-margin-top:20px}
+#home .hobsOpening#film{height:112svh;min-height:670px}
+#home .hobsOpening .frame{height:100svh;min-height:670px;background:#070d17 url("../v4/scenes/7.svg") 66% center/cover no-repeat}
+#home .hobsOpening .veil{background:linear-gradient(90deg,#050a13e8,#060b14cc 33%,#090e1920 62%,#090e1900),linear-gradient(0deg,#080d18 0%,#080d1800 18%);z-index:0}
+#home #film.hobsOpening .hobsHero{
+ z-index:1;align-self:center;transform:none!important;opacity:1!important;margin:0 auto;padding:62px 0 47px;
+}
+#home .hobsHero .hobsKicker{font-size:.74rem;letter-spacing:.2em;color:#e5c38e;gap:10px}
+#home .hobsKicker:before{display:none}
+#home .hobsKicker span{display:block;width:7px;height:7px;border:1px solid #ffdda2;border-radius:50%;box-shadow:0 0 15px #f8a655aa}
+#home .hobsKicker i{width:21px;height:1px;background:#bc9772;margin-inline:2px}
+#home .hobsHero h1{font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;font-size:clamp(57px,7.7vw,121px);line-height:.98;letter-spacing:-.055em;margin:20px 0 17px;color:#fffaf2}
+#home .hobsHero h1 span{color:#f4d8a5}
+#home .hobsHero > p{max-width:30ch;margin:0 0 25px;color:#d2dbe7;font-size:clamp(.92rem,1.27vw,1.1rem);line-height:1.6}
+#home .hobsQuick{
+ width:min(100%,440px);padding:14px 17px 11px;border:1px solid #af875571;border-radius:4px 23px 4px 23px;
+ background:linear-gradient(135deg,#292342db,#131c2ad9 53%,#132234e9);
+ box-shadow:inset 0 1px #d8ac6e40,0 20px 55px -32px #000;backdrop-filter:blur(12px);
+}
+#home .hobsQuickIntro{display:grid;gap:3px}
+#home .hobsQuickIntro small{color:#efd5a4;font:600 .63rem/1.3 ui-monospace,monospace;letter-spacing:.12em}
+#home .hobsQuickIntro i,#home .hobsFilmBadge i{display:inline-block;width:20px;height:1px;vertical-align:middle;background:#e0ba7f85;margin-inline:4px}
+#home .hobsQuickIntro strong{font-size:1rem;font-weight:650;letter-spacing:.01em}
+#home .hobsQuickInstrument{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(90px,.72fr);gap:12px;margin-top:5px;align-items:center}
+#home .hobsQuickInstrument>div:first-child{position:relative;min-width:0;padding-top:5px}
+#home .hobsQuickInstrument label,#home .hobsQuickInstrument small{font-size:.71rem;letter-spacing:.025em;color:#c9d5e4}
+#home .hobsQuickInstrument [data-hobs-quick-out]{position:absolute;right:0;top:6px;color:#e8fdf9;font:600 .84rem ui-monospace,monospace}
+#home .hobsQuick input,#home .hobsControlGrid input{display:block;width:100%;margin:0;accent-color:#9debe7;cursor:ew-resize;min-height:40px}
+#home .hobsQuick input{accent-color:#e7bc7c}
+#home .hobsQuickResult{border-inline-start:1px solid #caaf7954;padding:7px 0 7px 12px;display:grid;gap:3px}
+#home .hobsQuickResult output{color:#f6dbad;font-size:clamp(1.1rem,2.6vw,1.72rem);font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+#home a.hobsPrimary{display:inline-flex;align-items:center;gap:20px;min-height:44px;color:#f2e0bc;font-size:.84rem;font-weight:650;border-top:1px solid #a388604b;margin:0}
+#home a.hobsPrimary:hover{color:#fff4d4}
+#home .hobsFilmCaption.caption{bottom:20px;left:6%;right:6%;width:auto;max-width:none;margin:0}
+#home .hobsFilmCaption small{color:#d4c7b2;font-size:.7rem;letter-spacing:.05em}
+#home .hobsFilmCaption button{border-color:#dec9a444;color:#eee2cc}
+#home .hobsLead{position:relative;inset:auto;height:auto;width:auto;padding:0;background:none;border:0;backdrop-filter:none;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,.64fr);gap:4px 5.6vw;align-items:end;justify-content:initial;margin-bottom:clamp(22px,4.4vw,53px)}
+#home .hobsLead.wrap{width:min(88%,1320px)}
+#home .hobsLead .cineIndex{grid-column:1/-1}
+#home .hobsLead h2{font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;font-size:clamp(46px,6.5vw,96px);letter-spacing:-.045em;line-height:1.06;margin:12px 0 0}
+#home .hobsLead h2 span{color:var(--hobs-teal)}
+#home .hobsLead p,#home .hobsEditorial p{max-width:34ch;color:var(--hobs-muted);line-height:1.75;margin:12px 0 0}
+#home .hobsBay{background:radial-gradient(ellipse at 58% 39%,#203e58,#101c32 55%,#080f1d 82%);padding:clamp(53px,8.6vw,115px) 0 clamp(55px,9vw,121px)}
+#home .hobsBayInner{position:relative}
+#home .hobsStation{border:1px solid #7fbad27d;border-radius:4px 24px 4px 24px;background:linear-gradient(135deg,#152b40,#0c1729);padding:clamp(11px,2.1vw,25px);box-shadow:0 28px 65px -37px #010610}
+#home .hobsStationTop{display:flex;justify-content:space-between;gap:10px;color:#c3d7e6;font:600 clamp(.57rem,1vw,.7rem)/1.35 ui-monospace,monospace;letter-spacing:.09em;padding:0 0 10px}
+#home .hobsStationTop i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#a3f9ea;box-shadow:0 0 10px #76dbe1;margin-right:5px}
+#home .hobsStationTop b{margin-inline-start:5px;color:#b5dbeb;font-weight:500}
+#home .hobsViewport{
+ position:relative;isolation:isolate;overflow:hidden;min-height:218px;height:clamp(218px,43vw,505px);border:1px solid #6f9ac275;border-radius:3px 16px 3px 16px;
+ background:radial-gradient(ellipse at 62% 39%,#2c5773a0,transparent 62%),linear-gradient(90deg,#6aaac71a 1px,transparent 1px),linear-gradient(0deg,#6aaac71a 1px,transparent 1px),#081725;
+ background-size:100% 100%,46px 46px,46px 46px,100% 100%;
+}
+#home .hobsViewport canvas,#home .hobsViewport [data-hobs-fallback]{width:100%;height:100%;display:block;position:absolute;inset:0;background:none;margin:0;z-index:0}
+#home .hobsViewportKey{position:absolute;left:13px;top:12px;font:600 .63rem/1.5 ui-monospace,monospace;letter-spacing:.1em;color:#c6e1ec;pointer-events:none}
+#home .hobsViewportKey b{color:#eac992;margin:0 4px}
+#home .hobsViewport noscript p{margin:56px 15px;color:#cde4ef}
+#home .hobsMeasures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:12px}
+#home .hobsMeasures>div{border-top:1px solid #7cb3bf50;border-inline-end:1px solid #7cb3bf42;padding:9px clamp(5px,2vw,16px) 8px;min-width:0}
+#home .hobsMeasures>div:first-child{padding-inline-start:0}
+#home .hobsMeasures>div:nth-child(3){border-inline-end:none}
+#home .hobsMeasures>div span{font:600 clamp(.59rem,1.2vw,.74rem)/1.5 system-ui;color:#b4c8df;display:block}
+#home .hobsMeasures output{display:block;font-size:clamp(1rem,3.15vw,2.25rem);font-variant-numeric:tabular-nums;line-height:1.2;color:#b6f5ef;white-space:nowrap}
+#home .hobsMeasures>div:nth-child(3) output{color:#ffdaa3}
+#home .hobsEvent{grid-column:1/-1;min-height:1.6em;margin:0 0 6px;color:#d4e5ed;font-size:.82rem;overflow-wrap:anywhere}
+#home .hobsControlGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;padding-top:8px;border-top:1px solid #668ca547}
+#home .hobsControlGrid label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:.85rem}
+#home .hobsControlGrid label small{color:#a8c5dd;letter-spacing:.02em;font-size:.72rem}
+#home .hobsButtons{display:flex;gap:6px 9px;flex-wrap:wrap}
+#home .hobsButtons button{border-radius:8px;min-height:44px;line-height:1.3;font-size:.82rem;padding:7px 14px;background:#142a41;border-color:#527e9a}
+#home .hobsButtons button:first-child{background:#a8e8e6;color:#0b2630;border-color:#a8e8e6;font-weight:670}
+#home .hobsButtons button:last-child{margin-inline-start:auto;background:#222840;border-color:#8c83a8}
+#home .hobsUnderStage{display:flex;justify-content:space-between;align-items:center;gap:6px 17px;flex-wrap:wrap;margin-top:10px;color:#b1c7d8;font-size:.79rem}
+#home .hobsUnderStage .cineLink{font-size:.85rem}
+#home .hobsMethods{padding:clamp(61px,10vw,131px) 0;background:linear-gradient(170deg,#131326,#0a0e1b 36%,#0b1627)}
+#home .hobsMethods .hobsLead h2 span{color:#decafc}
+#home .hobsMethodFilm,#home .hobsMethodPlot{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.65fr);gap:clamp(18px,4.3vw,66px);align-items:center}
+#home .hobsMethodPlot{grid-template-columns:minmax(0,.65fr) minmax(0,1.45fr);padding-top:clamp(52px,10vw,121px);align-items:center}
+#home .hobsEditorial h3{font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;font-size:clamp(30px,4vw,61px);letter-spacing:-.05em;line-height:1.12;color:#faf9fd;margin:13px 0}
+#home .hobsEditorial .cineLink{margin-top:11px}
+#home .hobsFrameFilm{width:100%;margin:0;min-width:0}
+#home .hobsFrameFilm details{position:relative;border:1px solid #8c8db46c;border-radius:5px 24px 5px 24px;overflow:hidden;background:#0c1428}
+#home .hobsFrameFilm summary{position:relative;display:block;min-height:44px;list-style:none;cursor:pointer}
+#home .hobsFrameFilm summary::-webkit-details-marker{display:none}
+#home .hobsFrameFilm summary:focus-visible{outline-offset:-6px}
+#home .hobsFrameFilm summary img,#home .hobsFrameFilm video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block}
+#home .hobsFilmBadge{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:3px;color:#ecdbab;font:600 .7rem ui-monospace,monospace;background:#131b2bd9;border:1px solid #bea87c60;padding:7px 9px;border-radius:3px 10px 3px 10px}
+#home .hobsFilmAction{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:9px;color:#f7e4b8;background:#112033ed;border:1px solid #95bacf73;border-radius:16px 6px 16px 6px;padding:8px 11px;font-size:.85rem}
+#home .hobsFilmAction b{font-size:.9rem}
+#home .hobsFrameFilm details[open] summary{display:flex;align-items:center}
+#home .hobsFrameFilm details[open] summary img,#home .hobsFrameFilm details[open] .hobsFilmBadge{display:none}
+#home .hobsFrameFilm details[open] .hobsFilmAction{position:static;border:0;background:none}
+#home .hobsFrameFilm .hobsFilmTranscript{color:#c1d3e2;font-size:.83rem;line-height:1.65;padding:9px 13px}
+#home .hobsField{width:100%;max-width:none;margin:0;padding:clamp(58px,8vw,115px) 0;background:linear-gradient(155deg,#11182e,#1b1831 43%,#0a1628 75%,#090f1c);position:relative}
+#home .hobsFrontiers{display:grid;gap:3px;width:min(94%,1490px);margin:auto}
+#home .hobsFrontier{padding:0;display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,.75fr);align-items:stretch;min-height:clamp(310px,40vw,570px);border-block:1px solid #7884b251;background:linear-gradient(110deg,#182339,#131b2e);overflow:hidden}
+#home .hobsGlobe{grid-template-columns:minmax(0,.75fr) minmax(0,1.38fr);background:linear-gradient(145deg,#122334,#121d35)}
+#home .hobsGlobe .hobsFieldArt{grid-column:2;grid-row:1}
+#home .hobsGlobe .hobsEditorial{grid-column:1;grid-row:1}
+#home .hobsFrontier .hobsEditorial{align-self:center;padding:clamp(22px,5.5vw,85px)}
+#home .hobsFieldArt{display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 55% 42%,#302c51,#17243a 54%,#0c1629 86%);box-shadow:inset 0 0 70px #080e2478}
+#home .hobsGlobe .hobsFieldArt{background:radial-gradient(ellipse at 53% 46%,#2c526c,#1b2a43 42%,#0b172b 86%)}
+#home .hobsFieldArt svg{width:100%;max-height:100%;height:auto}
+#home .hobsCourseStack{padding-top:clamp(48px,9vw,95px)}
+#home .hobsCourseStack h3{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(29px,4vw,53px);line-height:1.2;margin:12px 0 23px}
+#home .hobsCourseStack #cards .card{border-radius:4px 18px 4px 18px}
+#home .hobsCourseStack #moreLessons{margin-top:16px}
+#home .cinemaAtlas{position:relative}
+#home .cinemaAtlas #atlasView{border-radius:5px 29px 5px 29px}
+#home .cineEnd{border-top-color:#829bc15e}
+@media(max-width:820px){
+ #home .hobsLead{grid-template-columns:minmax(0,1fr);gap:5px}
+ #home .hobsLead h2{font-size:clamp(42px,11vw,67px)}
+ #home .hobsLead p{max-width:38ch}
+ #home .hobsMethodFilm,#home .hobsMethodPlot,#home .hobsFrontier,#home .hobsGlobe{grid-template-columns:minmax(0,1fr)}
+ #home .hobsMethodFilm .hobsEditorial{grid-row:1}
+ #home .hobsGlobe .hobsFieldArt,#home .hobsFrontier .hobsFieldArt{grid-column:1;grid-row:1;aspect-ratio:1.9;max-height:350px}
+ #home .hobsGlobe .hobsEditorial,#home .hobsFrontier .hobsEditorial{grid-column:1;grid-row:2;padding:23px 19px 28px}
+}
+@media(max-width:720px){
+ #home .hobsOpening#film{min-height:0;height:auto}
+ #home .hobsOpening .frame{display:block;height:auto;min-height:max(100svh,624px);position:relative}
+ #home #film.hobsOpening .hobsHero{width:min(92%,500px);padding:clamp(216px,34svh,314px) 0 64px}
+ #home .hobsOpening .veil{background:linear-gradient(0deg,#080d18 2%,#080d18ed 30%,#080d18b6 46%,#080d180e 68%,transparent 89%)}
+ #home .hobsHero h1{font-size:clamp(45px,12vw,71px);line-height:.97;margin:13px 0 12px}
+ #home .hobsHero > p{margin:10px 0 14px;max-width:36ch;font-size:.91rem}
+ #home .hobsQuick{padding:10px 12px 7px;max-width:390px}
+ #home .hobsQuickInstrument{gap:7px}
+ #home .hobsQuickInstrument label,#home .hobsQuickInstrument small{font-size:.64rem}
+ #home .hobsQuickInstrument [data-hobs-quick-out]{font-size:.74rem}
+ #home .hobsFilmCaption.caption{left:4%;right:4%;bottom:9px;gap:7px}
+ #home .hobsFilmCaption.caption > a{display:none}
+ #home .hobsFilmCaption small{display:block;font-size:.63rem;max-width:25ch}
+ #home .hobsFilmCaption button{font-size:.68rem;padding-inline:9px}
+ #home .hobsStationTop span:nth-child(2){max-width:8ch;text-align:right}
+ #home .hobsControlGrid{grid-template-columns:minmax(0,1fr);gap:2px}
+ #home .hobsButtons button{padding-inline:10px}
+ #home .hobsButtons button:last-child{margin-inline-start:0}
+}
+@media(prefers-reduced-motion:reduce){#home *{transition-duration:.01ms!important}}
+
+#home .hobsHistory{margin:8px 0 0;padding-top:4px;border-top:1px solid #668ca544;color:#c6dae9;font-size:.84rem}
+#home .hobsHistory summary{cursor:pointer;min-height:44px;align-content:center}
+#home .hobsHistory ol{padding-inline-start:1.4rem}
+#home .hobsFilmTranscript{margin:0}
+
+#home .hobsMeasures .hobsReceipts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;border:0;padding:1px 0 8px}
+#home .hobsMeasures .hobsReceipts span{min-width:8em;padding:4px 8px;border:1px solid #60829e7a;border-radius:6px;color:#c6d6e5;background:#112236;font-size:.73rem}
+#home .hobsMeasures .hobsReceipts span[data-arrived=true]{border-color:#86c7c0;background:#234b52;color:#e9fff9}

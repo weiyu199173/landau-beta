@@ -1,1180 +1,240 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>数理炼气篇 · 从初中到朗道场论 第二版</title>
-<meta name="author" content="朱纯">
-<meta name="description" content="《数理炼气篇》：从初中的数轴与方程走到场论，八卷正文、词条与公式卡三层配合，断网可读。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F2E7'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%231E5B5E'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="sample/assets/base.css">
-<link rel="stylesheet" href="assets/paper.css" data-ld-paper>
-<link rel="stylesheet" href="assets/landau-pack.css" data-ld-pack-css>
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05080e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305080e'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23eacd9e'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='2.6' fill='none' stroke='%23eacd9e' transform='rotate(-27 16 16)'/%3E%3C/svg%3E">
+<title>LANDAU V · 数理炼气篇</title>
+<meta name="description" content="从一个负号，到弯曲的时空。朱纯著《数理炼气篇》，八卷交互式数理教材，含 178 节课堂和 1,330 个原文小节。">
+<link rel="stylesheet" href="v4/studio.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v4/center.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v4/space.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v4/reading.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v4/cinema.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/experience.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/reading-map.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/home-cinema.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/home-observatory.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/home-journey.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/cosmic-cut.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/nine-home.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/celestial-motion.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/celestial-layout.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/review-preview.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/section-checks.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/scene-system.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/spacetime/player.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/spacetime/classroom.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/classrooms.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/finale.css?release=d00659b3c84f">
+<link rel="stylesheet" href="v5/aperture-interior.css?release=d00659b3c84f">
 <script>
-/* 主题与过场标记：在样式生效前完成，避免夜色闪烁与重复播放 */
-(function () {
-  var d = document.documentElement;
-  try {
-    var m = localStorage.getItem('ld-mode');
-    if (m === 'night') d.setAttribute('data-mode', 'night');
-    var p = localStorage.getItem('ld-palette');
-    if (p === 'a' || p === 'b') d.setAttribute('data-palette', p);
-  } catch (e) {}
-  try {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!reduce && !sessionStorage.getItem('ld-boot-v2')) {
-      d.classList.add('ld-boot');
-      /* 兜底：主脚本若未跑完，过场自行退场并放开首屏动画 */
-      setTimeout(function () { d.classList.remove('ld-boot'); }, 2000);
-    }
-  } catch (e) {}
+(function(){
+ document.documentElement.classList.add('aperture-js');
+ function mathStyle(){
+   if(!/^#(?:L[0-7]-[0-9]{2}|me)/.test(location.hash)||document.getElementById('landauCourseMathCSS'))return;
+   var l=document.createElement('link'),m=document.querySelector('meta[name=landau-release]');
+   l.id='landauCourseMathCSS';l.rel='stylesheet';l.href='sample/assets/katex.css'+(m?'?release='+m.content:'');document.head.appendChild(l);
+ }
+ window.addEventListener('hashchange',mathStyle);
+ mathStyle();
 })();
 </script>
-<style>
-/* ==========================================================================
-   首页 · 星图
-   只用现有纸色 / 夜色令牌，靠线宽、留白与缓慢动效做气势。
-   ========================================================================== */
-
-:root{
-  --home-max:1180px;
-  --home-pad:clamp(20px,5vw,64px);
-  --home-edge:max(var(--home-pad),calc((100vw - var(--home-max))/2 + var(--home-pad)));
-}
-html{overflow-x:clip}
-body.home{overflow-x:clip}
-
-/* ---------- 顶栏 ---------- */
-.home .topbar{
-  background:color-mix(in srgb,var(--paper) 86%,transparent);
-  padding-inline:var(--home-edge);
-}
-.home .brand b{font-size:13.5px; letter-spacing:.06em}
-.home .brand span{letter-spacing:.08em}
-
-/* ---------- 首屏 ---------- */
-.hero{
-  position:relative; isolation:isolate; overflow:hidden;
-  display:flex; align-items:center;
-  min-height:max(600px,calc(100vh - var(--top)));
-  min-height:max(600px,calc(100svh - var(--top)));
-  padding:clamp(44px,8vh,92px) 0 clamp(86px,10vh,118px);
-  background:
-    radial-gradient(120% 84% at 70% 32%, color-mix(in srgb,var(--ink) 3.4%, transparent), transparent 64%),
-    var(--paper);
-}
-.hero-inner,
-.catalog-inner,
-.method-inner,
-.foot-inner{
-  width:min(100%,var(--home-max));
-  margin-inline:auto;
-  padding-inline:var(--home-pad);
-}
-.hero-inner{position:relative; z-index:3}
-
-#starfield{
-  position:absolute; inset:0; z-index:0;
-  width:100%; height:100%; display:block;
-  pointer-events:none;
-}
-.hero-vignette{
-  position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:
-    linear-gradient(180deg, transparent 58%, color-mix(in srgb,var(--paper) 82%, transparent) 100%),
-    linear-gradient(90deg, color-mix(in srgb,var(--paper) 52%, transparent) 0%, transparent 44%);
-}
-html[data-mode="night"] .hero-vignette{
-  background:
-    linear-gradient(180deg, transparent 56%, color-mix(in srgb,var(--paper) 86%, transparent) 100%),
-    linear-gradient(90deg, color-mix(in srgb,var(--paper) 64%, transparent) 0%, transparent 46%);
-}
-
-.hero .series{
-  display:inline-flex; align-items:center; gap:10px;
-  margin:0 0 clamp(20px,3.4vh,32px);
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.2em;
-  color:var(--muted); white-space:nowrap;
-}
-.hero .series::before{
-  content:""; width:6px; height:6px; border-radius:50%;
-  border:1px solid var(--accent); background:var(--paper);
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 9%, transparent);
-}
-.hero h1{
-  margin:0;
-  font-family:var(--serif); font-weight:700;
-  font-size:clamp(54px,9.4vw,118px);
-  line-height:1.04; letter-spacing:.055em;
-  color:var(--ink);
-  text-wrap:balance;
-}
-.hero .subtitle{
-  display:flex; align-items:center; gap:16px;
-  margin:clamp(16px,2.2vh,24px) 0 clamp(26px,4vh,40px);
-  font-family:var(--serif); font-size:clamp(17px,2.2vw,25px);
-  line-height:1.5; letter-spacing:.14em; color:var(--ink-2);
-}
-.hero .subtitle::before{
-  content:""; flex:none; width:clamp(34px,5vw,58px); height:1px;
-  background:var(--accent); opacity:.55;
-}
-.hero .lead{
-  max-width:38em; margin:0 0 13px;
-  font-family:var(--serif); font-size:clamp(15px,1.35vw,17.5px);
-  line-height:1.95; color:var(--ink-2);
-}
-.hero .lead b{color:var(--ink); font-weight:700}
-.hero .actions{
-  display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px;
-  margin-top:clamp(24px,4vh,38px);
-}
-.btn-primary{
-  display:inline-flex; align-items:center; gap:14px;
-  padding:13px 22px; border:1px solid var(--ink); border-radius:2px;
-  background:var(--ink); color:var(--paper);
-  font-family:var(--sans); font-size:13.5px; letter-spacing:.12em;
-  text-decoration:none; border-bottom:1px solid var(--ink);
-  transition:background .25s var(--ease), color .25s var(--ease), gap .25s var(--ease);
-}
-.btn-primary:hover{background:transparent; color:var(--ink); gap:20px}
-.btn-primary svg{display:block; width:15px; height:15px}
-.btn-link{
-  font-family:var(--mono); font-size:11px; letter-spacing:.12em;
-  color:var(--muted); border-bottom:1px solid var(--rule);
-  transition:color .25s var(--ease), border-color .25s var(--ease);
-}
-.btn-link:hover{color:var(--ink); border-bottom-color:var(--accent)}
-.hero .hero-meta{
-  margin:clamp(22px,3.6vh,34px) 0 0;
-  font-family:var(--mono); font-size:10px; letter-spacing:.17em;
-  color:var(--muted);
-}
-
-/* 首屏边缘的坐标刻度 */
-.hero-scale{
-  position:absolute; left:var(--home-edge); right:var(--home-edge); bottom:24px;
-  z-index:2; pointer-events:none;
-  display:flex; justify-content:space-between; align-items:flex-start;
-  padding-top:9px;
-  border-top:1px solid color-mix(in srgb,var(--rule) 78%, transparent);
-  font-family:var(--mono); font-size:8.5px; letter-spacing:.18em;
-  color:var(--muted);
-}
-.hero-scale::before{
-  content:""; position:absolute; left:0; right:0; top:-1px; height:6px;
-  background-image:repeating-linear-gradient(90deg,
-    color-mix(in srgb,var(--rule) 72%, transparent) 0 1px, transparent 1px 16px);
-  opacity:.65;
-}
-.hero-decl{
-  position:absolute; right:calc(var(--home-edge) - 8px); top:17%; bottom:17%;
-  z-index:2; pointer-events:none;
-  display:flex; flex-direction:column; justify-content:space-between; align-items:flex-end;
-  padding-right:12px; border-right:1px solid color-mix(in srgb,var(--rule) 68%, transparent);
-  font-family:var(--mono); font-size:8.5px; letter-spacing:.14em; color:var(--muted);
-}
-.hero-decl span{display:inline-flex; align-items:center; gap:7px}
-.hero-decl span::after{
-  content:""; width:6px; height:1px; background:currentColor; opacity:.55;
-}
-.hero-epoch{
-  position:absolute; right:var(--home-edge); top:clamp(22px,4vh,38px);
-  z-index:2; pointer-events:none;
-  font-family:var(--mono); font-size:8.5px; letter-spacing:.16em;
-  color:var(--muted);
-}
-
-/* 标题与引子入场 */
-@keyframes rise{
-  from{opacity:0; transform:translateY(16px)}
-  to{opacity:1; transform:none}
-}
-@media (prefers-reduced-motion: no-preference){
-  .hero .series,
-  .hero h1,
-  .hero .subtitle,
-  .hero .lead,
-  .hero .actions,
-  .hero .hero-meta{
-    opacity:0; transform:translateY(16px);
-    animation:rise 1.2s var(--ease) both;
-  }
-  .hero .series{animation-delay:.05s}
-  .hero h1{animation-delay:.16s}
-  .hero .subtitle{animation-delay:.3s}
-  .hero .lead-1{animation-delay:.48s}
-  .hero .lead-2{animation-delay:.62s}
-  .hero .actions{animation-delay:.8s}
-  .hero .hero-meta{animation-delay:.94s}
-
-  /* 启动页在场时先停住，过场散去再开始 */
-  html.ld-boot .hero .series,
-  html.ld-boot .hero h1,
-  html.ld-boot .hero .subtitle,
-  html.ld-boot .hero .lead,
-  html.ld-boot .hero .actions,
-  html.ld-boot .hero .hero-meta{
-    animation-play-state:paused;
-  }
-}
-@media (prefers-reduced-motion: reduce){
-  .hero .series,
-  .hero h1,
-  .hero .subtitle,
-  .hero .lead,
-  .hero .actions,
-  .hero .hero-meta{
-    opacity:1; transform:none; animation:none;
-  }
-}
-
-/* ---------- 目录 ---------- */
-.catalog{
-  border-top:1px solid var(--rule-soft);
-  padding:clamp(76px,11vh,132px) 0 0;
-}
-.sec-head{
-  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,27rem);
-  gap:clamp(24px,4vw,56px); align-items:end;
-  margin-bottom:clamp(38px,6vh,66px);
-}
-.sec-kicker{
-  display:flex; align-items:center; gap:10px;
-  margin:0 0 16px;
-  font-family:var(--mono); font-size:10px; letter-spacing:.2em;
-  color:var(--accent);
-}
-.sec-kicker::before{content:""; width:22px; height:1px; background:currentColor; opacity:.55}
-.sec-head h2{
-  margin:0; font-family:var(--serif); font-weight:700;
-  font-size:clamp(30px,4.2vw,50px); line-height:1.2; letter-spacing:.02em;
-  color:var(--ink);
-}
-.sec-note{
-  margin:0; font-family:var(--sans); font-size:13px; line-height:1.9;
-  color:var(--muted);
-}
-.sec-note b{color:var(--ink-2); font-weight:600}
-@media (max-width:860px){
-  .sec-head{grid-template-columns:1fr; align-items:start; gap:18px}
-  .sec-note{max-width:44em}
-}
-
-.chart{position:relative; border-bottom:1px solid var(--rule-soft)}
-.vol-row{
-  position:relative; cursor:pointer;
-  display:grid;
-  grid-template-columns:7.6rem 3.4rem minmax(0,1fr) auto auto;
-  align-items:center; gap:0 1.5rem;
-  padding:1.9rem 0;
-  border-top:1px solid var(--rule-soft);
-  transition:border-color .3s var(--ease);
-}
-.vol-row:first-child{border-top-color:var(--rule)}
-.vol-coord{
-  align-self:stretch; display:flex; flex-direction:column; justify-content:center;
-  border-right:1px solid var(--rule-soft); padding-right:1.3rem;
-  font-family:var(--mono); font-size:9px; line-height:1.85; letter-spacing:.1em;
-  color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums;
-}
-.vol-coord b{font-weight:400; color:var(--accent); opacity:.8}
-.vol-no{
-  position:relative;
-  font-family:var(--mono); font-size:clamp(18px,2vw,24px);
-  letter-spacing:.04em; color:var(--muted);
-  font-variant-numeric:tabular-nums;
-  transition:color .3s var(--ease);
-}
-.vol-no::before{
-  content:""; position:absolute; left:-2px; top:-9px;
-  width:4px; height:4px; border-radius:50%; background:var(--rule);
-  transition:background .3s var(--ease), box-shadow .3s var(--ease);
-}
-.vol-row:hover .vol-no{color:var(--accent)}
-.vol-row:hover .vol-no::before{
-  background:var(--accent);
-  box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 13%, transparent);
-}
-.vol-main{min-width:0}
-.vol-main h3{
-  margin:0 0 6px;
-  font-family:var(--serif); font-size:clamp(20px,2.2vw,27px);
-  font-weight:700; line-height:1.3; letter-spacing:.01em;
-}
-.vol-main h3 a{
-  color:var(--ink); border:0;
-  transition:color .3s var(--ease);
-}
-.vol-main h3 a::after{
-  content:""; position:absolute; inset:0; z-index:2;
-}
-.vol-row:hover .vol-main h3 a{color:var(--accent)}
-.vol-main h3 a:focus-visible{outline:2px solid var(--accent); outline-offset:4px}
-.vol-desc{
-  margin:0; max-width:46em;
-  font-family:var(--sans); font-size:12.5px; line-height:1.7;
-  color:var(--muted);
-}
-.vol-stats{
-  position:relative; z-index:1;
-  display:flex; align-items:baseline; gap:1.35rem;
-  font-variant-numeric:tabular-nums;
-}
-.vol-stat{
-  display:flex; flex-direction:column; align-items:flex-end; gap:2px;
-  min-width:3.4rem;
-}
-.vol-stat .v{
-  font-family:var(--mono); font-size:14.5px; letter-spacing:.02em;
-  color:var(--ink);
-}
-.vol-stat .k{
-  font-family:var(--sans); font-size:9.5px; letter-spacing:.12em;
-  color:var(--muted); white-space:nowrap;
-}
-.vol-actions{
-  position:relative; z-index:3; pointer-events:none;
-  display:flex; flex-direction:column; align-items:flex-end; gap:7px;
-}
-.vol-go{
-  display:inline-flex; align-items:center; gap:7px; white-space:nowrap;
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em;
-  color:var(--accent);
-}
-.vol-go span{transition:transform .3s var(--ease)}
-.vol-row:hover .vol-go span{transform:translateX(4px)}
-.vol-toc{
-  pointer-events:auto;
-  font-family:var(--sans); font-size:10.5px; letter-spacing:.06em;
-  color:var(--muted); border-bottom:1px solid transparent;
-}
-.vol-toc:hover{color:var(--ink); border-bottom-color:var(--rule)}
-
-@media (max-width:1080px){
-  .vol-coord{display:none}
-  .vol-row{grid-template-columns:3rem minmax(0,1fr) auto auto; gap:0 1.1rem}
-}
-@media (max-width:820px){
-  .vol-row{
-    grid-template-columns:2.8rem minmax(0,1fr) auto;
-    grid-template-areas:
-      "no main actions"
-      "no stats stats";
-    row-gap:14px;
-    padding:1.55rem 0;
-  }
-  .vol-no{grid-area:no}
-  .vol-main{grid-area:main}
-  .vol-stats{grid-area:stats; justify-content:flex-start; gap:1.4rem}
-  .vol-actions{grid-area:actions}
-  .vol-stat{align-items:flex-start; min-width:3.2rem}
-  .vol-desc{font-size:12px}
-}
-@media (max-width:560px){
-  .vol-row{
-    grid-template-columns:2.4rem minmax(0,1fr);
-    grid-template-areas:
-      "no main"
-      "stats stats"
-      "actions actions";
-    row-gap:12px;
-    padding:1.5rem 0;
-  }
-  .vol-stats{
-    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:8px; justify-content:stretch;
-  }
-  .vol-stat{min-width:0; align-items:flex-start}
-  .vol-stat .v{font-size:13.5px}
-  .vol-stat .k{font-size:9px; letter-spacing:.08em}
-  .vol-main h3{font-size:20px}
-  .vol-desc{font-size:11.5px; line-height:1.65}
-  .vol-actions{
-    flex-direction:row; align-items:center; justify-content:space-between;
-    gap:12px;
-  }
-}
-
-/* ---------- 读法 ---------- */
-.method{padding:clamp(70px,10vh,118px) 0 clamp(80px,12vh,136px)}
-.method-head{margin-bottom:26px}
-.method-head .sec-kicker{margin:0 0 12px}
-.method-head h2{
-  margin:0; font-family:var(--serif); font-weight:700;
-  font-size:clamp(24px,3vw,34px); letter-spacing:.02em; color:var(--ink);
-}
-.method-list{
-  list-style:none; margin:0; padding:0;
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
-  border-top:1px solid var(--rule);
-}
-.method-list li{
-  display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px;
-  padding:24px 28px 28px 0;
-  border-right:1px solid var(--rule-soft);
-}
-.method-list li:nth-child(2),
-.method-list li:nth-child(3){padding-left:28px}
-.method-list li:last-child{border-right:0}
-.m-no{
-  font-family:var(--mono); font-size:10px; letter-spacing:.14em;
-  color:var(--accent); padding-top:3px;
-}
-.method-list h3{
-  margin:0 0 7px; font-family:var(--serif); font-size:20px;
-  font-weight:700; color:var(--ink);
-}
-.method-list p{
-  margin:0; font-family:var(--sans); font-size:12.5px; line-height:1.8;
-  color:var(--muted);
-}
-@media (max-width:820px){
-  .method-list{grid-template-columns:1fr}
-  .method-list li{
-    border-right:0; border-bottom:1px solid var(--rule-soft);
-    padding:22px 0;
-  }
-  .method-list li:nth-child(2),
-  .method-list li:nth-child(3){padding-left:0}
-  .method-list li:last-child{border-bottom:0}
-}
-
-/* ---------- 页脚 ---------- */
-.home-foot{padding:0}
-.home-foot .foot-inner{
-  display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;
-  gap:12px 24px; padding-block:26px 40px;
-  font-family:var(--sans); font-size:12px; color:var(--muted);
-}
-.home-foot .foot-brand{margin:0}
-.home-foot .foot-brand b{color:var(--ink-2)}
-.foot-meta{
-  display:flex; flex-wrap:wrap; gap:8px 18px; margin:0;
-  font-family:var(--mono); font-size:10px; letter-spacing:.08em;
-}
-.foot-meta a{color:var(--muted); border-bottom:1px solid var(--rule)}
-.foot-meta a:hover{color:var(--ink); border-bottom-color:var(--accent)}
-
-/* ---------- 启动页 ---------- */
-.boot{
-  position:fixed; inset:0; z-index:300;
-  display:none; place-items:center; overflow:hidden;
-  background:var(--paper); color:var(--ink);
-  animation:bootAuto .4s ease 1.5s forwards;
-}
-html.ld-boot .boot{display:grid}
-#bootCanvas{
-  position:absolute; inset:0; display:block;
-  width:100%; height:100%;
-}
-.boot-reveal{
-  position:relative; z-index:2;
-  width:min(92vw,720px); text-align:center;
-  opacity:0; visibility:hidden; transform:translateY(8px);
-  animation:bootReveal .34s var(--ease) 1s forwards;
-}
-.boot-title{
-  margin:0;
-  font-family:var(--serif); font-weight:700;
-  font-size:clamp(30px,6vw,58px); line-height:1.2;
-  letter-spacing:.16em; text-indent:.16em;
-  color:var(--ink);
-}
-.boot-sub{
-  margin:18px 0 0;
-  font-family:var(--mono); font-size:clamp(9px,1.3vw,11px);
-  letter-spacing:.22em; color:var(--muted);
-}
-.boot-line{
-  display:block; width:min(240px,52vw); height:1px;
-  margin:20px auto 0; background:var(--rule);
-  transform:scaleX(0); transform-origin:center;
-  animation:bootLine .48s var(--ease) 1.12s forwards;
-}
-.boot.is-out{
-  animation:none !important;
-  opacity:0 !important; visibility:hidden !important;
-  transition:opacity .2s ease, visibility 0s .2s;
-}
-@keyframes bootAuto{to{opacity:0; visibility:hidden}}
-@keyframes bootReveal{to{opacity:1; visibility:visible; transform:none}}
-@keyframes bootLine{to{transform:scaleX(1)}}
-@media (prefers-reduced-motion: reduce){
-  .boot{display:none !important}
-}
-
-/* ---------- 窄屏与矮屏 ---------- */
-@media (max-width:900px){
-  .hero-decl{display:none}
-}
-@media (max-width:700px){
-  .hero-epoch{display:none}
-}
-@media (max-width:640px){
-  html{scroll-padding-top:96px}
-  .home .topbar{
-    position:sticky; top:0; flex-wrap:wrap; height:auto;
-    min-height:var(--top); padding:6px var(--home-edge); row-gap:2px;
-  }
-  .home .brand{width:auto; flex:1 1 auto; min-width:0; padding-right:8px}
-  .home .brand span{display:none}
-  .home .theme-toggle{order:1; flex:none; margin-left:auto; margin-right:0}
-  .home .topnav{order:2; width:100%; margin-left:0; overflow-x:auto}
-  .hero{
-    min-height:calc(100vh - 80px);
-    min-height:calc(100svh - 80px);
-    padding-top:clamp(30px,5.4vh,46px);
-    padding-bottom:78px;
-  }
-  .hero .series{font-size:9.5px; letter-spacing:.16em; margin-bottom:18px}
-  .hero .subtitle{gap:12px; letter-spacing:.1em; margin-bottom:26px}
-  .hero .lead{font-size:14.5px; line-height:1.85}
-  .hero .hero-meta{font-size:9px; letter-spacing:.12em}
-  .hero-scale{bottom:18px; font-size:8px; letter-spacing:.12em}
-  .btn-primary{padding:12px 18px; font-size:12.5px}
-  .home-foot .foot-inner{padding-bottom:32px}
-}
-@media (max-width:700px) and (max-height:740px){
-  .hero .hero-meta{display:none}
-  .hero .lead{font-size:14px; line-height:1.8}
-  .hero .actions{margin-top:20px}
-}
-</style>
-</head>
-<body class="home">
-
-<!-- 首次进入的过场：光点收拢成“炼”，再散开显出书名与副标题 -->
-<div class="boot" id="boot" aria-hidden="true">
-  <canvas id="bootCanvas"></canvas>
-  <div class="boot-reveal">
-    <p class="boot-title">数理炼气篇</p>
-    <p class="boot-sub">从初中到朗道场论</p>
-    <span class="boot-line"></span>
-  </div>
-</div>
-
-<header class="topbar">
-  <a class="brand" href="index.html"><b>数理炼气篇</b><span>从初中到朗道场论 · 第二版</span></a>
-  <nav class="topnav" aria-label="卷导航">
-    <a href="sample/index.html">第一卷</a>
-    <a href="vol2/index.html">第二卷</a>
-    <a href="vol3/index.html">第三卷</a>
-    <a href="vol4/index.html">第四卷</a>
-    <a href="vol5/index.html">第五卷</a>
-    <a href="vol6/index.html">第六卷</a>
-    <a href="vol7/index.html">第七卷</a>
-    <a href="vol8/index.html">第八卷</a>
-    <a href="spec.html">规范</a>
-    <a href="progress.html">进度</a>
-    <a href="foundation.html">基座说明</a>
+<meta name="landau-release" content="d00659b3c84f">
+<body data-v5-scene="deep">
+<a class="v5Skip" href="#lessons">跳到第一个实验</a>
+<header class="v5Header">
+ <a class="brand" href="#home" aria-label="LANDAU V 首页">
+  <svg viewBox="0 0 54 46" width="48" height="42" fill="none" stroke="currentColor" aria-hidden="true">
+   <circle cx="27" cy="23" r="16.6" stroke-width="1.45"/>
+   <path d="M14 26a13.3 13.3 0 0 1 23-12M40 20a13.3 13.3 0 0 1-23 12" stroke-width=".75"/>
+   <ellipse cx="27" cy="23" rx="27" ry="4.8" transform="rotate(-27 27 23)" stroke-width="1.45"/>
+   <path d="M41 2q0 6-5 6 5 0 5 6 0-6 5-6-5 0-5-6Z" fill="currentColor" stroke="none"/>
+  </svg>
+  <span>LANDAU <em>V</em></span>
+ </a>
+ <nav aria-label="主要页面">
+  <a href="#home" aria-current="location">首页</a>
+  <a href="#lessons" data-picker>八幕实验</a>
+  <a href="#volumes">八卷目录</a>
+  <a href="#me">我的学习</a>
+ </nav>
+ <details class="v5Nav">
+  <summary aria-label="菜单">菜单</summary>
+  <nav aria-label="站点菜单">
+   <a href="#home">首页</a><a href="#lessons" data-picker>八幕实验</a>
+   <a href="#volumes">八卷目录</a><a href="#finder">查找课程</a>
+   <a href="search.html">全文搜索</a><a href="#me">我的学习</a>
   </nav>
-  <div class="readbar" aria-hidden="true"><i></i></div>
+ </details>
+ <a id="courseBack" href="#lessons">← 返回课程</a>
+ <div class="homeTools">
+  <button id="filmMotionDock" class="journeyMotionDock" type="button" aria-label="改用静态观览" title="改用静态观览" aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+  <a href="#finder" aria-label="查找课程" title="查找课程" class="findCourse"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.3" cy="10.3" r="7.3"/><path d="m16 16 5 5"/></svg></a>
+  <button id="apertureSound" type="button" aria-pressed="false" aria-label="开启配乐" title="开启配乐">
+   <span class="spectrum" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+   <span>配乐</span>
+  </button>
+ </div>
+ <a class="go" id="resume" href="sample/L0-01.html">开始学习 ↗</a>
 </header>
+<div id="saveAlert" role="alert" hidden></div>
+<main id="me" class="wrap" hidden></main>
+<main id="home" class="journey-home nine-home final-aperture" data-celestial-live>
 
-<main>
-  <section class="hero" id="top">
-    <canvas id="starfield" aria-hidden="true"></canvas>
-    <div class="hero-vignette" aria-hidden="true"></div>
-
-    <div class="hero-epoch" aria-hidden="true">EPOCH 2026.12 · J2000.0</div>
-    <div class="hero-decl" aria-hidden="true">
-      <span>+60°</span><span>+30°</span><span>0°</span><span>−30°</span>
-    </div>
-    <div class="hero-scale" aria-hidden="true">
-      <span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span>
-    </div>
-
-    <div class="hero-inner">
-      <p class="series">第二版 · 八卷 · 178 节</p>
-      <h1>数理炼气篇</h1>
-      <p class="subtitle">从初中到朗道场论</p>
-      <p class="lead lead-1">朗道那十卷是结丹篇，这本只到炼气；可炼气不过，也谈不上去结丹。这套书从初中的数轴与方程起步，经极限、力学、数学工具、相对论、电磁场、引力，一路走到场论，覆盖理论物理最低标准的主要科目。</p>
-      <p class="lead lead-2">它写给愿意自己动笔、也愿意被追问的读者：不必先学完微积分，但不能只读不写。正文是主干，术语旁的词条给定义、来历与易混点，关键式子另有公式卡；读到不懂的词就点词条，推不过去的式子就翻公式卡。每节一页，图可拖可点，断网也能读。</p>
-      <div class="actions">
-        <a class="btn-primary" href="#catalog">
-          <span>开始阅读</span>
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
-        </a>
-        <a class="btn-link" href="#method">怎么读</a>
-      </div>
-      <p class="hero-meta">朱纯 著 · 图可拖可点 · 断网可读</p>
-    </div>
-  </section>
-
-  <section class="catalog" id="catalog">
-    <div class="catalog-inner">
-      <header class="sec-head">
-        <div>
-          <p class="sec-kicker">星图 · 八卷 · 32 章 · 178 节</p>
-          <h2>沿依赖顺序，<br>从数轴走到场论</h2>
-        </div>
-        <p class="sec-note">朗道十卷是结丹篇；这本只做炼气这一档，先把最低标准的地基打实。八卷按依赖排序，每行标出章、节、词条与公式卡，点整行进入首课。</p>
-      </header>
-
-      <div class="chart">
-        <article class="vol-row">
-          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 00h 00m</span><span><b>δ</b> +41°</span></span>
-          <span class="vol-no" aria-hidden="true">01</span>
-          <div class="vol-main">
-            <h3><a href="sample/L0-01.html">从数轴到波</a></h3>
-            <p class="vol-desc">代数、函数、三角与解析几何、矢量与力、能量与振动</p>
-          </div>
-          <div class="vol-stats">
-            <span class="vol-stat"><span class="v">5</span><span class="k">章</span></span>
-            <span class="vol-stat"><span class="v">30</span><span class="k">节</span></span>
-            <span class="vol-stat"><span class="v">1,431</span><span class="k">词条</span></span>
-            <span class="vol-stat"><span class="v">245</span><span class="k">公式卡</span></span>
-          </div>
-          <div class="vol-actions">
-            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
-            <a class="vol-toc" href="sample/index.html">卷目录</a>
-          </div>
-        </article>
-
-        <article class="vol-row">
-          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 03h 12m</span><span><b>δ</b> +38°</span></span>
-          <span class="vol-no" aria-hidden="true">02</span>
-          <div class="vol-main">
-            <h3><a href="vol2/L1-01.html">从极限到方程</a></h3>
-            <p class="vol-desc">极限与微分、级数与积分、多元与场、微分方程</p>
-          </div>
-          <div class="vol-stats">
-            <span class="vol-stat"><span class="v">4</span><span class="k">章</span></span>
-            <span class="vol-stat"><span class="v">28</span><span class="k">节</span></span>
-            <span class="vol-stat"><span class="v">2,140</span><span class="k">词条</span></span>
-            <span class="vol-stat"><span class="v">233</span><span class="k">公式卡</span></span>
-          </div>
-          <div class="vol-actions">
-            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
-            <a class="vol-toc" href="vol2/index.html">卷目录</a>
-          </div>
-        </article>
-
-        <article class="vol-row">
-          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 06h 24m</span><span><b>δ</b> +34°</span></span>
-          <span class="vol-no" aria-hidden="true">03</span>
-          <div class="vol-main">
-            <h3><a href="vol3/L2-01.html">从约束到相空间</a></h3>
-            <p class="vol-desc">拉格朗日力学、最小作用量与对称性、刚体、哈密顿力学</p>
-          </div>
-          <div class="vol-stats">
-            <span class="vol-stat"><span class="v">4</span><span class="k">章</span></span>
-            <span class="vol-stat"><span class="v">19</span><span class="k">节</span></span>
-            <span class="vol-stat"><span class="v">1,985</span><span class="k">词条</span></span>
-            <span class="vol-stat"><span class="v">408</span><span class="k">公式卡</span></span>
-          </div>
-          <div class="vol-actions">
-            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
-            <a class="vol-toc" href="vol3/index.html">卷目录</a>
-          </div>
-        </article>
-
-        <article class="vol-row">
-          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 09h 36m</span><span><b>δ</b> +30°</span></span>
-          <span class="vol-no" aria-hidden="true">04</span>
-          <div class="vol-main">
-            <h3><a href="vol4/L3-01.html">从复平面到特殊函数</a></h3>
-            <p class="vol-desc">复变函数、傅里叶与积分变换、偏微分方程、特殊函数与渐近</p>
-          </div>
-          <div class="vol-stats">
-            <span class="vol-stat"><span class="v">4</span><span class="k">章</span></span>
-            <span class="vol-stat"><span class="v">23</span><span class="k">节</span></span>
-            <span class="vol-stat"><span class="v">1,584</span><span class="k">词条</span></span>
-            <span class="vol-stat"><span class="v">371</span><span class="k">公式卡</span></span>
-          </div>
-          <div class="vol-actions">
-            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
-            <a class="vol-toc" href="vol4/index.html">卷目录</a>
-          </div>
-        </article>
-
-        <article class="vol-row">
-          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 12h 48m</span><span><b>δ</b> +26°</span></span>
-          <span class="vol-no" aria-hidden="true">05</span>
-          <div class="vol-main">
-            <h3><a href="vol5/L4-01.html">从光速到四维时空</a></h3>
-            <p class="vol-desc">相对性原理与洛伦兹变换、四维运动学与动力学、相对论电动力学接口</p>
-          </div>
-          <div class="vol-stats">
-            <span class="vol-stat"><span class="v">3</span><span class="k">章</span></span>
-            <span class="vol-stat"><span class="v">23</span><span class="k">节</span></span>
-            <span class="vol-stat"><span class="v">1,478</span><span class="k">词条</span></span>
-            <span class="vol-stat"><span class="v">189</span><span class="k">公式卡</span></span>
-          </div>
-          <div class="vol-actions">
-            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
-            <a class="vol-toc" href="vol5/index.html">卷目录</a>
-          </div>
-        </article>
-
-        <article class="vol-row">
-          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 16h 00m</span><span><b>δ</b> +22°</span></span>
-          <span class="vol-no" aria-hidden="true">06</span>
-          <div class="vol-main">
-            <h3><a href="vol6/L5-01.html">从场到电磁波</a></h3>
-            <p class="vol-desc">高斯制、静场与高斯定律、麦克斯韦方程与电磁波、电流与辐射、四维张量</p>
-          </div>
-          <div class="vol-stats">
-            <span class="vol-stat"><span class="v">4</span><span class="k">章</span></span>
-            <span class="vol-stat"><span class="v">23</span><span class="k">节</span></span>
-            <span class="vol-stat"><span class="v">2,199</span><span class="k">词条</span></span>
-            <span class="vol-stat"><span class="v">238</span><span class="k">公式卡</span></span>
-          </div>
-          <div class="vol-actions">
-            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
-            <a class="vol-toc" href="vol6/index.html">卷目录</a>
-          </div>
-        </article>
-
-        <article class="vol-row">
-          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 19h 12m</span><span><b>δ</b> +18°</span></span>
-          <span class="vol-no" aria-hidden="true">07</span>
-          <div class="vol-main">
-            <h3><a href="vol7/L6-01.html">从等效原理到弯曲时空</a></h3>
-            <p class="vol-desc">微分几何基础、曲率与爱因斯坦方程、史瓦西解与经典检验、黑洞与宇宙学</p>
-          </div>
-          <div class="vol-stats">
-            <span class="vol-stat"><span class="v">5</span><span class="k">章</span></span>
-            <span class="vol-stat"><span class="v">22</span><span class="k">节</span></span>
-            <span class="vol-stat"><span class="v">2,232</span><span class="k">词条</span></span>
-            <span class="vol-stat"><span class="v">292</span><span class="k">公式卡</span></span>
-          </div>
-          <div class="vol-actions">
-            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
-            <a class="vol-toc" href="vol7/index.html">卷目录</a>
-          </div>
-        </article>
-
-        <article class="vol-row">
-          <span class="vol-coord" aria-hidden="true"><span><b>α</b> 22h 24m</span><span><b>δ</b> +14°</span></span>
-          <span class="vol-no" aria-hidden="true">08</span>
-          <div class="vol-main">
-            <h3><a href="vol8/L7-01.html">从作用量到场方程</a></h3>
-            <p class="vol-desc">拉格朗日密度、标量场与电磁场、能动张量、爱因斯坦–希尔伯特作用量、宇宙学</p>
-          </div>
-          <div class="vol-stats">
-            <span class="vol-stat"><span class="v">3</span><span class="k">章</span></span>
-            <span class="vol-stat"><span class="v">10</span><span class="k">节</span></span>
-            <span class="vol-stat"><span class="v">1,491</span><span class="k">词条</span></span>
-            <span class="vol-stat"><span class="v">128</span><span class="k">公式卡</span></span>
-          </div>
-          <div class="vol-actions">
-            <span class="vol-go" aria-hidden="true">进入 <span>→</span></span>
-            <a class="vol-toc" href="vol8/index.html">卷目录</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="method" id="method">
-    <div class="method-inner">
-      <div class="method-head">
-        <p class="sec-kicker">读法</p>
-        <h2>正文、词条、公式卡</h2>
-      </div>
-      <ol class="method-list">
-        <li>
-          <span class="m-no">01</span>
-          <div>
-            <h3>先读正文</h3>
-            <p>每节一页，图可拖可点。公式由本地 KaTeX 渲染，断网也能读。</p>
-          </div>
-        </li>
-        <li>
-          <span class="m-no">02</span>
-          <div>
-            <h3>点开词条</h3>
-            <p>正文里带虚线的术语都能点。词条给定义、来历、用在哪里，以及容易混淆的地方。</p>
-          </div>
-        </li>
-        <li>
-          <span class="m-no">03</span>
-          <div>
-            <h3>翻公式卡</h3>
-            <p>关键式子另有公式卡，单独摊开推导与条件；正文不为了排版把式子拆碎。</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
-</main>
-
-<footer class="foot home-foot">
-  <div class="foot-inner">
-    <p class="foot-brand"><b>数理炼气篇</b> · 从初中到朗道场论 · 第二版 · 朱纯 著</p>
-    <p class="foot-meta">
-      <span>版本 2.0</span>
-      <span>最近更新 2026-12-02</span>
-      <a href="spec.html">视觉与图文规范</a>
-    </p>
+<div class="journey-sky" aria-hidden="true">
+<div class="journey-layer" data-journey-scene="black-hole" style="--journey-focus-x:75%;--journey-focus-y:58%"><picture><source media="(max-width:700px)" srcset="v5/finale/horizon-mobile.webp?release=d00659b3c84f"><img src="v5/finale/horizon.webp?release=d00659b3c84f" alt="" width="1672" height="941" decoding="async" fetchpriority="high"></picture><video id="apertureHeroVideo" muted loop playsinline preload="none" data-film-src="v5/finale/aperture.webm?release=d00659b3c84f" aria-hidden="true" tabindex="-1"></video></div>
+<div class="journey-layer" data-journey-scene="moon" style="--journey-focus-x:72%;--journey-focus-y:52%"><picture><source media="(max-width:700px)" srcset="v5/finale/moon-mobile.webp?release=d00659b3c84f"><img src="v5/finale/moon.webp?release=d00659b3c84f" alt="" width="1536" height="864" decoding="async" fetchpriority="low"></picture></div>
+<div class="journey-layer" data-journey-scene="comet" style="--journey-focus-x:75%;--journey-focus-y:48%"><picture><source media="(max-width:700px)" data-aperture-srcset="v5/sky/comet-mobile.webp?release=d00659b3c84f"><img data-aperture-src="v5/sky/comet.webp?release=d00659b3c84f" alt="" width="1536" height="864" decoding="async" fetchpriority="low"></picture></div>
+<div class="journey-layer" data-journey-scene="rings" style="--journey-focus-x:66%;--journey-focus-y:53%"><picture><source media="(max-width:700px)" data-aperture-srcset="v5/sky/rings-mobile.webp?release=d00659b3c84f"><img data-aperture-src="v5/sky/rings.webp?release=d00659b3c84f" alt="" width="1536" height="864" decoding="async" fetchpriority="low"></picture></div>
+<div class="journey-layer" data-journey-scene="binary" style="--journey-focus-x:75%;--journey-focus-y:52%"><picture><source media="(max-width:700px)" data-aperture-srcset="v5/sky/binary-mobile.webp?release=d00659b3c84f"><img data-aperture-src="v5/sky/binary.webp?release=d00659b3c84f" alt="" width="1536" height="864" decoding="async" fetchpriority="low"></picture></div>
+<div class="journey-layer" data-journey-scene="neutron-star" style="--journey-focus-x:69%;--journey-focus-y:57%"><picture><source media="(max-width:700px)" data-aperture-srcset="v5/sky/neutron-mobile.webp?release=d00659b3c84f"><img data-aperture-src="v5/sky/neutron.webp?release=d00659b3c84f" alt="" width="1536" height="864" decoding="async" fetchpriority="low"></picture></div>
+<div class="journey-layer" data-journey-scene="pillars" style="--journey-focus-x:75%;--journey-focus-y:54%"><picture><source media="(max-width:700px)" data-aperture-srcset="v5/sky/pillars-mobile.webp?release=d00659b3c84f"><img data-aperture-src="v5/sky/pillars.webp?release=d00659b3c84f" alt="" width="1536" height="864" decoding="async" fetchpriority="low"></picture></div>
+<div class="journey-layer" data-journey-scene="lens" style="--journey-focus-x:74%;--journey-focus-y:54%"><picture><source media="(max-width:700px)" data-aperture-srcset="v5/sky/lens-mobile.webp?release=d00659b3c84f"><img data-aperture-src="v5/sky/lens.webp?release=d00659b3c84f" alt="" width="1536" height="864" decoding="async" fetchpriority="low"></picture></div>
+<div class="journey-layer" data-journey-scene="galaxy" style="--journey-focus-x:72%;--journey-focus-y:55%"><picture><source media="(max-width:700px)" data-aperture-srcset="v5/sky/galaxy-mobile.webp?release=d00659b3c84f"><img data-aperture-src="v5/sky/galaxy.webp?release=d00659b3c84f" alt="" width="1536" height="864" decoding="async" fetchpriority="low"></picture></div>
+</div>
+<div id="film" class="nineCover" data-frame="01" aria-labelledby="nineBookTitle">
+ <div class="frame">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="coverCopy">
+   <div class="byline">
+    <svg viewBox="0 0 66 22" width="66" height="22" fill="currentColor" aria-hidden="true"><path d="M10 0Q10 11 0 11Q10 11 10 22Q10 11 20 11Q10 11 10 0Z"/><path stroke="currentColor" d="M17 11h49"/></svg>
+    交互式数理教材 <i></i> 朱纯 著
+   </div>
+   <h1 id="nineBookTitle">数理炼气篇<span class="v5SrOnly">。</span></h1>
+   <p class="coverLead">从一个负号，到弯曲的时空。</p>
+   <div class="apertureActions">
+    <a class="nineStart quiet" href="#lessons">开始第一幕
+     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+    </a>
+    <a class="apertureGhost" href="#volumes">
+     <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+     浏览全书
+    </a>
+   </div>
   </div>
-</footer>
-
-<script>window.LANDAU_PACK = { symbols: false, notes: false };</script>
-<script src="assets/landau-pack.js"></script>
-<script>
-/* 启动页：光点收拢成“炼”字，再散开显出书名；可随时跳过 */
-(function () {
-  var boot = document.getElementById('boot');
-  if (!boot) return;
-  var root = document.documentElement;
-  var active = root.classList.contains('ld-boot');
-  if (!active) {
-    if (boot.parentNode) boot.parentNode.removeChild(boot);
-    return;
-  }
-  try { sessionStorage.setItem('ld-boot-v2', '1'); } catch (e) {}
-
-  var canvas = document.getElementById('bootCanvas');
-  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
-  var W = 0, H = 0, dpr = 1;
-  var pts = [];
-  var started = performance.now();
-  var raf = 0;
-  var done = false;
-  var colors = { accent: '#1f5c5f', ink: '#1c1b18' };
-
-  function readColors() {
-    var cs = getComputedStyle(root);
-    colors.accent = (cs.getPropertyValue('--accent') || '').trim() || colors.accent;
-    colors.ink = (cs.getPropertyValue('--ink') || '').trim() || colors.ink;
-  }
-
-  function buildPoints() {
-    pts = [];
-    if (!ctx) return;
-    var size = Math.min(Math.max(Math.min(W, H) * 0.42, 150), 300);
-    var pad = Math.ceil(size * 0.36);
-    var off = document.createElement('canvas');
-    off.width = off.height = Math.ceil(size + pad * 2);
-    var g = off.getContext('2d');
-    if (!g) return;
-    var serif = (getComputedStyle(root).getPropertyValue('--serif') || '').trim() || 'serif';
-    g.fillStyle = '#000';
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.font = size + 'px ' + serif;
-    g.fillText('炼', off.width / 2, off.height / 2);
-    var data;
-    try { data = g.getImageData(0, 0, off.width, off.height).data; } catch (e) { return; }
-    var step = Math.max(3, Math.round(size / 58));
-    var targets = [];
-    for (var y = 0; y < off.height; y += step) {
-      for (var x = 0; x < off.width; x += step) {
-        if (data[(y * off.width + x) * 4 + 3] > 150) {
-          targets.push({ x: W / 2 + (x - off.width / 2), y: H / 2 + (y - off.height / 2) });
-        }
-      }
-    }
-    if (!targets.length) return;
-    for (var i = targets.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = targets[i]; targets[i] = targets[j]; targets[j] = t;
-    }
-    if (targets.length > 560) targets.length = 560;
-    var radius = Math.max(W, H) * 0.55;
-    for (var k = 0; k < targets.length; k++) {
-      var a = Math.random() * Math.PI * 2;
-      var r = radius * (0.45 + Math.random() * 0.75);
-      pts.push({
-        sx: W / 2 + Math.cos(a) * r,
-        sy: H / 2 + Math.sin(a) * r * 0.82,
-        tx: targets[k].x,
-        ty: targets[k].y,
-        dx: (Math.random() - 0.5) * 130,
-        dy: (Math.random() - 0.5) * 100,
-        r: 0.9 + Math.random() * 1.5,
-        d: Math.random() * 0.22
-      });
-    }
-  }
-
-  function resize() {
-    if (!canvas || !ctx) return;
-    W = window.innerWidth;
-    H = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildPoints();
-  }
-
-  function draw(now) {
-    if (done || !ctx) return;
-    var t = (now - started) / 1000;
-    var converge = 0.9, hold = 0.98, dissipate = 1.18;
-    ctx.clearRect(0, 0, W, H);
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i], x, y, a;
-      if (t < converge) {
-        var k = Math.max(0, Math.min(1, (t - p.d) / (converge - p.d)));
-        k = 1 - Math.pow(1 - k, 3);
-        x = p.sx + (p.tx - p.sx) * k;
-        y = p.sy + (p.ty - p.sy) * k;
-        a = Math.min(1, k * 1.7);
-      } else if (t < hold) {
-        x = p.tx; y = p.ty; a = 1;
-      } else {
-        var ql = Math.min(1, (t - hold) / (dissipate - hold));
-        var q = ql * ql;
-        x = p.tx + p.dx * q;
-        y = p.ty + p.dy * q;
-        a = Math.max(0, 1 - ql);
-      }
-      ctx.globalAlpha = a * 0.9;
-      ctx.fillStyle = colors.accent;
-      ctx.beginPath(); ctx.arc(x, y, p.r, 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = a * 0.12;
-      ctx.beginPath(); ctx.arc(x, y, p.r * 3.2, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    if (t < dissipate + 0.2) raf = requestAnimationFrame(draw);
-    else raf = 0;
-  }
-
-  function end() {
-    if (done) return;
-    done = true;
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
-    boot.classList.add('is-out');
-    root.classList.remove('ld-boot');
-    setTimeout(function () {
-      if (boot.parentNode) boot.parentNode.removeChild(boot);
-      window.dispatchEvent(new Event('ld-bootdone'));
-    }, 220);
-  }
-
-  boot.addEventListener('pointerdown', end, { once: true });
-  window.addEventListener('keydown', end, { once: true });
-  setTimeout(end, 1600);
-
-  readColors();
-  resize();
-  window.addEventListener('resize', function () {
-    clearTimeout(window.__bootT);
-    window.__bootT = setTimeout(function () { resize(); }, 160);
-  });
-  raf = requestAnimationFrame(draw);
-})();
-
-/* 首屏星场：三层星空，极慢水平漂移，滚动视差错开 */
-(function () {
-  var canvas = document.getElementById('starfield');
-  if (!canvas) return;
-  var hero = canvas.closest ? canvas.closest('.hero') : canvas.parentNode;
-  var ctx = canvas.getContext ? canvas.getContext('2d') : null;
-  if (!hero || !ctx) return;
-
-  var root = document.documentElement;
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bootPending = root.classList.contains('ld-boot');
-  var W = 0, H = 0, dpr = 1, heroTop = 0;
-  var stars = [];
-  var raf = 0, running = false, last = 0;
-  var colors = { ink: '#1c1b18', rule: '#d5ccb9', accent: '#1f5c5f' };
-  var night = false;
-
-  function readColors() {
-    var cs = getComputedStyle(root);
-    colors.ink = (cs.getPropertyValue('--ink') || '').trim() || colors.ink;
-    colors.rule = (cs.getPropertyValue('--rule') || '').trim() || colors.rule;
-    colors.accent = (cs.getPropertyValue('--accent') || '').trim() || colors.accent;
-    night = root.getAttribute('data-mode') === 'night';
-  }
-
-  function seeded(seed) {
-    return function () {
-      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
-      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
-  }
-
-  function buildStars() {
-    var rnd = seeded(20261202);
-    var total = Math.round(Math.min(520, Math.max(180, W * H / 3600)));
-    stars = [];
-    var layers = [
-      { share: 0.55, speed: 0.004, par: 0.04, r: [0.5, 1.0], a: [0.22, 0.42] },
-      { share: 0.31, speed: 0.008, par: 0.10, r: [0.7, 1.4], a: [0.32, 0.60] },
-      { share: 0.14, speed: 0.014, par: 0.18, r: [1.0, 1.9], a: [0.42, 0.80] }
-    ];
-    for (var li = 0; li < layers.length; li++) {
-      var L = layers[li];
-      var n = Math.round(total * L.share);
-      for (var i = 0; i < n; i++) {
-        stars.push({
-          x: rnd() * (W + 240) - 120,
-          y: rnd() * (H + 240) - 120,
-          r: L.r[0] + rnd() * (L.r[1] - L.r[0]),
-          a: L.a[0] + rnd() * (L.a[1] - L.a[0]),
-          sp: L.speed,
-          par: L.par,
-          ph: rnd() * Math.PI * 2,
-          tw: rnd() < 0.35,
-          cross: li > 0 && rnd() < 0.22,
-          streak: li === 2 && rnd() < 0.18
-        });
-      }
-    }
-  }
-
-  function resize() {
-    var rect = hero.getBoundingClientRect();
-    W = Math.max(1, Math.round(rect.width));
-    H = Math.max(1, Math.round(rect.height));
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    heroTop = hero.offsetTop;
-    buildStars();
-    draw(performance.now());
-  }
-
-  function draw(now) {
-    if (!W || !H) return;
-    var t = now || 0;
-    var scroll = Math.max(0, Math.min(H, window.scrollY - heroTop));
-    ctx.clearRect(0, 0, W, H);
-
-    var step = W < 640 ? 72 : 96;
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = colors.rule;
-    ctx.globalAlpha = night ? 0.26 : 0.32;
-    ctx.beginPath();
-    for (var gx = step; gx < W; gx += step) { ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, H); }
-    for (var gy = step; gy < H; gy += step) { ctx.moveTo(0, gy + 0.5); ctx.lineTo(W, gy + 0.5); }
-    ctx.stroke();
-
-    ctx.globalAlpha = night ? 0.24 : 0.3;
-    ctx.beginPath(); ctx.moveTo(0, H * 0.63); ctx.lineTo(W, H * 0.63); ctx.stroke();
-
-    var cr = Math.min(W, H) * (W < 640 ? 0.34 : 0.4);
-    ctx.globalAlpha = night ? 0.18 : 0.24;
-    ctx.beginPath(); ctx.arc(W * 0.72, H * 0.42, cr, 0, Math.PI * 2); ctx.stroke();
-
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i];
-      var drift = (t * s.sp) % (W + 240);
-      var x = (s.x + drift) % (W + 240) - 120;
-      var y = (s.y + scroll * s.par) % (H + 240) - 120;
-      var a = s.a * (night ? 1.22 : 1.0);
-      if (s.tw && !reduce) a *= 0.72 + 0.28 * Math.sin(t * 0.0009 + s.ph);
-      if (a <= 0.01) continue;
-      ctx.globalAlpha = a;
-      ctx.fillStyle = (i % 17 === 0) ? colors.accent : colors.ink;
-      if (s.cross) {
-        var r = s.r * 2.4;
-        ctx.strokeStyle = ctx.fillStyle;
-        ctx.lineWidth = 0.7;
-        ctx.beginPath();
-        ctx.moveTo(x - r, y); ctx.lineTo(x + r, y);
-        ctx.moveTo(x, y - r); ctx.lineTo(x, y + r);
-        ctx.stroke();
-      } else {
-        ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
-      }
-      if (s.streak) {
-        ctx.globalAlpha = a * 0.22;
-        ctx.strokeStyle = colors.ink;
-        ctx.lineWidth = s.r * 0.8;
-        ctx.beginPath(); ctx.moveTo(x - s.r * 7, y); ctx.lineTo(x, y); ctx.stroke();
-      }
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function frame(now) {
-    raf = 0;
-    if (!running) return;
-    if (now - last >= 32) {
-      draw(now);
-      last = now;
-    }
-    raf = requestAnimationFrame(frame);
-  }
-
-  function start() {
-    if (bootPending) return;
-    if (reduce) { draw(performance.now()); return; }
-    if (running) return;
-    running = true;
-    last = 0;
-    raf = requestAnimationFrame(frame);
-  }
-
-  function stop() {
-    running = false;
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
-  }
-
-  function endBoot() {
-    if (!bootPending) return;
-    bootPending = false;
-    var r = hero.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < window.innerHeight) start();
-  }
-  window.addEventListener('ld-bootdone', endBoot, { once: true });
-  setTimeout(function () {
-    if (bootPending) {
-      root.classList.remove('ld-boot');
-      endBoot();
-    }
-  }, 1900);
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) start(); else stop();
-      }
-    }, { threshold: 0.01 }).observe(hero);
-  } else {
-    start();
-  }
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stop();
-    else if (hero.getBoundingClientRect().bottom > 0) start();
-  });
-
-  window.addEventListener('resize', function () {
-    clearTimeout(window.__sfT);
-    window.__sfT = setTimeout(function () { resize(); if (!reduce) start(); }, 160);
-  });
-  if ('ResizeObserver' in window) {
-    var rt = 0;
-    new ResizeObserver(function () {
-      clearTimeout(rt);
-      rt = setTimeout(resize, 180);
-    }).observe(hero);
-  }
-  window.addEventListener('ld-themechange', function () {
-    readColors();
-    draw(performance.now());
-  });
-  if ('MutationObserver' in window) {
-    new MutationObserver(function () {
-      readColors();
-      draw(performance.now());
-    }).observe(root, { attributes: true, attributeFilter: ['data-mode', 'data-palette'] });
-  }
-
-  readColors();
-  resize();
-  if (reduce) draw(performance.now());
-  else if (!bootPending) start();
-})();
-</script>
-</body>
-</html>
+  <div class="coverFoot">
+   <ul class="apertureMeta" aria-label="全书概览">
+    <li><b>8</b> 卷</li><li><b>178</b> 互动课堂</li><li><b>1,330</b> 原文小节</li>
+   </ul>
+   <a href="#lessons" class="scrollCue"><i aria-hidden="true"></i>向下探索</a>
+   <div class="coverScene">
+    <a href="vol7/L6-16.html#s-L6-16-06" data-v5-class="L6-16" title="进入第七卷课堂，了解事件视界">
+     <small lang="en">EVENT HORIZON</small><span>序章 · 事件视界</span>
+    </a>
+    <button type="button" id="filmMotion">改用静态观览</button>
+   </div>
+  </div>
+ </div>
+</div>
+<section id="lessons" data-frame="02" class="nineChapter nine-waveset" aria-labelledby="nineTitle1" data-aperture="signal"><div class="wrap nineGrid"><div class="nineCopy"><div class="nineKicker"><span>第 01 卷 / 从数轴到波</span><span>天幕 · 月面</span></div><h2 id="nineTitle1">两列波，能<span>相消吗？</span></h2><p>两列波同频、同向。先把相位差调到 180°，再把第二列的振幅减半。</p><small class="apertureCode">01 / SUPERPOSITION</small></div><div class="nineBench"><div class="nineMode"><i></i>波的叠加</div><div class="nineExperiment nineWave" id="waveComparison"><div class="v5Wave cinemaInstrument" data-v5-card="orbit"><div id="waveStage">
+<div class="v5StageTop"><span><i aria-hidden="true"></i> 二维观测</span><span>同频 · 同向</span></div>
+<h3>两列波的叠加</h3>
+<p class="v5StageHint">先试等幅时的 180°，再把第二列振幅减半。</p>
+<div class="v5Plot"><svg id="wave" viewBox="0 0 900 186" aria-hidden="true"><path class="v5Zero" d="M0 93H900"/><path class="v5First" data-wave="1" d="M0.0 93.00 L8.0 86.94 L16.1 81.07 L24.1 75.56 L32.1 70.57 L40.2 66.26 L48.2 62.75 L56.3 60.16 L64.3 58.56 L72.3 58.00 L80.4 58.49 L88.4 60.03 L96.4 62.56 L104.5 66.01 L112.5 70.27 L120.5 75.22 L128.6 80.70 L136.6 86.56 L144.6 92.61 L152.7 98.67 L160.7 104.56 L168.8 110.10 L176.8 115.13 L184.8 119.49 L192.9 123.05 L200.9 125.70 L208.9 127.37 L217.0 128.00 L225.0 127.57 L233.0 126.10 L241.1 123.63 L249.1 120.24 L257.1 116.03 L265.2 111.12 L273.2 105.66 L281.3 99.83 L289.3 93.79 L297.3 87.72 L305.4 81.81 L313.4 76.24 L321.4 71.18 L329.5 66.77 L337.5 63.16 L345.5 60.44 L353.6 58.71 L361.6 58.01 L369.6 58.37 L377.7 59.77 L385.7 62.18 L393.8 65.51 L401.8 69.68 L409.8 74.55 L417.9 79.97 L425.9 85.79 L433.9 91.82 L442.0 97.89 L450.0 103.82 L458.0 109.41 L466.1 114.51 L474.1 118.97 L482.1 122.64 L490.2 125.41 L498.2 127.21 L506.3 127.97 L514.3 127.68 L522.3 126.35 L530.4 124.00 L538.4 120.73 L546.4 116.61 L554.5 111.79 L562.5 106.39 L570.5 100.60 L578.6 94.57 L586.6 88.50 L594.6 82.56 L602.7 76.94 L610.7 71.80 L618.8 67.30 L626.8 63.58 L634.8 60.74 L642.9 58.88 L650.9 58.04 L658.9 58.27 L667.0 59.54 L675.0 61.81 L683.0 65.03 L691.1 69.10 L699.1 73.88 L707.1 79.24 L715.2 85.02 L723.2 91.04 L731.3 97.11 L739.3 103.07 L747.3 108.71 L755.4 113.89 L763.4 118.43 L771.4 122.21 L779.5 125.11 L787.5 127.03 L795.5 127.93 L803.6 127.78 L811.6 126.58 L819.6 124.36 L827.7 121.20 L835.7 117.19 L843.8 112.44 L851.8 107.12 L859.8 101.36 L867.9 95.35 L875.9 89.28 L883.9 83.31 L892.0 77.64 L900.0 72.43"/><path class="v5Second" data-wave="2" d="M0.0 58.00 L8.0 58.53 L16.1 60.10 L24.1 62.66 L32.1 66.13 L40.2 70.42 L48.2 75.39 L56.3 80.89 L64.3 86.75 L72.3 92.80 L80.4 98.86 L88.4 104.74 L96.4 110.27 L104.5 115.28 L112.5 119.61 L120.5 123.15 L128.6 125.77 L136.6 127.40 L144.6 128.00 L152.7 127.54 L160.7 126.04 L168.8 123.54 L176.8 120.12 L184.8 115.88 L192.9 110.95 L200.9 105.48 L208.9 99.64 L217.0 93.59 L225.0 87.52 L233.0 81.63 L241.1 76.07 L249.1 71.02 L257.1 66.64 L265.2 63.06 L273.2 60.37 L281.3 58.67 L289.3 58.01 L297.3 58.40 L305.4 59.84 L313.4 62.27 L321.4 65.64 L329.5 69.82 L337.5 74.71 L345.5 80.15 L353.6 85.98 L361.6 92.02 L369.6 98.09 L377.7 104.00 L385.7 109.59 L393.8 114.67 L401.8 119.10 L409.8 122.74 L417.9 125.48 L425.9 127.25 L433.9 127.98 L442.0 127.66 L450.0 126.29 L458.0 123.91 L466.1 120.61 L474.1 116.47 L482.1 111.62 L490.2 106.21 L498.2 100.40 L506.3 94.37 L514.3 88.30 L522.3 82.37 L530.4 76.76 L538.4 71.64 L546.4 67.17 L554.5 63.47 L562.5 60.66 L570.5 58.83 L578.6 58.04 L586.6 58.29 L594.6 59.59 L602.7 61.90 L610.7 65.15 L618.8 69.24 L626.8 74.05 L634.8 79.42 L642.9 85.21 L650.9 91.23 L658.9 97.31 L667.0 103.25 L675.0 108.89 L683.0 114.05 L691.1 118.57 L699.1 122.32 L707.1 125.18 L715.2 127.08 L723.2 127.94 L731.3 127.76 L739.3 126.52 L747.3 124.27 L755.4 121.08 L763.4 117.04 L771.4 112.28 L779.5 106.94 L787.5 101.17 L795.5 95.16 L803.6 89.08 L811.6 83.12 L819.6 77.46 L827.7 72.27 L835.7 67.70 L843.8 63.90 L851.8 60.97 L859.8 59.01 L867.9 58.08 L875.9 58.20 L883.9 59.37 L892.0 61.55 L900.0 64.68"/><path class="v5Sum" data-wave="sum" d="M0.0 58.00 L8.0 52.47 L16.1 48.17 L24.1 45.21 L32.1 43.70 L40.2 43.68 L48.2 45.14 L56.3 48.05 L64.3 52.31 L72.3 57.80 L80.4 64.36 L88.4 71.77 L96.4 79.83 L104.5 88.29 L112.5 96.88 L120.5 105.36 L128.6 113.47 L136.6 120.96 L144.6 127.61 L152.7 133.21 L160.7 137.60 L168.8 140.64 L176.8 142.25 L184.8 142.37 L192.9 141.00 L200.9 138.18 L208.9 134.00 L217.0 128.58 L225.0 122.09 L233.0 114.73 L241.1 106.70 L249.1 98.27 L257.1 89.67 L265.2 81.18 L273.2 73.04 L281.3 65.50 L289.3 58.79 L297.3 53.12 L305.4 48.65 L313.4 45.51 L321.4 43.81 L329.5 43.60 L337.5 44.87 L345.5 47.60 L353.6 51.69 L361.6 57.03 L369.6 63.46 L377.7 70.78 L385.7 78.76 L393.8 87.18 L401.8 95.78 L409.8 104.28 L417.9 112.45 L425.9 120.04 L433.9 126.80 L442.0 132.55 L450.0 137.10 L458.0 140.33 L466.1 142.12 L474.1 142.43 L482.1 141.26 L490.2 138.62 L498.2 134.61 L506.3 129.35 L514.3 122.99 L522.3 115.72 L530.4 107.77 L538.4 99.37 L546.4 90.78 L554.5 82.26 L562.5 74.06 L570.5 66.43 L578.6 59.61 L586.6 53.79 L594.6 49.15 L602.7 45.84 L610.7 43.95 L618.8 43.54 L626.8 44.62 L634.8 47.16 L642.9 51.09 L650.9 56.28 L658.9 62.57 L667.0 69.79 L675.0 77.70 L683.0 86.08 L691.1 94.67 L699.1 103.20 L707.1 111.43 L715.2 119.10 L723.2 125.98 L731.3 131.87 L739.3 136.59 L747.3 139.99 L755.4 141.97 L763.4 142.48 L771.4 141.49 L779.5 139.04 L787.5 135.20 L795.5 130.09 L803.6 123.86 L811.6 116.70 L819.6 108.82 L827.7 100.47 L835.7 91.89 L843.8 83.34 L851.8 75.09 L859.8 67.37 L867.9 60.43 L875.9 54.48 L883.9 49.68 L892.0 46.19 L900.0 44.11"/></svg></div>
+<div class="v5Legend"><span class="v5K1">第一列</span><span class="v5K2">第二列（虚线）</span><b class="v5KA">合成振幅 <output id="amp" aria-live="off">1.41 A</output></b></div>
+<div class="v5Inputs"><label for="phase">相位差 <output id="angle" aria-live="off">90°</output></label><input id="phase" type="range" min="0" max="360" value="90" disabled>
+<label for="secondAmplitude">第二列振幅 <output id="ratio" aria-live="off">1.00 A</output></label><input id="secondAmplitude" type="range" min="0" max="100" value="100" disabled></div>
+<div class="v5Presets" role="group" aria-label="波形快捷操作"><button type="button" data-p="0" disabled>0°</button><button type="button" data-p="180" disabled>180°</button><button type="button" data-p="360" disabled>360°</button><button type="button" id="halfWave" disabled>振幅减半</button></div>
+<p id="why" class="v5Evidence">A 为第一列振幅。此刻合成振幅约为第一列的 1.41 倍。</p><span class="v5SrOnly" id="waveResultAnnouncement" role="status"></span><p id="waveReplayNotice" class="v5Replay" role="status"></p>
+<noscript><p>这是 90° 的静态对照。若等幅且反相，每点的位移相反，合成振幅为零；若第二列减半，剩下 0.50 A。</p></noscript>
+<div class="v5StageActions"><a id="waveEnter" href="sample/L0-15.html">进《一列波，四个字母》 ↗</a><button type="button" id="motion" data-v5-icon="play" disabled>播放波形</button><button type="button" id="stepWave" data-v5-icon="step" disabled>前进一步</button><button type="button" id="resetWave" data-v5-icon="reset" disabled>复位</button></div>
+<div id="waveShare" hidden><details id="waveSharePanel"><summary>分享这个实验状态</summary><p>只分享已显示的相位差和相对振幅，不包含笔记、答案或学习记录。</p><label for="waveShareValue">可复现链接</label><div class="v5ShareInput"><input id="waveShareValue" type="url" readonly><button type="button" id="waveCopy" data-v5-icon="link">复制</button></div><p role="status" id="waveShareStatus"></p></details></div>
+</div></div></div><div class="nineLinks"><a href="sample/L0-15.html#s-L0-15-02" data-v5-class="L0-15">读对应课节 <span aria-hidden="true">↗</span></a><a href="sample/index.html">进入本卷 <span aria-hidden="true">→</span></a><a class="apertureSource" href="sample/L0-15.html#s-L0-15-02">读原文 <span aria-hidden="true">↗</span></a></div></div><div class="nineSkyNote" aria-hidden="true"><span>02 / 09</span><span>月面</span></div></div></section>
+<section id="volume-2" data-frame="03" class="nineChapter nine-calculus" aria-labelledby="nineTitle2" data-aperture="reticle"><div class="wrap nineGrid"><div class="nineCopy"><div class="nineKicker"><span>第 02 卷 / 从极限到方程</span><span>天幕 · 彗星</span></div><h2 id="nineTitle2">瞬时速度，<span>怎么量？</span></h2><p>把 B 点推向 A 点。两点重合时，割线和切线各怎样？</p><small class="apertureCode">02 / LIMIT</small></div><div class="nineBench"><div class="nineMode"><i></i>割线与切线</div><div class="nineExperiment"><div class="nineUnit" data-nine-lab="2"><noscript><p>启用 JavaScript 后可拖点并区分割线与切线。</p></noscript></div></div><div class="nineLinks"><a href="vol2/L1-03.html#s-L1-03-03" data-v5-class="L1-03">读对应课节 <span aria-hidden="true">↗</span></a><a href="vol2/index.html">进入本卷 <span aria-hidden="true">→</span></a><a class="apertureSource" href="vol2/L1-03.html#s-L1-03-03">读原文 <span aria-hidden="true">↗</span></a></div></div><div class="nineSkyNote" aria-hidden="true"><span>03 / 09</span><span>彗星</span></div></div></section>
+<section id="volume-3" data-frame="04" class="nineChapter nine-orbit" aria-labelledby="nineTitle3" data-aperture="orbit"><div class="wrap nineGrid"><div class="nineCopy"><div class="nineKicker"><span>第 03 卷 / 从约束到相空间</span><span>天幕 · 环行星</span></div><h2 id="nineTitle3">飞得更快，<span>扫得更多？</span></h2><p>在近日点和远日点附近各取一段等长的时间，比较扫过的面积。</p><small class="apertureCode">03 / ORBIT</small></div><div class="nineBench"><div class="nineMode"><i></i>等时扫掠</div><div class="nineExperiment"><div class="nineUnit" data-nine-lab="3"><noscript><p>启用 JavaScript 后可选择等时段并测量面积。</p></noscript></div></div><div class="nineLinks"><a href="vol3/L2-10.html#s-L2-10-04" data-v5-class="L2-10">读对应课节 <span aria-hidden="true">↗</span></a><a href="vol3/index.html">进入本卷 <span aria-hidden="true">→</span></a><a class="apertureSource" href="vol3/L2-10.html#s-L2-10-04">读原文 <span aria-hidden="true">↗</span></a></div></div><div class="nineSkyNote" aria-hidden="true"><span>04 / 09</span><span>环行星</span></div></div></section>
+<section id="volume-4" data-frame="05" class="nineChapter nine-harmonic" aria-labelledby="nineTitle4" data-aperture="spectral"><div class="wrap nineGrid"><div class="nineCopy"><div class="nineKicker"><span>第 04 卷 / 从复平面到特殊函数</span><span>天幕 · 双星</span></div><h2 id="nineTitle4">用正弦波，拼出<span>方波。</span></h2><p>逐项加入奇次谐波。跳变处的尖峰会变矮，还是只会变窄？</p><small class="apertureCode">04 / HARMONICS</small></div><div class="nineBench"><div class="nineMode"><i></i>谐波合成</div><div class="nineExperiment"><div class="nineUnit" data-nine-lab="4"><noscript><p>启用 JavaScript 后可叠加谐波。</p></noscript></div></div><div class="nineLinks"><a href="vol4/L3-07.html#s-L3-07-01" data-v5-class="L3-07">读对应课节 <span aria-hidden="true">↗</span></a><a href="vol4/index.html">进入本卷 <span aria-hidden="true">→</span></a><a class="apertureSource" href="vol4/L3-07.html#s-L3-07-03">读原文 <span aria-hidden="true">↗</span></a></div></div><div class="nineSkyNote" aria-hidden="true"><span>05 / 09</span><span>双星</span></div></div></section>
+<section id="volume-5" data-frame="06" class="nineChapter nine-relativity" aria-labelledby="nineTitle5" data-aperture="flight"><div class="wrap nineGrid"><div class="nineCopy"><div class="nineKicker"><span>第 05 卷 / 从光速到四维时空</span><span>天幕 · 中子星</span></div><h2 id="nineTitle5">两道闪光，谁先<span>发生？</span></h2><p>地面上的两道闪光同时发生。换到飞船上，比较它们的发生时刻。</p><small class="apertureCode">05 / SIMULTANEITY</small></div><div class="nineBench"><div class="nineMode"><i></i>参考系切换</div><div class="nineExperiment"><div class="nineUnit" data-nine-lab="5"><noscript><p>在地面系这两次闪光同时发生；启用 JavaScript 后可切换参考系。</p></noscript></div></div><div class="nineLinks"><a href="vol5/L4-02.html#s-L4-02-02" data-v5-class="L4-02">读对应课节 <span aria-hidden="true">↗</span></a><a href="vol5/index.html">进入本卷 <span aria-hidden="true">→</span></a><a class="apertureSource" href="vol5/L4-02.html#s-L4-02-02">读原文 <span aria-hidden="true">↗</span></a></div></div><div class="nineSkyNote" aria-hidden="true"><span>06 / 09</span><span>中子星</span></div></div></section>
+<section id="waves" data-frame="07" class="nineChapter nine-field" aria-labelledby="nineTitle6" data-aperture="station"><div class="wrap nineGrid"><div class="nineCopy"><div class="nineKicker"><span>第 06 卷 / 从场到电磁波</span><span>天幕 · 创生之柱</span></div><h2 id="nineTitle6">光要走<span>多久？</span></h2><p>移动乙站，推进时间，记录两站收到同一束光的先后顺序。</p><small class="apertureCode">06 / SIGNAL DELAY</small><details class="apertureCredit"><summary>创生之柱影像署名</summary><p>NASA、ESA、CSA、STScI。图像处理：Joseph DePasquale、Anton Koekemoer、Alyssa Pagan（STScI）。这里为裁切、调色和人工暗区延展的视觉背景；不用于实验测量。 <a href="https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/">查看 Webb 原图</a></p></details></div><div class="nineBench"><div class="nineMode"><i></i>光的传播</div><div class="nineExperiment nineReceiver"><span id="v5Cross" class="nineAnchor"></span><div id="homeObservatory" class="hobsStation" data-v5-card="orbit">
+   <div class="hobsStationTop"><span><i></i> LIVE MODEL <b>真空 · 平直时空</b></span><span>发射源 / 甲 / 乙</span></div>
+   <div class="hobsViewport" data-hobs-stage>
+    <canvas width="900" height="470" data-hobs-canvas aria-hidden="true"></canvas>
+    <span class="hobsViewportKey" aria-hidden="true">MODEL SPACE <b>×</b> SIGNAL TIME</span>
+    <noscript><p>甲距 1 光秒，乙距 2 光秒。两站分别在模型时刻 1 s、2 s 收光。</p></noscript>
+   </div>
+   <div class="hobsMeasures">
+    <div><span>01 / 乙站距离</span><output data-hobs-distance-out for="hobsDistance">2.00 光秒</output></div>
+    <div><span>02 / 模型时刻</span><output data-hobs-time-out for="hobsTime">0.00 s</output></div>
+    <div><span>03 / 乙站预计收光</span><output data-hobs-arrival for="hobsDistance">2.00 s</output></div>
+    <div class="hobsReceipts"><span data-hobs-a-status>甲站 · 等待收光</span><span data-hobs-b-status>乙站 · 等待收光</span></div>
+    <p class="hobsEvent" data-hobs-event>已发出；甲、乙等待收光。</p>
+   </div>
+   <div class="hobsControlGrid">
+    <div><label for="hobsDistance">移动乙站 <small>物理距离</small></label><input id="hobsDistance" data-hobs-distance type="range" min=".5" max="3" step=".1" value="2" disabled></div>
+    <div><label for="hobsTime">模型时间轴 <small>0–4 秒</small></label><input id="hobsTime" data-hobs-time type="range" min="0" max="4" step=".05" value="0" disabled></div>
+   </div>
+   <div class="hobsButtons"><button type="button" data-hobs-play disabled>播放</button><button type="button" data-hobs-step disabled>前进一步</button><button type="button" data-hobs-reset disabled>时间归零</button><button type="button" data-hobs-view disabled>旋转镜头</button></div>
+   <details class="hobsHistory"><summary>查看本次事件顺序</summary><ol data-hobs-history><li>0 秒 · 原点发出光脉冲</li></ol></details>
+   <p class="v5SrOnly" role="status" data-hobs-status></p>
+  </div><div class="nineFilm"><details id="homeFilmDisclosure">
+    <summary>
+     <img src="v5/spacetime/media/retarded-light-poster.webp?release=d00659b3c84f" width="960" height="540" loading="lazy" alt="">
+     <span class="hobsFilmBadge">15 秒 <i></i> 原创影像</span>
+     <span class="hobsFilmAction"><b aria-hidden="true">▶</b><span>观看《两座探测站》</span></span>
+    </summary>
+    <video controls playsinline preload="none" poster="v5/spacetime/media/retarded-light-poster.webp?release=d00659b3c84f" aria-label="两座探测站，多久收到光？">
+     <source src="v5/spacetime/media/retarded-light.webm?release=d00659b3c84f" type="video/webm">
+     <track kind="captions" src="v5/spacetime/media/retarded-light.vtt?release=d00659b3c84f" srclang="zh" label="简体中文" default>
+     <p>你的浏览器不支持该视频。下方有文字解说。</p>
+    </video>
+    <p class="hobsFilmTranscript">片中甲＝1 光秒、乙＝2 光秒，分别在发射后 1 秒和 2 秒收到光。它不是上面滑块的回放。</p>
+   </details></div></div><div class="nineLinks"><a href="vol6/L5-01.html#s-L5-01-01" data-v5-class="L5-01">读对应课节 <span aria-hidden="true">↗</span></a><a href="vol6/index.html">进入本卷 <span aria-hidden="true">→</span></a><a class="apertureSource" href="vol6/L5-01.html#s-L5-01-01">读原文 <span aria-hidden="true">↗</span></a></div></div><div class="nineSkyNote" aria-hidden="true"><span>07 / 09</span><span>创生之柱</span></div></div></section>
+<section id="volume-7" data-frame="08" class="nineChapter nine-geometry" aria-labelledby="nineTitle7" data-aperture="chart"><div class="wrap nineGrid"><div class="nineCopy"><div class="nineKicker"><span>第 07 卷 / 从等效原理到弯曲时空</span><span>天幕 · 引力透镜</span></div><h2 id="nineTitle7">弧和弦，<span>相差多远？</span></h2><p>固定两点，对比球面上的短大圆弧和穿过球体的直弦。</p><small class="apertureCode">07 / GEODESIC</small></div><div class="nineBench"><div class="nineMode"><i></i>球面测地</div><div class="nineExperiment"><div class="nineUnit" data-nine-lab="7"><noscript><p>启用 JavaScript 可改半径和夹角。</p></noscript></div></div><div class="nineLinks"><a href="vol7/L6-05.html#s-L6-05-01" data-v5-class="L6-05">读对应课节 <span aria-hidden="true">↗</span></a><a href="vol7/index.html">进入本卷 <span aria-hidden="true">→</span></a><a class="apertureSource" href="vol7/L6-05.html#s-L6-05-06">读原文 <span aria-hidden="true">↗</span></a></div></div><div class="nineSkyNote" aria-hidden="true"><span>08 / 09</span><span>引力透镜</span></div></div></section>
+<section id="books" data-frame="09" class="nineChapter nine-gravity" aria-labelledby="nineTitle8" data-aperture="strain"><div class="wrap nineGrid"><div class="nineCopy"><div class="nineKicker"><span>第 08 卷 / 从作用量到场方程</span><span>天幕 · 螺旋星系</span></div><h2 id="nineTitle8">引力波怎样<span>拉伸圆环？</span></h2><p>切换 ＋ 和 × 偏振，再推进半个周期。哪个方向由伸长变成缩短？</p><small class="apertureCode">08 / STRAIN</small></div><div class="nineBench"><div class="nineMode"><i></i>引力波偏振</div><div class="nineExperiment"><div class="nineUnit" data-nine-lab="8"><noscript><p>启用 JavaScript 可切换偏振与相位。</p></noscript></div></div><div class="nineLinks"><a href="vol8/L7-10.html#s-L7-10-02" data-v5-class="L7-10">读对应课节 <span aria-hidden="true">↗</span></a><a href="vol8/index.html">进入本卷 <span aria-hidden="true">→</span></a><a class="apertureSource" href="vol8/L7-10.html#s-L7-10-02">读原文 <span aria-hidden="true">↗</span></a></div></div><div class="nineSkyNote" aria-hidden="true"><span>09 / 09</span><span>螺旋星系</span></div></div><div class="wrap nineAppendix">
+   <div class="nineAppendixLinks"><a href="#me">我的学习 ↗</a><a href="search.html">全文搜索 ↗</a><a href="symbols.html">符号表 ↗</a><a href="#home">回到封面 ↑</a></div>
+   <details id="nineIndex"><summary>八卷目录与课程索引</summary>
+<div class="volumeLibrary">
+<h3 class="libraryTitle">八卷目录</h3>
+<div id="volumes" aria-label="八卷教材目录">
+<a class="reel" data-film="0" href="sample/index.html"><span class="volumeArt" aria-hidden="true"></span><small>VOL. 01 ── 30 节</small><strong>从数轴到波</strong><span class="goVolume" aria-hidden="true">↗</span></a>
+<a class="reel" data-film="1" href="vol2/index.html"><span class="volumeArt" aria-hidden="true"></span><small>VOL. 02 ── 28 节</small><strong>从极限到方程</strong><span class="goVolume" aria-hidden="true">↗</span></a>
+<a class="reel" data-film="2" href="vol3/index.html"><span class="volumeArt" aria-hidden="true"></span><small>VOL. 03 ── 19 节</small><strong>从约束到相空间</strong><span class="goVolume" aria-hidden="true">↗</span></a>
+<a class="reel" data-film="3" href="vol4/index.html"><span class="volumeArt" aria-hidden="true"></span><small>VOL. 04 ── 23 节</small><strong>从复平面到特殊函数</strong><span class="goVolume" aria-hidden="true">↗</span></a>
+<a class="reel" data-film="4" href="vol5/index.html"><span class="volumeArt" aria-hidden="true"></span><small>VOL. 05 ── 23 节</small><strong>从光速到四维时空</strong><span class="goVolume" aria-hidden="true">↗</span></a>
+<a class="reel" data-film="5" href="vol6/index.html"><span class="volumeArt" aria-hidden="true"></span><small>VOL. 06 ── 23 节</small><strong>从场到电磁波</strong><span class="goVolume" aria-hidden="true">↗</span></a>
+<a class="reel" data-film="6" href="vol7/index.html"><span class="volumeArt" aria-hidden="true"></span><small>VOL. 07 ── 22 节</small><strong>从等效原理到弯曲时空</strong><span class="goVolume" aria-hidden="true">↗</span></a>
+<a class="reel" data-film="7" href="vol8/index.html"><span class="volumeArt" aria-hidden="true"></span><small>VOL. 08 ── 10 节</small><strong>从作用量到场方程</strong><span class="goVolume" aria-hidden="true">↗</span></a></div>
+</div>
+<div id="finder" hidden>
+<h3>查找课程</h3>
+<div class="filters"><input id="query" type="search" aria-label="检索全书" placeholder="输入标题、知识点或课号，如 光速、L1-03">
+<select id="volume" aria-label="按卷筛选"><option value="">全部八卷</option></select>
+<button id="only" aria-pressed="false" hidden>只看互动课</button><button id="clear">清空</button></div>
+<div class="line"><p role="status" id="matches"></p><a href="#volumes">按卷探索 ↑</a></div>
+<div id="results"></div><button id="more">加载更多 ↓</button></div>
+<div class="readerLinks"><a href="search.html">检索教材正文 ↗</a><a href="symbols.html">查看符号表 ↗</a><a href="spec.html">阅读与操作说明 ↗</a></div>
+<div id="cards"></div><button id="moreLessons" aria-controls="cards" hidden>查看全部互动短课</button><div id="atlas" hidden></div>
+<div class="v5-previewNote" role="region" aria-label="V5 发布与反馈"><div><strong>V5.0 正式版</strong><p>免费阅读八卷教材和 178 节课堂。勘误与出处持续维护。</p></div><a id="v5PreviewFeedback" href="https://github.com/weiyu199173/landau-v5/issues/new" target="_blank" rel="noopener noreferrer">反馈问题 ↗</a></div></details>
+   <div id="cine-end"><p class="journey-credit">封面与各幕天体为艺术构想，画面不代表真实尺度或演化顺序。创生之柱近红外观测：<a href="https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/">NASA、ESA、CSA、STScI</a>（调色及剪裁）；其余天体为概念影像。</p></div></div></section>
+</main>
+<main id="desk" data-v5-scene="orbit" hidden>
+<div class="bar"><button id="toc" data-v5-icon="outline" aria-controls="left" aria-expanded="false">目录</button><b id="crumb"></b><button id="focusMode" data-v5-icon="focus">专注</button><button id="tools" data-v5-icon="tools" aria-controls="right" aria-expanded="false">工具栏</button></div>
+<div class="readingModes" role="group" aria-label="阅读方式">
+<button data-read="guide">互动导学</button><button data-read="text">教材原文</button><button data-read="pair">对照阅读</button>
+<button id="pinText">定位原文段落</button><a id="fullText">独立阅读 ↗</a></div>
+<div class="columns"><aside id="left" aria-label="本课步骤与目录"></aside><article id="paper" tabindex="-1"></article><div id="original"></div><aside id="right" aria-label="课堂工具"></aside></div></main>
+<noscript>互动实验需要 JavaScript。<a href="sample/index.html">阅读第一卷</a></noscript>
+<script src="v5/experience.js?release=d00659b3c84f"></script>
+<script src="v4/catalog.js?release=d00659b3c84f"></script>
+<script src="v4/learning.js?release=d00659b3c84f"></script>
+<script src="v4/center.js?release=d00659b3c84f"></script>
+<script src="v4/courses.js?release=d00659b3c84f"></script>
+<script src="v4/experiments.js?release=d00659b3c84f"></script>
+<script src="sample/assets/katex.min.js?release=d00659b3c84f"></script><script src="v4/math.js?release=d00659b3c84f"></script><script src="v4/reading.js?release=d00659b3c84f"></script>
+<script src="v4/cinema.js?release=d00659b3c84f"></script><script src="v5/classroom-extra.js?release=d00659b3c84f"></script><script src="v5/vol1-wave-sequencer.js?release=d00659b3c84f"></script><script src="v5/vol2-labs.js?release=d00659b3c84f"></script><script src="v5/vol3-labs.js?release=d00659b3c84f"></script><script src="v5/vol4-labs.js?release=d00659b3c84f"></script><script src="v5/vol5-labs.js?release=d00659b3c84f"></script><script src="v5/vol6-labs.js?release=d00659b3c84f"></script><script src="v5/vol7-labs.js?release=d00659b3c84f"></script><script src="v5/vol8-labs.js?release=d00659b3c84f"></script><script src="v5/classrooms.js?release=d00659b3c84f"></script><script src="v4/studio.js?release=d00659b3c84f"></script>
+<script src="v5/worksheets.generated.js?release=d00659b3c84f"></script>
+<script src="v5/lesson-map.generated.js?release=d00659b3c84f"></script>
+<script src="v5/authored.generated.js?release=d00659b3c84f"></script>
+<script src="v5/section-checks.js?release=d00659b3c84f"></script>
+<script src="v5/reading-map.js?release=d00659b3c84f"></script>
+<script src="v5/review-preview.js?release=d00659b3c84f"></script>
+<script src="v5/home-cinema.js?release=d00659b3c84f"></script><script defer src="v5/scene-system.js?release=d00659b3c84f"></script><script defer src="v5/spacetime/models.js?release=d00659b3c84f"></script>
+<script defer src="v5/spacetime/geometry.js?release=d00659b3c84f"></script>
+<script defer src="v5/spacetime/player.js?release=d00659b3c84f"></script>
+<script defer src="v5/spacetime/classroom.js?release=d00659b3c84f"></script>
+<script defer src="v5/home-observatory.js?release=d00659b3c84f"></script>
+<script defer src="v5/home-journey.js?release=d00659b3c84f"></script>
+<script defer src="v5/celestial-motion.js?release=d00659b3c84f"></script>
+<script defer src="v5/finale.js?release=d00659b3c84f"></script>
+<script defer src="v5/nine-labs-234.js?release=d00659b3c84f"></script>
+<script defer src="v5/nine-labs-5.js?release=d00659b3c84f"></script>
+<script defer src="v5/nine-labs-78.js?release=d00659b3c84f"></script>
+</body></html>

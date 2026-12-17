@@ -1,0 +1,9 @@
+/* APERTURE: shared art direction. No imagery, font downloads or motion. */
+:root{
+ --ap-void:#080b12;--ap-panel:#101722;--ap-panel-raised:#172130;--ap-edge:#465366;
+ --ap-paper:#f4efe5;--ap-muted:#bfcbda;--ap-gold:#eacd9e;--ap-signal:#a7e1e7;
+ --ap-line:#adbdce3d;--ap-shadow:0 14px 32px -24px #010409e8;
+ --ap-serif:"Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun,Georgia,serif;
+ --ap-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+ --ap-gutter:clamp(14px,3.4vw,42px);
+}

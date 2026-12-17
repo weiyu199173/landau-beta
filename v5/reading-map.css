@@ -1,0 +1,30 @@
+#desk .v5-mapToggle[hidden],.v5-mapPanel[hidden]{display:none!important}
+#desk .v5-mapToggle{font:inherit;white-space:nowrap}
+.v5-mapPanel{position:fixed;z-index:100;inset-block-start:var(--v5-map-top,195px);inset-inline-end:max(12px,env(safe-area-inset-right));width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - var(--v5-map-top,195px) - 10px);overflow:auto;padding:16px;box-sizing:border-box;color:#e6f4fa;background:#101f30;border:1px solid #7995a8;border-radius:14px;box-shadow:0 12px 44px #02101bdd}
+.v5-mapHeading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.v5-mapPanel h2{font-size:1.05rem;margin:0}
+.v5-mapPanel p,.v5-pathways p{color:#b9c9d9;font-size:.9rem}
+.v5-mapList,.v5-path li p{padding:0;margin:.25rem 0}
+.v5-mapList{list-style:none}
+.v5-mapList a{display:block;padding:9px 7px;min-height:24px;color:#c4f8ef;border-radius:5px}
+.v5-mapNumber{display:inline-block;min-width:2.5ch;margin-inline-end:.55rem;color:#a6bccd;font-variant-numeric:tabular-nums}
+.v5-pathways{margin:28px 0;padding:20px;border:1px solid #506679;border-radius:12px;background:#0c1a2df0}
+.v5-pathways h3{margin:0;font-size:1.2rem}
+.v5-pathGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.v5-path{padding:14px;border:1px solid #5b738a;border-radius:9px;background:#11233a;color:#ebf6ff}
+.v5-path summary{cursor:pointer;color:#d5fbf0;font-weight:600}
+.v5-path a{color:#a0f7e9}
+.v5-path li+li{margin-top:7px}
+.v5-mapPanel :focus-visible,.v5-pathways :focus-visible,#desk .v5-mapToggle:focus-visible{outline:2px solid #9ef6e9;outline-offset:2px}
+@media(max-width:620px){
+  #desk .readingModes.v5-mapAvailable #pinText,#desk .readingModes.v5-mapAvailable #fullText,#desk .readingModes.v5-mapAvailable .v5-mapToggle{grid-column:span 2;min-width:0;font-size:11px;padding-inline:3px}
+}
+@media print{.v5-mapPanel,.v5-mapToggle,.v5-pathways{display:none!important}}
+
+#paper .v5-worksheet{margin:1rem 0;padding:12px;border:1px solid #638094;border-radius:10px;background:#0d2035;color:#e6f4fa}
+#paper .v5-worksheet summary{cursor:pointer;color:#b7f5e9;font-weight:600}
+#paper .v5-worksheet a{color:#a0f7e9}
+#paper .v5-worksheet li+li{margin-top:.8rem}
+#paper .v5-worksheet li p{margin:.35rem 0}
+
+#paper .v5-practiceLink{display:table;margin:.75rem 0;color:#a0f7e9;font-size:.9rem;font-weight:600}

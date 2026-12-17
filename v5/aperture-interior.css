@@ -1,0 +1,81 @@
+@import url("../assets/aperture-tokens.css");
+/* Shared visual rhythm, not the homepage's cinematic machinery. */
+@media screen{
+ body.study .v5Header,body:has(#me:not([hidden])) .v5Header{background:#0a0e17f5;border-color:var(--ap-line);box-shadow:none}
+ body.study .v5Header .brand i,body:has(#me:not([hidden])) .v5Header .brand i{color:var(--ap-gold);text-shadow:none}
+ #desk .bar,#desk .readingModes{background:var(--ap-void);border-color:var(--ap-line);box-shadow:none}
+ #desk .bar{gap:6px}
+ #desk .bar b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #desk .bar button,#desk .readingModes :is(a,button){border-radius:4px;min-height:44px}
+ #desk .readingModes [aria-pressed=true]{background:var(--ap-gold);border-color:var(--ap-gold);color:#1d1810}
+ #desk #paper{background:linear-gradient(170deg,#151d2b,#0b111b 530px);color:var(--ap-paper)}
+ #desk :is(#left,#right){background:linear-gradient(145deg,#161f2b,#0c131e);border-color:var(--ap-edge)}
+ #desk #paper :is(.coursePlate,.lab,.objective,.v5-worksheet,.v5-sectionCheck),#right .insight,#me :is(.week,.nextUp,.meRow){
+  border-radius:5px 15px 5px 5px;box-shadow:var(--ap-shadow)
+ }
+ #desk #paper :is(.coursePlate,.objective,.v5-worksheet,.v5-sectionCheck),#right .insight,#me :is(.week,.meRow){border-color:var(--ap-edge)}
+ #desk #paper .eq{border-inline-start-color:var(--ap-gold);background:linear-gradient(100deg,#1d2737,#141c2a)}
+ #desk #paper h2,#me h1,#me h2{font-family:var(--ap-serif);letter-spacing:0}
+ #desk :is(button,a,input,summary,textarea,select):focus-visible,#me :is(button,a,input,summary,textarea,select):focus-visible{
+  outline-color:var(--ap-gold)
+ }
+ #desk :is(#paper,#left,#right,#original){overscroll-behavior:contain}
+ #paper :is(.eq,.mathRun){overscroll-behavior-inline:contain}
+ #paper :is(.lab,.choices,.eq){min-width:0;max-width:100%}
+ #me .days{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #me .meTabs a{border-radius:4px}
+}
+@media screen and (max-width:800px){
+ #desk .readingModes button,#desk .readingModes a{min-width:0;padding-inline:3px;text-align:center;line-height:1.16}
+ #desk #paper{padding-inline:clamp(12px,4vw,30px);padding-block-end:max(50px,env(safe-area-inset-bottom))}
+ #desk #paper :is(h2,h3){overflow-wrap:anywhere}
+ #desk #paper :is(.lab,.v5-worksheet,.v5-sectionCheck){padding-inline:clamp(10px,3vw,19px)}
+ #desk #paper :is(.choices button,summary){min-height:44px}
+ #desk #paper input[type=range]{min-height:32px;touch-action:pan-y}
+ #desk #paper :is(input:not([type=range]),textarea,select),#right :is(select,textarea),#me :is(input,textarea,select){font-size:16px}
+}
+@media screen and (max-width:800px) and (max-height:480px) and (orientation:landscape){
+ #desk .readingModes{grid-template-columns:repeat(5,minmax(0,1fr));height:50px}
+ #desk .readingModes :is(button,a),#desk #pinText,#desk #fullText{grid-column:auto}
+ #desk{--v5-modes:50px}
+}
+
+/* The workbench owns one viewport; only its reading surfaces can scroll. */
+@media screen{
+ body.study #desk:not([hidden]){
+  position:fixed;inset:var(--v5-header) 0 0;
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--v5-bar) var(--v5-modes) minmax(0,1fr)
+ }
+ #desk .bar{margin-top:0;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+ #desk .columns{height:auto;min-height:0;min-width:0}
+ #desk .columns :is(#paper,#original){min-height:0;min-width:0}
+ #desk .columns :is(#left,#right){overscroll-behavior:contain}
+ #desk .v5-mapHeading{position:sticky;top:0;background:var(--ap-panel);z-index:1}
+ #desk .v5-mapClose{min-height:44px;min-width:44px}
+ #desk .v5-mapPanel{border-radius:4px 13px 4px 4px;background:var(--ap-panel);border-color:var(--ap-edge);overscroll-behavior:contain}
+ #desk iframe{max-height:100%}
+}
+@media screen and (max-width:800px){
+ #desk .readingModes.v5-mapAvailable :is(#pinText,#fullText,.v5-mapToggle){grid-column:span 2;font-size:clamp(.72rem,2.8vw,.82rem)}
+ #desk[data-view=pair] #paper,#desk[data-view=pair] #original{flex:1 1 0}
+ #desk .columns #paper{scroll-padding-block:8px}
+ #desk .v5-mapPanel{inset:auto 8px max(8px,env(safe-area-inset-bottom));width:auto;max-height:min(70dvh,28rem);padding:0 12px 9px}
+ #desk .v5-mapHeading{padding-block:3px}
+}
+@media screen and (max-height:480px) and (orientation:landscape){
+ #desk .v5-mapPanel{inset:auto 8px max(8px,env(safe-area-inset-bottom));width:auto;max-height:75dvh;padding:0 12px 9px}
+ #desk .v5-mapHeading{padding-block:3px}
+}
+@media screen and (min-width:480px) and (max-width:800px) and (max-height:480px) and (orientation:landscape){
+ #desk{--v5-bar:46px;--v5-modes:50px}
+ #desk .readingModes{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #desk .readingModes.v5-mapAvailable{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #desk .readingModes.v5-mapAvailable :is(#pinText,#fullText,.v5-mapToggle){grid-column:auto}
+ #desk[data-view=pair] .columns{flex-direction:row}
+ #desk[data-view=pair] #original{border-top:0;border-inline-start:2px solid var(--ap-edge)}
+}
+@media screen{
+ #desk #paper :is(.v5ClassHook,.v5ClassJourney){border-color:var(--ap-edge);border-radius:4px 13px 4px 4px;box-shadow:var(--ap-shadow)}
+ #desk #paper .v5ClassHook{border-inline-start-color:var(--ap-gold);background:linear-gradient(120deg,#202537,#111b29 72%)}
+ #desk #paper .v5ClassHook>span{color:var(--ap-gold);font-family:var(--ap-mono)}
+}

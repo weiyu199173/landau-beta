@@ -1,0 +1,1133 @@
+{
+  "schemaVersion": 1,
+  "reference": "7c9dd6934d3dca86eb0b76922aa101d4f385dd6b",
+  "reviewer": "independent-academic-agent",
+  "scope": "独立筛查 178 节既有短课公式、假设和所标答案；仅带证据的课做了限定范围复算。覆盖审签与正式发布一律保持待验。",
+  "lessons": [
+    {
+      "id": "L0-01",
+      "source": "sample/L0-01.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "制动 a=5 m/s²：v₀²/(2a) 分别为 40,10 m；负方向位移分别 −40,−10 m。只能积分到静止。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-02",
+      "source": "sample/L0-02.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-03",
+      "source": "sample/L0-03.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-04",
+      "source": "sample/L0-04.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-05",
+      "source": "sample/L0-05.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-06",
+      "source": "sample/L0-06.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-07",
+      "source": "sample/L0-07.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "x−2=0 得顶点 (2,0)；x+3=1 得对应 (−2,4)，定义域随反求输入变换。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-08",
+      "source": "sample/L0-08.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "10+2.4×5=22 元；反解 10+2.4(d−3)=16 得 5.5 km。独立重练需列起步价及里程。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-09",
+      "source": "sample/L0-09.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-10",
+      "source": "sample/L0-10.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-11",
+      "source": "sample/L0-11.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-12",
+      "source": "sample/L0-12.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-13",
+      "source": "sample/L0-13.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-14",
+      "source": "sample/L0-14.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-15",
+      "source": "sample/L0-15.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "同频同向相干叠加，φ=π/2 时 3、4 的合振幅 5；反相时 6−4=2。有频差时分别叠加，不以单个固定合相量替代。",
+      "worksheet": "pass_sample",
+      "worksheetEvidence": "3 格、2 s、π rad/s；初相未定；√(9+16)=5 与 |3−4|=1；相移 0.025 s、1 Hz 拍峰间隔 1 s。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-16",
+      "source": "sample/L0-16.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-17",
+      "source": "sample/L0-17.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-18",
+      "source": "sample/L0-18.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-19",
+      "source": "sample/L0-19.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-20",
+      "source": "sample/L0-20.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-21",
+      "source": "sample/L0-21.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-22",
+      "source": "sample/L0-22.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-23",
+      "source": "sample/L0-23.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-24",
+      "source": "sample/L0-24.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-25",
+      "source": "sample/L0-25.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-26",
+      "source": "sample/L0-26.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-27",
+      "source": "sample/L0-27.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-28",
+      "source": "sample/L0-28.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-29",
+      "source": "sample/L0-29.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "v=12 m/s 固定时 λ=v/f，4 Hz→3 m，6 Hz→2 m；依赖无色散固定绳条件。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L0-30",
+      "source": "sample/L0-30.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-01",
+      "source": "vol2/L1-01.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "1/n<0.1 等价 n>10，2/n<0.05 等价 n>40；等号严格排除。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-02",
+      "source": "vol2/L1-02.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-03",
+      "source": "vol2/L1-03.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "s=t² 时 t=1 的差商 2+h；h=0.5 得 2.5，t=3 导数 6。滑块单侧不能证实一般双侧可导。",
+      "worksheet": "pass_sample",
+      "worksheetEvidence": "3 处的差商 6+h；倒数在 2 的切线斜率 −1/4，x=3 误差绝对值 1/12；|x| 的单侧导数 −1、+1。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-04",
+      "source": "vol2/L1-04.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-05",
+      "source": "vol2/L1-05.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-06",
+      "source": "vol2/L1-06.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-07",
+      "source": "vol2/L1-07.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-08",
+      "source": "vol2/L1-08.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-09",
+      "source": "vol2/L1-09.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-10",
+      "source": "vol2/L1-10.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-11",
+      "source": "vol2/L1-11.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-12",
+      "source": "vol2/L1-12.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "递增非负函数的右端点和偏大；两等分左端和 (0²+0.5²)×0.5=1/8。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-13",
+      "source": "vol2/L1-13.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-14",
+      "source": "vol2/L1-14.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-15",
+      "source": "vol2/L1-15.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-16",
+      "source": "vol2/L1-16.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-17",
+      "source": "vol2/L1-17.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-18",
+      "source": "vol2/L1-18.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-19",
+      "source": "vol2/L1-19.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-20",
+      "source": "vol2/L1-20.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-21",
+      "source": "vol2/L1-21.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-22",
+      "source": "vol2/L1-22.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-23",
+      "source": "vol2/L1-23.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-24",
+      "source": "vol2/L1-24.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-25",
+      "source": "vol2/L1-25.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-26",
+      "source": "vol2/L1-26.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "分母平方 1−1.84ω²+ω⁴，非零峰 ω=√0.92≈0.959；ω=1 且阻尼 0.8 时 A=1.25。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-27",
+      "source": "vol2/L1-27.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L1-28",
+      "source": "vol2/L1-28.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-01",
+      "source": "vol3/L2-01.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "固定绳长是一条独立等式约束，二维位形余 1 维，三维余 2 维。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-02",
+      "source": "vol3/L2-02.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "同向平移 x=q+X，杆速 2 时珠子向左 2 可静止；−1+3=2 m/s；无需惯性系来建立纯运动学关系。",
+      "worksheet": "pass_sample",
+      "worksheetEvidence": "2 s 的杆系和地面位置 +3/−3 m；x=2t+t² 得 v(2)=6 m/s、a=2 m/s²。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-03",
+      "source": "vol3/L2-03.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-04",
+      "source": "vol3/L2-04.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-05",
+      "source": "vol3/L2-05.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-06",
+      "source": "vol3/L2-06.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-07",
+      "source": "vol3/L2-07.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "对单位参数简谐作用量、q=sin(πt/T)，两项积分给 (π²/T−T)/4；负差只排除最小值，不排除驻值。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-08",
+      "source": "vol3/L2-08.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-09",
+      "source": "vol3/L2-09.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-10",
+      "source": "vol3/L2-10.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-11",
+      "source": "vol3/L2-11.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-12",
+      "source": "vol3/L2-12.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-13",
+      "source": "vol3/L2-13.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-14",
+      "source": "vol3/L2-14.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-15",
+      "source": "vol3/L2-15.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-16",
+      "source": "vol3/L2-16.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "q=cos t、p=−sin t；第一次 q=0 得相点 (0,−1)；图的圆心 (0,0) 不在轨道上。左端 ṗ=1。",
+      "promptRepair": "clarified_no_answer_index_change",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-17",
+      "source": "vol3/L2-17.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-18",
+      "source": "vol3/L2-18.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L2-19",
+      "source": "vol3/L2-19.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "相椭圆半轴乘积 2E/ω，面积 2πE/ω；E 加倍面积加倍，ω 加倍作用量减半。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-01",
+      "source": "vol4/L3-01.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "连续两次乘 i 得 −1；i(2−3i)=3+2i。零点不能赋予确定辐角。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-02",
+      "source": "vol4/L3-02.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "z̄/z 的实、虚轴值分别 1、−1，θ=45° 时 exp(−iπ/2)=−i。两路不同足以否证。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-03",
+      "source": "vol4/L3-03.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-04",
+      "source": "vol4/L3-04.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-05",
+      "source": "vol4/L3-05.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "题设两留数为 2、−1，顺时针包两极得 I/(2πi)=−1；路径碰极点须另定避让。补充题 3、−5 另核。",
+      "worksheet": "pass_sample",
+      "worksheetEvidence": "留数和 −2，顺时针反号；移出 −5 后变 +3，路径上极点不满足定理条件。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-06",
+      "source": "vol4/L3-06.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-07",
+      "source": "vol4/L3-07.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-08",
+      "source": "vol4/L3-08.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "矩形脉冲 ∫₋ₐᵃe^(−iωt)dt=2 sin(aω)/ω；首零点 π/a；零频宽度 2a。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-09",
+      "source": "vol4/L3-09.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-10",
+      "source": "vol4/L3-10.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-11",
+      "source": "vol4/L3-11.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-12",
+      "source": "vol4/L3-12.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-13",
+      "source": "vol4/L3-13.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-14",
+      "source": "vol4/L3-14.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-15",
+      "source": "vol4/L3-15.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-16",
+      "source": "vol4/L3-16.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-17",
+      "source": "vol4/L3-17.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-18",
+      "source": "vol4/L3-18.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "−G″=δ 的两段斜率差为 −1，Dirichlet Green 对称；源从 1/4 到 1/2，峰从 3/16 升到 1/4。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-19",
+      "source": "vol4/L3-19.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-20",
+      "source": "vol4/L3-20.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-21",
+      "source": "vol4/L3-21.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-22",
+      "source": "vol4/L3-22.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L3-23",
+      "source": "vol4/L3-23.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-01",
+      "source": "vol5/L4-01.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "共线速度合成给 c 不变；(0.5+0.5)/(1+0.25)=0.8；有非零静质量探测器与真空光须区别。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-02",
+      "source": "vol5/L4-02.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-03",
+      "source": "vol5/L4-03.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-04",
+      "source": "vol5/L4-04.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-05",
+      "source": "vol5/L4-05.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "标准 boost 至事件 x=0.6ct，x′=0，逆变换取 −v；核对两原点起初重合。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-06",
+      "source": "vol5/L4-06.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-07",
+      "source": "vol5/L4-07.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-08",
+      "source": "vol5/L4-08.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-09",
+      "source": "vol5/L4-09.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-10",
+      "source": "vol5/L4-10.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-11",
+      "source": "vol5/L4-11.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-12",
+      "source": "vol5/L4-12.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "β=0.6 得 γ=1.25，M=2.5m；对称放光保质心静止，合体静能减去光能。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-13",
+      "source": "vol5/L4-13.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-14",
+      "source": "vol5/L4-14.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-15",
+      "source": "vol5/L4-15.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "β=0.8 得 γ=5/3，V=3V₀/5、ρ=5ρ₀/3；∂₀j⁰=(1/c)∂ₜ(ρc)。固定盒净流入并不为零。",
+      "worksheet": "pass_sample",
+      "worksheetEvidence": "γ=1.25，体积 ×0.8，密度 ×1.25；共动电流空间分量为零；固定区域净入 (2−0.5)×3=4.5 C。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-16",
+      "source": "vol5/L4-16.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-17",
+      "source": "vol5/L4-17.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-18",
+      "source": "vol5/L4-18.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-19",
+      "source": "vol5/L4-19.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-20",
+      "source": "vol5/L4-20.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-21",
+      "source": "vol5/L4-21.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-22",
+      "source": "vol5/L4-22.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L4-23",
+      "source": "vol5/L4-23.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "取 c=1，E=5、p=3，M=4；同向光子 E=|p|，M=0。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-01",
+      "source": "vol6/L5-01.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-02",
+      "source": "vol6/L5-02.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-03",
+      "source": "vol6/L5-03.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "中点电场由左右 q/r² 有向相加；右 +2 时净场向左，负试探电荷受力向右。",
+      "worksheet": "pass_sample",
+      "worksheetEvidence": "异号 q 源的中点两场同向向左；右 +2q 左 +q 令合场向左，条件清楚。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-04",
+      "source": "vol6/L5-04.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "高斯制净通量=4πq；外移边界但仍包电荷或移离球心均不改变净通量，局部场不再均匀。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-05",
+      "source": "vol6/L5-05.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-06",
+      "source": "vol6/L5-06.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-07",
+      "source": "vol6/L5-07.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-08",
+      "source": "vol6/L5-08.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-09",
+      "source": "vol6/L5-09.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-10",
+      "source": "vol6/L5-10.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-11",
+      "source": "vol6/L5-11.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-12",
+      "source": "vol6/L5-12.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-13",
+      "source": "vol6/L5-13.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-14",
+      "source": "vol6/L5-14.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-15",
+      "source": "vol6/L5-15.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "均匀圆柱 I(r)/I=r²/R²，半径比 1/2 得 1/4；对同轴均匀无限薄圆柱壳，壳内 B=0。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-16",
+      "source": "vol6/L5-16.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-17",
+      "source": "vol6/L5-17.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-18",
+      "source": "vol6/L5-18.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-19",
+      "source": "vol6/L5-19.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-20",
+      "source": "vol6/L5-20.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-21",
+      "source": "vol6/L5-21.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-22",
+      "source": "vol6/L5-22.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "谐振子加速度幅 Aω²；高斯制 ⟨P⟩=q²A²ω⁴/(3c³)。ω减半需 A×4 保功率，仍要验证非相对论。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L5-23",
+      "source": "vol6/L5-23.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-01",
+      "source": "vol7/L6-01.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "凸大圆三角形 3×90°=270°；两经线相交角 60° 时角盈 60°。面积用弧度。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-02",
+      "source": "vol7/L6-02.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "定半径 ds=r|dθ|，固定角时半径加倍弧长加倍；固定 s 时 r×3 则 θ/3。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-03",
+      "source": "vol7/L6-03.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-04",
+      "source": "vol7/L6-04.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-05",
+      "source": "vol7/L6-05.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-06",
+      "source": "vol7/L6-06.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-07",
+      "source": "vol7/L6-07.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-08",
+      "source": "vol7/L6-08.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "二维球面标量 R=2/R球²，高斯 K=1/R球²；半径 2 时 K=1/4。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-09",
+      "source": "vol7/L6-09.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-10",
+      "source": "vol7/L6-10.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-11",
+      "source": "vol7/L6-11.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "G₀₀≈2∇²Φ/c²，T₀₀≈ρc²；消公共 c⁻² 得 Poisson。球外 2R 给 1/4；从 2R 到 6R 给 1/9。真空 R=0 不排除潮汐。",
+      "worksheet": "pass_sample",
+      "worksheetEvidence": "同除 c⁻² 得 Poisson；外部从 3R 到 9R 为 1/9，内部不得直接套式。",
+      "sourceRepair": "correction_checked_not_full_text",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-12",
+      "source": "vol7/L6-12.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-13",
+      "source": "vol7/L6-13.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-14",
+      "source": "vol7/L6-14.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-15",
+      "source": "vol7/L6-15.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-16",
+      "source": "vol7/L6-16.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "史瓦西 K=48M²/r⁶；视界有限非零，r×2 则 K×1/64。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-17",
+      "source": "vol7/L6-17.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-18",
+      "source": "vol7/L6-18.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-19",
+      "source": "vol7/L6-19.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-20",
+      "source": "vol7/L6-20.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-21",
+      "source": "vol7/L6-21.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L6-22",
+      "source": "vol7/L6-22.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-01",
+      "source": "vol8/L7-01.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "总质量 μL 固定，各段质量 μL/N，N×2 后减半；M=1 kg、v=2 m/s，总动能 2 J。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-02",
+      "source": "vol8/L7-02.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-03",
+      "source": "vol8/L7-03.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "ℏ=c=1，ω=√(k²+m²)，v_g=k/ω；m>0、k=0 得零；固定 k>0 增 m 使 v_g 降低，k<0 则有符号值往零增。",
+      "promptRepair": "clarified_no_answer_index_change",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-04",
+      "source": "vol8/L7-04.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-05",
+      "source": "vol8/L7-05.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-06",
+      "source": "vol8/L7-06.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "轴外精确势 2qa/(r²−a²) 同乘公共常数；相对精确值误差 a²/r²，4% 下 r/a≥5。",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-07",
+      "source": "vol8/L7-07.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-08",
+      "source": "vol8/L7-08.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-09",
+      "source": "vol8/L7-09.html",
+      "shortFormulaAndAnswers": "screened_not_signed",
+      "release": "blocked_full_scope_not_signed"
+    },
+    {
+      "id": "L7-10",
+      "source": "vol8/L7-10.html",
+      "shortFormulaAndAnswers": "pass_sample",
+      "evidence": "Kepler ω∝a^(−3/2)；准圆轨道 P∝a⁻⁵，a 减半得 ×32；二阶导对应应变，需第三阶才为功率；垂直对齐两臂差 hL。",
+      "worksheet": "pass_sample",
+      "worksheetEvidence": "a 减半给角频率 ×2^(3/2)、功率 ×32；二阶、三阶组合分别 ML²/T、ML²/T³。",
+      "sourceRepair": "correction_checked_not_full_text",
+      "release": "blocked_full_scope_not_signed"
+    }
+  ]
+}

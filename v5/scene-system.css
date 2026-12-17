@@ -1,0 +1,121 @@
+/* Landau V5 / atlas of deep space.
+ * One visual language, three intensities: deep stage, ordinary surface, quiet reading.
+ * Decorative fog, star positions and rings are original CSS: no WebGL, third-party media or overlays over text. */
+@media screen{
+ :where([data-v5-scene]){--v5-scene-rgb:84 146 186}
+ :where([data-v5-scene=nebula]){--v5-scene-rgb:156 129 205}
+ :where([data-v5-scene=orbit]){--v5-scene-rgb:95 202 202}
+ :where(html:not([data-mode=light]) body[data-v5-scene]){background-color:#080e1b}
+ :where([data-v5-depth]){position:relative;isolation:isolate}
+ :where(.v5SceneDepth){
+  position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(ellipse at 75% 45%,rgb(var(--v5-scene-rgb)/.132),transparent 72%),linear-gradient(118deg,#091627ad,transparent 90%)
+ }
+ :where(.v5SceneDepth)::before{
+  content:"";position:absolute;inset:-22px -10px;transform:translate3d(0,var(--v5-depth-y,0),0);
+  opacity:.63;background-image:
+   radial-gradient(circle at 17% 43%,#edf9ff 0 .8px,transparent 1.55px),
+   radial-gradient(circle at 62% 12%,#afd3ef 0 .7px,transparent 1.5px),
+   radial-gradient(circle at 79% 69%,#e5bf8e 0 .65px,transparent 1.4px),
+   radial-gradient(circle at 34% 4%,#a1c6ec 0 .35px,transparent 1px);
+  background-size:143px 127px,97px 89px,229px 183px,59px 73px;
+  mask-image:linear-gradient(90deg,transparent 3%,#000 43%,#0009 90%)
+ }
+ :where(.v5SceneDepth)::after{
+  content:"";position:absolute;width:min(66%,640px);aspect-ratio:1.65;right:-9%;top:3%;
+  border:1px solid rgb(var(--v5-scene-rgb)/.29);border-radius:50%;transform:rotate(-24deg);
+  box-shadow:0 0 0 24px rgb(var(--v5-scene-rgb)/.067),0 0 0 56px rgb(var(--v5-scene-rgb)/.04)
+ }
+
+ /* These are only optical settings. No sizes, order or card transform are imposed. */
+ :where([data-v5-card]){
+  --v5-tone:112 203 207;--v5-glass:#101d2f;--v5-halo:.13;--v5-rim:.35;
+  position:relative;border-color:rgb(var(--v5-tone)/var(--v5-rim))
+ }
+ :where([data-v5-tone=moon],[data-v5-card=moon]){--v5-tone:143 193 243}
+ :where([data-v5-tone=amber],[data-v5-card=amber]){--v5-tone:236 173 111}
+ :where([data-v5-tone=coral],[data-v5-card=coral]){--v5-tone:234 155 133}
+ :where([data-v5-tone=nebula],[data-v5-card=nebula]){--v5-tone:163 160 245}
+ :where([data-v5-tone=orbit],[data-v5-card=orbit]){--v5-tone:100 220 226}
+ :where([data-v5-tone=aurora],[data-v5-card=aurora]){--v5-tone:104 223 189}
+ :where([data-v5-tone=gold],[data-v5-card=gold]){--v5-tone:230 178 112}
+ :where([data-v5-tone=violet],[data-v5-card=violet]){--v5-tone:194 156 236}
+ :where([data-v5-tone=quiet],[data-v5-card=quiet]){--v5-tone:133 169 191;--v5-halo:.035;--v5-rim:.27}
+ :where([data-v5-card]) :is(a,button,input,summary,select,textarea):focus-visible,
+ :where([data-v5-card]):focus-visible{
+  outline:2px solid #ffd497;outline-offset:3px
+ }
+ :where([data-v5-card]):focus-within>.v5SceneSheen{opacity:.94}
+ :where(.v5SceneSheen){
+  position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none;box-sizing:border-box;border-radius:inherit;
+  opacity:.76;box-shadow:inset 0 1px rgb(var(--v5-tone)/.32),inset 0 -1px rgb(var(--v5-tone)/.12);
+  background:linear-gradient(112deg,rgb(var(--v5-tone)/.047),transparent 25%,transparent 90%,rgb(var(--v5-tone)/.065))
+ }
+ :where(.v5SceneSheen)::before{
+  content:"";position:absolute;inset:-10px;border-radius:inherit;
+  background:radial-gradient(ellipse at 92% 5%,rgb(var(--v5-tone)/var(--v5-halo)),transparent 49%);
+  transform:translate3d(var(--v5-glide-x,0px),var(--v5-glide-y,0px),0)
+ }
+ :where(.v5SceneSheen)::after{
+  content:"";position:absolute;width:4.3rem;height:.7rem;right:.66rem;top:.65rem;opacity:.6;
+  background:radial-gradient(circle at 8% 50%,rgb(var(--v5-tone)/.55) 0 1px,transparent 1.6px),
+   linear-gradient(transparent 48%,rgb(var(--v5-tone)/.25) 48% 60%,transparent 60%) 100% 50%/84% 1px no-repeat
+ }
+ /* Compact content gets an illuminated rim without a moving/tracked coordinate motif. */
+ :is(.result,.toc-item,.v5Wave,.lab,.meRow,.week)>.v5SceneSheen::after{display:none}
+ @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :where([data-v5-glide])>.v5SceneSheen{transition:opacity .22s linear}
+  :where([data-v5-glide])>.v5SceneSheen::before{transition:transform .11s linear}
+  :where([data-v5-hover]):hover>.v5SceneSheen{opacity:1;--v5-halo:.245}
+ }
+ /* No-JS volume art and quiet/lazy thumbnail fallbacks. First paint is always local. */
+ :where([data-film="0"]){--v5-poster:url("../v4/scenes/1.svg")}
+ :where([data-film="1"]){--v5-poster:url("../v4/scenes/2.svg")}
+ :where([data-film="2"]){--v5-poster:url("../v4/scenes/3.svg")}
+ :where([data-film="3"]){--v5-poster:url("../v4/scenes/4.svg")}
+ :where([data-film="4"]){--v5-poster:url("../v4/scenes/5.svg")}
+ :where([data-film="5"]){--v5-poster:url("../v4/scenes/6.svg")}
+ :where([data-film="6"]){--v5-poster:url("../v4/scenes/7.svg")}
+ :where([data-film="7"]){--v5-poster:url("../v4/scenes/8.svg")}
+ #volumes .reel[data-film],html:not([data-mode=light]) .premiere[data-film]{
+  background-image:linear-gradient(5deg,#07101b 3%,#0e1827bd 24%,#0c152631 74%),var(--v5-poster,none);
+  background-color:#101d2f;background-size:cover;background-position:62% center;
+ }
+ html:not([data-mode=light]) .cover .toc-item[data-v5-card],html:not([data-mode=light]) #finder .result[data-v5-card]{
+  margin-block:.28rem;--v5-halo:.07;border-radius:9px;
+  border:1px solid rgb(var(--v5-tone)/.26);background-color:#101c2fcc
+ }
+ #finder .result[data-v5-card]>a{display:flex;align-items:center;min-height:44px;position:relative;z-index:2}
+ #finder .result[data-v5-card]>a::after{content:none}
+ :where(#finder .result,[data-v5-card].toc-item)[data-film]>.v5SceneSheen::before{opacity:.82}
+ #paper .lab[data-v5-card],#paper .coursePlate[data-v5-card],.v5Wave[data-v5-card],#me .week[data-v5-card]{
+  box-shadow:0 12px 28px #020915a6,inset 0 1px rgb(var(--v5-tone)/.14)
+ }
+ #paper :is(.objective,.v5-worksheet,.v5-sectionCheck)[data-v5-card],#right .insight[data-v5-card]{
+  background-color:#122033;border-color:rgb(var(--v5-tone)/.29);
+  box-shadow:inset 2px 0 rgb(var(--v5-tone)/.15)
+ }
+ .cover .toc-ch[data-v5-card]{border-bottom-color:rgb(var(--v5-tone)/.43)}
+ /* On these app card surfaces the plate is static. Only the explicitly visible stage moves. */
+ :is([data-v5-card],.v5SceneStatic) .filmPlate{animation:none!important}
+ @media(max-width:720px){
+  #finder .result[data-v5-card]{padding:10px 12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+  #finder .result[data-v5-card]>.filmPlate{display:none}
+  #finder .result[data-v5-card]>a{padding-inline:0}
+  :where(.v5SceneDepth)::after{right:-22%}
+ }
+ @media(prefers-reduced-motion:reduce){
+  :is(.v5SceneDepth,.v5SceneSheen)::before{transform:none;transition:none}
+  :is(.v5SceneSheen,.v5SceneDepth){transition:none}
+ }
+ @media(forced-colors:active){
+  .v5SceneDepth,.v5SceneSheen{display:none!important}
+  :where([data-v5-card]):focus-within{outline:2px solid Highlight}
+ }
+}
+@media print{.v5SceneDepth,.v5SceneSheen{display:none!important}}
+
+@media screen{
+ html[data-mode=light] :is(.v5SceneDepth,.v5SceneSheen){display:none!important}
+ html[data-mode=light] :where([data-v5-card]):focus-visible,html[data-mode=light] :where([data-v5-card]) :is(a,button,input,summary,select,textarea):focus-visible{outline-color:#13588d}
+}

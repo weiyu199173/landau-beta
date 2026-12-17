@@ -1,0 +1,145 @@
+/* The sky owns the whole viewport. Instruments stay inside the dark, left-side lane. */
+#home.nine-home{--nine-white:#faf5ea;--nine-muted:#c5d0df;--nine-edge:#b1c6df54;--nine-ink:#0b1522}
+#home.nine-home>.nineCover{height:100svh;min-height:490px}
+#home.nine-home>.nineCover .frame{height:100%;min-height:490px}
+#home.nine-home>#film .nineIntro{padding:30px 0 50px}
+#home.nine-home .nineIntro h1{font-size:clamp(4.2rem,9vw,9rem);letter-spacing:-.078em;line-height:1.04;max-width:10ch;margin-block:17px 18px}
+#home.nine-home .nineIntro>p{max-width:29ch;color:#eef0f5;font-size:clamp(.96rem,1.53vw,1.25rem);line-height:1.53;margin:0 0 .82rem}
+#home.nine-home .nineIntro .nineSubtitle{color:#f0d5a9;font-size:.88rem}
+#home .nineStart{display:inline-flex;align-items:center;gap:1.8rem;color:#fff0cc;text-decoration:none;border-bottom:1px solid #f4ce9482;min-height:44px;margin:17px 0 0;font-size:1rem}
+#home .nineChapter{min-height:100svh;border:0;position:relative;isolation:isolate;display:grid;align-items:center;overflow:visible;padding:clamp(81px,9vh,130px) 0 clamp(55px,8vh,104px);scroll-margin-top:0;color:var(--nine-white)}
+#home .nineGrid{display:grid;grid-template-columns:minmax(0, min(45vw,620px)) 1fr;column-gap:clamp(18px,3vw,45px);align-content:center;align-items:center;width:min(88%,1420px);min-width:0;position:relative;margin:auto}
+#home .nineCopy,#home .nineBench{grid-column:1;min-width:0;position:relative}
+#home .nineCopy{padding-bottom:clamp(12px,2vh,21px)}
+#home .nineKicker{display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap;color:#e0eaf4;font:600 clamp(.63rem,1vw,.75rem)/1.5 system-ui;letter-spacing:.095em}
+#home .nineKicker span:first-child{padding:3px 8px;background:#0b1428b8;border:1px solid var(--nine-edge);border-radius:3px 9px 3px 9px}
+#home .nineKicker span+span{color:var(--nine-tint,#a9dfea);font-weight:500}
+#home .nineCopy h2{font:500 clamp(2.6rem,5.7vw,5.4rem)/1.04 'Songti SC','Noto Serif CJK SC',Georgia,serif;letter-spacing:-.05em;margin:10px 0;color:var(--nine-white);text-shadow:0 4px 27px #020715}
+#home .nineCopy h2 span{color:var(--nine-tint,#b7e5ef)}
+#home .nineCopy>p{max-width:37ch;color:#e4e9f0;font-size:clamp(.88rem,1.12vw,1.07rem);line-height:1.64;margin:0;text-shadow:0 2px 13px #050912,0 0 16px #0a1020}
+#home .nineBench{width:100%;max-width:560px}
+#home .nineMode{display:flex;align-items:center;gap:8px;color:var(--nine-tint,#b9e7ee);font:600 .69rem/1.2 ui-monospace,system-ui;letter-spacing:.09em;margin:0 0 8px}
+#home .nineMode i{width:23px;height:1px;background:currentColor}
+#home .nineExperiment{min-width:0;color:#f5f7f9}
+#home .nineExperiment :where(input,button,a,summary):focus-visible{outline:2px solid #ffe7b8;outline-offset:3px}
+#home .nineLinks{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;font-size:.82rem;margin-top:9px}
+#home .nineLinks>a{display:inline-flex;align-items:center;gap:6px;color:var(--nine-tint,#b9e7ee);min-height:44px;text-decoration:underline;text-underline-offset:5px;text-shadow:0 2px 10px #050813}
+#home .nineLinks>a:hover,#home .nineStart:hover{color:#fff}
+#home .nineSkyNote{position:absolute;bottom:3.6vh;right:0;grid-column:2;display:grid;justify-items:end;color:#eaf5fa;font:600 .72rem ui-monospace,system-ui;letter-spacing:.12em;text-shadow:0 2px 10px #05080c}
+#home .nineSkyNote span:first-child{font-size:1.18rem;color:var(--nine-tint,#cde5ed)}
+#home .nine-waveset{--nine-tint:#b6ebef}
+#home .nine-calculus{--nine-tint:#b9dcff}
+#home .nine-orbit{--nine-tint:#ffd59d}
+#home .nine-harmonic{--nine-tint:#e2bbfa}
+#home .nine-relativity{--nine-tint:#b9d7ff}
+#home .nine-field{--nine-tint:#f9d6ae}
+#home .nine-geometry{--nine-tint:#a2ebdf}
+#home .nine-gravity{--nine-tint:#f6cda0}
+#home .nineWave .cinemaInstrument,#home .nineReceiver .hobsStation,#home [data-nine-lab]{
+ padding:9px 13px 10px;border:1px solid var(--nine-edge);border-radius:5px 18px 5px 18px;
+ background:linear-gradient(115deg,#0b1425d9 0%,#0b1624a8 76%,#0d172f74);
+ box-shadow:0 18px 54px -36px #000;min-width:0;
+}
+#home .nine-calculus [data-nine-lab]{border:none;border-inline-start:2px solid #a3d7ff;border-radius:0;background:linear-gradient(90deg,#111c32ec,#0a152742)}
+#home .nine-orbit [data-nine-lab]{background:radial-gradient(ellipse at 28% 25%,#4f36276f,#111b2ad6 74%);border-color:#c4a5767d;border-radius:20px 5px 20px 5px}
+#home .nine-harmonic [data-nine-lab]{border-block:1px solid #ae8ec383;border-inline:0;border-radius:0;background:linear-gradient(135deg,#261f40cb,#1414257a)}
+#home .nine-relativity [data-nine-lab]{background:linear-gradient(90deg,#101e38da,#0b142857);border-color:#719cd26e;border-radius:3px}
+#home .nine-geometry [data-nine-lab]{border:none;border-block-end:1px solid #91e5d28a;background:linear-gradient(90deg,#0a2a32c9,#1220428e);border-radius:9px 22px 0 0}
+#home .nine-gravity [data-nine-lab]{border-color:#c49f727e;background:linear-gradient(135deg,#362839ae,#11192ed8 72%);border-radius:19px 4px 19px 4px}
+#home .nineUnit p{margin:.37rem 0;font-size:.76rem;line-height:1.45;color:#d3deed}
+#home .nineUnit :is(h3,h4){font:600 1.05rem/1.2 system-ui;margin:.26rem 0}
+#home .nineUnit svg{max-height:155px;width:100%;display:block;overflow:visible;margin:0;background-color:transparent}
+#home .nineUnit legend{color:#e4eaf5;font-size:.75rem}
+#home .nineUnit :is(input[type=range],button){min-height:37px;accent-color:var(--nine-tint)}
+#home .nineUnit [data-nine-rel-slice]{stroke:var(--nine-tint)}
+#home .nineUnit label{font-size:.77rem;color:#e5edf5}
+#home .nineUnit label output{float:right;color:var(--nine-tint);font-variant-numeric:tabular-nums}
+#home .nineUnit input[type=range]{display:block;width:100%;margin:0}
+#home .nineUnit button{font-size:.73rem;line-height:1.22;border-radius:5px;padding:4px 8px;margin:1px 2px 1px 0;border-color:#a2b7d973;background:#10192cb0}
+#home .nineUnit button[aria-pressed=true]{border-color:var(--nine-tint);color:var(--nine-tint)}
+#home .nineLabRead{display:flex;align-items:center;gap:5px 11px;flex-wrap:wrap;font:650 .77rem/1.36 system-ui}
+#home .nineLabRead output{color:var(--nine-tint);font-variant-numeric:tabular-nums}
+#home .nineBench .nineLabNote{font-size:.7rem;color:#b8c9dd;margin:5px 0;max-width:64ch}
+#home .nineRelPresets{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 8px}
+#home .nineRelPicture{background:radial-gradient(ellipse at 35% 20%,#284e7864,transparent 72%)}
+#home .nineWave #wave{height:clamp(68px,11vh,112px);margin:0}
+#home .nineWave .v5StageHint,#home .nineWave .v5StageTop{display:none}
+#home .nineWave .v5Inputs{gap:0 9px}
+#home .nineWave .v5Inputs input{min-height:31px}
+#home .nineWave .v5StageActions button,#home .nineWave .v5StageActions a,#home .nineWave .v5Presets button{min-height:34px;padding:4px 7px;font-size:.7rem}
+#home .nineWave .v5Evidence,#home .nineWave .v5Legend{font-size:.73rem;margin:3px 0;line-height:1.25}
+#home .nineWave .v5StageActions{gap:3px}
+#home .nineReceiver .hobsViewport{min-height:115px;height:clamp(115px,17vh,180px)}
+#home .nineReceiver .hobsMeasures output{font-size:clamp(.91rem,1.8vw,1.33rem)}
+#home .nineReceiver .hobsStationTop,#home .nineReceiver .hobsControlGrid label,#home .nineReceiver .hobsButtons button,#home .nineReceiver .hobsHistory{font-size:.72rem}
+#home .nineReceiver .hobsControlGrid input{min-height:32px}
+#home .nineReceiver .hobsButtons button,#home .nineReceiver .hobsHistory summary{min-height:33px}
+#home .nineReceiver .hobsReceipts span{font-size:.66rem}
+#home .nineFilm{margin-top:8px}
+#home .nineFilm details summary,.nineAppendix summary{cursor:pointer;min-height:44px;align-content:center;color:#ffe0b7;font-size:.82rem}
+#home .nineFilm summary img,#home .nineFilm summary .hobsFilmBadge{display:none}
+#home .nineFilm summary .hobsFilmAction{position:static;background:#1c1f2fab}
+#home .nineFilm video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:230px;background:#07101c}
+#home .nineFilm .hobsFilmTranscript{font-size:.77rem;color:#d4ddec;line-height:1.48}
+#home .nineAppendix{position:relative;margin:17px auto 0}
+#home .nineAppendixLinks{display:flex;flex-wrap:wrap;gap:6px 15px}
+#home .nineAppendixLinks a{font-size:.76rem;min-height:36px;display:inline-flex;align-items:center;color:#dfd6c8}
+#home .nineAppendix details{border-top:1px solid var(--nine-edge);padding-block:2px}
+#home .nineAppendix .cineCredits,#home .nineAppendix .journey-credit{max-width:62ch}
+#home .nineAppendix .journey-credit{color:#c6ccda;text-shadow:0 2px 9px #030915}
+#home .nine-gravity{padding-bottom:41px}
+#home .nineAnchor{position:relative;display:block}
+#home .nineLayerNote{display:none}
+@media(max-width:980px){
+ #home .nineGrid{grid-template-columns:minmax(0,min(53vw,610px)) 1fr}
+}
+@media(max-width:700px){
+ #home.nine-home>.nineCover,#home.nine-home>.nineCover .frame{min-height:max(100svh,520px)}
+ #home.nine-home>#film .nineIntro{padding:clamp(225px,42svh,350px) 0 68px}
+ #home.nine-home .nineIntro h1{font-size:clamp(3.35rem,14vw,5.4rem);max-width:none;margin:12px 0}
+ #home.nine-home .nineIntro>p{max-width:34ch;font-size:.94rem}
+ #home .nineChapter{padding:clamp(117px,21vh,187px) 0 35px}
+ #home .nineGrid{width:min(91%,630px);grid-template-columns:minmax(0,1fr)}
+ #home .nineCopy h2{font-size:clamp(2.2rem,10vw,3.62rem);margin:8px 0}
+ #home .nineCopy>p{max-width:38ch;font-size:.84rem}
+ #home .nineUnit svg{max-height:137px}
+ #home .nineSkyNote{grid-column:1;top:-4.5vh;bottom:auto;right:0;font-size:.6rem}
+ #home .nineSkyNote span:first-child{font-size:.85rem}
+ #home .nineBench{max-width:none}
+ #home .nineReceiver .hobsControlGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .nineReceiver .hobsControlGrid label small{display:none}
+ #home .nineAppendix{width:min(91%,630px)}
+}
+@media(prefers-reduced-motion:reduce){#home .nineChapter,#home .nineChapter *{transition:none!important}}
+@media (forced-colors:none) {
+ #home.nine-home:not([data-journey-ready=true]) .nineChapter{
+  background:linear-gradient(90deg,#0a1121e8,#11142495 57%,#06101a1a),var(--nine-still,#070b15) 72% 50%/cover no-repeat;
+ }
+ #home.nine-home .nine-waveset{--nine-still:url("sky/moon.webp")}
+ #home.nine-home .nine-calculus{--nine-still:url("sky/comet.webp")}
+ #home.nine-home .nine-orbit{--nine-still:url("sky/rings.webp")}
+ #home.nine-home .nine-harmonic{--nine-still:url("sky/binary.webp")}
+ #home.nine-home .nine-relativity{--nine-still:url("sky/neutron.webp")}
+ #home.nine-home .nine-field{--nine-still:url("sky/pillars.webp")}
+ #home.nine-home .nine-geometry{--nine-still:url("sky/lens.webp")}
+ #home.nine-home .nine-gravity{--nine-still:url("sky/galaxy.webp")}
+}
+#home .nineLabRead > div{display:inline-flex;gap:.3rem;align-items:baseline;flex-wrap:wrap}
+/* Silhouettes follow the instrument rather than imposing a repeated panel. */
+#home .nine-calculus .nineBench{max-width:490px}
+#home .nine-orbit .nineBench{max-width:520px}
+#home .nine-harmonic .nineBench{max-width:510px}
+#home .nine-relativity .nineBench{max-width:480px}
+#home .nine-geometry .nineBench{max-width:520px}
+#home .nine-gravity .nineBench{max-width:510px}
+#home .nineWave .cinemaInstrument{background:repeating-linear-gradient(90deg,#7fc5dc10 0 1px,transparent 1px 30px),linear-gradient(120deg,#0b1d30e3,#101c2bae)}
+#home .nine-calculus [data-nine-lab]{box-shadow:none}
+#home .nine-harmonic [data-nine-lab]{box-shadow:inset 0 5px 20px -17px #f5ceff}
+#home .nine-relativity [data-nine-lab]{border-inline:0;box-shadow:none}
+#home .nine-geometry [data-nine-lab]{background:linear-gradient(90deg,#0a2a32e0,#0e252b8a 80%,#0c202841)}
+#home .nineFilm summary .hobsFilmAction{border-radius:3px 14px 3px 14px;border:1px solid #edcb9d7a}
+@media(min-width:1100px){
+ #home .nine-calculus .nineBench{margin-inline-start:clamp(10px,1.7vw,27px)}
+ #home .nine-relativity .nineBench{margin-inline-start:clamp(10px,1.5vw,24px)}
+ #home .nine-geometry .nineBench{margin-inline-start:clamp(8px,1.2vw,20px)}
+}

@@ -1,0 +1,32 @@
+@media screen{
+#desk .readingModes{display:flex;align-items:center;justify-content:center;gap:6px;height:56px;background:#091522;border-block:1px solid #32445b}
+.readingModes button,.readingModes a{font:600 14px/1.3 system-ui;color:#c8deef;padding:0 16px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px}
+.readingModes [aria-pressed=false]{border-color:#426079}
+.readingModes [data-read=text]{border-color:#79e6da;color:#9ff9ee}
+.readingModes [aria-pressed=true],.readingModes button:hover{background:#9af2e5;color:#07172a}
+#desk .columns{height:calc(100dvh - 186px)}
+#desk .columns>:is(#left,#right){top:186px}
+#original{flex:1;min-width:0;background:#081323;border-left:1px solid #51677e}
+#original iframe{display:block;width:100%;height:100%;border:0}
+#desk[data-view=guide] #original,#desk[data-view=text] #paper,#desk:not([data-view=guide]) .columns>:is(#left,#right),#desk:not([data-view=guide]) .bar button{display:none}
+#desk[data-view=pair] #paper{box-sizing:border-box;flex:0 0 50%;padding-inline:clamp(16px,2vw,40px)}
+#desk[data-view=pair] .coursePlate{display:none}
+#desk .katex,#me .katex{font-size:1.12em;letter-spacing:normal;text-transform:none;white-space:normal}
+#desk .mathRun,#me .mathRun{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.16em 0}
+#desk .mathRun .katex-display,#me .mathRun .katex-display{margin:.3em 0}
+#desk .eq .mathRun,.equation>p>.mathRun,.formulaText>.mathRun{width:100%;text-align:center}
+@media(max-width:800px){
+ #desk .readingModes{height:94px;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:1px 6px}
+ .readingModes button,.readingModes a{font-size:13px;grid-column:span 2;padding:0 2px}
+ #desk #pinText,#desk #fullText{grid-column:span 3}
+ #desk .columns{height:calc(100dvh - 224px)}
+ #desk .columns>:is(#left,#right){top:224px}
+ #desk[data-view=pair] .columns{flex-direction:column}
+ #desk[data-view=pair] #paper,#original{min-height:0}
+ #desk[data-view=pair] #original{border:0;border-top:3px solid #70e2d7}
+}
+}
+@media print{.readingModes,#original{display:none}}
+#original{position:relative;min-height:0}
+#original iframe{position:absolute;inset:0}
+.readerStatus{position:absolute;inset:8px 10px auto;background:#102138;color:#cdece9;padding:10px 14px;border-radius:10px;font-size:14px;pointer-events:none}

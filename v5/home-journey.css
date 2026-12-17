@@ -1,0 +1,98 @@
+/* Landau V5 — continuous sky plate. Content stays in the native page scroll flow. */
+#home .journey-sky{
+ display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;
+ background:#050914;z-index:0;isolation:isolate;user-select:none
+}
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"]){position:relative;isolation:isolate}
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>.journey-sky{display:block}
+.journey-sky .journey-layer{
+ position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;pointer-events:none;z-index:var(--journey-stack,0);
+ opacity:var(--journey-opacity,0);transform-origin:50% 50%;
+ transform:translate3d(var(--journey-x,0px),var(--journey-y,0px),0) scale(var(--journey-zoom,1.035));
+ background-position:var(--journey-focus-x,50%) var(--journey-focus-y,50%);background-size:cover;background-repeat:no-repeat
+}
+.journey-sky .journey-layer:is(img,video),.journey-sky .journey-layer :is(img,video),.journey-sky picture.journey-layer{
+ width:100%;height:100%;display:block;max-width:none;max-height:none;object-fit:cover;
+ object-position:var(--journey-focus-x,50%) var(--journey-focus-y,50%);margin:0
+}
+.journey-sky .journey-layer[data-journey-scene="black-hole"]{--journey-face:#111528}
+.journey-sky .journey-layer[data-journey-scene="moon"]{--journey-face:#17243b}
+.journey-sky .journey-layer[data-journey-scene="comet"]{--journey-face:#172238}
+.journey-sky .journey-layer[data-journey-scene="rings"]{--journey-face:#24191e}
+.journey-sky .journey-layer[data-journey-scene="binary"]{--journey-face:#1c122b}
+.journey-sky .journey-layer[data-journey-scene="neutron-star"]{--journey-face:#11223b}
+.journey-sky .journey-layer[data-journey-scene="pillars"]{--journey-face:#270f27}
+.journey-sky .journey-layer[data-journey-scene="lens"]{--journey-face:#222038}
+.journey-sky .journey-layer[data-journey-scene="galaxy"]{--journey-face:#18132a}
+.journey-sky .journey-layer[data-journey-scene="afterglow"]{--journey-face:#10192d}
+.journey-sky .journey-layer[data-journey-image-error="true"]{background-color:var(--journey-face,#10172c)}
+.journey-sky .journey-layer[data-journey-visible="false"]{visibility:hidden}
+.journey-sky .journey-layer[data-journey-visible="true"]{will-change:opacity,transform}
+.journey-sky::after{
+ content:"";position:absolute;z-index:20;inset:0;pointer-events:none;
+ background:
+  linear-gradient(90deg,#040710d4 0%,#050a15a8 23%,#060b1735 51%,#060a1718 78%,#080a1b42 100%),
+  linear-gradient(0deg,#070a15a8 0%,#080b180b 34%,transparent 76%,#070a1375 100%)
+}
+.journey-sky::before{
+ content:"";position:absolute;z-index:20;inset:0;pointer-events:none;opacity:.3;
+ background-image:
+  radial-gradient(circle at 18% 29%,#eaf8ff 0 .8px,transparent 1.4px),
+  radial-gradient(circle at 66% 68%,#a3ddfa 0 .62px,transparent 1.35px),
+  radial-gradient(circle at 84% 37%,#f9c9aa 0 .6px,transparent 1.4px);
+ background-size:197px 163px,143px 127px,251px 223px
+}
+/* Outer chapter plates become reads of the same sky, not independent wallpapers. */
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>[data-frame]{
+ position:relative;z-index:1;
+ background:var(--journey-chapter-scrim,linear-gradient(90deg,#050a17b3,#09112061 48%,#070e1c36))
+}
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>#film,
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>#film .frame{
+ background:transparent
+}
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>#film #sky{
+ opacity:var(--journey-hero-alpha,1);transition:none
+}
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>#film .veil{
+ background:linear-gradient(90deg,#060a13af,#060b1488 33%,#090e1915 66%,transparent),
+            linear-gradient(0deg,#080d1882,transparent 22%)
+}
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>[data-frame]>.backdrop{display:none}
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>[data-frame]>.v5SceneDepth{opacity:.2}
+#home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>.cineEnd{
+ background:linear-gradient(0deg,#070b14e8 3%,#0a1123a3 37%,#090e1e38 80%)
+}
+@media(max-width:760px){
+ .journey-sky::after{
+  background:
+   linear-gradient(0deg,#070d1af0 0%,#090e1ad0 22%,#090f1a70 56%,#060b1617 84%,#05091767 100%),
+   linear-gradient(90deg,#0408124a,#0609130d 58%,#070b142e)
+ }
+ .journey-sky::before{opacity:.2}
+ #home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>[data-frame]{
+  background:var(--journey-chapter-scrim,linear-gradient(0deg,#050b18bc,#08101b88 50%,#090f1b47))
+ }
+ #home:is([data-journey-mode="continuous"],[data-journey-mode="reduced"])>#film .veil{
+  background:linear-gradient(0deg,#080d18bb 3%,#080d18cd 30%,#080d1862 60%,transparent 90%)
+ }
+}
+#home[data-journey-mode="reduced"] .journey-layer{transform:none;will-change:auto;transition:none}
+@media(prefers-reduced-motion:reduce){
+ #home .journey-layer,#home .journey-sky{transform:none!important;animation:none!important;transition:none!important;will-change:auto}
+}
+@media print{#home .journey-sky{display:none!important}}
+@media(forced-colors:active){#home .journey-sky{display:none!important}}
+
+/* Home motion stays in the header, off the canvas and the experimental controls. */
+.v5Header .journeyMotionDock{
+ flex:0 0 auto;box-sizing:border-box;width:44px;height:44px;padding:0;display:grid;place-items:center;
+ color:#e9f5ff;background:#0b1625f3;border:1px solid #a7cad478;border-radius:50%;
+}
+.v5Header .journeyMotionDock[hidden],body.study .v5Header .journeyMotionDock,body:has(#home[hidden]) .v5Header .journeyMotionDock{display:none}
+.v5Header .journeyMotionDock:focus-visible{outline:2px solid #ffe7ac;outline-offset:3px}
+.v5Header .journeyMotionDock span{box-sizing:border-box;width:12px;height:12px;border-inline:3px solid currentColor}
+.v5Header .journeyMotionDock[aria-pressed=true] span{width:0;height:0;border:7px solid transparent;border-inline-start:10px solid currentColor;border-inline-end:0;translate:1px 0}
+@media(max-width:380px){
+ .v5Header .journeyMotionDock{width:36px;border-radius:12px}
+}

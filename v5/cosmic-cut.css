@@ -1,0 +1,150 @@
+/* HOME ONLY: one deep exposure with six camera beats. Functional layers remain native DOM. */
+#home.journey-home{
+ --hobs-midnight:#050913;--hobs-ink:#f5f3f1;--hobs-muted:#c9cfd9;--hobs-teal:#b8e4ed;
+ --hobs-gold:#f3d19b;--hobs-edge:#7d99b16e;--home-film-grade:#090e194a;
+ background-color:#050913;
+}
+#home.journey-home .journey-layer picture,#home.journey-home .journey-layer img{display:block;width:100%;height:100%}
+#home.journey-home .journey-layer img{object-fit:cover;object-position:var(--journey-focus-x,68%) var(--journey-focus-y,55%)}
+#home.journey-home[data-journey-ready=true] #sky{opacity:0}
+#home.journey-home .hobsOpening .frame{background:transparent}
+#home.journey-home:not([data-journey-ready=true]) .hobsOpening .frame{background:#070b14 url("sky/horizon.webp") 72% center/cover no-repeat}
+#home.journey-home .hobsOpening .veil{
+ background:linear-gradient(90deg,#060913df,#070b15a6 35%,#080b1513 61%,transparent),
+ linear-gradient(0deg,#080c191d 1%,transparent 32%);
+}
+#home.journey-home #film.hobsOpening{height:110svh}
+#home.journey-home #film.hobsOpening .hobsHero{padding-top:55px}
+#home.journey-home .hobsKicker{color:#f1d6ab}
+#home.journey-home .hobsQuick{
+ border-radius:5px 24px 5px 24px;
+ border-color:#d0a77d72;background:linear-gradient(119deg,#2b2532df 1%,#131c2ada 56%,#102031b8);
+}
+#home.journey-home .hobsFilmCaption{font-family:ui-monospace,monospace}
+#home.journey-home :is(.hobsBay,.hobsMethods,.hobsField,.cinemaAtlas,.cineEnd){background:transparent;border-top:0;overflow:visible}
+#home.journey-home :is(.hobsBay,.hobsMethods,.hobsField,.cinemaAtlas,.cineEnd)::before{
+ position:absolute;z-index:-1;content:"";inset:0;pointer-events:none;
+ background:none;mask:none;box-shadow:none;border:0;transform:none;border-radius:0;width:auto;height:auto
+}
+#home.journey-home .hobsBay{isolation:isolate;padding-top:clamp(57px,10.5vw,152px)}
+#home.journey-home .hobsBay::before{
+ background:radial-gradient(ellipse at 20% 51%,#0b1423b9 0%,transparent 68%);
+}
+#home.journey-home .hobsMethods::before{
+ background:linear-gradient(90deg,#0c101ead 0,#0c101e57 49%,transparent 84%);
+ mask-image:linear-gradient(0deg,transparent,#000 16%,#000 84%,transparent);
+}
+#home.journey-home .hobsField::before{
+ background:radial-gradient(ellipse at 21% 50%,#080c1bb0,transparent 74%);
+}
+#home.journey-home .hobsLead{max-width:none;grid-template-columns:minmax(0,1.34fr) minmax(195px,.57fr);gap:10px 7.2vw}
+#home.journey-home .hobsLead h2{font-size:clamp(50px,7.1vw,103px);text-shadow:0 8px 32px #030614,0 0 42px #050a14}
+#home.journey-home .hobsLead p{max-width:34ch;color:#e2e6ee;text-shadow:0 2px 9px #040812,0 0 15px #020511;font-size:clamp(.94rem,1.26vw,1.13rem)}
+#home.journey-home :is(.hobsLead,.hobsEditorial) .cineIndex{
+ color:#dcebf4;background:#091022bf;
+ text-shadow:0 1px 7px #060915;width:fit-content;padding:4px 9px;border-radius:2px 12px 2px 12px
+}
+#home.journey-home .hobsMethods .hobsLead .cineIndex{color:#f3d6b6;background:#171421bf}
+#home.journey-home .hobsStation{
+ background:linear-gradient(129deg,#17263ce8,#0a172acc 52%,#0a101dbf);border-color:#98bfd87a;
+ border-radius:5px 25px 5px 25px;box-shadow:0 25px 65px -30px #000b;
+}
+#home.journey-home .hobsViewport{
+ background:radial-gradient(ellipse at 62% 40%,#234d6390,transparent 78%),
+ repeating-linear-gradient(90deg,#8daebc24 0 1px,transparent 1px 48px),
+ repeating-linear-gradient(0deg,#8daebc24 0 1px,transparent 1px 48px),#0a1725ad;
+}
+#home.journey-home .hobsUnderStage{color:#e2e9f0;text-shadow:0 2px 8px #050812}
+#home.journey-home .hobsUnderStage .cineLink{background:#091224ba;padding-inline:10px}
+#home.journey-home .hobsMethodFilm,#home.journey-home .hobsMethodPlot{gap:clamp(20px,5.2vw,86px)}
+#home.journey-home .hobsMethodFilm{width:min(94%,1460px);grid-template-columns:minmax(0,1.65fr) minmax(260px,.65fr)}
+#home.journey-home .hobsFrameFilm details{
+ border-color:#b79b907d;border-radius:4px 28px 4px 28px;box-shadow:0 25px 79px -31px #000;
+}
+#home.journey-home .hobsMethodPlot .hobsEditorial,#home.journey-home .hobsMethodFilm .hobsEditorial{
+ border-inline-start:1px solid #e5bd9975;padding:clamp(17px,3.4vw,43px) clamp(15px,3.25vw,40px);
+ background:linear-gradient(109deg,#0d1529e6,#0d1529c4 72%,#12122795);border-radius:0 21px 4px 0;
+}
+#home.journey-home .hobsEditorial h3{text-shadow:0 4px 22px #060713;line-height:1.075}
+#home.journey-home .hobsEditorial p{color:#d3dce7}
+#home.journey-home .hobsFrontiers{gap:clamp(18px,3.2vw,46px);width:min(93%,1450px)}
+#home.journey-home .hobsFrontier{
+ background:linear-gradient(145deg,#102033ea,#10172cdb);border:1px solid #9c9ec56f;
+ border-radius:4px 30px 4px 30px;box-shadow:0 25px 84px -48px #000;position:relative
+}
+#home.journey-home .hobsFieldArt{position:relative;isolation:isolate;display:flex;align-items:center;height:100%;box-shadow:none;background:#0c1626}
+#home.journey-home .hobsFieldArt picture,#home.journey-home .hobsFieldArt img{display:block;width:100%;height:100%;object-fit:cover}
+#home.journey-home .hobsFieldArt img{object-position:50% 50%}
+#home.journey-home .hobsFieldArt span{position:absolute;left:16px;bottom:14px;letter-spacing:.1em;font-size:.67rem;color:#e1eaf1;background:#060e1bcc;border:1px solid #7a97ba72;border-radius:3px 10px 3px 10px;padding:3px 7px}
+#home.journey-home .hobsCourseStack h3,#home.journey-home .cinemaAtlas h2,#home.journey-home .cineEnd h2{text-shadow:0 6px 28px #050813,0 0 40px #040613}
+#home.journey-home .cinemaAtlas .cineAtlasIntro{color:#e4e7ed;text-shadow:0 1px 10px #070a11}
+#home.journey-home .cineEnd{padding-top:clamp(115px,16vw,242px);min-height:min(88svh,950px)}
+#home.journey-home .cineEnd :is(.cineEndActions,.cineCredits,.cineIndex){position:relative}
+#home.journey-home .cineCredits{color:#ced9e7}
+#home.journey-home .journey-credit{color:#b6c3d3;font-size:.73rem;line-height:1.6;max-width:59ch;margin:12px 0 0}
+#home.journey-home .journey-credit a{text-decoration:underline;text-underline-offset:3px}
+#home.journey-home [data-film="0"]{--v5-poster:url("sky/volume-1.webp")}
+#home.journey-home [data-film="1"]{--v5-poster:url("sky/volume-2.webp")}
+#home.journey-home [data-film="2"]{--v5-poster:url("sky/volume-3.webp")}
+#home.journey-home [data-film="3"]{--v5-poster:url("sky/volume-4.webp")}
+#home.journey-home [data-film="4"]{--v5-poster:url("sky/volume-5.webp")}
+#home.journey-home [data-film="5"]{--v5-poster:url("sky/volume-6.webp")}
+#home.journey-home [data-film="6"]{--v5-poster:url("sky/volume-7.webp")}
+#home.journey-home [data-film="7"]{--v5-poster:url("sky/volume-8.webp")}
+#home.journey-home :is(.trailer,#atlasView){background-color:#0b1425;background-image:var(--v5-poster,none);background-position:center;background-size:cover}
+#home.journey-home #atlasView{min-height:clamp(210px,35vw,505px);border-color:#9ec3d789}
+#home.journey-home #atlasView>img{object-position:68% 49%}
+#home.journey-home #atlasView>small{color:#e4ebf3}
+#home.journey-home .card,#home.journey-home #volumes .reel{
+ border-color:#8fadc567;background-color:#0d1927;border-radius:3px 17px 3px 17px;
+ box-shadow:0 17px 43px -30px #010510;
+}
+#home.journey-home #finder .result[data-film]{background-image:linear-gradient(90deg,#101c2ae6 0%,#101c2af9 14%,#101c2ae9 68%,#101c2abb),var(--v5-poster,none);background-position:center,center 47%;background-size:cover}
+#home.journey-home #atlasKeys button{background-color:#111d2dd9}
+#home.journey-home #atlasKeys button[aria-pressed=true]{background-color:#203744e8;border-color:#c4e7e3}
+@media(max-width:820px){
+ #home.journey-home .hobsLead,#home.journey-home .hobsMethodFilm{grid-template-columns:minmax(0,1fr)}
+ #home.journey-home .hobsLead h2{font-size:clamp(42px,11vw,67px)}
+ #home.journey-home .hobsMethodFilm,.hobsMethodPlot{width:min(92%,710px)}
+ #home.journey-home .hobsFieldArt{height:auto}
+ #home.journey-home .hobsFieldArt picture{min-width:100%;height:auto}
+ #home.journey-home .hobsFieldArt img{height:auto;aspect-ratio:1.84}
+}
+@media(max-width:720px){
+ #home.journey-home #film.hobsOpening{height:auto}
+ #home.journey-home #film.hobsOpening .hobsHero{padding-top:clamp(216px,34svh,310px)}
+ #home.journey-home:not([data-journey-ready=true]) .hobsOpening .frame{background-image:url("sky/horizon-mobile.webp");background-position:center}
+ #home.journey-home .hobsOpening .veil{background:linear-gradient(0deg,#080d18d1 7%,#080d18bd 34%,#080d184f 54%,transparent 84%)}
+ #home.journey-home .hobsBay{padding-top:76px}
+ #home.journey-home .hobsLead p{color:#f0f0f3;max-width:37ch}
+ #home.journey-home .hobsBay::before{background:linear-gradient(0deg,transparent,#0b1423a8 52%,transparent);mask-image:linear-gradient(0deg,transparent,#000 11%,#000 82%,transparent)}
+ #home.journey-home .hobsUnderStage{font-size:.78rem}
+ #home.journey-home .hobsCourseStack{padding-top:48px}
+}
+@media(prefers-reduced-motion:reduce){
+ #home.journey-home .hobsOpening .frame{position:relative}
+}
+@media (forced-colors:none){
+ #home.journey-home:not([data-journey-ready=true]) .hobsBay,
+ #home.journey-home:not([data-journey-ready=true]) .hobsMethods,
+ #home.journey-home:not([data-journey-ready=true]) .hobsField,
+ #home.journey-home:not([data-journey-ready=true]) .cinemaAtlas,
+ #home.journey-home:not([data-journey-ready=true]) .cineEnd{
+  background-image:linear-gradient(90deg,#050a14ee,#060d1ba6,#08112149),var(--journey-still,none);
+  background-position:center;background-size:cover;
+ }
+ #home.journey-home .hobsBay{--journey-still:url("sky/neutron.webp")}
+ #home.journey-home .hobsMethods{--journey-still:url("sky/pillars.webp")}
+ #home.journey-home .hobsField{--journey-still:url("sky/rings.webp")}
+ #home.journey-home .cinemaAtlas{--journey-still:url("sky/galaxy.webp")}
+ #home.journey-home .cineEnd{--journey-still:url("sky/afterglow.webp")}
+}
+/* The grading matte belongs to the fixed camera, not to individual horizontal sections.
+   Eliminating per-chapter full-width washes removes the exposure seam at the fold. */
+#home.journey-home>#film #sky{display:none!important}
+#home.journey-home[data-journey-ready=true]>[data-frame],
+#home.journey-home[data-journey-ready=true]>#film .frame{background:transparent!important}
+#home.journey-home[data-journey-ready=true]>[data-frame]::before{content:none!important}
+#home.journey-home[data-journey-ready=true]>[data-frame]>.v5SceneDepth,
+#home.journey-home[data-journey-ready=true]>#film .veil{display:none!important}
+#home.journey-home .hobsHero h1,#home.journey-home .hobsHero >p{text-shadow:0 3px 22px #070a14,0 0 20px #040811}

@@ -1,0 +1,112 @@
+/* V5 telescope plates and nine decorative cues. No content or scroll geometry changes. */
+#home[data-celestial-motion] .journey-sky::after{
+ background:linear-gradient(90deg,rgb(4 8 16 / var(--cel-matte-left,.76)),rgb(5 11 20 / var(--cel-matte-left-mid,.51)) 25%,#070c1814 50%,rgb(5 10 20 / var(--cel-matte-right-mid,.12)) 74%,rgb(7 10 23 / var(--cel-matte-right,.19))),linear-gradient(0deg,#070d1da8 0%,transparent 38%,#060b1938 83%,#0508125a 100%)
+}
+#home.nine-home .journey-sky .journey-layer img{
+ object-position:var(--cel-crop-x,var(--journey-focus-x,50%)) var(--cel-crop-y,var(--journey-focus-y,50%));
+ transform:scaleX(var(--cel-flip,1)) scale(var(--cel-fit,1.025));transform-origin:50% 50%
+}
+#home .journey-layer[data-journey-scene="black-hole"]{--cel-x:75%;--cel-y:47%;--cel-crop-x:71%}
+#home .journey-layer[data-journey-scene="moon"]{--cel-x:86%;--cel-y:44%;--cel-crop-x:72%;--cel-crop-y:58%}
+#home .journey-layer[data-journey-scene="comet"]{--cel-x:16%;--cel-y:44%;--cel-flip:-1;--cel-crop-x:76%}
+#home .journey-layer[data-journey-scene="rings"]{--cel-x:69%;--cel-y:49%;--cel-crop-x:89%;--cel-crop-y:62%}
+#home .journey-layer[data-journey-scene="binary"]{--cel-x:65%;--cel-y:53%;--cel-crop-x:73%;--cel-crop-y:63%}
+#home .journey-layer[data-journey-scene="neutron-star"]{--cel-x:27%;--cel-y:44%;--cel-flip:-1}
+#home .journey-layer[data-journey-scene="pillars"]{--cel-x:75%;--cel-y:51%;--cel-crop-x:75%;--cel-fit:1}
+#home .journey-layer[data-journey-scene="lens"]{--cel-x:26%;--cel-y:49%;--cel-flip:-1}
+#home .journey-layer[data-journey-scene="galaxy"]{--cel-x:29%;--cel-y:54%;--cel-flip:-1;--cel-crop-y:67%}
+.celestial-dissolve,.celestial-effect,.celestial-effect i,.celestial-effect::before,.celestial-effect::after{pointer-events:none}
+.celestial-dissolve{position:absolute;z-index:15;inset:0;opacity:var(--cel-dissolve,0);background:radial-gradient(ellipse at var(--cel-center,60%) 47%,#caf0ffb8,transparent 62%);mix-blend-mode:screen}
+.celestial-effect{position:absolute;z-index:1;left:var(--cel-x,50%);top:var(--cel-y,50%);width:var(--cel-w,clamp(185px,36vw,625px));height:var(--cel-h,clamp(145px,27vw,490px));transform:translate(-50%,-50%);opacity:var(--cel-force,.62);mix-blend-mode:screen;isolation:isolate}
+.celestial-effect i,.celestial-effect::before,.celestial-effect::after{position:absolute;display:block;box-sizing:border-box}
+.celestial-effect::before,.celestial-effect::after{content:"";inset:0}
+.celestial-effect i{inset:0}
+/* Separate illumination and dust from the underlying concept or observational image. */
+[data-celestial-cue="accretion"] .celestial-effect{--cel-w:clamp(235px,40vw,780px);--cel-h:clamp(155px,28vw,490px);rotate:-11deg}
+[data-celestial-cue="accretion"] .celestial-effect::before{inset:18% 5%;border-radius:50%;background:conic-gradient(from var(--cel-turn,0deg),transparent 0 29%,#ee7b461c 35%,#ffd18e8c 44%,#f9964c24 54%,transparent 70%);mask-image:radial-gradient(ellipse,transparent 53%,#000 61% 70%,transparent 74%);filter:blur(1.7px)}
+[data-celestial-cue="accretion"] .celestial-tracer{inset:40% -21%;background:radial-gradient(ellipse,#f6a35e42,transparent 62%);translate:var(--cel-flow,0%) 0}
+[data-celestial-cue="lunar-limb"] .celestial-effect{--cel-w:clamp(180px,31vw,535px);--cel-h:clamp(245px,46vw,730px);rotate:-11deg}
+[data-celestial-cue="lunar-limb"] .celestial-effect::after{border-radius:50%;background:radial-gradient(ellipse,transparent 46%,#eed4af65 57%,#eed4af0f 68%,transparent 73%);mask-image:linear-gradient(90deg,transparent 56%,#000);translate:3% var(--cel-rise,0%);filter:blur(3px)}
+[data-celestial-cue="twin-tails"] .celestial-effect{--cel-w:clamp(285px,58vw,890px);--cel-h:clamp(108px,18vw,320px);transform:translate(-13%,-50%);rotate:-9deg}
+[data-celestial-cue="twin-tails"] .celestial-wake{inset:26% 0 27%;background:radial-gradient(ellipse at 12% 52%,#72c8f540,#80dcff20 30%,transparent 71%);transform:skewY(6deg) translateX(var(--cel-flow,0%));filter:blur(4px)}
+[data-celestial-cue="twin-tails"] .celestial-tracer{inset:48% 0 6%;background:radial-gradient(ellipse at 21% 43%,#f1a16c4d,#fbbf7120 26%,transparent 72%);transform:skewY(-8deg) translateX(var(--cel-flow,0%));filter:blur(5px)}
+[data-celestial-cue="ring-plane"] .celestial-effect{--cel-w:clamp(275px,67vw,1000px);--cel-h:clamp(180px,32vw,480px);rotate:-22deg}
+[data-celestial-cue="ring-plane"] .celestial-tracer{inset:47% -3% 38%;background:linear-gradient(90deg,transparent 7%,#e3a96e18 28%,#f4ddad84 46%,#aeb9d026 66%,transparent 92%);mask-image:linear-gradient(0deg,transparent,#000 45% 55%,transparent);translate:var(--cel-flow,0%) 0;filter:blur(1px)}
+[data-celestial-cue="barycentre"] .celestial-effect{--cel-w:clamp(194px,33vw,570px);--cel-h:clamp(96px,16vw,250px);rotate:-24deg}
+[data-celestial-cue="barycentre"] .celestial-effect::before{inset:27% 7%;border:1px solid #b8cdff43;border-radius:50%;box-shadow:0 0 21px #809bff29;transform:rotate(var(--cel-turn,0deg))}
+[data-celestial-cue="barycentre"] .celestial-tracer{inset:44% 65% 25% 7%;border-radius:50%;background:radial-gradient(ellipse,#ffd49678,transparent 66%);translate:var(--cel-flow,0%) var(--cel-rise,0%)}
+[data-celestial-cue="barycentre"] .celestial-companion{inset:21% 8% 48% 64%;border-radius:50%;background:radial-gradient(ellipse,#9bdcff88,transparent 67%);translate:calc(-1 * var(--cel-flow,0%)) calc(-1 * var(--cel-rise,0%))}
+[data-celestial-cue="opposed-beams"] .celestial-effect{--cel-w:clamp(286px,52vw,840px);--cel-h:clamp(92px,16vw,210px);rotate:calc(47deg + var(--cel-turn,0deg))}
+[data-celestial-cue="opposed-beams"] .celestial-wake{inset:39% -6%;background:radial-gradient(ellipse at center,#c1e9ff61,#7ad2ff37 31%,#478dd61d 55%,transparent 73%);filter:blur(3px)}
+[data-celestial-cue="opposed-beams"] .celestial-effect::after{inset:28% 39%;background:radial-gradient(ellipse,#b9e8ff96,#5c9eff20 55%,transparent 73%);filter:blur(5px)}
+/* The real Pillars plate is neither mirrored nor warped. */
+[data-celestial-cue="stellar-depth"] .celestial-effect{--cel-w:clamp(192px,39vw,650px);--cel-h:clamp(220px,44vw,710px)}
+[data-celestial-cue="stellar-depth"] .celestial-tracer{background-image:radial-gradient(circle at 13% 38%,#ffd6a680 0 1.2px,transparent 2.5px),radial-gradient(circle at 60% 21%,#cfe3ff8a 0 1px,transparent 2.5px),radial-gradient(circle at 72% 74%,#eff6f96c 0 .9px,transparent 2.1px);background-size:137px 111px,163px 181px,73px 103px;translate:var(--cel-flow,0%) var(--cel-rise,0%);mask-image:radial-gradient(ellipse,#000 15%,transparent 66%)}
+[data-celestial-cue="arc-pairs"] .celestial-effect{--cel-w:clamp(125px,26vw,465px);--cel-h:clamp(140px,27vw,490px)}
+[data-celestial-cue="arc-pairs"] .celestial-effect::after{inset:12%;border-radius:50%;background:conic-gradient(from var(--cel-turn,0deg),transparent 7%,#fed18b98 18%,transparent 36% 55%,#c0dcff75 67%,transparent 81%);mask-image:radial-gradient(ellipse,transparent 53%,#000 62% 68%,transparent 74%);filter:blur(1.3px)}
+[data-celestial-cue="spiral-sheen"] .celestial-effect{--cel-w:clamp(220px,52vw,800px);--cel-h:clamp(136px,34vw,530px);rotate:-17deg}
+[data-celestial-cue="spiral-sheen"] .celestial-effect::before{border-radius:50%;background:conic-gradient(from var(--cel-turn,0deg),transparent 8%,#f8cc9b35 27%,transparent 44% 59%,#b798fa37 72%,transparent 86%);mask-image:radial-gradient(ellipse,transparent 16%,#000 34% 48%,transparent 72%);filter:blur(7px)}
+[data-celestial-cue="spiral-sheen"] .celestial-tracer{inset:30%;background:radial-gradient(ellipse,#fff2c655,#e9a4c129 44%,transparent 70%);filter:blur(7px)}
+#home[data-celestial-motion="continuous"] [data-celestial-dominant="true"][data-journey-visible="true"] .celestial-effect{animation:v5CelestialBreath 8s ease-in-out infinite alternate}
+#home[data-celestial-motion="continuous"] [data-celestial-cue="twin-tails"][data-celestial-dominant="true"] .celestial-wake{animation:v5CelestialTail 5s ease-in-out infinite alternate}
+#home[data-celestial-motion="continuous"] [data-celestial-cue="stellar-depth"][data-celestial-dominant="true"] .celestial-tracer{animation:v5CelestialTail 11s ease-in-out infinite alternate}
+@keyframes v5CelestialBreath{from{opacity:calc(var(--cel-force,.7) * .66)}to{opacity:var(--cel-force,.7)}}
+@keyframes v5CelestialTail{from{opacity:.5;translate:-4% 1%}to{opacity:1;translate:5% -3%}}
+#home[data-celestial-motion="static"] :is(.celestial-effect,.celestial-dissolve){display:none}
+@media(max-width:760px){
+ #home[data-celestial-motion] .journey-sky::after{background:linear-gradient(0deg,#070c19ed 0%,#090e1ac7 24%,#090f1a55 58%,#060b160d 85%,#05091758),linear-gradient(90deg,rgb(4 9 18 / calc(var(--cel-matte-left,.76) * .38)),#06102009 50%,rgb(5 10 20 / calc(var(--cel-matte-right,.19) * .38)))}
+ #home .journey-layer[data-journey-scene="black-hole"]{--cel-x:61%;--cel-y:29%;--cel-crop-x:72%}
+ #home .journey-layer[data-journey-scene="moon"]{--cel-x:84%;--cel-y:46%}
+ #home .journey-layer[data-journey-scene="comet"]{--cel-x:19%;--cel-y:36%}
+ #home .journey-layer[data-journey-scene="rings"]{--cel-x:71%;--cel-y:42%}
+ #home .journey-layer[data-journey-scene="binary"]{--cel-x:52%;--cel-y:50%}
+ #home .journey-layer[data-journey-scene="neutron-star"]{--cel-x:31%;--cel-y:41%}
+ #home .journey-layer[data-journey-scene="pillars"]{--cel-x:69%;--cel-y:45%}
+ #home .journey-layer[data-journey-scene="lens"]{--cel-x:32%;--cel-y:49%}
+ #home .journey-layer[data-journey-scene="galaxy"]{--cel-x:39%;--cel-y:49%}
+}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.celestial-effect,.celestial-dissolve{display:none!important;animation:none!important}}
+@media print{.celestial-effect,.celestial-dissolve{display:none!important}}
+
+/* Eight reversible cut shapes, driven by position only. Never a full-screen flash. */
+[data-celestial-cut="bend"] .celestial-dissolve{
+ inset:0 -9%;background:conic-gradient(from calc(146deg + var(--cel-cut-angle,0deg)) at 71% 52%,transparent 25%,#ecc6a0ce 33%,transparent 48%);
+ mask-image:radial-gradient(ellipse at 71% 52%,transparent 32%,#000 37% 50%,transparent 69%);
+}
+[data-celestial-cut="fragments"] .celestial-dissolve{
+ inset:11% -14% 14%;translate:var(--cel-cut-travel,0%) 0;
+ background:radial-gradient(ellipse at center,#c3dafa8d,transparent 60%);
+ clip-path:polygon(5% 34%,12% 21%,13% 38%,29% 49%,35% 28%,39% 47%,45% 32%,53% 59%,61% 41%,65% 16%,70% 39%,77% 31%,79% 48%,91% 39%,97% 59%,82% 54%,79% 65%,75% 53%,67% 61%,59% 48%,57% 74%,44% 51%,38% 70%,35% 55%,28% 47%,15% 58%,12% 44%,0 53%);
+}
+[data-celestial-cut="skim"] .celestial-dissolve{inset:-10%;rotate:-15deg;translate:0 var(--cel-cut-travel,0%);background:linear-gradient(transparent 38%,#c9bb8e3a 48%,#fbe3b4ad 54%,transparent 62%)}
+[data-celestial-cut="split"] .celestial-dissolve{
+ background:radial-gradient(ellipse at 47% 60%,#ffc978a8,transparent 33%),radial-gradient(ellipse at 76% 35%,#a2ccfca8,transparent 36%);
+ rotate:var(--cel-cut-angle,0deg)
+}
+[data-celestial-cut="beacon"] .celestial-dissolve{inset:-15% -8%;translate:var(--cel-cut-travel,0%) 0;rotate:31deg;background:linear-gradient(90deg,transparent 43%,#7fc3ff8e 50%,transparent 58%)}
+[data-celestial-cut="veil"] .celestial-dissolve{
+ background:radial-gradient(ellipse at 73% 8%,#dca4808c,transparent 58%),radial-gradient(ellipse at 56% 85%,#b7ccf187,transparent 48%);
+ translate:var(--cel-cut-travel,0%) 0
+}
+[data-celestial-cut="arc"] .celestial-dissolve{
+ rotate:var(--cel-cut-angle,0deg);background:radial-gradient(ellipse at 29% 49%,transparent 27%,#e9c397a8 34%,transparent 43%)
+}
+[data-celestial-cut="retreat"] .celestial-dissolve{translate:0 var(--cel-cut-travel,0%);background:radial-gradient(ellipse at 32% 53%,#ebc58aa2,transparent 61%)}
+
+#home[data-celestial-motion=continuous] [data-celestial-dominant=true][data-celestial-cue=accretion] .celestial-effect::before{animation:v5RimGlide 11s ease-in-out infinite alternate}
+#home[data-celestial-motion=continuous] [data-celestial-dominant=true][data-celestial-cue=lunar-limb] .celestial-effect::after{animation:v5LunarGlide 12s ease-in-out infinite alternate}
+#home[data-celestial-motion=continuous] [data-celestial-dominant=true][data-celestial-cue=ring-plane] .celestial-tracer{animation:v5RingSweep 9s ease-in-out infinite alternate}
+#home[data-celestial-motion=continuous] [data-celestial-dominant=true][data-celestial-cue=barycentre] :is(.celestial-tracer,.celestial-companion){animation:v5BinaryShift 12s ease-in-out infinite alternate}
+#home[data-celestial-motion=continuous] [data-celestial-dominant=true][data-celestial-cue=barycentre] .celestial-companion{animation-direction:alternate-reverse}
+#home[data-celestial-motion=continuous] [data-celestial-dominant=true][data-celestial-cue=opposed-beams] .celestial-wake{animation:v5BeaconSweep 9s ease-in-out infinite alternate}
+#home[data-celestial-motion=continuous] [data-celestial-dominant=true][data-celestial-cue=arc-pairs] .celestial-effect::after{animation:v5RimGlide 10s ease-in-out infinite alternate}
+#home[data-celestial-motion=continuous] [data-celestial-dominant=true][data-celestial-cue=spiral-sheen] .celestial-effect::before{animation:v5RimGlide 16s ease-in-out infinite alternate}
+@keyframes v5RimGlide{from{rotate:-8deg;opacity:.75}to{rotate:13deg;opacity:.98}}
+@keyframes v5LunarGlide{from{transform:translateY(2%);opacity:.72}to{transform:translateY(-4%);opacity:.96}}
+@keyframes v5RingSweep{from{transform:translateX(-12%);opacity:.66}to{transform:translateX(12%);opacity:1}}
+@keyframes v5BinaryShift{from{transform:translate(-8%,3%)}to{transform:translate(8%,-4%)}}
+@keyframes v5BeaconSweep{from{rotate:-8deg;opacity:.66}to{rotate:11deg;opacity:.99}}
+/* Preserve the dark silhouette of the opening shot even as the outer highlights travel. */
+[data-celestial-cue="accretion"] .celestial-effect{
+ mask-image:radial-gradient(ellipse at 51% 49%,transparent 49%,#000 72%);
+}

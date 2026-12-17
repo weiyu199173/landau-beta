@@ -1,0 +1,27 @@
+.stClassroom {
+ --st-shell-edge:#416286;--st-shell-ink:#ecf5ff;--st-shell-soft:#b7c9e1;--st-shell-accent:#a2e9f8;
+ isolation:isolate;color:var(--st-shell-ink);border:1px solid var(--st-shell-edge);
+ background:radial-gradient(ellipse at right top,#203d58 0,transparent 55%),linear-gradient(172deg,#111f33,#0a1222 72%);
+ border-radius:5px 23px 5px 23px;padding:clamp(.7rem,2.5vw,1.4rem);margin-block:1rem 1.65rem;
+ box-shadow:0 20px 58px -41px #010410;overflow-wrap:anywhere;
+}
+.stClassroom h4{color:var(--st-shell-ink);font-size:clamp(1.2rem,3vw,1.65rem);margin:.35rem 0 .5rem}
+.stClassroom p.stLead,.stTranscript{color:var(--st-shell-soft);line-height:1.65}
+.stEyebrow{color:var(--st-shell-accent);font-size:.75rem;letter-spacing:.11em}
+.stFilm,.stTransfer{margin-block:.9rem;border-block-start:1px solid var(--st-shell-edge)}
+.stClassroom summary{color:var(--st-shell-accent);padding:.65rem 0;min-height:44px}
+.stFilm video{display:block;width:100%;max-height:29rem;aspect-ratio:16/9;background:#090f1b;border:1px solid var(--st-shell-edge);border-radius:8px;object-fit:contain}
+.stTranscript{font-size:.9rem;margin:.85rem 0 0}
+.stTransfer form label{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.stTransfer input{max-width:100%;width:7rem;min-height:44px}
+.stTransfer button{min-height:44px;margin:.55rem 0}
+#paper .stClassroom :is(button,input,summary):focus-visible{outline:2px solid var(--st-shell-accent);outline-offset:3px}
+.stTransfer [data-result=correct]{color:#aaefd2}
+.stTransfer [data-result=retry]{color:#ffd693}
+html[data-mode=light] .stClassroom{
+ --st-shell-edge:#758ba8;--st-shell-ink:#091628;--st-shell-soft:#33465c;--st-shell-accent:#134873;
+ background:#f1f6fc;box-shadow:none;
+}
+html[data-mode=light] .stTransfer [data-result=correct]{color:#145b38}
+html[data-mode=light] .stTransfer [data-result=retry]{color:#743c1b}
+@media print{.stClassroom{display:none}}

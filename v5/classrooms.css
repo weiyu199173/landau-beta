@@ -1,0 +1,47 @@
+/* Main lesson first, cinematic term cues second. Stable local backgrounds keep the content readable. */
+#paper .v5ClassHook,#paper .v5ClassBench,#paper .v5ClassJourney{
+ border:1px solid #7899a956;border-radius:4px 17px 4px 13px;margin:18px 0;
+ padding:clamp(14px,3vw,23px);background:#0d1b29;
+}
+#paper .v5ClassHook{border-inline-start:3px solid #8fe0db;background:linear-gradient(110deg,#112d37,#102032 68%,#0d1b29)}
+#paper .v5ClassHook>span,#paper .v5ClassInstrumentCopy h4{color:#a7efe5;font-family:system-ui;font-size:.82rem;letter-spacing:.095em}
+#paper .v5ClassHook h3,#paper .v5ClassJourney h3{font-size:clamp(1.22rem,2.8vw,1.62rem);margin:5px 0 10px;color:#f4f6f8}
+#paper .v5ClassBench{border-color:#b3a77b69;background:linear-gradient(125deg,#202633,#0d1b29 74%)}
+#paper .v5ClassBench h4,#paper .v5ClassTransfer h4{margin:0 0 7px}
+#paper .v5ClassBench>p:not(:empty){padding:.6em 0;color:#fff1bd}
+#paper .v5ClassMoves,#paper .v5ClassChoices{display:flex;flex-wrap:wrap;gap:7px}
+#paper .v5ClassMoves button,#paper .v5ClassChoices button{min-height:44px;color:#f3f6f9;border:1px solid #9ab8c888;max-width:100%;overflow-wrap:anywhere;text-align:start}
+#paper .v5ClassMoves button[aria-pressed=true],#paper .v5ClassChoices button[aria-pressed=true]{border-color:#9be7da;background:#22454e}
+#paper .v5ClassReadings{padding-inline-start:24px;font-variant-numeric:tabular-nums}
+#paper .v5ClassJourney{background:#0b1826}
+#paper .v5ClassChapters>details{border:1px solid #7d9bad61;border-radius:5px 13px 5px 9px;padding:7px 12px;margin-bottom:8px}
+#paper .v5ClassJourney summary{min-height:44px;align-content:center;padding-inline:4px}
+#paper .v5ClassChapters [open]>summary{color:#b1f0e6}
+#paper .v5ClassChapters dd{margin:4px 0 12px}
+#paper .v5ClassChapters dt{color:#bad2ee;font-size:.85rem;font-weight:650}
+#paper .v5ClassJourney fieldset{min-inline-size:0;padding:10px 8px;border:0;margin:12px 0 0}
+#paper .v5ClassJourney legend{max-inline-size:100%;padding:0;color:#f0d89e}
+#paper .v5ClassJourney a{display:inline-block;padding-block:8px;color:#b6f1de;text-underline-offset:.22em}
+#paper .v5ClassJourney [data-correct=true]{color:#a6f0c0}
+#paper .v5ClassJourney [data-correct=false]{color:#ffe2ac}
+#paper .v5ClassTransfer{margin-top:16px;border-top:1px solid #a7bcbc6b;padding-top:15px}
+#paper :is(.v5ClassBench,.v5ClassJourney) :is(button,a,summary):focus-visible{outline:2px solid #ffe6ac;outline-offset:3px}
+@media(max-width:600px){
+ #paper .v5ClassHook,#paper .v5ClassBench,#paper .v5ClassJourney{padding:13px}
+ #paper .v5ClassChoices button{flex:1 1 100%}
+}
+@media(forced-colors:active){
+ #paper :is(.v5ClassHook,.v5ClassBench,.v5ClassJourney){background:Canvas;color:CanvasText;border-color:CanvasText}
+}
+#paper .v5BridgeControls{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
+#paper .v5BridgeControls button{min-height:44px}
+#paper #waveClassReadout{display:block;padding-block:6px;color:#e2fac7}
+#paper .v5ExtraLab{margin:14px 0 20px;padding:12px 14px;border:1px solid #90abad70;border-radius:6px 18px 9px 6px;background:#0c202c}
+#paper .v5ExtraLab h4{margin:2px 0 8px;color:#d9f4ea}
+#paper .v5ExtraLab svg{display:block;width:100%;max-width:630px;margin:9px auto}
+#paper .v5ExtraLab :is(output,p){display:block;margin:5px 0 11px}
+#paper .vol1WaveSliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:5px 14px;margin:10px 0}
+#paper .vol1WaveSliders label{color:#dceaf7;font-size:.84rem}
+#paper .vol1WaveSliders input[type=range]{display:block;width:100%;min-height:38px;margin:0}
+#paper .v5Vol2Extra .v5ClassMoves label{display:flex;min-inline-size:min(12rem,100%);flex:1 1 12rem;flex-direction:column;gap:4px;color:#dceaf7}
+#paper .v5Vol2Extra .v5ClassMoves input{width:100%;min-height:40px}

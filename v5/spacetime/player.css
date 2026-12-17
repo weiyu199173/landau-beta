@@ -1,0 +1,83 @@
+/* Shared V5 classroom observatory. Animating the model does not animate the page. */
+.stp{
+ --stp-bg:#0c1829;--stp-deep:#08111f;--stp-raised:#13263c;--stp-line:#4f7089;
+ --stp-ink:#eaf6ff;--stp-muted:#adc5da;--stp-aqua:#a5f2e1;--stp-gold:#ffd291;
+ --stp-focus:#f9c784;position:relative;box-sizing:border-box;min-width:0;
+ padding:clamp(12px,3vw,26px);margin:1.5rem 0;border:1px solid var(--stp-line);
+ border-radius:18px;background:linear-gradient(155deg,var(--stp-raised),var(--stp-bg) 38%);
+ color:var(--stp-ink);isolation:isolate;overflow-wrap:anywhere
+}
+.stp *{box-sizing:border-box}
+.stp [hidden]{display:none!important}
+.stp :is(h3,h4){margin:0 0 .5rem;color:var(--stp-ink);line-height:1.36;letter-spacing:.01em}
+.stp h3{font-size:clamp(1.18rem,3vw,1.48rem)}
+.stp h4{font-size:1.1rem}
+.stp .stpIntro p,.stp .stpScale,.stp .stpModeNote,.stp .stpSummary,.stp .stpLimits p{margin:.45rem 0;color:var(--stp-muted);font-size:.93rem;line-height:1.6}
+.stp .stpPrompt{padding:7px 10px;border-inline-start:2px solid var(--stp-gold);color:var(--stp-ink)}
+.stpBoard{position:relative;border:1px solid var(--stp-line);border-radius:12px;overflow:hidden;
+ margin:.85rem 0 .35rem;min-height:220px;height:clamp(220px,43vw,390px);
+ background:
+  radial-gradient(ellipse at 70% 14%,#1b52704d 0,transparent 67%),
+  linear-gradient(0deg,transparent 94%,#6398b219 94%),
+  linear-gradient(90deg,transparent 94%,#6398b219 94%),#08131e;
+ background-size:100% 100%,32px 32px,32px 32px,100%;touch-action:pan-y
+}
+.stp .stpArt,.stp .stpArt :is(canvas,svg){position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;background:none}
+.stp .stpArt{pointer-events:none}
+.stp .stpSVG text{paint-order:stroke;stroke:#071521;stroke-width:3.3px;stroke-linejoin:round}
+.stp .stpBadge{position:absolute;top:9px;left:9px;max-width:calc(100% - 18px);padding:.22rem .48rem;background:#0a1727e8;
+ border:1px solid #50758d;border-radius:6px;color:#dffbf7;font:600 .72rem/1.3 system-ui;letter-spacing:.08em;pointer-events:none
+}
+.stpControls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px;margin-block:1rem}
+.stp fieldset{min-width:0;margin:0;padding:.55rem .68rem .75rem;border:1px solid var(--stp-line);border-radius:11px;background:var(--stp-deep)}
+.stp legend{padding:0 .3rem;color:var(--stp-aqua);font-size:.92rem;font-weight:650}
+.stp .stpClock{grid-column:1/-1}
+.stp .stpCommands,.stp .stpTimeRow,.stp .stpViewModes{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:.28rem 0 .42rem}
+.stp .stpClock>label{margin-top:.45rem}
+.stp label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:.86rem;line-height:1.4;color:var(--stp-ink)}
+.stp output{color:var(--stp-aqua);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stp :is(button,select,input[type=number]){display:inline-flex;justify-content:center;align-items:center;min-height:44px;color:var(--stp-ink);font:inherit;font-size:.85rem;line-height:1.4;
+ padding:6px 10px;border:1px solid var(--stp-line);border-radius:8px;background:var(--stp-raised);min-width:0;max-width:100%
+}
+.stp :where(button):not(:disabled):hover{border-color:var(--stp-aqua);color:var(--stp-aqua);background:var(--stp-raised)}
+.stp .stpPrimary{color:#102625;background:#b5f6e7;border-color:#b5f6e7;font-weight:700}
+.stp .stpPrimary:not(:disabled):hover{color:#092624;background:#d4fff3}
+.stp button[aria-pressed=true]{box-shadow:inset 0 -3px #559e90}
+.stp :is(button,select):disabled{cursor:default;opacity:.68}
+.stp input[type=range]{display:block;width:100%;min-width:0;min-height:44px;accent-color:#94e6d8;margin:0}
+.stp input[type=number]{width:7.5ch;font-variant-numeric:tabular-nums}
+.stp :is(button,input,select,summary):focus-visible{outline:2px solid var(--stp-focus);outline-offset:2px}
+.stp .stpRead{padding:.75rem;border:1px solid var(--stp-line);border-radius:11px;background:var(--stp-deep)}
+.stp .stpMetrics{margin:0;display:grid;gap:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stp .stpMetrics>div{padding:.37rem .52rem;border:1px solid var(--stp-line);border-width:0 0 1px;min-width:0}
+.stp .stpMetrics dt{font-size:.79rem;color:var(--stp-muted)}
+.stp .stpMetrics dd{font-size:.96rem;color:var(--stp-ink);font-variant-numeric:tabular-nums;margin:0;overflow-wrap:anywhere}
+.stp .stpEvents{padding-inline-start:1.1rem;margin:.65rem .15rem;color:var(--stp-gold);font-size:.88rem}
+.stp .stpSummary:empty{display:none}
+.stp .stpCompare{border-top:1px solid var(--stp-line);padding-top:.6rem;margin-top:.75rem}
+.stp .stpCompare>button{margin:0 .36rem .32rem 0}
+.stp .stpRef{margin:.3rem 0;color:var(--stp-gold);font-size:.9rem}
+.stp .stpLimits,.stp .stpCoordinates{margin-top:.65rem;border-top:1px solid var(--stp-line);padding-top:.3rem}
+.stp summary{color:var(--stp-aqua);min-height:44px;padding:.5rem .16rem;cursor:pointer}
+.stp .stpCoordinates table{width:100%;min-width:0;display:table;table-layout:fixed;border-collapse:collapse;font-size:.81rem;font-variant-numeric:tabular-nums}
+.stp .stpCoordinates th,.stp .stpCoordinates td{padding:5px 4px;text-align:left;border-bottom:1px solid var(--stp-line);overflow-wrap:anywhere;background:var(--stp-deep);color:var(--stp-ink)}
+.stpSrOnly{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:570px){
+ .stp .stpControls{grid-template-columns:minmax(0,1fr);gap:8px}
+ .stp .stpClock{grid-column:1}
+ .stp .stpMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stp .stpTimeRow{gap:6px}
+ .stpBoard{height:clamp(225px,68vw,355px)}
+}
+@media(max-width:330px){.stp .stpMetrics{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.stp,.stp *{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.stp :is(button,input,select,summary):focus-visible{outline-color:Highlight}}
+html[data-mode=light] .stp{
+ --stp-bg:#eff4fa;--stp-deep:#f5f8fc;--stp-raised:#e5edf6;--stp-line:#657c92;
+ --stp-ink:#10283d;--stp-muted:#3c5269;--stp-aqua:#075c5a;--stp-gold:#6c4408;--stp-focus:#155cab
+}
+@media print{
+ .stp .stpControls,.stp .stpCompare button,.stp .stpBoard{display:none!important}
+ .stp,.stp .stpRead{background:#fff;color:#000;border-color:#666}
+ .stp :is(h3,h4,dt,dd,summary,p){color:#000!important}
+}

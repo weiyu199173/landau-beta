@@ -1,0 +1,369 @@
+/* Landau V nine-shot edit. Loaded after nine-home.css.
+   Only fixed document-flow positions for instruments; the sky and display lettering can move. */
+#home.nine-home[data-celestial-live] .nineChapter {
+  --celestial-layout: stable;
+  --celestial-copy-x: 1 / 7;
+  --celestial-bench-x: 1 / 7;
+  --celestial-top: 1fr;
+  --celestial-bottom: 1fr;
+  --celestial-sky-hold: 0px;
+  --celestial-bench-gap: 0px;
+  --celestial-copy-enter: 0px, 13px, 0px;
+  --celestial-trace-origin: left;
+  --celestial-phone-copy: 1 / 13;
+  --celestial-phone-bench: 1 / 13;
+  --celestial-phone-air: 23svh;
+  --celestial-phone-note: start;
+  --celestial-shade: 92deg;
+  --celestial-still-x: 68%;
+  --celestial-still-y: 52%;
+}
+#home.nine-home[data-celestial-live] .nine-waveset {
+  --celestial-layout: lunar-shelf;
+  --celestial-top: 1.28fr;
+  --celestial-bottom: .52fr;
+  --celestial-still-x: 82%;
+  --celestial-phone-air: 27svh;
+  --celestial-phone-bench: 1 / 13;
+}
+#home.nine-home[data-celestial-live] .nine-calculus {
+  --celestial-layout: comet-trailing-right;
+  --celestial-copy-x: 7 / 13;
+  --celestial-bench-x: 8 / 13;
+  --celestial-top: .65fr;
+  --celestial-bottom: 1.25fr;
+  --celestial-copy-enter: 18px, 0px, 0px;
+  --celestial-trace-origin: right;
+  --celestial-phone-copy: 2 / 13;
+  --celestial-phone-bench: 2 / 13;
+  --celestial-phone-note: end;
+  --celestial-phone-air: 22svh;
+  --celestial-shade: 270deg;
+  --celestial-still-x: 28%;
+  --celestial-still-y: 42%;
+}
+#home.nine-home[data-celestial-live] .nine-orbit {
+  --celestial-layout: rings-diagonal-downright;
+  --celestial-copy-x: 1 / 6;
+  --celestial-bench-x: 7 / 13;
+  --celestial-top: .8fr;
+  --celestial-bottom: .45fr;
+  --celestial-bench-gap: clamp(3px, 3.4svh, 40px);
+  --celestial-copy-enter: -16px, 6px, 0px;
+  --celestial-phone-copy: 1 / 12;
+  --celestial-phone-bench: 2 / 13;
+  --celestial-phone-air: 30svh;
+  --celestial-still-x: 75%;
+  --celestial-still-y: 35%;
+}
+#home.nine-home[data-celestial-live] .nine-harmonic {
+  --celestial-layout: binary-central-stage;
+  --celestial-copy-x: 2 / 8;
+  --celestial-bench-x: 4 / 10;
+  --celestial-top: 1.48fr;
+  --celestial-bottom: .32fr;
+  --celestial-sky-hold: clamp(18px, 5svh, 54px);
+  --celestial-copy-enter: 0px, 17px, 0px;
+  --celestial-trace-origin: center;
+  --celestial-phone-copy: 1 / 12;
+  --celestial-phone-bench: 1 / 13;
+  --celestial-phone-note: end;
+  --celestial-phone-air: 36svh;
+  --celestial-shade: 110deg;
+  --celestial-still-x: 65%;
+  --celestial-still-y: 38%;
+}
+#home.nine-home[data-celestial-live] .nine-relativity {
+  --celestial-layout: neutron-upper-right;
+  --celestial-copy-x: 8 / 13;
+  --celestial-bench-x: 7 / 13;
+  --celestial-top: .25fr;
+  --celestial-bottom: 1.78fr;
+  --celestial-copy-enter: 12px, 9px, 0px;
+  --celestial-trace-origin: right;
+  --celestial-phone-copy: 3 / 13;
+  --celestial-phone-bench: 2 / 13;
+  --celestial-phone-note: end;
+  --celestial-phone-air: 25svh;
+  --celestial-shade: 253deg;
+  --celestial-still-x: 22%;
+}
+#home.nine-home[data-celestial-live] .nine-field {
+  --celestial-layout: nebula-wide-left;
+  --celestial-copy-x: 1 / 7;
+  --celestial-bench-x: 1 / 8;
+  --celestial-top: 1.02fr;
+  --celestial-bottom: .68fr;
+  --celestial-copy-enter: -11px, 11px, 0px;
+  --celestial-phone-air: 32svh;
+  --celestial-still-x: 81%;
+  --celestial-still-y: 48%;
+}
+#home.nine-home[data-celestial-live] .nine-geometry {
+  --celestial-layout: lens-low-right;
+  --celestial-copy-x: 8 / 13;
+  --celestial-bench-x: 7 / 13;
+  --celestial-top: 1.7fr;
+  --celestial-bottom: .31fr;
+  --celestial-sky-hold: clamp(10px, 6svh, 52px);
+  --celestial-copy-enter: 15px, 13px, 0px;
+  --celestial-trace-origin: right;
+  --celestial-phone-copy: 2 / 13;
+  --celestial-phone-note: end;
+  --celestial-phone-air: 34svh;
+  --celestial-shade: 276deg;
+  --celestial-still-x: 25%;
+  --celestial-still-y: 48%;
+}
+#home.nine-home[data-celestial-live] .nine-gravity {
+  --celestial-layout: galaxy-diagonal-downleft;
+  --celestial-copy-x: 7 / 13;
+  --celestial-bench-x: 1 / 7;
+  --celestial-top: .64fr;
+  --celestial-bottom: .15fr;
+  --celestial-bench-gap: clamp(5px, 4.3svh, 55px);
+  --celestial-copy-enter: 11px, 0px, 0px;
+  --celestial-phone-copy: 3 / 13;
+  --celestial-phone-bench: 1 / 12;
+  --celestial-phone-note: end;
+  --celestial-phone-air: 29svh;
+  --celestial-shade: 238deg;
+  --celestial-still-x: 27%;
+  --celestial-still-y: 35%;
+}
+
+#home.nine-home[data-celestial-live] .nineGrid {
+  width: min(89%, 1440px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(7px, 1.27vw, 22px);
+  align-items: start;
+  position: relative;
+}
+#home.nine-home[data-celestial-live] .nineCopy { min-width: 0; isolation: isolate; }
+#home.nine-home[data-celestial-live] .nineCopy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -23% -8% -33%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 39% 51%, #050a18d4 8%, #070b1691 43%, transparent 73%);
+}
+#home.nine-home[data-celestial-live] .nineCopy h2 {
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 15px #000, 0 8px 34px #030712;
+}
+#home.nine-home[data-celestial-live] .nineCopy > p {
+  text-shadow: 0 1px 7px #000, 0 3px 12px #050912;
+}
+#home.nine-home[data-celestial-live] .nineBench {
+  min-width: 0;
+  margin-inline: 0;
+  justify-self: start;
+  isolation: isolate;
+}
+#home.nine-home[data-celestial-live] .nineMode {
+  min-height: 18px;
+  font-size: .71rem;
+  text-shadow: 0 2px 7px #000, 0 0 11px #03070f;
+}
+#home.nine-home[data-celestial-live] .nineMode i {
+  pointer-events: none;
+  transform-origin: var(--celestial-trace-origin) center;
+}
+#home.nine-home[data-celestial-live] .nineSkyNote {
+  pointer-events: none;
+  position: absolute;
+  grid-column: auto;
+  right: auto;
+  bottom: auto;
+  color: #f5f4ee;
+  text-shadow: 0 1px 6px #000, 0 2px 16px #000;
+}
+#home.nine-home[data-celestial-live] .nineLinks > a {
+  color: #f8f7f1;
+  padding-inline: 7px;
+  border-radius: 5px;
+  background-color: #071423bc;
+}
+#home.nine-home[data-celestial-live] .nineLinks > a:hover {
+  color: var(--nine-tint);
+  background-color: #071423e8;
+}
+#home.nine-home[data-celestial-live] .nineChapter :is(a, button, select, summary, input):focus-visible {
+  outline: 2px solid #ffedbd;
+  outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  #home.nine-home[data-celestial-live] .nineChapter {
+    padding-block: clamp(78px, 8.3svh, 108px) clamp(34px, 5svh, 71px);
+  }
+  #home.nine-home[data-celestial-live] .nineChapter.nine-gravity { padding-block-end: 41px; }
+  #home.nine-home[data-celestial-live] .nineCopy h2 { font-size: clamp(2.7rem, 5vw, 4.8rem); }
+  #home.nine-home[data-celestial-live] .nineGrid {
+    min-block-size: clamp(486px, 73svh, 830px);
+    grid-template-rows: minmax(var(--celestial-sky-hold), var(--celestial-top)) auto auto minmax(0, var(--celestial-bottom));
+  }
+  #home.nine-home[data-celestial-live] .nineCopy {
+    grid-row: 2;
+    grid-column: var(--celestial-copy-x);
+    padding-bottom: clamp(11px, 2svh, 21px);
+  }
+  #home.nine-home[data-celestial-live] .nineBench {
+    grid-row: 3;
+    grid-column: var(--celestial-bench-x);
+    margin-block-start: var(--celestial-bench-gap);
+    max-width: none;
+  }
+  #home.nine-home[data-celestial-live] .nine-waveset .nineBench { max-width: 550px; }
+  #home.nine-home[data-celestial-live] .nine-calculus .nineBench { max-width: 530px; }
+  #home.nine-home[data-celestial-live] .nine-orbit .nineBench {
+    max-width: 590px;
+    justify-self: end;
+  }
+  #home.nine-home[data-celestial-live] .nine-harmonic .nineBench {
+    max-width: 590px;
+    justify-self: center;
+  }
+  #home.nine-home[data-celestial-live] .nine-relativity .nineBench { max-width: 560px; }
+  #home.nine-home[data-celestial-live] .nine-field .nineBench { max-width: 690px; }
+  #home.nine-home[data-celestial-live] .nine-geometry .nineBench {
+    max-width: 550px;
+    justify-self: end;
+  }
+  #home.nine-home[data-celestial-live] .nine-gravity .nineBench { max-width: 560px; }
+  #home.nine-home[data-celestial-live] .nineSkyNote { inset-block-end: 5px; inset-inline-end: 0; }
+  #home.nine-home[data-celestial-live] :is(.nine-calculus, .nine-relativity, .nine-geometry) .nineSkyNote {
+    inset-inline: 0 auto;
+    justify-items: start;
+  }
+  #home.nine-home[data-celestial-live] .nineUnit svg { max-block-size: clamp(135px, 18svh, 196px); }
+  #home.nine-home[data-celestial-live] .nine-field .nineReceiver .hobsViewport {
+    height: clamp(115px, 14.5svh, 164px);
+  }
+  #home.nine-home[data-celestial-live] .nineChapter { scroll-margin-top: 0; }
+}
+@media (max-width: 899px) {
+  #home.nine-home[data-celestial-live] .nineChapter {
+    padding-block: clamp(125px, var(--celestial-phone-air), 295px) 40px;
+  }
+  #home.nine-home[data-celestial-live] .nineGrid {
+    column-gap: clamp(3px, .77vw, 8px);
+    width: min(92%, 682px);
+  }
+  #home.nine-home[data-celestial-live] .nineCopy {
+    grid-column: var(--celestial-phone-copy);
+    grid-row: 1;
+    padding-block-end: 13px;
+  }
+  #home.nine-home[data-celestial-live] .nineBench {
+    grid-column: var(--celestial-phone-bench);
+    grid-row: 2;
+    max-width: none;
+  }
+  #home.nine-home[data-celestial-live] .nineCopy h2 {
+    font-size: clamp(2.04rem, 8.8vw, 3.9rem);
+    font-weight: 590;
+    line-height: 1.075;
+  }
+  #home.nine-home[data-celestial-live] .nineSkyNote {
+    inset-block-start: -39px;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    justify-items: var(--celestial-phone-note);
+  }
+  #home.nine-home[data-celestial-live] .nineUnit svg { max-block-size: clamp(131px, 20svh, 180px); }
+  #home.nine-home[data-celestial-live] .nineChapter :is(input[type=range], button) { min-block-size: 44px; }
+  #home.nine-home[data-celestial-live] .nineAppendix { width: min(92%, 682px); }
+}
+@media (max-width: 365px) {
+  /* Keep every control usable, even when the offset columns run out of room. */
+  #home.nine-home[data-celestial-live] .nineBench { grid-column: 1 / 13; }
+}
+@media (forced-colors: none) {
+  #home.nine-home[data-celestial-live]:not([data-journey-ready=true]) .nineChapter {
+    background: linear-gradient(var(--celestial-shade), #060b16ed, #09122175 57%, #10152819),
+      var(--nine-still, #070b15) var(--celestial-still-x) var(--celestial-still-y) / cover no-repeat;
+  }
+}
+@media (forced-colors: active) {
+  #home.nine-home[data-celestial-live] .nineCopy::before { content: none; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: view()) {
+    #home.nine-home[data-celestial-live] .nineCopy h2 {
+      animation: landauCelestialTitle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+    #home.nine-home[data-celestial-live] .nineMode i {
+      animation: landauCelestialTrace linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    #home.nine-home[data-celestial-live] .nineChapter:focus-within .nineCopy h2 {
+      animation: none;
+    }
+  }
+}
+#home.nine-home[data-celestial-live][data-celestial-static] .nineChapter :is(.nineCopy h2, .nineMode i),
+#home.nine-home[data-celestial-live][data-journey-static=true] .nineChapter :is(.nineCopy h2, .nineMode i) {
+  animation: none;
+}
+@keyframes landauCelestialTitle {
+  from { transform: translate3d(var(--celestial-copy-enter)); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes landauCelestialTrace {
+  from { transform: scaleX(.2); }
+  to { transform: scaleX(1); }
+}
+
+/* Entrance light runs around each anchored instrument; it never changes a control's position. */
+#home.nine-home[data-celestial-live] .nineUnit svg svg[overflow="hidden"]{overflow:hidden}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ @supports(animation-timeline:view()){
+  #home.nine-home[data-celestial-live][data-celestial-motion=continuous] .nineBench::before{
+   content:"";position:absolute;inset:-10px -8px -8px;z-index:-1;pointer-events:none;
+   background:var(--celestial-instrument-light,linear-gradient(160deg,#7ddbfa6a,transparent 43%));
+   mask:var(--celestial-instrument-mask,linear-gradient(#000,transparent 80%));
+   opacity:0;
+   animation:var(--celestial-instrument-entry,landauLunarInstrument) linear both;
+   animation-timeline:view();animation-range:entry 0% cover 33%;
+  }
+  #home.nine-home[data-celestial-live] .nine-calculus{
+   --celestial-instrument-entry:landauCometInstrument;
+   --celestial-instrument-light:conic-gradient(from -21deg at 91% 19%,#a0e1ff92,transparent 7deg 87deg,#8bd3fb5b 89deg 96deg,transparent 102deg 319deg,#c1e8ff74 326deg,transparent 338deg);
+  }
+  #home.nine-home[data-celestial-live] .nine-orbit{
+   --celestial-instrument-entry:landauOrbitInstrument;
+   --celestial-instrument-light:linear-gradient(165deg,transparent 18%,#ffd28199 31%,transparent 35% 52%,#efb77c64 62%,transparent 67%);
+  }
+  #home.nine-home[data-celestial-live] .nine-harmonic{
+   --celestial-instrument-entry:landauBinaryInstrument;
+   --celestial-instrument-light:radial-gradient(ellipse at 17% 7%,#ffc4a391,transparent 45%),radial-gradient(ellipse at 85% 7%,#bbbbfdb3,transparent 48%);
+  }
+  #home.nine-home[data-celestial-live] .nine-relativity{
+   --celestial-instrument-entry:landauBeamInstrument;
+   --celestial-instrument-light:linear-gradient(107deg,transparent 23%,#9ad7ff95 49%,transparent 64%);
+  }
+  #home.nine-home[data-celestial-live] .nine-field{
+   --celestial-instrument-light:radial-gradient(ellipse at 13% 19%,#eeac7399,transparent 60%);
+  }
+  #home.nine-home[data-celestial-live] .nine-geometry{
+   --celestial-instrument-entry:landauLensInstrument;
+   --celestial-instrument-light:radial-gradient(ellipse at 40% 38%,transparent 57%,#a4ebcfb0 59%,transparent 66%);
+  }
+  #home.nine-home[data-celestial-live] .nine-gravity{
+   --celestial-instrument-entry:landauBinaryInstrument;
+   --celestial-instrument-light:radial-gradient(ellipse at 40% 45%,#ffcd9266,transparent 71%);
+  }
+ }
+}
+#home.nine-home[data-celestial-live][data-journey-mode=reduced] .nineChapter :is(.nineCopy h2,.nineMode i){animation:none}
+@keyframes landauLunarInstrument{0%{opacity:0;clip-path:inset(87% 0 0)}45%{opacity:.6}100%{opacity:0;clip-path:inset(0)}}
+@keyframes landauCometInstrument{0%{opacity:0;clip-path:polygon(100% 0,100% 86%,85% 25%,70% 64%,94% 0)}46%{opacity:.61}100%{opacity:0;clip-path:polygon(0 0,100% 0,100% 21%,48% 57%,0 100%)}}
+@keyframes landauOrbitInstrument{0%{opacity:0;transform:translate(-7%,-9%)}48%{opacity:.63}100%{opacity:0;transform:translate(3%,3%)}}
+@keyframes landauBinaryInstrument{0%{opacity:0;transform:scaleX(1.12)}52%{opacity:.58}100%{opacity:0;transform:scaleX(1)}}
+@keyframes landauBeamInstrument{0%{opacity:0;transform:translateX(-18%)}39%{opacity:.66}100%{opacity:0;transform:translateX(7%)}}
+@keyframes landauLensInstrument{0%{opacity:0;clip-path:ellipse(15% 55% at 100% 44%)}51%{opacity:.66}100%{opacity:0;clip-path:ellipse(64% 71% at 50% 45%)}}
