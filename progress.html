@@ -41,7 +41,7 @@
       <div class="prog-skel-vol"><i class="prog-skel-h"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i></div>
       <div class="prog-skel-vol"><i class="prog-skel-h"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i></div>
     </div>
-    <noscript><p class="prog-empty">学习进度需要启用 JavaScript 才能读取本机笔记；各卷课节正文不受影响，可直接从<a href="index.html">总目录</a>进入。</p></noscript>
+    <noscript><p class="prog-empty">学习进度需要启用 JavaScript 才能读取本机笔记；各卷课节正文仍可阅读，只是公式会显示成 LaTeX 源码，可从<a href="index.html">总目录</a>进入。</p></noscript>
   </div>
 </article>
 </main>
@@ -177,8 +177,8 @@
     host.innerHTML='<p class="prog-empty">'+msg+'</p>';
   }
 
-  if(!manifest){ fail('课程目录未加载：notes/data/manifest.js 缺失。'); return; }
-  if(!window.NoteStore){ fail('笔记数据层未加载：notes/store.js 缺失。'); return; }
+  if(!manifest){ fail('课程目录未加载：notes/data/manifest.js 缺失或被拦截。'); return; }
+  if(!window.NoteStore){ fail('笔记数据层未加载：notes/store.js 缺失或被拦截。'); return; }
   window.NoteStore.all().then(function(list){
     entries=list||[];
     renderSummary();

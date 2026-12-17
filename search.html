@@ -48,8 +48,9 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;color:var(--muted)"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
     <input id="q" type="search" placeholder="输入关键词：拉格朗日 / 光锥 / 度规 / 双摆 …" autocomplete="off" aria-label="搜索全书">
   </label>
-  <p class="sr-meta" id="meta"></p>
+  <p class="sr-meta" id="meta" aria-live="polite"></p>
   <div id="out"></div>
+  <noscript><p class="sr-empty">搜索需要启用 JavaScript 才能加载索引；课节页内可用浏览器查找（Ctrl／⌘+F）。</p></noscript>
 </main>
 
 <script>
@@ -71,7 +72,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'sr-retry';
-    b.textContent = '索引加载失败，重试';
+    b.textContent = '重新加载索引';
     b.addEventListener('click', function(){ loadIndex(); });
     return b;
   }
@@ -82,13 +83,13 @@
     data = null;
     meta.textContent = '';
     meta.appendChild(retryButton());
-    out.innerHTML = '<p class="sr-empty">索引没有载入。断网或直接双击打开（file://）时可能发生；恢复后点上面的按钮重试。</p>';
+    out.innerHTML = '<p class="sr-empty">索引没有加载：data/search-index.js 没取到，可能是断网、文件缺失或浏览器拦截。点上面的“重新加载索引”再试一次。</p>';
   }
 
   function loadIndex(){
     if(state === 'loading' || state === 'ready') return;
     state = 'loading';
-    meta.textContent = '正在载入索引…';
+    meta.textContent = '正在加载索引……';
     var s = document.createElement('script');
     s.src = 'data/search-index.js';
     s.async = true;
@@ -111,8 +112,8 @@
     if(state === 'error'){ if(!meta.querySelector('.sr-retry')) failLoad(); return; }
     if(!data){
       out.innerHTML = '';
-      if(term){ meta.textContent = '正在载入索引…'; loadIndex(); }
-      else if(state !== 'loading'){ meta.textContent = '共 178 节，输入关键词后载入索引'; }
+      if(term){ meta.textContent = '正在加载索引……'; loadIndex(); }
+      else if(state !== 'loading'){ meta.textContent = '共 178 节，输入关键词后加载索引'; }
       return;
     }
     out.innerHTML = '';
