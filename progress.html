@@ -34,7 +34,15 @@
   </header>
 
   <div class="prog-summary" id="prog-summary"></div>
-  <div id="prog"><p class="prog-empty">正在读取各卷笔记数据……</p></div>
+  <div id="prog" aria-busy="true">
+    <p class="prog-empty prog-loading">正在读取各卷笔记数据……</p>
+    <div class="prog-skel" aria-hidden="true">
+      <div class="prog-skel-vol"><i class="prog-skel-h"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i></div>
+      <div class="prog-skel-vol"><i class="prog-skel-h"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i></div>
+      <div class="prog-skel-vol"><i class="prog-skel-h"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i><i class="prog-skel-row"></i></div>
+    </div>
+    <noscript><p class="prog-empty">学习进度需要启用 JavaScript 才能读取本机笔记；各卷课节正文不受影响，可直接从<a href="index.html">总目录</a>进入。</p></noscript>
+  </div>
 </article>
 </main>
 
@@ -163,14 +171,21 @@
     });
   }
 
-  if(!manifest){ document.getElementById('prog').innerHTML='<p class="prog-empty">课程目录未加载：notes/data/manifest.js 缺失。</p>'; return; }
-  if(!window.NoteStore){ document.getElementById('prog').innerHTML='<p class="prog-empty">笔记数据层未加载：notes/store.js 缺失。</p>'; return; }
+  function fail(msg){
+    var host=document.getElementById('prog');
+    host.removeAttribute('aria-busy');
+    host.innerHTML='<p class="prog-empty">'+msg+'</p>';
+  }
+
+  if(!manifest){ fail('课程目录未加载：notes/data/manifest.js 缺失。'); return; }
+  if(!window.NoteStore){ fail('笔记数据层未加载：notes/store.js 缺失。'); return; }
   window.NoteStore.all().then(function(list){
     entries=list||[];
     renderSummary();
     renderList();
+    document.getElementById('prog').removeAttribute('aria-busy');
   }).catch(function(err){
-    document.getElementById('prog').innerHTML='<p class="prog-empty">笔记数据读取失败：'+String(err&&err.message||err)+'</p>';
+    fail('笔记数据读取失败：'+String(err&&err.message||err));
   });
 })();
 </script>

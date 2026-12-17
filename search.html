@@ -52,11 +52,10 @@
   <div id="out"></div>
 </main>
 
-<script src="data/search-index.js"></script>
 <script>
 (function(){
   var q = document.getElementById('q'), out = document.getElementById('out'), meta = document.getElementById('meta');
-  var data = window.SEARCH_INDEX || [];
+  var data = null, state = 'idle';
   var volName = {1:'第 1 卷',2:'第 2 卷',3:'第 3 卷',4:'第 4 卷',5:'第 5 卷',6:'第 6 卷',7:'第 7 卷',8:'第 8 卷'};
   var timer = 0;
 
@@ -68,8 +67,54 @@
     return esc(s.slice(0,i)) + '<mark>' + esc(s.slice(i, i+term.length)) + '</mark>' + esc(s.slice(i+term.length));
   }
 
+  function retryButton(){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sr-retry';
+    b.textContent = '索引加载失败，重试';
+    b.addEventListener('click', function(){ loadIndex(); });
+    return b;
+  }
+
+  function failLoad(){
+    if(state === 'ready') return;
+    state = 'error';
+    data = null;
+    meta.textContent = '';
+    meta.appendChild(retryButton());
+    out.innerHTML = '<p class="sr-empty">索引没有载入。断网或直接双击打开（file://）时可能发生；恢复后点上面的按钮重试。</p>';
+  }
+
+  function loadIndex(){
+    if(state === 'loading' || state === 'ready') return;
+    state = 'loading';
+    meta.textContent = '正在载入索引…';
+    var s = document.createElement('script');
+    s.src = 'data/search-index.js';
+    s.async = true;
+    s.onload = function(){
+      if(s.parentNode) s.parentNode.removeChild(s);
+      if(window.SEARCH_INDEX && window.SEARCH_INDEX.length){
+        data = window.SEARCH_INDEX;
+        state = 'ready';
+        run();
+      } else {
+        failLoad();
+      }
+    };
+    s.onerror = failLoad;
+    document.head.appendChild(s);
+  }
+
   function run(){
     var term = q.value.trim();
+    if(state === 'error'){ if(!meta.querySelector('.sr-retry')) failLoad(); return; }
+    if(!data){
+      out.innerHTML = '';
+      if(term){ meta.textContent = '正在载入索引…'; loadIndex(); }
+      else if(state !== 'loading'){ meta.textContent = '共 178 节，输入关键词后载入索引'; }
+      return;
+    }
     out.innerHTML = '';
     if(!term){ meta.textContent = '共 ' + data.length + ' 个小节，等待输入'; return; }
     var lower = term.toLowerCase();
@@ -97,8 +142,8 @@
     });
   }
 
-  q.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 120); });
-  q.focus();
+  q.addEventListener('focus', loadIndex);
+  q.addEventListener('input', function(){ clearTimeout(timer); if(!data) loadIndex(); timer = setTimeout(run, 120); });
   run();
 })();
 </script>

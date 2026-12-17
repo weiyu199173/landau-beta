@@ -795,11 +795,55 @@ html:root article.lesson .fig-swipe{
   html:root[data-shell="on"] article.lesson .eq-wrap[data-scrollx="more"] > .eq-swipe{display:block}
 }
 
+/* ---------- 12d. 长课页：首屏以下正文按块延迟渲染 ---------------------- */
+/* 只跳过“纯正文块”的排版与绘制：公式卡 .eq、图 figure.lab、实验台与交互控件
+   都留在正常渲染里；第一节（第二个 h2 之前）完全不动，h2 锚点也因此始终可定位。 */
+@media screen{
+  html:root[data-shell="on"] article.lesson > h2 ~ h2 ~ :is(p,ul,ol,blockquote,table,aside){
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 96px;
+  }
+  html:root[data-shell="on"] article.lesson > h2 ~ h2 ~ :is(ul,ol,blockquote){
+    contain-intrinsic-block-size:auto 140px;
+  }
+  html:root[data-shell="on"] article.lesson > h2 ~ h2 ~ table{
+    contain-intrinsic-block-size:auto 240px;
+  }
+  html:root[data-shell="on"] article.lesson > h2 ~ h2 ~ aside{
+    contain-intrinsic-block-size:auto 200px;
+  }
+  html:root[data-shell="on"] article.lesson > h2 ~ h2 ~ :is(.def,.note,.wrong,.takeaway){
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 120px;
+  }
+  /* 练习块只有折叠答案，没有滑杆/画布；整块跳过，展开时已进入视口并正常渲染 */
+  html:root[data-shell="on"] article.lesson > h2 ~ h2 ~ .ex{
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 180px;
+  }
+  /* 词条总表整块在课末，离首屏很远；整节跳过排布，锚点进入时浏览器会先渲染 */
+  html:root[data-shell="on"] article.lesson > .glossary-block{
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 900px;
+  }
+  html:root[data-shell="on"] article.lesson > h2 ~ h2 ~ .eq{
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 120px;
+  }
+  /* 仅纯静态 SVG 图：带滑杆/画布/控件的实验台排除在外 */
+  html:root[data-shell="on"] article.lesson > h2 ~ h2 ~ figure.lab:not(:has(input,button,canvas,select,textarea,.lab-controls)){
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 460px;
+  }
+}
+
 /* ---------- 13. 降级、打印、强制色彩 --------------------------------- */
 @media (prefers-reduced-motion:reduce){
   html:root article.lesson :is(.eq,.lab,.lesson-nav a){transition:none}
 }
 @media print{
+  /* 打印必须逐块排完：延迟渲染在纸面上会留白或被裁切 */
+  html:root[data-shell="on"] article.lesson > h2 ~ h2 ~ *{content-visibility:visible!important}
   /* 收窄页边距，给宽公式留出可容纳的版心（A4 版心约 190mm） */
   @page{margin:10mm}
   html:root .topbar,html:root .foot .readbar,html:root .v51Skip{display:none!important}
