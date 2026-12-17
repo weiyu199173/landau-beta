@@ -435,6 +435,12 @@ html:root[data-mode="light"]{
   html:root article.lesson .note-tag{color:#e8a08f;font-family:var(--ap-mono)}
   html:root article.lesson .note-why{color:#e0b3a8;border-bottom-color:#a8442c5c}
   html:root article.lesson .note-field{color:#e8a08f}
+  /* 自测区沿用笔记的浅色墨，放到深色卡上对比不足；这里只换色、不动结构 */
+  html:root:not([data-mode="light"]) article.lesson .note-quiz summary{color:#f0a79a}
+  html:root:not([data-mode="light"]) article.lesson .q-prompt{color:#e9dfd3}
+  html:root:not([data-mode="light"]) article.lesson .q-hint{color:#e6b3a4}
+  html:root:not([data-mode="light"]) article.lesson .q-mark.ok{color:#9fe3e0}
+  html:root:not([data-mode="light"]) article.lesson .q-mark.bad{color:#f0a79a}
   html:root[data-mode="light"] article.lesson .note-card{
     color:#4a3a36;
     background:#fdf4f1;
@@ -677,24 +683,36 @@ html:root[data-mode="light"]{
   html:root article.lesson :is(.eq,.lab,.lesson-nav a){transition:none}
 }
 @media print{
+  /* 收窄页边距，给宽公式留出可容纳的版心（A4 版心约 190mm） */
+  @page{margin:10mm}
   html:root .topbar,html:root .foot .readbar,html:root .v51Skip{display:none!important}
+  html:root body{background:#fff!important;color:#111!important}
   html:root article.lesson{
     background:#fff;border:0;box-shadow:none;padding:0;margin:0;
     color:#111;backdrop-filter:none;
   }
-  html:root article.lesson .eq,html:root article.lesson figure.lab{
+  html:root article.lesson :is(.eq,figure.lab){
     background:#fff;border-color:#bbb;box-shadow:none;
   }
   /* 底纹卡片（本页的记账、定义、反例、小结、批注卡）统一转成白底黑字：
      关掉背景图形打印时，浅色字压在纸上会整段消失 */
-  html:root article.lesson :is(.def,.note,.wrong,.takeaway,.note-card){
+  html:root article.lesson :is(.def,.note,.wrong,.takeaway,.note-card,.notes-fallback){
     background:#fff!important;background-image:none!important;
     border-color:#bbb!important;border-left-color:#666!important;
     box-shadow:none!important;color:#111!important;
   }
-  html:root article.lesson :is(.def,.note,.wrong,.takeaway,.note-card) *{color:#111!important}
-  html:root article.lesson :is(.def,.note,.wrong,.takeaway,.note-card) :is(.tag,.note-tag){color:#444!important}
+  html:root article.lesson :is(.def,.note,.wrong,.takeaway,.note-card,.notes-fallback) *{color:#111!important}
+  html:root article.lesson :is(.def,.note,.wrong,.takeaway,.note-card,.notes-fallback) :is(.tag,.note-tag){color:#444!important}
   html:root .katex{color:#000}
+  /* 最宽公式按 1em 排会超出 A4 版心（实测 1190px vs 688px），正文公式整幅按 0.57 号排；
+     卡片内的短公式按 0.8 号收一档，避免小字再缩一层 */
+  html:root .katex-display{font-size:.57em}
+  html:root article.lesson :is(.def,.note,.wrong,.takeaway,.note-card,.lab,.side) .katex-display{font-size:.8em}
+  html:root article.lesson :is(.eq,figure.lab,.def,.note,.wrong,.takeaway,.note-card,.side,pre,table,tr,img){
+    break-inside:avoid;
+  }
+  html:root article.lesson :is(h2,h3){break-after:avoid}
+  html:root article.lesson img{max-width:100%!important;height:auto}
 }
 @media (forced-colors:active){
   html:root article.lesson,

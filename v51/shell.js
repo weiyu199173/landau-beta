@@ -1,6 +1,7 @@
 /* Landau V5.1 Beta · 内页外壳脚本
-   只做三件事：默认进入深空夜读、把主题按钮的“去属性=浅色”翻译成显式 light、
-   补一个键盘跳转链接。不改正文、公式或交互实验。 */
+   默认进入深空夜读、把主题按钮的“去属性=浅色”翻译成显式 light、
+   补一个键盘跳转链接、补窄屏品牌可访问名、补平图注标题层级。
+   不改正文、公式或交互实验。 */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -30,9 +31,33 @@
     a.textContent = '跳到正文';
     document.body.insertBefore(a, document.body.firstChild);
   }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', skip, { once: true });
-  } else {
+
+  /* 4. 窄屏品牌文字被隐藏，补一个等价的可访问名（不新增可见文字） */
+  function brandName() {
+    var brand = document.querySelector('.topbar .brand');
+    if (!brand || brand.getAttribute('aria-label')) return;
+    var name = (brand.textContent || '').replace(/\s+/g, ' ').trim();
+    if (name) brand.setAttribute('aria-label', name);
+  }
+
+  /* 5. 图注标题是图的标题而不是章节标题：按二级标题暴露，补平 h1→h3 的层级跳级 */
+  function figureHeads() {
+    var heads = document.querySelectorAll('.lab-head h3');
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getAttribute('role') === 'heading') continue;
+      heads[i].setAttribute('role', 'heading');
+      heads[i].setAttribute('aria-level', '2');
+    }
+  }
+
+  function enhance() {
     skip();
+    brandName();
+    figureHeads();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', enhance, { once: true });
+  } else {
+    enhance();
   }
 })();

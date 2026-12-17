@@ -17,9 +17,19 @@
   var release = meta ? meta.content : '';
   var items = [], queued = false;
 
+  /* 编解码守卫：给不认 H.264 的内核（部分 WebKit 构建）设 src 会直接崩溃，
+     这类内核继续停在静态海报上，表现与低动态降级一致。 */
+  var canH264 = (function () {
+    try {
+      var probe = document.createElement('video');
+      if (!probe.canPlayType) return true;
+      return probe.canPlayType('video/mp4; codecs="avc1.42E01E"') !== '';
+    } catch (e) { return true; }
+  })();
+
   function version(path) { return path.split('?')[0] + (release ? '?release=' + release : ''); }
   function allowed() {
-    return !reduced.matches && !narrow.matches && !saveData && !document.hidden && !home.hidden;
+    return canH264 && !reduced.matches && !narrow.matches && !saveData && !document.hidden && !home.hidden;
   }
   /* 提前四分之一屏起播：交叉淡入时进入的那一层已经是影片，而不是“图片忽然活过来”。 */
   function inView(el) {
