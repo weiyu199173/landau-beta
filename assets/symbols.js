@@ -43,7 +43,7 @@
   function emptyTable() {
     var t = document.createElement('table');
     t.className = 'symbol-table';
-    t.innerHTML = '<tbody><tr><td colspan="5" class="sym-empty">没有匹配的符号</td></tr></tbody>';
+    t.innerHTML = '<tbody><tr><td colspan="5" class="sym-empty">没有匹配的符号。换个词试试，或清空搜索框看全部。</td></tr></tbody>';
     return t;
   }
 
@@ -57,7 +57,7 @@
     rows.forEach(function (d) {
       var tr = document.createElement('tr');
       tr.innerHTML = '<td class="sym-cell"><button type="button" class="sym-glyph" data-sym="' +
-        esc(d.key) + '" data-vol="' + esc(d.vol) + '" aria-expanded="false" aria-label="查看符号 ' +
+        esc(d.key) + '" data-vol="' + esc(d.vol) + '" aria-expanded="false" aria-label="符号 ' +
         esc(plain(d.disp)) + ' 的说明">' + rich(d.disp) + '</button></td>' +
         '<td>' + esc(d.read) + '</td>' +
         '<td>' + esc(d.hand) + '</td>' +

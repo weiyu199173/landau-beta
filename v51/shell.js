@@ -209,7 +209,7 @@
         st.parentNode.insertBefore(hint, st.nextSibling);
       }
       if ((hint.textContent || '').indexOf('滑动') < 0) {
-        hint.textContent = '← 左右滑动看全图 →';
+        hint.textContent = '左右滑动看全图';
       }
     }
   }
