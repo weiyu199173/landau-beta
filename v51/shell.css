@@ -202,6 +202,16 @@ html:root[data-mode="light"]{
   html:root[data-mode="light"] .topbar .topnav a[aria-current="page"]{color:#fffdf8;background:#8a6a30}
 
   /* 上一课 / 当前课 / 下一课：源链接缺失时保留占位，不伪造 href */
+  html:root .v51-sr-only{
+    position:absolute!important;
+    width:1px;height:1px;
+    padding:0;margin:-1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    clip-path:inset(50%);
+    white-space:nowrap;
+    border:0;
+  }
   html:root .topbar .topnav span.ld-lesson-off{
     display:inline-flex;
     align-items:center;
@@ -212,12 +222,11 @@ html:root[data-mode="light"]{
     font-family:var(--ap-mono);
     font-size:12px;
     letter-spacing:.04em;
-    color:#7d8b9c;
+    color:#c3d2e2;
     border-radius:6px;
-    opacity:.55;
     cursor:not-allowed;
   }
-  html:root[data-mode="light"] .topbar .topnav span.ld-lesson-off{color:#93a0ad}
+  html:root[data-mode="light"] .topbar .topnav span.ld-lesson-off{color:#3b4b5d}
 
   /* 本课小节：顶栏浮层入口，面板绝对定位，开合不改变文档高度 */
   html:root .topbar .top-sections{position:relative;flex:none}
@@ -243,7 +252,6 @@ html:root[data-mode="light"]{
   html:root[data-mode="light"] .topbar .top-sections>summary{color:#7a5a22;background:#fffdf7;border-color:#cdb98f}
   html:root[data-mode="light"] .topbar .top-sections[open]>summary{color:#fffdf8;background:#8a6a30;border-color:#8a6a30}
   html:root .topbar .top-sections>summary:focus-visible{outline:2px solid var(--ap-gold);outline-offset:2px}
-  html:root .topbar .top-sections .ld-sec-short{display:none}
   html:root .topbar .top-sections-panel{
     position:absolute;
     top:calc(100% + 6px);
@@ -288,7 +296,10 @@ html:root[data-mode="light"]{
   html:root[data-mode="light"] .topbar .top-sections-panel a:hover{color:#7a5a22;background:#00000006}
 
   html:root .topbar .readbar{height:2px;background:transparent}
-  html:root .topbar .readbar i{background:linear-gradient(90deg,#eacd9e00,#eacd9e,#a7e1e7)}
+  html:root .topbar .readbar i{height:2px;background:linear-gradient(90deg,#eacd9e00,#eacd9e,#a7e1e7)}
+  /* 浅色：实色金，填充/轨道同为 2px，避免 1px 台阶与低对比 */
+  html:root[data-mode="light"] .topbar .readbar{height:2px;background:#e6dcc4}
+  html:root[data-mode="light"] .topbar .readbar i{height:2px;background:#8a6a30}
   html:root .topbar .theme-toggle,
   html:root .topbar .iv-back{
     flex:none;
@@ -769,8 +780,6 @@ html:root[data-mode="light"]{
   html:root .topbar .top-tools>summary{min-width:32px;min-height:38px;padding:0 5px;font-size:10px;letter-spacing:0}
   html:root .topbar .theme-toggle{min-width:34px;min-height:38px;padding:0 5px;font-size:10px}
   html:root .topbar .top-sections>summary{min-width:40px;min-height:38px;padding:0 5px;font-size:10px;letter-spacing:0}
-  html:root .topbar .top-sections .ld-sec-long{display:none}
-  html:root .topbar .top-sections .ld-sec-short{display:inline}
   html:root .topbar .topnav{gap:0}
   html:root .topbar .topnav a{min-width:24px;padding-inline:2px;font-size:10.5px;justify-content:center}
   html:root .topbar .topnav span.ld-lesson-off{min-width:24px;padding-inline:2px;font-size:10.5px}
