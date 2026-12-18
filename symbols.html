@@ -11,6 +11,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305080e'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23eacd9e'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='2.6' fill='none' stroke='%23eacd9e' transform='rotate(-27 16 16)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="v51/shell.css">
 <link rel="stylesheet" href="v51/tools.css">
+<style>
+/* 错误态：与真空态分开；重试按钮 ≥44px，窄屏铺满一行 */
+.sym-error{margin:22px 0 0;padding:18px 20px;border:1px solid var(--rule);border-left:3px solid var(--accent);background:var(--page);border-radius:6px}
+.sym-error-t{margin:0 0 6px;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink)}
+.sym-error-d{margin:0 0 14px;font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink-2)}
+.sym-retry{min-height:44px;min-width:44px;padding:10px 18px;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--term);border:1px solid var(--rule);border-radius:6px;cursor:pointer}
+.sym-retry:hover{border-color:var(--accent)}
+.sym-retry:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sym-retry[disabled]{opacity:.6;cursor:progress}
+@media (max-width:560px){.sym-error{padding:16px}.sym-retry{width:100%}}
+</style>
 <script src="v51/shell.js"></script>
 </head>
 <body class="tool-page">
@@ -49,14 +60,77 @@
   var box = document.getElementById('sym-all');
   var input = document.getElementById('sym-search');
   var count = document.getElementById('sym-count');
-  function render(){
+  var retrying = false;
+
+  /* 错误态：数据没载入，独立于「没有找到匹配的符号」的真空态 */
+  function fail(detail){
+    count.textContent = '';
+    box.innerHTML = '';
+    var wrap = document.createElement('div');
+    wrap.className = 'sym-error';
+    wrap.setAttribute('role', 'alert');
+    var t = document.createElement('p');
+    t.className = 'sym-error-t';
+    t.textContent = '符号表没加载出来';
+    var d = document.createElement('p');
+    d.className = 'sym-error-d';
+    d.textContent = detail;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sym-retry';
+    btn.textContent = '重新加载符号表';
+    btn.addEventListener('click', retry);
+    wrap.appendChild(t);
+    wrap.appendChild(d);
+    wrap.appendChild(btn);
+    box.appendChild(wrap);
+    try { btn.focus({ preventScroll: true }); } catch (e) { btn.focus(); }
+  }
+
+  function show(){
+    if (!window.SymbolData || !window.SymbolData.ready || !window.SymbolData.ready()) {
+      fail('符号数据（assets/symbols-data.js）没有载入，表里不会有内容。点下面的按钮重试；顶栏、目录与各课正文不受影响。');
+      return;
+    }
+    var old = box.querySelector('.sym-error');
+    if (old) box.removeChild(old);
     var q = input.value;
-    SymbolData.renderAll(box, q);
+    window.SymbolData.renderAll(box, q);
     var n = box.querySelectorAll('.sym-glyph').length;
     count.textContent = q ? '匹配 ' + n + ' 条' : '共 ' + n + ' 条，按卷分组';
   }
-  input.addEventListener('input', render);
-  render();
+
+  /* 重试不整页重载：补一次数据脚本，成功就原地重渲染 */
+  function retry(){
+    if (retrying) return;
+    retrying = true;
+    var btn = box.querySelector('.sym-retry');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '正在重试……';
+    }
+    var s = document.createElement('script');
+    s.src = 'assets/symbols-data.js?retry=' + Date.now();
+    s.onload = function(){
+      retrying = false;
+      if (window.SymbolData && window.SymbolData.setData) {
+        window.SymbolData.setData(window.SYMBOLS_DATA);
+      }
+      if (window.SymbolData && window.SymbolData.ready && window.SymbolData.ready()) {
+        show();
+      } else {
+        fail('还是没拿到符号数据（assets/symbols-data.js 可能被拦截或没部署）。课节正文不受影响，可以稍后再试。');
+      }
+    };
+    s.onerror = function(){
+      retrying = false;
+      fail('重新请求 assets/symbols-data.js 失败。课节正文不受影响，可以稍后再试。');
+    };
+    document.body.appendChild(s);
+  }
+
+  input.addEventListener('input', show);
+  show();
 })();
 </script>
 <script src="assets/landau-pack.js"></script>

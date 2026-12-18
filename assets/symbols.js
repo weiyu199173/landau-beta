@@ -2,7 +2,11 @@
 (function () {
   'use strict';
 
-  var DATA = window.SYMBOLS_DATA || [];
+  /* 数据可能在首次加载时缺席（被拦截或未部署）：DATA 保持可替换，
+     页面据此区分「错误态」与「真实 0 命中」。 */
+  var DATA = Array.isArray(window.SYMBOLS_DATA) ? window.SYMBOLS_DATA : [];
+
+  function dataReady() { return DATA.length > 0; }
 
   var VOL_NAME = {
     1: '第 1 卷', 2: '第 2 卷', 3: '第 3 卷', 4: '第 4 卷',
@@ -79,6 +83,8 @@
   function injectVolumeTable() {
     var vol = volumeOfPage();
     if (!vol) return;
+    /* 数据缺席时不挂一张假空表：宁可不显示本卷符号区 */
+    if (!dataReady()) return;
     var main = document.querySelector('main');
     if (!main || document.getElementById('symbols')) return;
 
@@ -169,6 +175,14 @@
     all: DATA,
     hash: window.SYMBOLS_HASH || '',
     table: buildTable,
+    ready: dataReady,
+    /* 重试成功后替换数据源；页面随后自行重渲染 */
+    setData: function (list) {
+      DATA = Array.isArray(list) ? list : [];
+      window.SymbolData.all = DATA;
+      window.SymbolData.hash = window.SYMBOLS_HASH || '';
+      return dataReady();
+    },
     renderAll: function (container, query) {
       closeCard(false);
       container.innerHTML = '';

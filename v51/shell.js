@@ -466,6 +466,26 @@
   }
 
   /* 8. 横向滚动状态：图与公式在还有右侧内容时给渐隐，滚动到底自动撤掉 */
+  /* 可横滚图的读屏名称：图号 + 图注（去掉 MathML 残片）+ 操作说明 */
+  function figName(st) {
+    var fig = st.closest && st.closest('figure.lab');
+    var no = '', title = '';
+    if (fig) {
+      var n = fig.querySelector('.fig-no');
+      no = n ? (n.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      var h = fig.querySelector('.lab-head h3');
+      if (h) {
+        var clone = h.cloneNode(true);
+        Array.prototype.forEach.call(clone.querySelectorAll('.katex-mathml'), function (m) {
+          m.parentNode.removeChild(m);
+        });
+        title = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+    }
+    var head = no && title ? no + '：' + title : (title || no || '插图');
+    return head + '。图较宽，可横向滚动查看';
+  }
+
   function sectionMap(article) {
     var last = 'root', n = 0;
     if (!window.NodeFilter || !document.createTreeWalker) return;
@@ -483,13 +503,31 @@
     var end = !more || el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
     var state = !more ? 'none' : (end ? 'end' : 'more');
     if (el.getAttribute('data-scrollx') !== state) el.setAttribute('data-scrollx', state);
+    var isFig = !!(el.classList && el.classList.contains('lab-stage'));
+    /* 同一对象只留一个 tab stop：父级已可聚焦（如公式卡 .eq）时不再挂 tabindex */
+    var parentStop = !!(el.parentElement && el.parentElement.closest('[tabindex="0"]'));
     if (more) {
       var cap = el.classList && el.classList.contains('katex-display') ? 28 : 36;
       el.style.setProperty('--swipe-fade', Math.min(cap, hidden).toFixed(1) + 'px');
-      el.setAttribute('tabindex', '0');
+      if (!parentStop) {
+        el.setAttribute('tabindex', '0');
+        if (isFig) {
+          el.setAttribute('role', 'group');
+          el.setAttribute('aria-label', figName(el));
+          el.setAttribute('data-ld-name', '1');
+        }
+      } else {
+        /* 首轮可能先挂了 tabindex（公式卡后到），这里回撤 */
+        el.removeAttribute('tabindex');
+      }
     } else {
       el.style.removeProperty('--swipe-fade');
       el.removeAttribute('tabindex');
+      if (isFig && el.getAttribute('data-ld-name') === '1') {
+        el.removeAttribute('data-ld-name');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
     }
     var wrap = el.closest && el.closest('.eq-wrap, .lab-stage-wrap');
     if (wrap) wrap.setAttribute('data-scrollx', state);
@@ -535,7 +573,6 @@
     if (!hint) {
       hint = document.createElement('span');
       hint.className = cls;
-      hint.setAttribute('aria-hidden', 'true');
       hint.textContent = '左右滑动查看';
       wrap.appendChild(hint);
     }
@@ -587,7 +624,8 @@
         }
       }
       bindScroller(kd);
-      if (hidden > 2) {
+      /* 公式卡里的 .eq 已是一个 tab stop + role=button：内层不再叠 group 语义 */
+      if (hidden > 2 && !kd.closest('.eq[data-eq-card]')) {
         kd.setAttribute('role', 'group');
         kd.setAttribute('aria-label', '公式较宽，可横向滚动查看');
       } else {

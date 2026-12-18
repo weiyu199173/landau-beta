@@ -69,7 +69,8 @@
     bodyEl = panel.querySelector('.gloss-panel-body');
 
     closeBtn.addEventListener('click', function () { closePanel(true); });
-    scrim.addEventListener('click', function () { closePanel(false); });
+    /* 遮罩与下滑关闭同样把焦点还给原 .term，避免落到 BODY */
+    scrim.addEventListener('click', function () { closePanel(true); });
     panel.addEventListener('click', onPanelClick);
     bindDrag();
   }
@@ -168,12 +169,59 @@
     scrollToY(Math.max(0, Math.min(max, y)));
   }
 
+  /* ---------- 模态：窄屏把背景设为 inert，Tab 只在面板内循环 ---------- */
+  var inerted = [];
+
+  function lockBackground() {
+    if (!isMobile() || inerted.length) return;
+    var kids = document.body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el === panel || el === scrim) continue;
+      var tag = el.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'META') continue;
+      if (el.hasAttribute('inert')) el.setAttribute('data-gloss-inert', '1');
+      el.setAttribute('inert', '');
+      inerted.push(el);
+    }
+  }
+
+  function unlockBackground() {
+    for (var i = inerted.length - 1; i >= 0; i--) {
+      var el = inerted[i];
+      if (el.getAttribute('data-gloss-inert') === '1') el.removeAttribute('data-gloss-inert');
+      else el.removeAttribute('inert');
+    }
+    inerted.length = 0;
+  }
+
+  function panelFocusables() {
+    if (!panel) return [];
+    var list = panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    return Array.prototype.filter.call(list, function (el) {
+      return !el.disabled && el.offsetWidth > 0 && el.offsetHeight > 0;
+    });
+  }
+
+  function trapTab(e) {
+    if (!open || !isMobile() || !panel) return;
+    var list = panelFocusables();
+    if (!list.length) { e.preventDefault(); return; }
+    var first = list[0], last = list[list.length - 1], a = document.activeElement;
+    if (e.shiftKey) {
+      if (a === first || !panel.contains(a)) { e.preventDefault(); last.focus(); }
+    } else if (a === last || !panel.contains(a)) {
+      e.preventDefault(); first.focus();
+    }
+  }
+
   function openTerm(trigger) {
     if (!trigger) return;
     buildPanel();
     lastFocus = trigger;
     fillPanel(findItem(trigger.getAttribute('data-term')), trigger);
     panel.setAttribute('aria-hidden', 'false');
+    panel.setAttribute('aria-modal', isMobile() ? 'true' : 'false');
     html.classList.add('gloss-open');
     try {
       window.dispatchEvent(new CustomEvent('glossopen', {
@@ -184,6 +232,7 @@
       savedScroll = window.scrollY || window.pageYOffset || 0;
       revealTerm(trigger);
       html.classList.add('gloss-lock');
+      lockBackground();
     }
     open = true;
     updateHash(trigger.getAttribute('data-term'));
@@ -198,8 +247,10 @@
     html.classList.remove('gloss-open');
     html.classList.remove('gloss-lock');
     panel.setAttribute('aria-hidden', 'true');
+    panel.setAttribute('aria-modal', 'false');
     panel.style.transform = '';
     panel.style.transition = '';
+    unlockBackground();
     if (isMobile() && savedScroll != null) {
       scrollToY(savedScroll);
       savedScroll = null;
@@ -229,7 +280,7 @@
     var start = parseInt(jump.getAttribute('data-start'), 10);
     var end = parseInt(jump.getAttribute('data-end'), 10);
     var snippet = jump.getAttribute('data-snippet') || '';
-    closePanel(false);
+    closePanel(true);
     window.setTimeout(function () { jumpTo(block, start, end, snippet); }, 330);
   }
 
@@ -393,7 +444,7 @@
       drag = null;
       panel.style.transition = '';
       panel.style.transform = '';
-      if (dy > 80) closePanel(false);
+      if (dy > 80) closePanel(true);
     }
     handle.addEventListener('pointerup', end);
     handle.addEventListener('pointercancel', end);
@@ -407,13 +458,17 @@
       openTerm(trigger);
       return;
     }
-    if (open && panel && !panel.contains(e.target)) closePanel(false);
+    if (open && panel && !panel.contains(e.target)) closePanel(isMobile());
   }
 
   function onKeydown(e) {
     if (e.key === 'Escape' && open) {
       e.preventDefault();
       closePanel(true);
+      return;
+    }
+    if (e.key === 'Tab' && open) {
+      trapTab(e);
       return;
     }
     var t = e.target;
@@ -445,9 +500,15 @@
     document.addEventListener('keydown', onKeydown);
     if (mq.addEventListener) {
       mq.addEventListener('change', function () {
-        if (!isMobile() && open) {
+        if (!open) return;
+        if (!isMobile()) {
           html.classList.remove('gloss-lock');
           panel.style.transform = '';
+          panel.setAttribute('aria-modal', 'false');
+          unlockBackground();
+        } else {
+          panel.setAttribute('aria-modal', 'true');
+          lockBackground();
         }
       });
     }

@@ -306,6 +306,52 @@
     }
   }
 
+  /* ---------- 模态：窄屏把背景设为 inert，Tab 只在面板内循环 ---------- */
+  var inerted = [];
+
+  function lockBackground() {
+    if (!isMobile() || inerted.length) return;
+    var kids = document.body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el === panel || el === scrim) continue;
+      var tag = el.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK' || tag === 'META') continue;
+      if (el.hasAttribute('inert')) el.setAttribute('data-fc-inert', '1');
+      el.setAttribute('inert', '');
+      inerted.push(el);
+    }
+  }
+
+  function unlockBackground() {
+    for (var i = inerted.length - 1; i >= 0; i--) {
+      var el = inerted[i];
+      if (el.getAttribute('data-fc-inert') === '1') el.removeAttribute('data-fc-inert');
+      else el.removeAttribute('inert');
+    }
+    inerted.length = 0;
+  }
+
+  function panelFocusables() {
+    if (!panel) return [];
+    var list = panel.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    return Array.prototype.filter.call(list, function (el) {
+      return !el.disabled && el.offsetWidth > 0 && el.offsetHeight > 0;
+    });
+  }
+
+  function trapTab(e) {
+    if (!open || !isMobile() || !panel) return;
+    var list = panelFocusables();
+    if (!list.length) { e.preventDefault(); return; }
+    var first = list[0], last = list[list.length - 1], a = document.activeElement;
+    if (e.shiftKey) {
+      if (a === first || !panel.contains(a)) { e.preventDefault(); last.focus(); }
+    } else if (a === last || !panel.contains(a)) {
+      e.preventDefault(); first.focus();
+    }
+  }
+
   function openCard(card, trigger) {
     if (!card) return;
     buildPanel();
@@ -317,10 +363,14 @@
     lastFocus = trigger || null;
     render(card);
     panel.setAttribute('aria-hidden', 'false');
+    panel.setAttribute('aria-modal', isMobile() ? 'true' : 'false');
     if (bodyEl) bodyEl.scrollTop = 0;
     html.classList.add('fc-open');
     open = true;
-    if (isMobile()) revealTrigger(trigger);
+    if (isMobile()) {
+      revealTrigger(trigger);
+      lockBackground();
+    }
     try { closeBtn.focus({ preventScroll: true }); } catch (e) {}
     try {
       window.dispatchEvent(new CustomEvent('eqopen', { detail: { id: card.id } }));
@@ -333,9 +383,11 @@
     html.classList.remove('fc-open');
     if (panel) {
       panel.setAttribute('aria-hidden', 'true');
+      panel.setAttribute('aria-modal', 'false');
       panel.style.transform = '';
       panel.style.transition = '';
     }
+    unlockBackground();
     if (restoreFocus && lastFocus && document.contains(lastFocus)) {
       try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
     }
@@ -528,6 +580,10 @@
       closePanel(true);
       return;
     }
+    if (e.key === 'Tab' && open) {
+      trapTab(e);
+      return;
+    }
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
     var t = e.target;
     if (t && t.getAttribute && t.getAttribute('data-eq-card')) {
@@ -547,8 +603,14 @@
     window.addEventListener('glossopen', function () { if (open) closePanel(false); });
     if (mq.addEventListener) {
       mq.addEventListener('change', function () {
-        if (!isMobile() && open) {
+        if (!open) return;
+        if (!isMobile()) {
           panel.style.transform = '';
+          panel.setAttribute('aria-modal', 'false');
+          unlockBackground();
+        } else {
+          panel.setAttribute('aria-modal', 'true');
+          lockBackground();
         }
       });
     }
