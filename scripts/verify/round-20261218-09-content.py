@@ -6,7 +6,7 @@
   2) 正文里的数值与公式，抽样复算是否仍然成立。
 
 做法：
-  A. git 闸门：列出 86d040e...f6f79b3 的全部改动文件，确认内容目录一个都没动。
+  A. git 闸门：列出 基线...分支 HEAD 的全部改动文件，确认内容目录与课页 HTML 一个都没动。
   B. 文本节点：把 5 页在 127.0.0.1 静态服务下渲染，提取全部文本节点（正文桶 / 公式桶分列），
      与基线 86d040e 逐字比对，给出节点数、字符数、差异数。
   C. 公式渲染：同一批页面里所有 .katex 的 HTML 结构（抹平空白后逐字比对）与盒尺寸（宽高、字号），
@@ -42,8 +42,10 @@ import time
 from fractions import Fraction
 from pathlib import Path
 
-BASE_REV = "86d040e"
-HEAD_REV = "f6f79b3"
+BASE_REV = os.environ.get("LANDAU_BASE_REV", "86d040e")
+HEAD_REV = os.environ.get("LANDAU_HEAD_REV") or subprocess.run(
+    ["git", "-C", str(Path(__file__).resolve().parents[2]), "rev-parse", "HEAD"],
+    capture_output=True, text=True).stdout.strip()
 ROOT = Path(__file__).resolve().parents[2]
 
 PORT_BASE = 8897
@@ -60,11 +62,18 @@ PAGES = [
 WIDTHS = [(1280, 900), (390, 844)]
 
 # 内容产地目录：这些目录一个文件都不许出现在本轮 diff 里
-CONTENT_DIRS = (
-    "data/", "glossary/", "formulas/", "notes/",
-    "vol2/", "vol3/", "vol4/", "vol5/", "vol6/", "vol7/", "vol8/",
-    "sample/",
-)
+CONTENT_DIRS = ("data/", "glossary/", "formulas/", "notes/")
+# 课页 HTML（任何卷/样例下的 L*.html 与卷目录页）同样一个都不许动
+LESSON_PAGE_RE = re.compile(r"^(?:sample|vol[1-8])/(?:.+/)?(?:L[\w.-]*|index)\.html$")
+# 允许改动的外壳面：共享样式/脚本、各卷 assets 副本、根级工具页、验证脚本与台账
+SHELL_ASSETS_RE = re.compile(r"^(?:(?:sample|vol[1-8])/)?assets/.+\.(?:css|js)$")
+SHELL_ROOT_PAGES = {"index.html", "spec.html", "search.html", "symbols.html", "progress.html", "404.html"}
+
+
+def is_shell_path(p: str) -> bool:
+    return (p.startswith(("v51/", "scripts/verify/", "docs/"))
+            or bool(SHELL_ASSETS_RE.match(p))
+            or p in SHELL_ROOT_PAGES)
 
 RESULTS: list[tuple[str, str, bool, str]] = []
 
@@ -91,7 +100,7 @@ def git(*args: str) -> str:
 # --------------------------------------------------------------------------
 def gate_git() -> None:
     print("=" * 78)
-    print("A. git 闸门：86d040e...f6f79b3 的改动面")
+    print(f"A. git 闸门：{BASE_REV}...{HEAD_REV} 的改动面")
     print("=" * 78)
     for rev in (BASE_REV, HEAD_REV):
         try:
@@ -109,15 +118,21 @@ def gate_git() -> None:
     for line in stat[-1:]:
         print("      合计：" + line.strip())
 
-    touched_content = [n for n in names for p in (n.split("\t")[-1],) if p.startswith(CONTENT_DIRS)]
-    check("git", "内容目录（data/glossary/formulas/notes/vol2–vol8/sample）零改动",
+    touched_content = [n for n in names for p in (n.split("\t")[-1],)
+                       if p.startswith(CONTENT_DIRS) or LESSON_PAGE_RE.match(p)]
+    check("git", "内容目录与课页 HTML（data/glossary/formulas/notes + 各卷 L*.html 与目录页）零改动",
           not touched_content,
-          "未出现内容目录文件" if not touched_content else f"出现 {len(touched_content)} 个：{touched_content[:5]}")
+          "未出现内容目录/课页文件" if not touched_content else f"出现 {len(touched_content)} 个：{touched_content[:5]}")
 
-    code_like = [n for n in names if not n.split("\t")[-1].startswith(("v51/", "scripts/"))]
-    check("git", "改动仅限外壳样式/脚本与本轮验证脚本",
+    code_like = [n for n in names if not is_shell_path(n.split("\t")[-1])]
+    check("git", "改动全部落在允许的外壳面（v51/、assets/、工具页、scripts/verify/、docs/）",
           not code_like,
-          "全部落在 v51/ 与 scripts/verify/" if not code_like else f"越界：{code_like[:3]}")
+          "未越界" if not code_like else f"越界：{code_like[:3]}")
+    shell_assets = [n.split("\t")[-1] for n in names
+                    if SHELL_ASSETS_RE.match(n.split("\t")[-1]) and n.split("\t")[-1] != "v51/"]
+    if shell_assets:
+        info("git", f"共享样式/脚本改动 {len(shell_assets)} 个（含各卷副本）："
+                    + "、".join(shell_assets[:12]) + ("…" if len(shell_assets) > 12 else ""))
 
     print()
 
@@ -163,7 +178,7 @@ def serve(directory: Path, port: int) -> http.server.ThreadingHTTPServer:
 TEXT_JS = r"""
 () => {
   const skipTag = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE']);
-  const plain = [], math = [];
+  const plain = [], math = [], chrome = [];
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let n;
   while ((n = w.nextNode())) {
@@ -173,9 +188,11 @@ TEXT_JS = r"""
     if (p.closest('script,style,noscript,svg')) continue;
     const t = String(n.nodeValue).replace(/\s+/g, ' ').trim();
     if (!t) continue;
+    /* 顶栏由 shell.js 运行时注入（上一课/下一课占位、本课小节计数），属外壳文案，单列一桶 */
+    if (p.closest('.topbar')) { chrome.push(t); continue; }
     if (p.closest('.katex')) { math.push(t); } else { plain.push(t); }
   }
-  return { plain, math, title: document.title };
+  return { plain, math, chrome, title: document.title };
 }
 """
 
@@ -241,6 +258,8 @@ def collect(browser, base: str, page: str, width: int, height: int) -> dict:
         "plain": plain,
         "plain_nodes": len(plain),
         "plain_chars": sum(len(x) for x in plain),
+        "chrome": text["chrome"],
+        "chrome_nodes": len(text["chrome"]),
         "math": mathn,
         "math_nodes": len(mathn),
         "math_chars": sum(len(x) for x in mathn),
@@ -541,7 +560,7 @@ def main() -> int:
     base_url = f"http://127.0.0.1:{PORT_BASE}/"
     head_url = f"http://127.0.0.1:{PORT_HEAD}/"
 
-    totals = {"plain_diff": 0, "math_diff": 0, "katex_struct_diff": 0,
+    totals = {"plain_diff": 0, "math_diff": 0, "katex_struct_diff": 0, "chrome_diff": 0,
               "katex": 0, "katex_display": 0, "size_diff": 0, "external": 0,
               "plain_nodes_b": 0, "plain_nodes_h": 0, "plain_chars_b": 0, "plain_chars_h": 0,
               "math_nodes_b": 0, "math_nodes_h": 0, "math_chars_b": 0, "math_chars_h": 0}
@@ -549,7 +568,7 @@ def main() -> int:
     print("=" * 78)
     print("B/C. 五页文本节点与公式渲染比对（1280 与 390 两档）")
     print("=" * 78)
-    print("每行：基线 86d040e → 分支 f6f79b3；「文本差」= 正文桶 + 公式桶的差异节点数")
+    print(f"每行：基线 {BASE_REV} → 分支 {HEAD_REV}；「文本差」= 正文桶 + 公式桶的差异节点数")
     print(f"{'页面':<19}{'宽':>5} {'正文节点 基线/分支':>19}{'正文字符':>18}"
           f"{'公式节点':>16}{'公式字符':>16}{'katex':>7}{'表示式':>7}{'结构差':>7}{'尺寸差':>7}{'文本差':>7}")
     try:
@@ -562,6 +581,8 @@ def main() -> int:
 
                     pchg, plines = text_diff(b["plain"], h["plain"])
                     mchg, mlines = text_diff(b["math"], h["math"])
+                    cchg, clines = text_diff(b["chrome"], h["chrome"])
+                    totals["chrome_diff"] += cchg
 
                     kb, kh = b["katex"], h["katex"]
                     n = min(len(kb), len(kh))
@@ -600,6 +621,10 @@ def main() -> int:
                         print("  文本差异明细：")
                         for line in plines + mlines:
                             print("    " + line)
+                    if cchg:
+                        print("  顶栏外壳文案差异（不计入正文）：")
+                        for line in clines:
+                            print("    " + line)
                     if sdiff:
                         for i in range(n):
                             if kb[i]["html"] != kh[i]["html"]:
@@ -630,6 +655,8 @@ def main() -> int:
 
     check("B", f"五页×两档 正文文本节点差异合计 = 0（共 {len(PAGES) * len(WIDTHS)} 组）",
           totals["plain_diff"] == 0, f"差异 {totals['plain_diff']} 处")
+    info("B", f"顶栏外壳注入文案差异 {totals['chrome_diff']} 处（上一课/下一课占位与「本课小节：N 个」，"
+              f"由 shell.js 运行时生成，正文不含）")
     check("B", "公式子树文本节点差异 = 0（KaTeX 源码与字形文本一致）",
           totals["math_diff"] == 0, f"差异 {totals['math_diff']} 处")
     check("C", "KaTeX HTML 结构差异 = 0", totals["katex_struct_diff"] == 0,

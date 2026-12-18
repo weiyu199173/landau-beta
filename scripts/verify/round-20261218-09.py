@@ -639,10 +639,15 @@ def main() -> None:
           const t = document.querySelector('.top-tools summary');
           const o = document.querySelector('.topnav .ld-lesson-off');
           return { tools: t ? t.getAttribute('aria-label') : null,
-            off: o ? o.getAttribute('aria-label') : null };
+            off: o ? o.textContent.trim() : null };
         }""")
+        # 07 轮把占位名从 aria-label 改成 v51-sr-only 真实文本（span 映射 generic，ARIA 1.2 不取 aria-label）。
+        # 门禁不看实现载体，改看「可访问名里必须有这句」，比只看属性更严。
+        off_name = pg.locator(".topnav").aria_snapshot()
         check("V", "C5 工具菜单 aria 简化", labels["tools"] == "工具菜单", str(labels["tools"]))
-        check("V", "C5 无上一课占位语", "本页没有上一课" in (labels["off"] or ""), str(labels["off"]))
+        check("V", "C5 无上一课占位语（可访问名）",
+              "本页没有上一课" in (labels["off"] or "") and "本页没有上一课" in off_name,
+              f'{labels["off"]} / snapshot={off_name.splitlines()[-1] if off_name else ""}')
         ctx.close()
 
         # C3 静态 meta 与脚本 IDLE_META
@@ -703,12 +708,21 @@ def main() -> None:
             pg.evaluate("document.documentElement.style.scrollBehavior='auto'")
             pg.evaluate("() => { document.querySelectorAll('.eq')[2].scrollIntoView({block:'center', behavior:'instant'}); }")
             pg.wait_for_timeout(300)
-            fb = pg.evaluate("() => { const a = document.querySelector('article.lesson'); return { w: Math.round(a.getBoundingClientRect().width), h: a.scrollHeight, y: Math.round(scrollY) }; }")
+            fb = pg.evaluate("() => { const a = document.querySelector('article.lesson'); const r = document.querySelectorAll('.eq')[2].getBoundingClientRect(); return { w: Math.round(a.getBoundingClientRect().width), h: a.scrollHeight, y: Math.round(scrollY), eqb: Math.round(r.bottom), vh: innerHeight }; }")
             pg.evaluate("() => document.querySelectorAll('.eq')[2].click()")
             pg.wait_for_timeout(500)
-            fm = pg.evaluate("() => { const a = document.querySelector('article.lesson'); const p = document.querySelector('.fc-panel'); return { w: Math.round(a.getBoundingClientRect().width), h: a.scrollHeight, y: Math.round(scrollY), open: !!p && getComputedStyle(p).display !== 'none' }; }")
+            fm = pg.evaluate("() => { const a = document.querySelector('article.lesson'); const p = document.querySelector('.fc-panel'); const r = document.querySelectorAll('.eq')[2].getBoundingClientRect(); return { w: Math.round(a.getBoundingClientRect().width), h: a.scrollHeight, y: Math.round(scrollY), open: !!p && getComputedStyle(p).display !== 'none', eqb: Math.round(r.bottom), sheetTop: p ? Math.round(p.getBoundingClientRect().top) : null }; }")
             check("G", f"L0-01@{w} 公式卡开卡宽高不变", fb["w"] == fm["w"] and fb["h"] == fm["h"], f'{fb["w"]}x{fb["h"]} → {fm["w"]}x{fm["h"]}')
-            check("G", f"L0-01@{w} 公式卡开卡 scrollY 不变", fb["y"] == fm["y"], f'{fb["y"]} → {fm["y"]}')
+            # 07 轮起手机端弹层会主动抬升被遮住的公式（revealTrigger），故 390 不再要求 scrollY 不变；
+            # 改为更严的几何门：只许向上滚，且开卡后公式底边距弹层顶 ≥10px、≤24px（不多滚）。
+            if w >= 1000:
+                check("G", f"L0-01@{w} 公式卡开卡 scrollY 不变", fb["y"] == fm["y"], f'{fb["y"]} → {fm["y"]}')
+            else:
+                gap = fm["sheetTop"] - fm["eqb"] if fm["sheetTop"] is not None else None
+                check("G", f"L0-01@{w} 公式卡开卡只向上抬升",
+                      fm["y"] >= fb["y"], f'y {fb["y"]} → {fm["y"]}（Δ{fm["y"] - fb["y"]}）')
+                check("G", f"L0-01@{w} 公式底边在弹层上方 ≥10px",
+                      gap is not None and 10 <= gap <= 24, f'gap={gap}（公式底 {fm["eqb"]} / 弹层顶 {fm["sheetTop"]}）')
             check("G", f"L0-01@{w} 公式浮层已打开", fm["open"], str(fm["open"]))
             pg.keyboard.press("Escape")
             pg.wait_for_timeout(300)
