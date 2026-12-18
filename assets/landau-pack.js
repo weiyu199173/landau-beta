@@ -58,7 +58,8 @@
   var LINK_DEF = [
     ['search', '搜索', P.search || (ROOT + 'search.html')],
     ['symbols', '符号', P.symbols || (ROOT + 'symbols.html')],
-    ['notes', '笔记', P.notes || (ROOT + 'notes/manage.html')]
+    ['notes', '笔记', P.notes || (ROOT + 'notes/manage.html')],
+    ['progress', '进度', P.progress || (ROOT + 'progress.html')]
   ];
 
   function hasHref(nav, href) {

@@ -48,7 +48,7 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;color:var(--muted)"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
     <input id="q" type="search" placeholder="输入关键词：拉格朗日 / 光锥 / 度规 / 双摆 …" autocomplete="off" aria-label="搜索全书">
   </label>
-  <p class="sr-meta" id="meta" aria-live="polite"></p>
+  <p class="sr-meta" id="meta" aria-live="polite">全书 178 节课，共 1280 个小节；输入关键词后开始检索</p>
   <div id="out"></div>
   <noscript><p class="sr-empty">搜索需要启用 JavaScript 才能加载索引；课节页内可用浏览器查找（Ctrl／⌘+F）。</p></noscript>
 </main>
@@ -58,7 +58,9 @@
   var q = document.getElementById('q'), out = document.getElementById('out'), meta = document.getElementById('meta');
   var data = null, state = 'idle', retrying = false;
   var volName = {1:'第 1 卷',2:'第 2 卷',3:'第 3 卷',4:'第 4 卷',5:'第 5 卷',6:'第 6 卷',7:'第 7 卷',8:'第 8 卷'};
-  var timer = 0;
+  var timer = 0, bootFocus = false;
+  /* 未聚焦与索引加载完成后共用同一句，178（课）与 1280（小节）口径不再打架 */
+  var IDLE_META = '全书 178 节课，共 1280 个小节；输入关键词后开始检索';
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function mark(s, term){
@@ -115,11 +117,11 @@
     if(!data){
       out.innerHTML = '';
       if(term){ meta.textContent = '正在加载索引……'; loadIndex(); }
-      else if(state !== 'loading'){ meta.textContent = '共 178 节，输入关键词后加载索引'; }
+      else if(state !== 'loading'){ meta.textContent = IDLE_META; }
       return;
     }
     out.innerHTML = '';
-    if(!term){ meta.textContent = '共 ' + data.length + ' 个小节，等待输入'; return; }
+    if(!term){ meta.textContent = IDLE_META; return; }
     var lower = term.toLowerCase();
     var hits = [];
     data.forEach(function(d){
@@ -131,7 +133,7 @@
     });
     hits.sort(function(a,b){ return b.s - a.s || a.d.v - b.d.v || a.d.l.localeCompare(b.d.l); });
     meta.textContent = '找到 ' + hits.length + ' 处' + (hits.length > 80 ? '，显示前 80 处' : '');
-    if(!hits.length){ out.innerHTML = '<p class="sr-empty">没有匹配。换个词，或试试更短的关键词。</p>'; return; }
+    if(!hits.length){ out.innerHTML = '<p class="sr-empty">没有找到匹配的小节。换个词试试，或清空搜索框后重新检索。</p>'; return; }
     hits.slice(0,80).forEach(function(h){
       var d = h.d;
       var a = document.createElement('a');
@@ -145,9 +147,19 @@
     });
   }
 
-  q.addEventListener('focus', loadIndex);
+  /* 首屏自动聚焦不触发索引下载；用户再次聚焦或输入时才按需加载 */
+  q.addEventListener('focus', function(){ if(bootFocus){ bootFocus = false; return; } loadIndex(); });
   q.addEventListener('input', function(){ clearTimeout(timer); if(!data) loadIndex(); timer = setTimeout(run, 120); });
+  q.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter') return;
+    e.preventDefault();
+    clearTimeout(timer);
+    run();
+  });
   run();
+  bootFocus = true;
+  try{ q.focus({preventScroll:true}); }catch(e){ q.focus(); }
+  bootFocus = false;
 })();
 </script>
 <script src="assets/landau-pack.js"></script>
