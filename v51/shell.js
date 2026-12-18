@@ -65,6 +65,8 @@
       } else if (text === '总目录' && !a.getAttribute('aria-label')) {
         a.setAttribute('aria-label', '全站总目录');
         a.setAttribute('title', '全站总目录：八卷全部课节');
+      } else if (text === '进度' && !a.getAttribute('aria-label')) {
+        a.setAttribute('aria-label', '学习进度');
       }
     }
   }
@@ -98,6 +100,20 @@
     return model;
   }
 
+  function lessonTitle(source) {
+    if (!source) return '';
+    var to = source.querySelector('.to');
+    return ((to ? to.textContent : source.textContent) || '')
+      .replace(/[←→]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function currentLessonTitle() {
+    var h = document.querySelector('article.lesson h1');
+    return h ? (h.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  }
+
   function lessonItem(role, source, label) {
     var href = source ? source.getAttribute('href') : '';
     var isIndex = /(?:^|\/)index\.html(?:[?#].*)?$/.test(href || '');
@@ -107,15 +123,22 @@
       node.href = href;
       node.setAttribute('data-ld-lesson', role);
       node.textContent = isIndex ? '卷目录' : label;
-      node.setAttribute('aria-label', isIndex ? '返回本卷目录' : label + '：' + (lessonCodeOf(href) || href));
-      node.title = isIndex ? '返回本卷目录' : node.getAttribute('aria-label');
+      if (isIndex) {
+        node.setAttribute('aria-label', '返回本卷目录');
+      } else {
+        var code = lessonCodeOf(href) || href;
+        var name = lessonTitle(source);
+        node.setAttribute('aria-label', label + ' ' + code + (name ? '：' + name : ''));
+      }
+      node.title = node.getAttribute('aria-label');
     } else {
+      var note = role === 'prev' ? '这一页没有上一课链接' : '这一页没有下一课链接';
       node = document.createElement('span');
       node.className = 'ld-lesson-off';
       node.setAttribute('data-ld-lesson', role);
-      node.setAttribute('aria-disabled', 'true');
+      node.setAttribute('aria-label', label + '：' + note);
       node.textContent = label;
-      node.title = role === 'prev' ? '已是本卷第一课' : '已是本卷最后一课';
+      node.title = note;
     }
     return node;
   }
@@ -148,7 +171,9 @@
     cur.textContent = model.code;
     cur.setAttribute('data-ld-lesson', 'current');
     cur.setAttribute('aria-current', 'page');
-    cur.title = '当前课 ' + model.code;
+    var curName = currentLessonTitle();
+    cur.setAttribute('aria-label', '当前课 ' + model.code + (curName ? '：' + curName : ''));
+    cur.title = cur.getAttribute('aria-label');
     frag.appendChild(cur);
 
     frag.appendChild(lessonItem('next', model.next, '下一课'));
@@ -159,14 +184,18 @@
   function sectionMenu() {
     var bar = document.querySelector('.topbar');
     var article = document.querySelector('article.lesson');
+    /* foundation 是基座示例页，不挂「本课小节」 */
+    if (/\/foundation\.html$/.test(location.pathname)) return;
     if (!bar || !article || bar.querySelector('.top-sections')) return;
-    var heads = article.querySelectorAll('h2[id]');
+    var heads = Array.prototype.filter.call(article.querySelectorAll('h2[id]'), function (h) {
+      return !h.closest('.glossary-block');
+    });
     if (!heads.length) return;
 
     var box = document.createElement('details');
     box.className = 'top-sections';
     var sum = document.createElement('summary');
-    sum.setAttribute('aria-label', '本课小节：共 ' + heads.length + ' 节');
+    sum.setAttribute('aria-label', '本课共 ' + heads.length + ' 个小节');
     sum.innerHTML = '<span class="ld-sec-long">本课小节</span>' +
       '<span class="ld-sec-short" aria-hidden="true">小节</span>';
     box.appendChild(sum);
@@ -179,7 +208,13 @@
       var h = heads[i];
       var li = document.createElement('li');
       var a = document.createElement('a');
-      var title = (h.textContent || '').replace(/\s+/g, ' ').trim();
+      /* KaTeX 会在 h2 里同时留一份 MathML；title 只取可见层，避免把
+         “i\\mathrm ii”这类残片读进小节列表。 */
+      var clone = h.cloneNode(true);
+      Array.prototype.forEach.call(clone.querySelectorAll('.katex-mathml'), function (m) {
+        m.parentNode.removeChild(m);
+      });
+      var title = (clone.textContent || '').replace(/\s+/g, ' ').trim();
       a.href = '#' + h.id;
       a.setAttribute('data-ld-section', h.id);
       a.textContent = title;
@@ -228,7 +263,7 @@
   }
 
   /* 7. 窄屏工具入口：把 搜索 / 符号 / 笔记 从横滚条里收进一个可见的「工具」菜单 */
-  var mqTools = window.matchMedia ? window.matchMedia('(max-width:760px)') : { matches: false };
+  var mqTools = window.matchMedia ? window.matchMedia('(max-width:860px)') : { matches: false };
   var toolsEl = null, toolsPanel = null, syncing = false;
 
   function isToolLink(a) {
@@ -511,6 +546,8 @@
     }
     if (mqTools.addEventListener) mqTools.addEventListener('change', syncTools);
     document.addEventListener('click', function (e) {
+      var sections = document.querySelector('.topbar .top-sections');
+      if (sections && sections.open && !sections.contains(e.target)) sections.open = false;
       if (toolsEl && toolsEl.open && !toolsEl.contains(e.target)) toolsEl.open = false;
     });
     document.addEventListener('keydown', function (e) {

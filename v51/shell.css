@@ -698,7 +698,7 @@ html:root[data-mode="light"]{
 }
 
 /* ---------- 12. 窄屏：390 端 ------------------------------------------- */
-@media screen and (max-width:760px){
+@media screen and (max-width:860px){
   html:root{--top:56px}
   html:root .topbar{
     flex-wrap:nowrap;
@@ -706,6 +706,14 @@ html:root[data-mode="light"]{
     min-height:56px;
     padding:0 max(12px,env(safe-area-inset-left)) 0 max(12px,env(safe-area-inset-right));
     gap:8px;
+  }
+  /* 窄屏小节浮层：钉在顶栏下方、左右各留 12px，避免按 right:0 定位时左侧裁字 */
+  html:root .topbar .top-sections-panel{
+    position:fixed;
+    top:calc(var(--topbar-h,56px) + 6px);
+    left:12px;
+    right:12px;
+    width:auto;
   }
   html:root .topbar .brand{width:auto;flex:0 1 auto;max-width:42vw;gap:7px;min-width:0;overflow:hidden}
   html:root .topbar .brand::before{width:24px;height:21px}
@@ -805,7 +813,7 @@ html:root article.lesson .fig-swipe{
   user-select:none;
   cursor:default;
 }
-@media screen and (max-width:760px){
+@media screen and (max-width:860px){
   html:root .topbar .top-tools{display:block;flex:none;position:relative}
   html:root .topbar .top-tools>summary{
     display:inline-flex;

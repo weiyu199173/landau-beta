@@ -155,10 +155,35 @@ E2_SNIPPET = r"""
     if(!s) return !!t&&t.tagName==='SPAN'&&!t.getAttribute('href');
     return !!t&&t.tagName==='A'&&t.getAttribute('href')===s.getAttribute('href');};
   const box=cur?cur.getBoundingClientRect():null;
+  const heads=[...document.querySelectorAll('article.lesson h2[id]')].filter(h=>!h.closest('.glossary-block'));
+  const mm=heads.filter(h=>h.querySelector('.katex-mathml'));
+  const secLinks=[...document.querySelectorAll('.top-sections-panel a')];
+  const titleBad=mm.filter(h=>{
+    const c=h.cloneNode(true); c.querySelectorAll('.katex-mathml').forEach(n=>n.remove());
+    const exp=(c.textContent||'').replace(/\s+/g,' ').trim();
+    const a=secLinks.find(x=>x.getAttribute('data-ld-section')===h.id);
+    return !a||a.textContent.trim()!==exp;
+  }).length;
+  const h1=document.querySelector('article.lesson h1');
+  const curName=h1?(h1.textContent||'').replace(/\s+/g,' ').trim():'';
+  const curAria=cur?cur.getAttribute('aria-label')||'':'';
+  const off=[...nav.querySelectorAll('.ld-lesson-off')];
+  const notes={prev:'这一页没有上一课链接',next:'这一页没有下一课链接'};
+  const offBad=off.filter(n=>{const role=n.getAttribute('data-ld-lesson');const note=notes[role];
+    const label=role==='prev'?'上一课':'下一课';
+    return n.hasAttribute('aria-disabled')||n.textContent.trim()!==label||n.title!==note||
+      n.getAttribute('aria-label')!==label+'：'+note;}).length;
+  const linkAriaBad=[...nav.querySelectorAll('a[data-ld-lesson="prev"],a[data-ld-lesson="next"]')].filter(a=>{
+    const aria=a.getAttribute('aria-label')||'';
+    if(aria==='返回本卷目录') return false;
+    const role=a.getAttribute('data-ld-lesson');const label=role==='prev'?'上一课':'下一课';
+    return !(aria.indexOf(label+' ')===0&&aria.indexOf('：')>0&&aria.length>label.length+10);}).length;
   return {code,cur:document.querySelectorAll('.topbar .topnav a[aria-current="page"]').length,
     text:cur?cur.textContent.trim():null,prev:same('prev',sp),next:same('next',sn),
     barSW:document.querySelector('.topbar').scrollWidth,barCW:document.querySelector('.topbar').clientWidth,
-    box:box?{w:+box.width.toFixed(1),h:+box.height.toFixed(1)}:null};
+    box:box?{w:+box.width.toFixed(1),h:+box.height.toFixed(1)}:null,
+    mathml:mm.length,titleBad,off:[...off].map(n=>n.getAttribute('data-ld-lesson')),
+    offBad,curAria,curName,linkAriaBad};
 }
 """
 
@@ -167,6 +192,9 @@ def e2(browser) -> None:
     all_pages = pages()
     ctx, pg = new_page(browser, 1280, 800)
     bad = []
+    math_pages = math_occ = title_bad = 0
+    off_prev = off_next = off_bad = 0
+    aria_bad = []
     for i, rel in enumerate(all_pages):
         pg.goto(BASE + rel, wait_until="domcontentloaded")
         try:
@@ -177,10 +205,27 @@ def e2(browser) -> None:
         r = pg.evaluate(E2_SNIPPET)
         if r["cur"] != 1 or r["text"] != r["code"] or not r["prev"] or not r["next"]:
             bad.append((rel, r))
+        math_pages += 1 if r["mathml"] else 0
+        math_occ += r["mathml"]
+        title_bad += r["titleBad"]
+        off_prev += r["off"].count("prev")
+        off_next += r["off"].count("next")
+        off_bad += r["offBad"]
+        cur_ok = r["curAria"] == f"当前课 {r['code']}：{r['curName']}"
+        if not cur_ok or r["linkAriaBad"]:
+            aria_bad.append((rel, r["curAria"], r["curName"], r["linkAriaBad"]))
         if i % 60 == 0:
             print(f"  E2 进度 {i}/{len(all_pages)}")
     check("E2", "178 页当前课计数=1 且文本=URL 课号", not bad, json.dumps(bad[:3], ensure_ascii=False))
     check("E2", "178 页 prev/next href 与 .lesson-nav 对齐", not bad)
+    check("E2", "28 页 / 37 处 h2 标题已去 MathML 残片",
+          math_pages == 28 and math_occ == 37 and title_bad == 0,
+          f"pages={math_pages} occurrences={math_occ} bad={title_bad}")
+    check("E2", "占位 25 上一 / 21 下一，均为中性文案+aria-label",
+          off_prev == 25 and off_next == 21 and off_bad == 0,
+          f"prev={off_prev} next={off_next} bad={off_bad}")
+    check("E2", "当前/上一/下一课 aria-label 均含课号与课名", not aria_bad,
+          json.dumps(aria_bad[:2], ensure_ascii=False))
 
     bad390 = []
     for rel in all_pages:
@@ -210,13 +255,17 @@ E3_PAGES = [
 
 
 def e3_static() -> None:
-    total = missing = 0
+    total = missing = gloss = 0
     for rel in pages():
         text = (ROOT / rel).read_text(encoding="utf-8")
         heads = re.findall(r"<h2\b[^>]*>", text)
         total += len(heads)
         missing += sum(1 for h in heads if not re.search(r"\bid=", h))
-    check("E3", f"{total} 个 h2 全部带 id", missing == 0, f"缺 id={missing}")
+        gloss += len(re.findall(r"<h2\b[^>]*\bid=\"glossary-title-[^\"]*\"", text))
+    check("E3", f"总 h2 {total} 个全部带 id", missing == 0 and total == 1508,
+          f"缺 id={missing}")
+    check("E3", "非词条小节 = 总 h2 − 词条 h2", total - gloss == 1330,
+          f"{total} − {gloss} = {total - gloss}")
 
 
 def e3(browser) -> None:
@@ -226,12 +275,13 @@ def e3(browser) -> None:
             pg.goto(BASE + rel, wait_until="domcontentloaded")
             pg.wait_for_timeout(450)
             base = pg.evaluate(
-                """()=>({sh:document.documentElement.scrollHeight,
-                h2:document.querySelectorAll('article.lesson h2[id]').length,
+                """()=>{const hs=[...document.querySelectorAll('article.lesson h2[id]')].filter(h=>!h.closest('.glossary-block'));
+                return {sh:document.documentElement.scrollHeight,
+                h2:hs.length,
                 items:[...document.querySelectorAll('.top-sections-panel a')].map(a=>a.getAttribute('href')),
-                h2ids:[...document.querySelectorAll('article.lesson h2[id]')].map(h=>'#'+h.id)})"""
+                h2ids:hs.map(h=>'#'+h.id)};}"""
             )
-            check("E3", f"{rel}@{width} 条目数=h2 数且 href 对齐",
+            check("E3", f"{rel}@{width} 条目数=非词条 h2 数且 href 对齐",
                   base["h2"] == len(base["items"]) and base["items"] == base["h2ids"],
                   f"{len(base['items'])}/{base['h2']}")
 
@@ -283,6 +333,77 @@ def e3(browser) -> None:
             ctx.close()
 
 
+def layout(browser) -> None:
+    # 761/768/815 顶栏：工具收进面板，笔记/进度不裁切
+    ctx, pg = new_page(browser, 768, 800)
+    bad = []
+    for w in (761, 768, 815):
+        pg.set_viewport_size({"width": w, "height": 800})
+        pg.goto(BASE + "sample/L0-01.html", wait_until="domcontentloaded")
+        pg.wait_for_timeout(400)
+        r = pg.evaluate(
+            """()=>{const bar=document.querySelector('.topbar'),nav=bar.querySelector('.topnav'),t=bar.querySelector('.top-tools');
+            t&&t.querySelector('summary').click();
+            const panel=t?t.querySelector('.top-tools-panel'):null;
+            return {sw:bar.scrollWidth,cw:bar.clientWidth,nsw:nav.scrollWidth,ncw:nav.clientWidth,
+            tools:!!t,panelText:panel?panel.textContent:''};}"""
+        )
+        if r["sw"] > r["cw"] or r["nsw"] > r["ncw"] or not r["tools"] \
+                or "笔记" not in r["panelText"] or "进度" not in r["panelText"]:
+            bad.append((w, r))
+    check("E2", "761/768/815 顶栏不裁切，笔记/进度在工具面板内", not bad,
+          json.dumps(bad, ensure_ascii=False))
+
+    # foundation 基座页不挂「本课小节」
+    pg.set_viewport_size({"width": 1280, "height": 800})
+    pg.goto(BASE + "foundation.html", wait_until="domcontentloaded")
+    pg.wait_for_timeout(400)
+    check("E3", "foundation 页不挂本课小节",
+          not pg.evaluate("()=>!!document.querySelector('.top-sections')"))
+
+    # 390 小节浮层：左右 12px、锚在顶栏下、不裁字、外部点击关闭、深浅色同构
+    pg.set_viewport_size({"width": 390, "height": 844})
+    pg.goto(BASE + "sample/L0-01.html", wait_until="domcontentloaded")
+    pg.wait_for_timeout(400)
+    geo = []
+    for mode in ("night", "light"):
+        pg.evaluate("(m)=>document.documentElement.setAttribute('data-mode',m)", mode)
+        pg.evaluate("document.querySelector('.top-sections summary').click()")
+        pg.wait_for_timeout(120)
+        r = pg.evaluate(
+            """()=>{const p=document.querySelector('.top-sections-panel');const b=p.getBoundingClientRect();
+            const bar=document.querySelector('.topbar').getBoundingClientRect();
+            const rb=document.querySelector('.readbar').getBoundingClientRect();
+            const a=p.querySelector('a');
+            return {left:+b.left.toFixed(1),right:+b.right.toFixed(1),top:+b.top.toFixed(1),
+            bar:+bar.bottom.toFixed(1),rb:+rb.bottom.toFixed(1),
+            aOver:a.scrollWidth-a.clientWidth,pOver:p.scrollWidth-p.clientWidth,
+            bg:getComputedStyle(p).backgroundColor};}"""
+        )
+        geo.append((mode, r))
+        pg.evaluate("document.body.click()")
+        pg.wait_for_timeout(80)
+        r["closed"] = pg.evaluate("()=>!document.querySelector('.top-sections').open")
+    ok = all(g["left"] >= 0 and g["right"] <= 390 and g["top"] >= g["rb"] and g["aOver"] <= 0
+             and g["closed"] for _, g in geo) and geo[0][1]["bg"] != geo[1][1]["bg"]
+    check("E3", "390 小节浮层左右 12px、不压进度条、不裁字、点外关闭、深浅色生效", ok,
+          json.dumps(geo, ensure_ascii=False))
+
+    # 首页「我的学习」两个链接成组，不再被 space-between 拉开
+    pg.set_viewport_size({"width": 1280, "height": 800})
+    pg.goto(BASE + "index.html#me", wait_until="load")
+    pg.wait_for_timeout(1200)
+    home = pg.evaluate(
+        """()=>{const l=document.querySelector('#me .meLinks');const as=l?[...l.querySelectorAll('a')]:[];
+        return {n:as.length,xs:as.map(a=>+a.getBoundingClientRect().x.toFixed(1)),
+        texts:as.map(a=>a.textContent.trim()),w:l?+l.getBoundingClientRect().width.toFixed(1):0};}"""
+    )
+    check("E4", "首页两链接成组且相邻（浏览 x>900）",
+          home["n"] == 2 and home["xs"][0] > 900 and home["xs"][1] - home["xs"][0] < 200,
+          json.dumps(home, ensure_ascii=False))
+    ctx.close()
+
+
 def e4(browser) -> None:
     targets = pages() + ["search.html", "symbols.html", "notes/manage.html"]
     ctx, pg = new_page(browser, 1280, 800)
@@ -294,11 +415,11 @@ def e4(browser) -> None:
             """()=>{const bar=document.querySelector('.topbar');
             const as=bar?[...bar.querySelectorAll('a[href$="progress.html"]')]:[];
             const a=as[0]; const b=a?a.getBoundingClientRect():null;
-            return {n:as.length,name:a?a.textContent.trim():null,
+            return {n:as.length,name:a?a.textContent.trim():null,aria:a?a.getAttribute('aria-label'):null,
             box:b?{w:+b.width.toFixed(1),h:+b.height.toFixed(1)}:null};}"""
         )
         if (r["n"] != 1 or not r["name"] or "进度" not in r["name"] or not r["box"]
-                or r["box"]["w"] < 24 or r["box"]["h"] < 24):
+                or r["box"]["w"] < 24 or r["box"]["h"] < 24 or r["aria"] != "学习进度"):
             bad.append((rel, r))
         if i % 60 == 0:
             print(f"  E4 进度 {i}/{len(targets)}")
@@ -317,12 +438,13 @@ def e4(browser) -> None:
             """()=>{const bar=document.querySelector('.topbar');
             const as=bar?[...bar.querySelectorAll('.top-tools-panel a[href$="progress.html"], .topnav a[href$="progress.html"]')]:[];
             const a=as[0]; const b=a?a.getBoundingClientRect():null;
-            return {n:as.length,name:a?a.textContent.trim():null,
+            return {n:as.length,name:a?a.textContent.trim():null,aria:a?a.getAttribute('aria-label'):null,
             box:b?{w:+b.width.toFixed(1),h:+b.height.toFixed(1)}:null,
             sw:bar.scrollWidth,cw:bar.clientWidth};}"""
         )
         if (r["n"] != 1 or not r["name"] or "进度" not in r["name"] or not r["box"]
-                or r["box"]["w"] < 24 or r["box"]["h"] < 24 or r["sw"] > r["cw"]):
+                or r["box"]["w"] < 24 or r["box"]["h"] < 24 or r["sw"] > r["cw"]
+                or r["aria"] != "学习进度"):
             bad390.append((rel, r))
     check("E4", "390 工具面板/顶栏每页 1 个进度入口且可点", not bad390,
           json.dumps(bad390, ensure_ascii=False))
@@ -334,12 +456,13 @@ def e4(browser) -> None:
     home = pg.evaluate(
         """()=>{const as=[...document.querySelectorAll('#me a[href$="progress.html"]')];
         const a=as[0]; const b=a?a.getBoundingClientRect():null;
-        return {n:as.length,name:a?a.textContent.trim():null,
+        return {n:as.length,name:a?a.textContent.trim():null,aria:a?a.getAttribute('aria-label'):null,
         box:b?{w:+b.width.toFixed(1),h:+b.height.toFixed(1)}:null};}"""
     )
     check("E4", "首页 #me 有 1 个进度入口且命中区≥24×24",
           home["n"] == 1 and home["name"] and "进度" in home["name"]
-          and home["box"] and home["box"]["w"] >= 24 and home["box"]["h"] >= 24,
+          and home["box"] and home["box"]["w"] >= 24 and home["box"]["h"] >= 24
+          and home["aria"] == "学习进度",
           json.dumps(home, ensure_ascii=False))
     ctx.close()
 
@@ -359,25 +482,35 @@ def e4(browser) -> None:
     pg.wait_for_timeout(600)
     blocked = pg.evaluate(
         """()=>{const b=document.querySelector('#prog .prog-retry');const r=b?b.getBoundingClientRect():null;
+        const msg=document.querySelector('#prog [role="alert"]');
         return {n:document.querySelectorAll('#prog .prog-retry').length,focus:document.activeElement===b,
+        text:b?b.textContent.trim():null,alert:msg?msg.textContent:null,
         box:r?{w:+r.width.toFixed(1),h:+r.height.toFixed(1)}:null};}"""
     )
-    check("E4", "progress 失败态有 1 个内联重试且焦点在按钮",
+    check("E4", "progress 失败态：重试文案/role=alert/焦点/命中区",
           blocked["n"] == 1 and blocked["focus"] and blocked["box"]
-          and blocked["box"]["w"] >= 24 and blocked["box"]["h"] >= 24,
+          and blocked["box"]["w"] >= 24 and blocked["box"]["h"] >= 24
+          and blocked["text"] == "重新加载本页"
+          and (blocked["alert"] or "").startswith("课程目录没加载出来"),
           json.dumps(blocked, ensure_ascii=False))
     flag["block"] = False
     pg.click("#prog .prog-retry")
     pg.wait_for_timeout(1200)
     recovered = pg.evaluate(
-        "()=>({rows:document.querySelectorAll('#prog .prow').length,retry:document.querySelectorAll('.prog-retry').length})"
+        """()=>({rows:document.querySelectorAll('#prog .prow').length,retry:document.querySelectorAll('.prog-retry').length,
+        status:document.getElementById('prog-status').textContent,
+        role:document.getElementById('prog-status').getAttribute('role')})"""
     )
-    check("E4", "progress 重试后恢复课程目录", recovered["rows"] == 178 and recovered["retry"] == 0,
-          json.dumps(recovered))
+    check("E4", "progress 重试后恢复并给出 role=status 回执",
+          recovered["rows"] == 178 and recovered["retry"] == 0
+          and recovered["status"] == "已读取 178 节的学习状态，下面按卷列出。"
+          and recovered["role"] == "status",
+          json.dumps(recovered, ensure_ascii=False))
     ctx.close()
 
 
 def e5(browser) -> None:
+    idle_meta = "全书 178 节课，索引收录 1280 个小节；输入关键词后开始检索"
     ctx, pg = new_page(browser, 1280, 800)
     requests = []
     pg.on("request", lambda r: requests.append(r.url) if "search-index" in r.url else None)
@@ -388,8 +521,8 @@ def e5(browser) -> None:
     )
     check("E5", "初始焦点在输入框且未提前拉索引",
           initial["focus"] == "q" and not initial["idx"], json.dumps(initial, ensure_ascii=False))
-    check("E5", "未聚焦态同句且含 178/1280",
-          "178" in initial["meta"] and "1280" in initial["meta"])
+    check("E5", "未聚焦态同句且精确含 178/1280/索引收录",
+          initial["meta"] == idle_meta)
 
     pg.fill("#q", "zzzz不存在zzzz")
     pg.wait_for_timeout(1300)
@@ -405,6 +538,9 @@ def e5(browser) -> None:
     pg.fill("#q", "zzzz不存在zzzz")
     pg.wait_for_timeout(400)
     search_empty = pg.evaluate("()=>document.querySelector('#out .sr-empty').textContent")
+    check("E5", "无结果句为「清空搜索框重新开始」",
+          search_empty == "没有找到匹配的小节。换个词试试，或清空搜索框重新开始。",
+          search_empty)
     pg.goto(BASE + "symbols.html", wait_until="domcontentloaded")
     pg.wait_for_timeout(600)
     pg.fill("#sym-search", "zzzz不存在zzzz")
@@ -481,6 +617,7 @@ def main() -> int:
             e2(browser)
             e3_static()
             e3(browser)
+            layout(browser)
             e4(browser)
             e5(browser)
             js_off(browser)
