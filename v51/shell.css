@@ -1196,9 +1196,6 @@ html:root article.lesson .fig-swipe{
   html:root article.lesson .side b{color:var(--ink-2)}
   html:root .ex .q .n{color:var(--muted)}
   html:root article.lesson :is(.note,.takeaway) .tag{color:var(--muted)}
-  /* 禁用项不再靠半透明压暗：浅色 ≥3:1 */
-  html:root .topbar .topnav span.ld-lesson-off{color:#7d8b9c;opacity:1}
-  html:root[data-mode="light"] .topbar .topnav span.ld-lesson-off{color:#5f6f80;opacity:1}
 }
 
 /* ---------- E1 390 档位：12 / 14 / 15 / 16 / 17 / 19 / 20 / 36 --------- */
