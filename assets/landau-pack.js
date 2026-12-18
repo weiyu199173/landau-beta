@@ -59,7 +59,7 @@
     ['search', '搜索', P.search || (ROOT + 'search.html')],
     ['symbols', '符号', P.symbols || (ROOT + 'symbols.html')],
     ['notes', '笔记', P.notes || (ROOT + 'notes/manage.html')],
-    ['progress', '进度', P.progress || (ROOT + 'progress.html')]
+    ['progress', '进度', P.progress || (ROOT + 'progress.html'), '学习进度']
   ];
 
   function hasHref(nav, href) {
@@ -88,6 +88,7 @@
         a.href = it[2];
         a.textContent = it[1];
         a.setAttribute('data-ld-nav', it[0]);
+        if (it[3]) a.setAttribute('aria-label', it[3]);
         nav.appendChild(a);
       });
     }
