@@ -236,6 +236,19 @@ def main() -> None:
                       f"{focus['tag']} {focus['ow']}px {focus['os']}")
                 ctx.close()
 
+        # ---------- A1. 浅色正文对比度（07 基线 4.76） ----------
+        for page in [x for x in PAGES if x != "index.html"]:
+            ctx, pg, external, errors = new_page(browser, 1280, 900)
+            pg.goto(BASE + page, wait_until="load")
+            pg.wait_for_timeout(300)
+            pg.evaluate("document.documentElement.setAttribute('data-mode','light')")
+            pg.wait_for_timeout(800)
+            d = pg.evaluate(MEASURE)
+            ratio = contrast(rgb(d["ink"]), (247, 242, 231))
+            check("A", f"{page}@light 正文对比度 ≥ 4.76", ratio >= 4.76, f"{ratio:.2f}")
+            check("A", f"{page}@light 文档横溢 = 0", d["overflow"] <= 0, f"{d['overflow']}px")
+            ctx.close()
+
         # ---------- A2. 禁用 JS ----------
         for w, h in WIDTHS:
             for page in PAGES:
