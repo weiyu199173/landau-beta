@@ -638,11 +638,16 @@ def main() -> None:
         labels = pg.evaluate("""() => {
           const t = document.querySelector('.top-tools summary');
           const o = document.querySelector('.topnav .ld-lesson-off');
+          const sr = o && o.querySelector('.v51-sr-only');
           return { tools: t ? t.getAttribute('aria-label') : null,
-            off: o ? o.getAttribute('aria-label') : null };
+            offAria: o ? o.getAttribute('aria-label') : 'missing',
+            offText: o ? o.textContent.trim() : null,
+            offTitle: o ? o.getAttribute('title') : null,
+            offSr: sr ? sr.textContent : null };
         }""")
         check("V", "C5 工具菜单 aria 简化", labels["tools"] == "工具菜单", str(labels["tools"]))
-        check("V", "C5 无上一课占位语", "本页没有上一课" in (labels["off"] or ""), str(labels["off"]))
+        check("V", "C5 占位语用 sr-only 真实文本", labels["offAria"] is None and labels["offSr"] == "（本页没有上一课）", str(labels))
+        check("V", "C5 占位 title 同步", labels["offTitle"] == "本页没有上一课", str(labels["offTitle"]))
         ctx.close()
 
         # C3 静态 meta 与脚本 IDLE_META
@@ -706,9 +711,16 @@ def main() -> None:
             fb = pg.evaluate("() => { const a = document.querySelector('article.lesson'); return { w: Math.round(a.getBoundingClientRect().width), h: a.scrollHeight, y: Math.round(scrollY) }; }")
             pg.evaluate("() => document.querySelectorAll('.eq')[2].click()")
             pg.wait_for_timeout(500)
-            fm = pg.evaluate("() => { const a = document.querySelector('article.lesson'); const p = document.querySelector('.fc-panel'); return { w: Math.round(a.getBoundingClientRect().width), h: a.scrollHeight, y: Math.round(scrollY), open: !!p && getComputedStyle(p).display !== 'none' }; }")
+            fm = pg.evaluate("""() => { const a = document.querySelector('article.lesson'); const p = document.querySelector('.fc-panel');
+              const t = document.querySelectorAll('.eq')[2].getBoundingClientRect();
+              return { w: Math.round(a.getBoundingClientRect().width), h: a.scrollHeight, y: Math.round(scrollY),
+                open: !!p && getComputedStyle(p).display !== 'none',
+                gap: p ? Math.round(innerHeight - p.offsetHeight - t.bottom) : null }; }""")
             check("G", f"L0-01@{w} 公式卡开卡宽高不变", fb["w"] == fm["w"] and fb["h"] == fm["h"], f'{fb["w"]}x{fb["h"]} → {fm["w"]}x{fm["h"]}')
-            check("G", f"L0-01@{w} 公式卡开卡 scrollY 不变", fb["y"] == fm["y"], f'{fb["y"]} → {fm["y"]}')
+            if w == 390:
+                check("G", "L0-01@390 公式卡完整露出弹层上方", fm["gap"] is not None and fm["gap"] >= 10, f'gap={fm["gap"]}px')
+            else:
+                check("G", "L0-01@1280 公式卡开卡 scrollY 不变", fb["y"] == fm["y"], f'{fb["y"]} → {fm["y"]}')
             check("G", f"L0-01@{w} 公式浮层已打开", fm["open"], str(fm["open"]))
             pg.keyboard.press("Escape")
             pg.wait_for_timeout(300)
