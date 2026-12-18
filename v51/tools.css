@@ -588,6 +588,7 @@ html:root .probe-page p{margin:0 0 .8em}
   html:root main.spec .specimen .row{grid-template-columns:1fr;gap:4px}
   html:root main.symbols-page .symbol-table{display:block;max-width:100%;overflow-x:auto;white-space:nowrap}
   html:root main.symbols-page .symbol-table :is(td,th){white-space:normal;min-width:84px}
+  html:root main.symbols-page .symbol-table :is(td,th).sym-empty{white-space:normal!important;overflow-wrap:anywhere;min-width:0}
   html:root .prog-vol h2 span{margin-left:auto}
   html:root .prog-summary{min-height:68px}
   html:root .prog-skel-row{height:106px;background-position:4px 30px}

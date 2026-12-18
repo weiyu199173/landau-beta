@@ -23,6 +23,26 @@
 
   function isMobile() { return !!mq.matches; }
 
+  /* 立即滚动，不受 html{scroll-behavior:smooth} 影响 */
+  function scrollToY(y) {
+    var prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y);
+    html.style.scrollBehavior = prev;
+  }
+
+  /* 手机底部弹层会盖住被点公式：抬到弹层上方（验收线 10px，取整留 12px），只滚动不改正文排版 */
+  function revealTrigger(trigger) {
+    if (!panel || !trigger) return;
+    var sheetTop = window.innerHeight - panel.offsetHeight;
+    var r = trigger.getBoundingClientRect();
+    var gap = sheetTop - r.bottom;
+    if (gap >= 12) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var y = (window.scrollY || window.pageYOffset || 0) + (12 - gap);
+    scrollToY(Math.max(0, Math.min(max, y)));
+  }
+
   function add(parent, tag, cls, text) {
     var el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -300,6 +320,7 @@
     if (bodyEl) bodyEl.scrollTop = 0;
     html.classList.add('fc-open');
     open = true;
+    if (isMobile()) revealTrigger(trigger);
     try { closeBtn.focus({ preventScroll: true }); } catch (e) {}
     try {
       window.dispatchEvent(new CustomEvent('eqopen', { detail: { id: card.id } }));
