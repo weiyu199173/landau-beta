@@ -61,7 +61,7 @@ html:root[data-mode="light"] body.tool-page :is(.intro,.standfirst){color:#3b4b5
 
 html:root body.tool-page .kicker{
   font-family:var(--ap-mono);
-  font-size:11px;
+  font-size:12px;
   letter-spacing:.16em;
   color:var(--ap-gold);
   margin-bottom:12px;
@@ -594,8 +594,8 @@ html:root .probe-page p{margin:0 0 .8em}
   html:root .prog-skel-row{height:106px;background-position:4px 30px}
   html:root[data-mode="light"] .prog-skel-row{background-position:4px 30px}
   html:root .sr-retry{min-height:44px}
-  html:root .ptitle{flex:1 1 100%;order:2;font-size:14.5px}
-  html:root .pstats{order:3;font-size:10.5px}
+  html:root .ptitle{flex:1 1 100%;order:2;font-size:14px}
+  html:root .pstats{order:3;font-size:11px}
   html:root .pstat{order:4;margin-left:auto}
   html:root .nm-table{display:table;width:100%;max-width:none;white-space:normal}
   html:root .nm-table :is(th,td){white-space:nowrap}
@@ -610,7 +610,7 @@ html:root .probe-page p{margin:0 0 .8em}
   /* 五列符号表在 390 宽下整表塞进 330px：不留横向滚动，避免「首次出现」列
      被裁在屏幕外；符号与首次出现不折行，其余列允许换行 */
   html:root main.symbols-page .symbol-table{
-    display:table;width:100%;max-width:100%;overflow:visible;white-space:normal;font-size:12.5px;
+    display:table;width:100%;max-width:100%;overflow:visible;white-space:normal;font-size:12px;
     table-layout:fixed;
   }
   html:root main.symbols-page .symbol-table :is(td,th){min-width:0;padding-inline:4px;white-space:normal}
@@ -648,4 +648,86 @@ html:root .probe-page p{margin:0 0 .8em}
   html:root :is(.katex,.katex *){color:#000!important}
   html:root :is(tr,img,.sr-item,.pstat){break-inside:avoid}
   html:root img{max-width:100%!important;height:auto}
+}
+
+/* ==========================================================================
+   20261218-09 打磨轮：工具页对齐课页的字阶、圆角与金色语义
+   ========================================================================== */
+@media screen{
+  /* 字阶：12 / 14 / 16 / 18 / 20 / 24 / 40（工具页统一，全整数） */
+  html:root body.tool-page :is(main.spec,main.sr-page,main.symbols-page,main.nm,.theme-head) h1{font-size:40px}
+  html:root body.tool-page :is(.intro,.standfirst){font-size:18px}
+  html:root .progress-page h1{font-size:40px}
+  html:root .prog-vol h2,
+  html:root .ptitle{font-size:16px}
+  html:root :is(.prog-chip,.pstats,.pstat,.prog-vol h2 span,
+    .sr-h,.sym-count,.sym-vol-title,.nm-note .id,.nm-log){font-size:12px}
+  html:root .sr-title{font-size:16px}
+  html:root .symbol-table{font-size:16px}
+  html:root main.symbols-page .symbol-table :is(th,td){font-size:12px}
+  html:root main.symbols-page .symbol-table :is(sup,sub){font-size:10px}
+  html:root body.tool-page article.lesson>p.prog-status,
+  html:root .prog-empty{font-size:14px}
+
+  /* 圆角：控件/输入 4px，胶囊仍为 999px，最多两个值 */
+  html:root :is(.sr-box,.sym-search,main.spec .sw,.symbol-table,.sr-item,.prow){border-radius:4px}
+  html:root main.nm :is(.btn,.wbtn,button,input,select,textarea){border-radius:4px}
+  html:root main.symbols-page .symbol-table td.sym-empty{
+    padding:18px 0 0!important;
+    white-space:normal!important;
+    overflow:visible;
+    overflow-wrap:anywhere;
+    text-align:left;
+    font-size:14px!important;
+  }
+  html:root :is(.sr-box,.sym-search):focus-within{
+    box-shadow:none;
+    outline:2px solid var(--ap-gold);
+    outline-offset:2px;
+  }
+  html:root[data-mode="light"] :is(main.spec,main.sr-page,main.symbols-page,main.nm){
+    box-shadow:var(--v51-shadow);
+  }
+  html:root main.spec .sw{overflow:hidden}
+
+  /* 金色只留当前位置、图/式编号、节序号；课号、状态、徽标回到文字色 */
+  html:root .pcode{color:var(--ink-2);font-size:12px}
+  html:root .prog-chip b{color:var(--ink)}
+  html:root .prog-chip.reading b{color:var(--ink)}
+  html:root .pstat.reading{background:#123a3f;border-color:#5f9c92;color:#b9efec}
+  html:root[data-mode="light"] .pstat.reading{background:#d9e9e7;border-color:#a9c9c5;color:#1f5c5f}
+  html:root .sr-badge{color:var(--muted)}
+  html:root .sym-first{color:inherit}
+  html:root .sym-vol-title{color:var(--muted)}
+  html:root main.nm .nm-table{font-size:14px}
+  html:root main.nm :is(button,label,th){font-size:12px!important}
+  html:root .nm-log,
+  html:root .nm-note .id{color:var(--ink-2)}
+  html:root[data-mode="light"] .nm-note .id{color:#3b4b5d}
+}
+
+@media screen and (max-width:480px){
+  /* 390 端标题落到整数 px，与课页同一做法 */
+  html:root body.tool-page :is(main.spec,main.sr-page,main.symbols-page,main.nm,.theme-head) h1{font-size:32px}
+}
+
+@media screen{
+  /* V5/V7/V9：空态与错误态同一个中性按钮，去金、去胶囊 */
+  html:root .sr-retry{
+    min-height:36px;
+    padding:6px 14px;
+    font-size:12px;
+    border-radius:var(--v51-radius-control);
+    color:var(--ink);
+    background:#ffffff0a;
+    border:1px solid var(--v51-divider);
+  }
+  html:root .sr-retry:hover{color:var(--ap-signal);background:#ffffff10;border-color:var(--ap-signal)}
+  html:root[data-mode="light"] .sr-retry{color:#16222f;background:#fffdf8;border-color:var(--v51-divider)}
+  html:root[data-mode="light"] .sr-retry:hover{color:#1f5c5f;background:#f4efe2;border-color:#1f5c5f}
+  html:root .sr-retry:focus-visible{outline:2px solid var(--ap-signal);outline-offset:3px}
+}
+
+@media screen and (max-width:480px){
+  html:root .prog-retry{min-height:44px}
 }

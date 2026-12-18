@@ -196,7 +196,7 @@ E2_SNIPPET = r"""
   const cur=nav&&nav.querySelector('[data-ld-lesson="current"]');
   const prev=nav&&nav.querySelector('[data-ld-lesson="prev"]');
   const next=nav&&nav.querySelector('[data-ld-lesson="next"]');
-  const notes={prev:'这一页没有上一课链接',next:'这一页没有下一课链接'};
+  const notes={prev:'本页没有上一课',next:'本课没有下一课'};
   const okNode=(n,expected,isNext)=>{
     if(!n) return false;
     if(n.tagName==='SPAN'){
@@ -727,8 +727,9 @@ def e5(browser) -> None:
     pg.fill("#q", "zzzz不存在zzzz")
     pg.wait_for_timeout(400)
     search_empty = pg.evaluate("()=>document.querySelector('#out .sr-empty').textContent")
-    check("E5", "无结果句为「清空搜索框重新开始」",
-          search_empty == "没有找到匹配的小节。换个词试试，或清空搜索框重新开始。",
+    check("E5", "无结果句为 09 裁决文案（按钮承担动作）",
+          search_empty.startswith("没有找到匹配的小节。换个词试试。")
+          and "清空搜索" in search_empty,
           search_empty)
     pg.goto(BASE + "symbols.html", wait_until="domcontentloaded")
     pg.wait_for_timeout(600)
@@ -740,9 +741,8 @@ def e5(browser) -> None:
         if a != b:
             break
         prefix += 1
-    check("E5", "搜索/符号空态共享≥6 字前缀且都含换、清空",
-          prefix >= 6 and all(k in search_empty for k in ("换", "清空"))
-          and all(k in sym_empty for k in ("换", "清空")),
+    check("E5", "搜索/符号空态共享≥6 字前缀且句式平行",
+          prefix >= 6 and "换个词试试。" in search_empty and "换个词试试。" in sym_empty,
           f"prefix={prefix}")
 
     pg.goto(BASE + "search.html", wait_until="domcontentloaded")
@@ -753,15 +753,15 @@ def e5(browser) -> None:
     enter = pg.evaluate(
         "()=>({meta:document.getElementById('meta').textContent,n:document.querySelectorAll('.sr-item').length})"
     )
-    check("E5", "Enter 直接检索出结果且量词为「个小节」",
-          enter["n"] > 0 and enter["meta"] == "找到 62 个小节",
+    check("E5", "Enter 直接检索出结果且量词为「条」",
+          enter["n"] > 0 and enter["meta"] == "找到 62 条",
           json.dumps(enter, ensure_ascii=False))
     pg.fill("#q", "的")
     pg.keyboard.press("Enter")
     pg.wait_for_timeout(400)
     wide = pg.evaluate("()=>document.getElementById('meta').textContent")
-    check("E5", "超 80 命中写「显示前 80 个」",
-          re.fullmatch(r"找到 \d+ 个小节，显示前 80 个", wide) is not None, wide)
+    check("E5", "超 80 命中写「显示前 80 条」",
+          re.fullmatch(r"找到 \d+ 条，显示前 80 条", wide) is not None, wide)
     ctx.close()
 
 
@@ -813,7 +813,7 @@ def a11y(engine: str, browser) -> None:
         pg.wait_for_timeout(500)
         prev_name = pg.locator('[data-ld-lesson="prev"]').aria_snapshot()
         check("A11Y", f"{engine}@{width} 占位文本可读",
-              "上一课" in prev_name and "这一页没有上一课链接" in prev_name, prev_name.strip())
+              "上一课" in prev_name and "本页没有上一课" in prev_name, prev_name.strip())
         visible = pg.evaluate(
             "()=>(document.querySelector('.top-sections summary').innerText||'').replace(/\\s+/g,' ').trim()"
         )
@@ -827,7 +827,7 @@ def a11y(engine: str, browser) -> None:
         pg.keyboard.press("Enter")
         pg.wait_for_timeout(500)
         meta = pg.evaluate("()=>document.getElementById('meta').textContent")
-        check("A11Y", f"{engine}@{width} 搜索量词统一", meta == "找到 62 个小节", meta)
+        check("A11Y", f"{engine}@{width} 搜索量词统一", meta == "找到 62 条", meta)
         ctx.close()
 
 

@@ -55,6 +55,8 @@
 
   /* 6. 顶栏「目录 / 总目录」的近义差别写进可访问名与提示 */
   function navLabels() {
+    var nav = document.querySelector('.topnav');
+    if (nav) nav.setAttribute('aria-label', '站内导航');
     var as = document.querySelectorAll('.topnav a');
     for (var i = 0; i < as.length; i++) {
       var a = as[i];
@@ -132,7 +134,7 @@
       }
       node.title = node.getAttribute('aria-label');
     } else {
-      var note = role === 'prev' ? '这一页没有上一课链接' : '这一页没有下一课链接';
+      var note = role === 'prev' ? '本页没有上一课' : '本课没有下一课';
       node = document.createElement('span');
       node.className = 'ld-lesson-off';
       node.setAttribute('data-ld-lesson', role);
@@ -306,7 +308,7 @@
       var t = (as[i].textContent || '').trim();
       if (t) labels.push(t);
     }
-    sum.setAttribute('aria-label', labels.length ? '工具菜单：' + labels.join('、') : '工具菜单：站内入口');
+    sum.setAttribute('aria-label', '工具菜单');
   }
 
   function makeTools(bar) {
@@ -314,7 +316,7 @@
     toolsEl.className = 'top-tools';
     var sum = document.createElement('summary');
     sum.textContent = '工具';
-    sum.setAttribute('aria-label', '工具菜单：站内入口');
+    sum.setAttribute('aria-label', '工具菜单');
     toolsEl.appendChild(sum);
     toolsPanel = document.createElement('div');
     toolsPanel.className = 'top-tools-panel';
@@ -384,9 +386,83 @@
         }
       }
       updateToolsLabel();
+      navGroups();
     } finally {
       syncing = false;
     }
+  }
+
+  /* 7b. 顶栏分组：课节组与工具组之间留一处可见分隔（仅桌面宽度） */
+  function navGroups() {
+    var bar = document.querySelector('.topbar');
+    var nav = bar && bar.querySelector('.topnav');
+    if (!nav) return;
+    var as = nav.querySelectorAll('a');
+    var firstTool = null;
+    for (var j = 0; j < as.length; j++) {
+      var a = as[j];
+      if (isToolLink(a)) {
+        a.classList.add('ld-nav-tool');
+        a.classList.remove('ld-nav-lesson');
+        if (!firstTool) firstTool = a;
+      } else {
+        a.classList.add('ld-nav-lesson');
+        a.classList.remove('ld-nav-tool');
+      }
+    }
+    var marks = nav.querySelectorAll('[aria-current="page"], .ld-lesson-off');
+    for (var m = 0; m < marks.length; m++) marks[m].classList.add('ld-nav-lesson');
+    var old = nav.querySelectorAll('.ld-nav-sep');
+    var keep = !mqTools.matches && firstTool && firstTool.previousElementSibling &&
+      firstTool.previousElementSibling.classList.contains('ld-nav-sep');
+    for (var i = old.length - 1; i >= 0; i--) {
+      if (keep && old[i] === firstTool.previousElementSibling) continue;
+      old[i].parentNode.removeChild(old[i]);
+    }
+    if (keep) return;
+    if (mqTools.matches || !firstTool || !firstTool.previousElementSibling) return;
+    var sep = document.createElement('span');
+    sep.className = 'ld-nav-sep';
+    sep.setAttribute('aria-hidden', 'true');
+    nav.insertBefore(sep, firstTool);
+  }
+
+  /* 7c. 空态主行动：搜索/符号无结果时只给一个「清空搜索」按钮 */
+  function emptyActions() {
+    var main = document.querySelector('main.sr-page, main.symbols-page');
+    if (!main) return;
+    var input = main.querySelector('input[type="search"]');
+    if (!input) return;
+    var empty = main.querySelector('.sr-empty, .sym-empty');
+    var stale = main.querySelectorAll('.ld-empty-action');
+    for (var s = stale.length - 1; s >= 0; s--) {
+      if (!empty || stale[s].parentNode !== empty) stale[s].parentNode.removeChild(stale[s]);
+    }
+    if (!empty) return;
+    var hasPrimary = main.querySelector('.sr-retry, .prog-retry');
+    if (hasPrimary || !input.value.trim()) return;
+    if (empty.querySelector('.ld-empty-action')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ld-empty-action';
+    btn.textContent = '清空搜索';
+    btn.addEventListener('click', function () {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      try { input.focus(); } catch (err) {}
+    });
+    empty.appendChild(btn);
+  }
+
+  function watchEmpty() {
+    var main = document.querySelector('main.sr-page, main.symbols-page');
+    if (!main || !window.MutationObserver) return;
+    var timer = 0;
+    new MutationObserver(function () {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(emptyActions, 0);
+    }).observe(main, { childList: true, subtree: true, characterData: true });
+    emptyActions();
   }
 
   /* 8. 横向滚动状态：图与公式在还有右侧内容时给渐隐，滚动到底自动撤掉 */
@@ -536,12 +612,15 @@
     figureHeads();
     navLabels();
     lessonNav();
+    navGroups();
     sectionMenu();
     readProgress();
     syncTools();
+    watchEmpty();
     /* paper.js / landau-pack.js 在 DOMContentLoaded 里补入口，晚一拍再收一次 */
     window.setTimeout(syncTools, 0);
     window.setTimeout(syncTools, 200);
+    window.setTimeout(navGroups, 240);
     refreshScroll();
     if (window.MutationObserver) {
       var nav = document.querySelector('.topbar .topnav');
