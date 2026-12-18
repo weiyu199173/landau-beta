@@ -18,14 +18,17 @@ from __future__ import annotations
 import functools
 import glob
 import http.server
+import io
 import json
 import re
 import statistics
 import sys
 import threading
 import time
+from collections import Counter
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,6 +40,44 @@ RESULTS: list[tuple[str, str, bool, str]] = []
 def check(item: str, name: str, ok: bool, detail: str = "") -> None:
     RESULTS.append((item, name, bool(ok), detail))
     print(("PASS " if ok else "FAIL ") + f"[{item}] {name}" + (f"  {detail}" if detail else ""))
+
+
+def luminance(rgb) -> float:
+    def f(v):
+        v /= 255
+        return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+
+    r, g, b = rgb
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def ratio(a, b) -> float:
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def parse_rgb(s: str):
+    nums = [int(float(x)) for x in re.findall(r"[\d.]+", s)[:3]]
+    return tuple(nums)
+
+
+def measured_contrast(pg, selector: str) -> tuple[float, tuple, tuple]:
+    """读计算色 + 截取元素区域出现最多的像素当背景，返回对比度。"""
+    info = pg.evaluate(
+        """(sel)=>{const e=document.querySelector(sel);const c=getComputedStyle(e);
+        const r=e.getBoundingClientRect();return {color:c.color,opacity:c.opacity,
+        rect:{x:r.x,y:r.y,width:r.width,height:r.height}};}""",
+        selector,
+    )
+    rect = info["rect"]
+    shot = pg.screenshot(clip={
+        "x": max(0, rect["x"]), "y": max(0, rect["y"]),
+        "width": max(1, rect["width"]), "height": max(1, rect["height"]),
+    })
+    img = Image.open(io.BytesIO(shot)).convert("RGB")
+    bg = Counter(img.getdata()).most_common(1)[0][0]
+    fg = parse_rgb(info["color"])
+    return ratio(fg, bg), fg, bg
 
 
 def pages() -> list[str]:
@@ -102,15 +143,18 @@ def e1(browser) -> None:
         pg.keyboard.press("Escape")
         pg.wait_for_timeout(400)
         after = snap()
+        focus_back = pg.evaluate(
+            "(i)=>document.activeElement===document.querySelectorAll('.term')[i]", idx
+        )
         if width == 1280:
             check("E1", "1280 开卡前后 article 宽差=0", abs(during["w"] - before["w"]) < 0.5,
                   f"{before['w']:.1f}→{during['w']:.1f}")
             check("E1", "1280 scrollHeight 差=0", during["sh"] == before["sh"],
                   f"{before['sh']}→{during['sh']}")
-            check("E1", "1280 被点词 y 位移≤4px", abs(during["y"] - before["y"]) <= 4,
+            check("E1", "1280 被点词 y 位移≤0.5px", abs(during["y"] - before["y"]) <= 0.5,
                   f"{before['y']:.1f}→{during['y']:.1f}")
-            check("E1", "1280 Esc 后回位≤4px", abs(after["y"] - before["y"]) <= 4,
-                  f"{after['y']:.1f}")
+            check("E1", "1280 Esc 后回位≤0.5px 且焦点回原词",
+                  abs(after["y"] - before["y"]) <= 0.5 and focus_back, f"{after['y']:.1f}")
         else:
             check("E1", "390 gloss-open 前后 wrap padding-left 相等", during["pad"] == before["pad"],
                   f"{before['pad']}→{during['pad']}")
@@ -119,7 +163,8 @@ def e1(browser) -> None:
             check("E1", "390 article 宽差=0 且 scrollHeight 差=0",
                   abs(during["w"] - before["w"]) < 0.5 and during["sh"] == before["sh"],
                   f"w {before['w']:.0f}/{during['w']:.0f} sh {before['sh']}/{during['sh']}")
-            check("E1", "390 Esc 后回位≤4px", abs(after["y"] - before["y"]) <= 4, f"{after['y']:.1f}")
+            check("E1", "390 Esc 后回位≤0.5px 且焦点回原词",
+                  abs(after["y"] - before["y"]) <= 0.5 and focus_back, f"{after['y']:.1f}")
         ctx.close()
 
     # 390 首/末词都要抬到弹层上方
@@ -145,15 +190,27 @@ def e1(browser) -> None:
 
 
 E2_SNIPPET = r"""
-()=>{
-  const code=(location.pathname.match(/(L\d+-\d+)\.html/)||[])[1];
+(exp)=>{
+  const code=exp.code;
   const nav=document.querySelector('.topbar .topnav');
   const cur=nav&&nav.querySelector('[data-ld-lesson="current"]');
-  const src=document.querySelector('.lesson-nav'); let sp=null,sn=null;
-  if(src){for(const a of src.querySelectorAll('a[href]')){if(/(?:^|\s)next(?:\s|$)/.test(a.className)){if(!sn)sn=a}else if(!sp)sp=a}}
-  const same=(role,s)=>{const t=nav.querySelector('[data-ld-lesson="'+role+'"]');
-    if(!s) return !!t&&t.tagName==='SPAN'&&!t.getAttribute('href');
-    return !!t&&t.tagName==='A'&&t.getAttribute('href')===s.getAttribute('href');};
+  const prev=nav&&nav.querySelector('[data-ld-lesson="prev"]');
+  const next=nav&&nav.querySelector('[data-ld-lesson="next"]');
+  const notes={prev:'这一页没有上一课链接',next:'这一页没有下一课链接'};
+  const okNode=(n,expected,isNext)=>{
+    if(!n) return false;
+    if(n.tagName==='SPAN'){
+      const boundary=isNext?exp.chapLast:exp.chapFirst;
+      const note=notes[isNext?'next':'prev'];
+      const sr=n.querySelector('.v51-sr-only');
+      return boundary&&!n.hasAttribute('aria-label')&&!!sr&&
+        sr.textContent==='（'+note+'）'&&n.title===note;
+    }
+    const h=n.getAttribute('href')||'';
+    if(expected&&h===expected+'.html') return true;
+    if(isNext&&exp.volLast&&/(?:^|\/)index\.html$/.test(h)) return true;
+    return false;
+  };
   const box=cur?cur.getBoundingClientRect():null;
   const heads=[...document.querySelectorAll('article.lesson h2[id]')].filter(h=>!h.closest('.glossary-block'));
   const mm=heads.filter(h=>h.querySelector('.katex-mathml'));
@@ -168,18 +225,19 @@ E2_SNIPPET = r"""
   const curName=h1?(h1.textContent||'').replace(/\s+/g,' ').trim():'';
   const curAria=cur?cur.getAttribute('aria-label')||'':'';
   const off=[...nav.querySelectorAll('.ld-lesson-off')];
-  const notes={prev:'这一页没有上一课链接',next:'这一页没有下一课链接'};
   const offBad=off.filter(n=>{const role=n.getAttribute('data-ld-lesson');const note=notes[role];
     const label=role==='prev'?'上一课':'下一课';
-    return n.hasAttribute('aria-disabled')||n.textContent.trim()!==label||n.title!==note||
-      n.getAttribute('aria-label')!==label+'：'+note;}).length;
+    const sr=n.querySelector('.v51-sr-only');
+    return n.hasAttribute('aria-label')||n.textContent.trim()!==label+'（'+note+'）'||
+      n.title!==note||!sr||sr.textContent!=='（'+note+'）';}).length;
   const linkAriaBad=[...nav.querySelectorAll('a[data-ld-lesson="prev"],a[data-ld-lesson="next"]')].filter(a=>{
     const aria=a.getAttribute('aria-label')||'';
     if(aria==='返回本卷目录') return false;
     const role=a.getAttribute('data-ld-lesson');const label=role==='prev'?'上一课':'下一课';
     return !(aria.indexOf(label+' ')===0&&aria.indexOf('：')>0&&aria.length>label.length+10);}).length;
   return {code,cur:document.querySelectorAll('.topbar .topnav a[aria-current="page"]').length,
-    text:cur?cur.textContent.trim():null,prev:same('prev',sp),next:same('next',sn),
+    text:cur?cur.textContent.trim():null,prev:okNode(prev,exp.prev,false),next:okNode(next,exp.next,true),
+    prevPh:!!prev&&prev.tagName==='SPAN',nextPh:!!next&&next.tagName==='SPAN',
     barSW:document.querySelector('.topbar').scrollWidth,barCW:document.querySelector('.topbar').clientWidth,
     box:box?{w:+box.width.toFixed(1),h:+box.height.toFixed(1)}:null,
     mathml:mm.length,titleBad,off:[...off].map(n=>n.getAttribute('data-ld-lesson')),
@@ -190,10 +248,30 @@ E2_SNIPPET = r"""
 
 def e2(browser) -> None:
     all_pages = pages()
+    curriculum = json.loads((ROOT / "data/curriculum.json").read_text(encoding="utf-8"))
+    chap_first, chap_last, vol_first, vol_last = set(), set(), set(), set()
+    prev_map, next_map = {}, {}
+    for v in curriculum["volumes"]:
+        seq = [code for ch in v["chapters"] for code in ch["lessons"]]
+        vol_first.add(seq[0])
+        vol_last.add(seq[-1])
+        for i, code in enumerate(seq):
+            if i:
+                prev_map[code] = seq[i - 1]
+            if i + 1 < len(seq):
+                next_map[code] = seq[i + 1]
+        for ch in v["chapters"]:
+            chap_first.add(ch["lessons"][0])
+            chap_last.add(ch["lessons"][-1])
+    check("E2", "curriculum 覆盖 8 卷 / 32 章 / 178 课",
+          len(prev_map) + len(vol_first) == 178
+          and len(chap_first) == 32 and len(chap_last) == 32)
+
     ctx, pg = new_page(browser, 1280, 800)
     bad = []
     math_pages = math_occ = title_bad = 0
     off_prev = off_next = off_bad = 0
+    off_prev_nv = off_next_nv = 0
     aria_bad = []
     for i, rel in enumerate(all_pages):
         pg.goto(BASE + rel, wait_until="domcontentloaded")
@@ -202,7 +280,17 @@ def e2(browser) -> None:
         except Exception:
             pass
         pg.wait_for_timeout(60)
-        r = pg.evaluate(E2_SNIPPET)
+        code = re.search(r"(L\d+-\d+)\.html$", rel).group(1)
+        exp = {
+            "code": code,
+            "prev": prev_map.get(code),
+            "next": next_map.get(code),
+            "chapFirst": code in chap_first,
+            "chapLast": code in chap_last,
+            "volFirst": code in vol_first,
+            "volLast": code in vol_last,
+        }
+        r = pg.evaluate(E2_SNIPPET, exp)
         if r["cur"] != 1 or r["text"] != r["code"] or not r["prev"] or not r["next"]:
             bad.append((rel, r))
         math_pages += 1 if r["mathml"] else 0
@@ -211,19 +299,24 @@ def e2(browser) -> None:
         off_prev += r["off"].count("prev")
         off_next += r["off"].count("next")
         off_bad += r["offBad"]
+        if r["prevPh"] and code not in vol_first:
+            off_prev_nv += 1
+        if r["nextPh"] and code not in vol_last:
+            off_next_nv += 1
         cur_ok = r["curAria"] == f"当前课 {r['code']}：{r['curName']}"
         if not cur_ok or r["linkAriaBad"]:
             aria_bad.append((rel, r["curAria"], r["curName"], r["linkAriaBad"]))
         if i % 60 == 0:
             print(f"  E2 进度 {i}/{len(all_pages)}")
     check("E2", "178 页当前课计数=1 且文本=URL 课号", not bad, json.dumps(bad[:3], ensure_ascii=False))
-    check("E2", "178 页 prev/next href 与 .lesson-nav 对齐", not bad)
+    check("E2", "178 页 href/占位真伪与 curriculum 章表一致", not bad)
     check("E2", "28 页 / 37 处 h2 标题已去 MathML 残片",
           math_pages == 28 and math_occ == 37 and title_bad == 0,
           f"pages={math_pages} occurrences={math_occ} bad={title_bad}")
-    check("E2", "占位 25 上一 / 21 下一，均为中性文案+aria-label",
-          off_prev == 25 and off_next == 21 and off_bad == 0,
-          f"prev={off_prev} next={off_next} bad={off_bad}")
+    check("E2", "占位 25 上一 / 21 下一，32 个章末 + sr-only 文本",
+          off_prev == 25 and off_next == 21 and off_prev_nv == 17
+          and off_next_nv == 15 and off_bad == 0,
+          f"prev={off_prev} next={off_next} 章末={off_prev_nv}+{off_next_nv} bad={off_bad}")
     check("E2", "当前/上一/下一课 aria-label 均含课号与课名", not aria_bad,
           json.dumps(aria_bad[:2], ensure_ascii=False))
 
@@ -236,7 +329,12 @@ def e2(browser) -> None:
         except Exception:
             pass
         pg.wait_for_timeout(60)
-        r = pg.evaluate(E2_SNIPPET)
+        code = re.search(r"(L\d+-\d+)\.html$", rel).group(1)
+        r = pg.evaluate(E2_SNIPPET, {
+            "code": code, "prev": prev_map.get(code), "next": next_map.get(code),
+            "chapFirst": code in chap_first, "chapLast": code in chap_last,
+            "volFirst": code in vol_first, "volLast": code in vol_last,
+        })
         if (r["cur"] != 1 or r["barSW"] > r["barCW"] or not r["box"]
                 or r["box"]["w"] < 24 or r["box"]["h"] < 44):
             bad390.append((rel, r))
@@ -303,8 +401,8 @@ def e3(browser) -> None:
                 return {top:t.getBoundingClientRect().top,sh:document.documentElement.scrollHeight,
                 open:document.querySelector('.top-sections').open};}"""
             )
-            check("E3", f"{rel}@{width} 第 3 项落点∈[56,88]",
-                  56 <= landed["top"] <= 88 and not landed["open"] and landed["sh"] == base["sh"],
+            check("E3", f"{rel}@{width} 第 3 项落点∈[66,88]",
+                  66 <= landed["top"] <= 88 and not landed["open"] and landed["sh"] == base["sh"],
                   f"top={landed['top']:.1f}")
 
             pg.evaluate("document.querySelector('.top-sections summary').focus()")
@@ -331,6 +429,94 @@ def e3(browser) -> None:
                   bar["h"] >= 2 and 0.48 <= bar["ratio"] <= 0.52,
                   f"h={bar['h']:.1f} ratio={bar['ratio']:.3f}")
             ctx.close()
+
+
+def contrast_and_misc(browser) -> None:
+    ctx, pg = new_page(browser, 1280, 800)
+    pg.goto(BASE + "sample/L0-01.html", wait_until="load")
+    pg.wait_for_timeout(500)
+    vals = []
+    for mode in ("night", "light"):
+        pg.evaluate("(m)=>document.documentElement.setAttribute('data-mode',m)", mode)
+        pg.wait_for_timeout(120)
+        cr, fg, bg = measured_contrast(pg, '.topbar .topnav span.ld-lesson-off')
+        opacity = pg.evaluate(
+            "()=>getComputedStyle(document.querySelector('.topbar .topnav span.ld-lesson-off')).opacity"
+        )
+        vals.append((mode, round(cr, 2), fg, bg, opacity))
+        check("E2", f"占位对比度 {mode} ≥4.5:1",
+              cr >= 4.5 and opacity == "1", f"{cr:.2f}:1 fg={fg} bg={bg} opacity={opacity}")
+
+    # 浅色 2px 进度条：实色填充 ≥3:1，轨道/填充等高
+    pg.evaluate("(m)=>document.documentElement.setAttribute('data-mode',m)", "light")
+    pg.evaluate("()=>window.scrollTo({top:(document.documentElement.scrollHeight-innerHeight)/2,behavior:'instant'})")
+    pg.wait_for_timeout(150)
+    bar = pg.evaluate(
+        """()=>{const t=document.querySelector('.readbar'),i=t.querySelector('i');
+        const cs=getComputedStyle(i),ct=getComputedStyle(t);
+        return {h:+i.getBoundingClientRect().height.toFixed(1),
+        th:+t.getBoundingClientRect().height.toFixed(1),
+        fill:cs.backgroundColor,track:ct.backgroundColor};}"""
+    )
+    fill_ratio = ratio(parse_rgb(bar["fill"]), (255, 253, 247))
+    check("E3", "浅色进度条填充≥3:1 且填充/轨道均 2px",
+          fill_ratio >= 3 and bar["h"] == 2 and bar["th"] == 2,
+          f"fill={bar['fill']} {fill_ratio:.2f}:1 h={bar['h']}/{bar['th']} track={bar['track']}")
+
+    # 390 符号空态不横向裁切
+    pg.set_viewport_size({"width": 390, "height": 844})
+    pg.goto(BASE + "symbols.html", wait_until="domcontentloaded")
+    pg.wait_for_timeout(600)
+    pg.fill("#sym-search", "zzzz不存在zzzz")
+    pg.wait_for_timeout(250)
+    sym = pg.evaluate(
+        """()=>{const e=document.querySelector('.sym-empty');const r=e?e.getBoundingClientRect():null;
+        return {sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,
+        ew:e?e.scrollWidth:null,ec:e?e.clientWidth:null,right:r?+r.right.toFixed(1):null,
+        text:e?e.textContent.length:0};}"""
+    )
+    check("E5", "390 符号空态 scrollWidth≤clientWidth 且不出屏",
+          sym["sw"] <= sym["cw"] and sym["ew"] <= sym["ec"] and sym["right"] <= 390,
+          json.dumps(sym, ensure_ascii=False))
+    ctx.close()
+
+    # 390 公式卡 sheet 与被点公式≥10px
+    ctx, pg = new_page(browser, 390, 844)
+    pg.goto(BASE + "sample/L0-01.html", wait_until="load")
+    pg.add_style_tag(content="html{scroll-behavior:auto !important}")
+    pg.wait_for_timeout(500)
+    pg.evaluate(
+        """()=>{const as=[...document.querySelectorAll('.fc-eq')];const t=as[as.length-1];
+        t.scrollIntoView({block:'center',behavior:'instant'});t.click();}"""
+    )
+    pg.wait_for_timeout(450)
+    fc = pg.evaluate(
+        """()=>{const as=[...document.querySelectorAll('.fc-eq')];const t=as[as.length-1];
+        const p=document.querySelector('.fc-panel');
+        return {open:document.documentElement.classList.contains('fc-open'),n:as.length,
+        gap:p?p.getBoundingClientRect().top-t.getBoundingClientRect().bottom:null};}"""
+    )
+    check("E3", "390 公式卡 sheet 抬到被点公式上方≥10px",
+          fc["open"] and fc["n"] > 0 and fc["gap"] is not None and fc["gap"] >= 10,
+          json.dumps(fc, ensure_ascii=False))
+    pg.keyboard.press("Escape")
+    pg.wait_for_timeout(200)
+    check("E3", "公式卡 Esc 可关", not pg.evaluate("()=>document.documentElement.classList.contains('fc-open')"))
+    ctx.close()
+
+    # 小节 summary：可见串即可访问名，不依赖 aria-label
+    ctx, pg = new_page(browser, 1280, 800)
+    for w, h, want in ((1280, 800, "本课小节：9 个"), (390, 844, "本课小节：9 个")):
+        pg.set_viewport_size({"width": w, "height": h})
+        pg.goto(BASE + "sample/L0-01.html", wait_until="domcontentloaded")
+        pg.wait_for_timeout(500)
+        s = pg.evaluate(
+            """()=>{const e=document.querySelector('.top-sections summary');
+            return {aria:e.getAttribute('aria-label'),text:(e.innerText||'').replace(/\\s+/g,' ').trim()};}"""
+        )
+        check("E3", f"{w} 小节 summary 可见串=可访问名",
+              s["aria"] is None and s["text"] == want, json.dumps(s, ensure_ascii=False))
+    ctx.close()
 
 
 def layout(browser) -> None:
@@ -529,7 +715,10 @@ def e5(browser) -> None:
     loaded = pg.evaluate(
         "()=>({meta:document.getElementById('meta').textContent,idx:!!window.SEARCH_INDEX,empty:document.querySelector('#out').innerText,aria:document.getElementById('meta').getAttribute('aria-live')})"
     )
-    check("E5", "保留 aria-live=polite", loaded["aria"] == "polite")
+    check("E5", "保留 aria-live=polite 且 #out 也是 polite 区",
+          loaded["aria"] == "polite"
+          and pg.evaluate("()=>document.getElementById('out').getAttribute('aria-live')") == "polite")
+    check("E5", "0 命中不写「找到 0 处」", loaded["meta"] == "", loaded["meta"])
     pg.fill("#q", "")
     pg.wait_for_timeout(250)
     idle = pg.evaluate("()=>document.getElementById('meta').textContent")
@@ -564,7 +753,15 @@ def e5(browser) -> None:
     enter = pg.evaluate(
         "()=>({meta:document.getElementById('meta').textContent,n:document.querySelectorAll('.sr-item').length})"
     )
-    check("E5", "Enter 直接检索出结果", enter["n"] > 0, json.dumps(enter, ensure_ascii=False))
+    check("E5", "Enter 直接检索出结果且量词为「个小节」",
+          enter["n"] > 0 and enter["meta"] == "找到 62 个小节",
+          json.dumps(enter, ensure_ascii=False))
+    pg.fill("#q", "的")
+    pg.keyboard.press("Enter")
+    pg.wait_for_timeout(400)
+    wide = pg.evaluate("()=>document.getElementById('meta').textContent")
+    check("E5", "超 80 命中写「显示前 80 个」",
+          re.fullmatch(r"找到 \d+ 个小节，显示前 80 个", wide) is not None, wide)
     ctx.close()
 
 
@@ -605,7 +802,33 @@ def cls(browser) -> None:
             check("CLS", "1280 中位≤0.0095 且最差≤0.0678", med <= 0.0095 and worst <= 0.0678,
                   f"median={med} worst={worst} runs={vals}")
         else:
-            check("CLS", "390 十次冷加载中位/最差", True, f"median={med} worst={worst} runs={vals}")
+            check("CLS", "390 中位≤0.0095 且最差≤0.0678", med <= 0.0095 and worst <= 0.0678,
+                  f"median={med} worst={worst} runs={vals}")
+
+
+def a11y(engine: str, browser) -> None:
+    for width, height in ((1280, 800), (390, 844)):
+        ctx, pg = new_page(browser, width, height)
+        pg.goto(BASE + "sample/L0-01.html", wait_until="domcontentloaded")
+        pg.wait_for_timeout(500)
+        prev_name = pg.locator('[data-ld-lesson="prev"]').aria_snapshot()
+        check("A11Y", f"{engine}@{width} 占位文本可读",
+              "上一课" in prev_name and "这一页没有上一课链接" in prev_name, prev_name.strip())
+        visible = pg.evaluate(
+            "()=>(document.querySelector('.top-sections summary').innerText||'').replace(/\\s+/g,' ').trim()"
+        )
+        sum_name = pg.locator('.top-sections summary').aria_snapshot()
+        check("A11Y", f"{engine}@{width} summary 名称含可见串",
+              visible in sum_name and "个" in sum_name, f"visible={visible} name={sum_name.strip()}")
+
+        pg.goto(BASE + "search.html", wait_until="domcontentloaded")
+        pg.wait_for_timeout(500)
+        pg.fill("#q", "光速")
+        pg.keyboard.press("Enter")
+        pg.wait_for_timeout(500)
+        meta = pg.evaluate("()=>document.getElementById('meta').textContent")
+        check("A11Y", f"{engine}@{width} 搜索量词统一", meta == "找到 62 个小节", meta)
+        ctx.close()
 
 
 def main() -> int:
@@ -617,12 +840,20 @@ def main() -> int:
             e2(browser)
             e3_static()
             e3(browser)
+            contrast_and_misc(browser)
             layout(browser)
             e4(browser)
             e5(browser)
             js_off(browser)
             cls(browser)
+            a11y("chromium", browser)
             browser.close()
+            try:
+                firefox = p.firefox.launch()
+                a11y("firefox", firefox)
+                firefox.close()
+            except Exception as err:
+                check("A11Y", "Firefox 可启动", False, str(err)[:300])
     finally:
         srv.shutdown()
     failed = [r for r in RESULTS if not r[2]]

@@ -136,8 +136,12 @@
       node = document.createElement('span');
       node.className = 'ld-lesson-off';
       node.setAttribute('data-ld-lesson', role);
-      node.setAttribute('aria-label', label + '：' + note);
       node.textContent = label;
+      /* span 映射 generic，ARIA 1.2 下 Firefox 不取 aria-label；用真实文本补全 */
+      var sr = document.createElement('span');
+      sr.className = 'v51-sr-only';
+      sr.textContent = '（' + note + '）';
+      node.appendChild(sr);
       node.title = note;
     }
     return node;
@@ -195,9 +199,8 @@
     var box = document.createElement('details');
     box.className = 'top-sections';
     var sum = document.createElement('summary');
-    sum.setAttribute('aria-label', '本课共 ' + heads.length + ' 个小节');
-    sum.innerHTML = '<span class="ld-sec-long">本课小节</span>' +
-      '<span class="ld-sec-short" aria-hidden="true">小节</span>';
+    /* 单一可见串即可访问名，不再依赖 aria-label，也不会在 flex 项间插空格 */
+    sum.textContent = '本课小节：' + heads.length + ' 个';
     box.appendChild(sum);
 
     var panel = document.createElement('nav');

@@ -49,7 +49,7 @@
     <input id="q" type="search" placeholder="输入关键词：拉格朗日 / 光锥 / 度规 / 双摆 …" autocomplete="off" aria-label="搜索全书">
   </label>
   <p class="sr-meta" id="meta" aria-live="polite">全书 178 节课，索引收录 1280 个小节；输入关键词后开始检索</p>
-  <div id="out"></div>
+  <div id="out" aria-live="polite"></div>
   <noscript><p class="sr-empty">搜索需要启用 JavaScript 才能加载索引；课节页内可用浏览器查找（Ctrl／⌘+F）。</p></noscript>
 </main>
 
@@ -132,8 +132,13 @@
       if(s) hits.push({d:d, s:s});
     });
     hits.sort(function(a,b){ return b.s - a.s || a.d.v - b.d.v || a.d.l.localeCompare(b.d.l); });
-    meta.textContent = '找到 ' + hits.length + ' 处' + (hits.length > 80 ? '，显示前 80 处' : '');
-    if(!hits.length){ out.innerHTML = '<p class="sr-empty">没有找到匹配的小节。换个词试试，或清空搜索框重新开始。</p>'; return; }
+    if(!hits.length){
+      /* 0 命中不报「找到 0 处」，交给 #out 的 polite 区播报空态句 */
+      meta.textContent = '';
+      out.innerHTML = '<p class="sr-empty">没有找到匹配的小节。换个词试试，或清空搜索框重新开始。</p>';
+      return;
+    }
+    meta.textContent = '找到 ' + hits.length + ' 个小节' + (hits.length > 80 ? '，显示前 80 个' : '');
     hits.slice(0,80).forEach(function(h){
       var d = h.d;
       var a = document.createElement('a');
