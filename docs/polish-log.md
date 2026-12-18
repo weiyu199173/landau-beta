@@ -208,3 +208,5 @@
 - 分支关系：`main` 已由另一轮合到 `be18266`（合的是 `2161ce6`）；本分支保持 `2161ce6 → 04752ea → 本提交`，未 rebase、未强推。
 
 - 未测：webkit（宿主缺库，沿用 02 轮记录）；对比度已复测上述两处，其余颜色未变。
+**合并与线上**（补记）：`56aa16b` 以 `--no-ff` 合并到 `main` `b705051`（父 `86d040e` / `56aa16b`），分支 `polish/20261218-07` 保留，未 rebase、未强推。此前 `2161ce6`、`04752ea` 已由其他轮先后合为 `be18266`、`86d040e`，本轮以 `b705051` 收口。Pages 抽查：`/`、`/index.html`、`/sample/L0-01.html`、`/search.html`、`/progress.html`、`/symbols.html`、`/vol4/L3-08.html` 全部 200；线上 `v51/shell.css` 含 `#8a6a30`、`search.html` 含「索引收录 1280 个小节」、`v51/shell.js` 含「本课小节」。
+
