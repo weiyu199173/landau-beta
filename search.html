@@ -133,7 +133,7 @@
     });
     hits.sort(function(a,b){ return b.s - a.s || a.d.v - b.d.v || a.d.l.localeCompare(b.d.l); });
     if(!hits.length){
-      /* 0 命中不报「找到 0 处」，交给 #out 的 polite 区播报空态句 */
+      /* 0 命中不报「找到 0 条」，交给 #out 的 polite 区播报空态句 */
       meta.textContent = '';
       out.innerHTML = '<p class="sr-empty">没有找到匹配的小节。换个词试试。</p>';
       return;
