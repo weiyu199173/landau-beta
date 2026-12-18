@@ -61,7 +61,7 @@ html:root[data-mode="light"] body.tool-page :is(.intro,.standfirst){color:#3b4b5
 
 html:root body.tool-page .kicker{
   font-family:var(--ap-mono);
-  font-size:11px;
+  font-size:12px;
   letter-spacing:.16em;
   color:var(--ap-gold);
   margin-bottom:12px;
@@ -653,7 +653,9 @@ html:root .probe-page p{margin:0 0 .8em}
    20261218-09 打磨轮：工具页对齐课页的字阶、圆角与金色语义
    ========================================================================== */
 @media screen{
-  /* 字阶：12 / 14 / 16 / 20 */
+  /* 字阶：12 / 14 / 16 / 18 / 20 / 24 / 40（工具页统一，全整数） */
+  html:root body.tool-page :is(main.spec,main.sr-page,main.symbols-page,main.nm,.theme-head) h1{font-size:40px}
+  html:root body.tool-page :is(.intro,.standfirst){font-size:18px}
   html:root .progress-page h1{font-size:40px}
   html:root .prog-vol h2,
   html:root .ptitle{font-size:16px}
@@ -723,4 +725,8 @@ html:root .probe-page p{margin:0 0 .8em}
   html:root[data-mode="light"] .sr-retry{color:#16222f;background:#fffdf8;border-color:var(--v51-divider)}
   html:root[data-mode="light"] .sr-retry:hover{color:#1f5c5f;background:#f4efe2;border-color:#1f5c5f}
   html:root .sr-retry:focus-visible{outline:2px solid var(--ap-signal);outline-offset:3px}
+}
+
+@media screen and (max-width:480px){
+  html:root .prog-retry{min-height:44px}
 }

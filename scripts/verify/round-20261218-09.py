@@ -194,6 +194,7 @@ MEASURE = r"""
     navLabel: nav ? nav.getAttribute('aria-label') : null,
     figR: fig ? px(cs(fig).borderTopRightRadius) : null,
     panelR: art ? px(cs(art).borderTopRightRadius) : null,
+    sceneR: art && art.querySelector('.lesson-head') ? px(cs(art.querySelector('.lesson-head'), '::before').borderTopRightRadius) : null,
     firstLetter: lede ? { fs: px(cs(lede, '::first-letter').fontSize), fl: cs(lede, '::first-letter').float, color: cs(lede, '::first-letter').color } : null,
     tableFs: document.querySelector('.symbol-table') ? px(cs(document.querySelector('.symbol-table')).fontSize) : null,
     tableSW: document.querySelector('.symbol-table') ? document.querySelector('.symbol-table').scrollWidth : null,
@@ -333,6 +334,23 @@ def main() -> None:
             pg.wait_for_timeout(500)
             mfs = pg.evaluate("() => getComputedStyle(document.querySelector('.sr-meta')).fontSize")
             check("V", f"search@{w} 元信息 12px", mfs == "12px", mfs)
+            ctx.close()
+
+        # ---------- B3. E1 工具页 1280 字号档 ≤8 且整数 ----------
+        for page in ("symbols.html", "progress.html", "search.html"):
+            ctx, pg, external, errors = new_page(browser, 1280, 900)
+            pg.goto(BASE + page, wait_until="load")
+            pg.wait_for_timeout(700)
+            sizes = pg.evaluate("""() => { const s = new Set();
+              document.querySelectorAll('body *').forEach(e => { const c = getComputedStyle(e);
+                if (c.display === 'none' || c.visibility === 'hidden') return;
+                if (e.closest('svg, .katex, .katex-display, .katex-mathml')) return;
+                if (!e.textContent || !e.textContent.trim()) return;
+                s.add(parseFloat(c.fontSize)); });
+              return [...s].sort((a, b) => a - b); }""")
+            frac = [x for x in sizes if abs(x - round(x)) > 1e-6]
+            check("E1", f"{page}@1280 字号档 ≤8", len(sizes) <= 8, str(sizes))
+            check("E1", f"{page}@1280 字号无小数", not frac, str(frac))
             ctx.close()
 
         # ---------- C. E2 顶栏分组 ----------
@@ -549,8 +567,18 @@ def main() -> None:
                 check("V", f"V3 {mode} 工具项 ≥4.5", cr >= 4.5, f"{cr:.2f}")
             dcr = contrast(rgb(c["divider"]), bg)
             check("V", f"V8 {mode} 分隔线 ≥3", dcr >= 3, f"{dcr:.2f} {c['divider']}")
-            bcr = contrast(rgb(c["divider"]), (255, 253, 248) if mode == "light" else bg)
-            check("V", f"V9 {mode} 空态按钮边框 ≥3", bcr >= 3, f"{bcr:.2f}")
+            ctx.close()
+            ctx, pg, external, errors = new_page(browser, 1280, 900)
+            pg.goto(BASE + "search.html", wait_until="load")
+            pg.wait_for_timeout(400)
+            if mode == "light":
+                pg.evaluate("document.documentElement.setAttribute('data-mode','light')")
+                pg.wait_for_timeout(600)
+            pg.fill("#q", "zzzzqqq")
+            pg.wait_for_timeout(700)
+            bcol = pg.evaluate("document.querySelector('.ld-empty-action') ? getComputedStyle(document.querySelector('.ld-empty-action')).borderColor : ''")
+            bcr = contrast(rgb(bcol), (255, 253, 248) if mode == "light" else bg)
+            check("V", f"V9 {mode} 空态按钮实际边框 ≥3", bcr >= 3, f"{bcr:.2f} {bcol}")
             ctx.close()
 
         # V4 390 全整数（课页与工具页）
@@ -575,6 +603,13 @@ def main() -> None:
         check("V", "V5 progress 重试 3px 圆角", retry["br"] == "3px", retry["br"])
         check("V", "V7 progress 重试去金", not is_gold(retry["color"]) and not is_gold(retry["bg"]), f'{retry["color"]} / {retry["bg"]}')
         ctx.close()
+        ctx, pg, external, errors = new_page(browser, 390, 844)
+        pg.route("**/notes/data/manifest.js", lambda r: r.abort())
+        pg.goto(BASE + "progress.html", wait_until="load")
+        pg.wait_for_timeout(900)
+        rh = pg.evaluate("() => document.querySelector('.prog-retry').getBoundingClientRect().height")
+        check("V", "V5 progress@390 重试 44px 触控", abs(rh - 44) < 1, f"{rh:.0f}")
+        ctx.close()
 
         # V6 390 圆角/阴影（含伪元素）
         for w, h in WIDTHS:
@@ -582,6 +617,7 @@ def main() -> None:
             check("V", f"V6 L0-01@{w} 圆角 ≤3（含伪元素）", len(d["radii"]) <= 3, str(d["radii"]))
             check("V", f"V6 L0-01@{w} 阴影 ≤2（含伪元素）", len(d["shadows"]) <= 2, str([x[:24] for x in d["shadows"]]))
             check("V", f"V6 L0-01@{w} 图卡不超外层面板", d["figR"] <= d["panelR"], f'{d["figR"]}/{d["panelR"]}')
+            check("V", f"V6 L0-01@{w} 场景圆角与面板一致", d["sceneR"] == d["panelR"], f'{d["sceneR"]}/{d["panelR"]}')
 
         # V7 金色泄漏（dir / sol::before / 重试）
         ctx, pg, external, errors = new_page(browser, 1280, 900)
