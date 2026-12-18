@@ -55,6 +55,8 @@
 
   /* 6. 顶栏「目录 / 总目录」的近义差别写进可访问名与提示 */
   function navLabels() {
+    var nav = document.querySelector('.topnav');
+    if (nav) nav.setAttribute('aria-label', '站内导航');
     var as = document.querySelectorAll('.topnav a');
     for (var i = 0; i < as.length; i++) {
       var a = as[i];
@@ -132,7 +134,7 @@
       }
       node.title = node.getAttribute('aria-label');
     } else {
-      var note = role === 'prev' ? '这一页没有上一课链接' : '这一页没有下一课链接';
+      var note = role === 'prev' ? '本页没有上一课' : '本页没有下一课';
       node = document.createElement('span');
       node.className = 'ld-lesson-off';
       node.setAttribute('data-ld-lesson', role);
@@ -303,7 +305,7 @@
       var t = (as[i].textContent || '').trim();
       if (t) labels.push(t);
     }
-    sum.setAttribute('aria-label', labels.length ? '工具菜单：' + labels.join('、') : '工具菜单：站内入口');
+    sum.setAttribute('aria-label', '工具菜单');
   }
 
   function makeTools(bar) {
@@ -311,7 +313,7 @@
     toolsEl.className = 'top-tools';
     var sum = document.createElement('summary');
     sum.textContent = '工具';
-    sum.setAttribute('aria-label', '工具菜单：站内入口');
+    sum.setAttribute('aria-label', '工具菜单');
     toolsEl.appendChild(sum);
     toolsPanel = document.createElement('div');
     toolsPanel.className = 'top-tools-panel';
@@ -405,6 +407,8 @@
         a.classList.remove('ld-nav-tool');
       }
     }
+    var marks = nav.querySelectorAll('[aria-current="page"], .ld-lesson-off');
+    for (var m = 0; m < marks.length; m++) marks[m].classList.add('ld-nav-lesson');
     var old = nav.querySelectorAll('.ld-nav-sep');
     var keep = !mqTools.matches && firstTool && firstTool.previousElementSibling &&
       firstTool.previousElementSibling.classList.contains('ld-nav-sep');

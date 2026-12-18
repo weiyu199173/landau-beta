@@ -99,13 +99,14 @@ MEASURE = r"""
     });
   }
   const radii = new Set(), shadows = new Set(), black = [];
-  if (art) {
-    art.querySelectorAll('*').forEach(el => {
-      const c = cs(el);
-      if (!c || c.display === 'none') return;
+  const addRad = el => {
+    for (const ps of [null, '::before', '::after']) {
+      const c = cs(el, ps);
+      if (!c || c.display === 'none') continue;
       if (c.borderRadius && c.borderRadius !== '0px') radii.add(c.borderRadius);
-    });
-  }
+    }
+  };
+  if (art) { art.querySelectorAll('*').forEach(addRad); addRad(art); }
   document.querySelectorAll('body *').forEach(el => {
     if (el.closest('svg')) return;
     const c = cs(el);
@@ -117,6 +118,15 @@ MEASURE = r"""
       }
     }
   });
+  if (art) {
+    art.querySelectorAll('*').forEach(el => {
+      for (const ps of ['::before', '::after']) {
+        const c = cs(el, ps);
+        if (!c || c.display === 'none') continue;
+        if (c.boxShadow && c.boxShadow !== 'none') shadows.add(c.boxShadow);
+      }
+    });
+  }
   const fig = art && art.querySelector('figure.lab');
   const h2 = art && art.querySelector('h2[id]');
   const eq = art && art.querySelector('.eq');
@@ -145,8 +155,9 @@ MEASURE = r"""
   const nav = document.querySelector('.topbar .topnav');
   const sep = nav && nav.querySelector('.ld-nav-sep');
   const tools = document.querySelector('.topbar .top-tools');
-  const lessonItems = nav ? [...nav.querySelectorAll('a.ld-nav-lesson')] : [];
+  const lessonItems = nav ? [...nav.querySelectorAll('.ld-nav-lesson')] : [];
   const toolItems = nav ? [...nav.querySelectorAll('a.ld-nav-tool')] : [];
+  const lessonLink = nav && (nav.querySelector('a.ld-nav-lesson:not([aria-current])') || nav.querySelector('.ld-nav-lesson:not([aria-current])'));
   const cur = nav && nav.querySelector('[aria-current="page"]');
   return {
     bodyFs,
@@ -172,7 +183,7 @@ MEASURE = r"""
     lessonItems: lessonItems.length,
     toolItems: toolItems.length,
     toolColor: toolItems[0] ? cs(toolItems[0]).color : null,
-    lessonColor: lessonItems[0] ? cs(lessonItems[0]).color : null,
+    lessonColor: lessonLink ? cs(lessonLink).color : null,
     cur: cur ? { n: nav.querySelectorAll('[aria-current="page"]').length, text: (cur.textContent || '').trim() } : { n: 0, text: '' },
     toolsPanel: !!tools && cs(tools).display !== 'none',
     navW: nav ? nav.scrollWidth : null,
@@ -180,6 +191,21 @@ MEASURE = r"""
     artW: art ? Math.round(art.getBoundingClientRect().width) : null,
     artH: art ? art.scrollHeight : null,
     scene: art && art.querySelector('.lesson-head') ? cs(art.querySelector('.lesson-head'), '::before').height : null,
+    navLabel: nav ? nav.getAttribute('aria-label') : null,
+    figR: fig ? px(cs(fig).borderTopRightRadius) : null,
+    panelR: art ? px(cs(art).borderTopRightRadius) : null,
+    firstLetter: lede ? { fs: px(cs(lede, '::first-letter').fontSize), fl: cs(lede, '::first-letter').float, color: cs(lede, '::first-letter').color } : null,
+    tableFs: document.querySelector('.symbol-table') ? px(cs(document.querySelector('.symbol-table')).fontSize) : null,
+    tableSW: document.querySelector('.symbol-table') ? document.querySelector('.symbol-table').scrollWidth : null,
+    tableCW: document.querySelector('.symbol-table') ? document.querySelector('.symbol-table').clientWidth : null,
+    allFrac: (() => { const out = {}; document.querySelectorAll('body *').forEach(el => {
+      if (el.closest('svg, .katex, .katex-display, .katex-mathml')) return;
+      const c = cs(el);
+      if (!c || c.display === 'none' || c.visibility === 'hidden') return;
+      if (!el.textContent || !el.textContent.trim()) return;
+      const f = c.fontSize, n = parseFloat(f);
+      if (Math.abs(n - Math.round(n)) > 1e-6) out[f] = (out[f] || 0) + 1;
+    }); return out; })(),
     overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     textLen: Math.max(...[...document.querySelectorAll("main")].map(m => m.innerText.trim().length), 0),
   };
@@ -189,7 +215,13 @@ MEASURE = r"""
 
 def rgb(s: str) -> tuple[int, int, int]:
     m = re.search(r"rgb\((\d+), (\d+), (\d+)\)", s or "")
-    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else (0, 0, 0)
+    if m:
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    h = re.search(r"#([0-9a-fA-F]{6})", s or "")
+    if h:
+        v = h.group(1)
+        return (int(v[0:2], 16), int(v[2:4], 16), int(v[4:6], 16))
+    return (0, 0, 0)
 
 
 def lum(c: tuple[int, int, int]) -> float:
@@ -232,6 +264,8 @@ def main() -> None:
                   const e = document.activeElement, c = getComputedStyle(e);
                   return { tag: e.tagName, fv: e.matches(':focus-visible'), ow: parseFloat(c.outlineWidth) || 0, os: c.outlineStyle };
                 }""")
+                if page != "index.html":
+                    check("V", f"{tag} 顶栏 aria-label=站内导航", d["navLabel"] == "站内导航", str(d["navLabel"]))
                 check("A", f"{tag} Tab 焦点可见", focus["fv"] and focus["ow"] > 0 and focus["os"] != "none",
                       f"{focus['tag']} {focus['ow']}px {focus['os']}")
                 ctx.close()
@@ -278,12 +312,35 @@ def main() -> None:
                 check("E1", f"{tag} h1→h2 ≥ 16", d["h1"] - d["h2"]["fs"] >= 16, f'{d["h1"]}→{d["h2"]["fs"]}')
                 check("E1", f"{tag} h2→图题 ≤ 8", abs(d["h2"]["fs"] - d["figH3"]) <= 8, f'{d["h2"]["fs"]}→{d["figH3"]}')
 
+        # ---------- B2. V4 工具页字阶 ----------
+        for w, h in WIDTHS:
+            ctx, pg, external, errors = new_page(browser, w, h)
+            pg.goto(BASE + "symbols.html", wait_until="load")
+            pg.wait_for_timeout(700)
+            d = pg.evaluate(MEASURE)
+            want = 12 if w == 390 else 16
+            check("V", f"symbols@{w} 表格字号 {want}px", d["tableFs"] == want, str(d["tableFs"]))
+            check("V", f"symbols@{w} 五列不横滚（{d['tableSW']}/{d['tableCW']}）", d["tableSW"] <= d["tableCW"], "")
+            ctx.close()
+            ctx, pg, external, errors = new_page(browser, w, h)
+            pg.goto(BASE + "progress.html", wait_until="load")
+            pg.wait_for_timeout(900)
+            pcs = pg.evaluate("() => getComputedStyle(document.querySelector('.pcode')).fontSize")
+            check("V", f"progress@{w} 课号 12px", pcs == "12px", pcs)
+            ctx.close()
+            ctx, pg, external, errors = new_page(browser, w, h)
+            pg.goto(BASE + "search.html", wait_until="load")
+            pg.wait_for_timeout(500)
+            mfs = pg.evaluate("() => getComputedStyle(document.querySelector('.sr-meta')).fontSize")
+            check("V", f"search@{w} 元信息 12px", mfs == "12px", mfs)
+            ctx.close()
+
         # ---------- C. E2 顶栏分组 ----------
         for w, h in WIDTHS:
             d = data[("sample/L0-01.html", w)]
             tag = f"L0-01@{w}"
             if w == 1280:
-                check("E2", f"{tag} 课节组与工具组各 ≥1 项", d["lessonItems"] >= 1 and d["toolItems"] >= 1,
+                check("E2", f"{tag} 课节 5 + 工具 4", d["lessonItems"] == 5 and d["toolItems"] == 4,
                       f'{d["lessonItems"]}/{d["toolItems"]}')
                 check("E2", f"{tag} 组间恰 1 处可见分隔", d["sep"]["n"] == 1 and d["sep"]["disp"] != "none", str(d["sep"]))
                 check("E2", f"{tag} 工具项降一档色阶", d["toolColor"] != d["lessonColor"], f'{d["toolColor"]} vs {d["lessonColor"]}')
@@ -317,8 +374,9 @@ def main() -> None:
             for w, h in WIDTHS:
                 d = data[(page, w)]
                 tag = f"{page}@{w}"
-                check("E4", f"{tag} 内页圆角 ≤ 3 个值", len(d["radii"]) <= 3, str(d["radii"]))
-                check("E4", f"{tag} 同页阴影 ≤ 2 种", len(d["shadows"]) <= 2, str([s[:28] for s in d["shadows"]]))
+                check("E4", f"{tag} 内页圆角 ≤ 3 个值（含伪元素）", len(d["radii"]) <= 3, str(d["radii"]))
+                check("E4", f"{tag} 同页阴影 ≤ 2 种（含伪元素）", len(d["shadows"]) <= 2, str([s[:28] for s in d["shadows"]]))
+                check("E4", f"{tag} 图卡圆角不超外层面板", d["figR"] <= d["panelR"], f'{d["figR"]} / {d["panelR"]}')
         for page in LESSONS:
             ctx, pg, external, errors = new_page(browser, 1280, 900)
             pg.goto(BASE + page, wait_until="load")
@@ -398,7 +456,7 @@ def main() -> None:
             d = data[("sample/L0-01.html", w)]
             tag = f"L0-01@{w}"
             check("E5", f"{tag} 首屏金色元素 ≤ 3", d["goldFirst"] <= 3, f'{d["goldFirst"]} {d["goldKeys"]}')
-            allowed = {"", "kicker", "fig-no", "dir", "no", "span", "div", "a"}
+            allowed = {"", "kicker", "fig-no", "no", "span", "div", "a"}
             bad = [k for k in d["goldKeys"] if k.split()[0] not in allowed and not k.startswith("term")]
             check("E5", f"{tag} 金色只落在位置/编号/节序", not bad, str(bad))
             check("E5", f"{tag} 首字下沉非金色", d["dropCap"] and rgb(d["dropCap"]) != rgb("rgb(234, 205, 158)"), str(d["dropCap"]))
@@ -428,6 +486,163 @@ def main() -> None:
         if d["off"]:
             cr = contrast(rgb(d["off"]), (255, 253, 248))
             check("E5", "浅色禁用文字 ≥3", cr >= 3, f"{cr:.2f}")
+        ctx.close()
+
+        # ---------- V. V1–V9 视觉审校必修 ----------
+        def is_gold(c):
+            r, g, b = rgb(c)
+            return r > 190 and g > 185 and b < 190 and r - b > 50
+
+        # V1 symbols 390 空态不被裁
+        ctx, pg, external, errors = new_page(browser, 390, 844)
+        pg.goto(BASE + "symbols.html", wait_until="load")
+        pg.wait_for_timeout(300)
+        pg.fill("#sym-search", "zzzzqqq")
+        pg.wait_for_timeout(800)
+        sym = pg.evaluate("""() => {
+          const e = document.querySelector('.sym-empty'), t = e.closest('table'), m = document.querySelector('main');
+          const btn = e.querySelector('.ld-empty-action'), c = getComputedStyle(e);
+          return { ws: c.whiteSpace, ox: c.overflowX, sw: t.scrollWidth, cw: t.clientWidth,
+            padL: c.paddingLeft, btn: !!btn, acts: m.querySelectorAll('.ld-empty-action').length,
+            gap: Math.round(m.getBoundingClientRect().bottom - (btn || e).getBoundingClientRect().bottom),
+            text: e.textContent.trim() };
+        }""")
+        check("V", "V1 symbols@390 空态正常换行", sym["ws"] == "normal", sym["ws"])
+        check("V", "V1 symbols@390 空态无横向滚动", sym["ox"] != "auto" and sym["sw"] <= sym["cw"], f'{sym["sw"]}/{sym["cw"]}')
+        check("V", "V1 symbols@390 无额外左缩进", sym["padL"] == "0px", sym["padL"])
+        check("V", "V1 symbols@390 保留唯一行动", sym["btn"] and sym["acts"] == 1, str(sym["acts"]))
+        check("V", "V1 symbols@390 底距 ≤24", sym["gap"] <= 24, f'{sym["gap"]}px')
+        check("V", "C1 symbols 空态文案平行", sym["text"].startswith("没有找到匹配的符号。换个词试试。") and "清空搜索框" not in sym["text"], sym["text"])
+        ctx.close()
+
+        # V2 首字下沉取消
+        for page in ("sample/L0-01.html", "vol8/L7-07.html"):
+            for w, h in WIDTHS:
+                ctx, pg, external, errors = new_page(browser, w, h)
+                pg.goto(BASE + page, wait_until="load")
+                pg.wait_for_timeout(500)
+                d = pg.evaluate(MEASURE)
+                fl = d["firstLetter"]
+                check("V", f"V2 {page}@{w} 首字不再放大", fl and abs(fl["fs"] - d["bodyFs"]) < 0.01, f'{fl["fs"]} vs {d["bodyFs"]}')
+                check("V", f"V2 {page}@{w} 首字不浮动", fl and fl["fl"] == "none", str(fl["fl"]))
+                check("V", f"V2 {page}@{w} 首字非金色", fl and not is_gold(fl["color"]), str(fl["color"]))
+                ctx.close()
+
+        # V3/V8/V9 浅色对比度
+        for mode in ("night", "light"):
+            ctx, pg, external, errors = new_page(browser, 1280, 900)
+            pg.goto(BASE + "sample/L0-01.html", wait_until="load")
+            pg.wait_for_timeout(300)
+            if mode == "light":
+                pg.evaluate("document.documentElement.setAttribute('data-mode','light')")
+                pg.wait_for_timeout(800)
+            c = pg.evaluate("""() => {
+              const root = getComputedStyle(document.documentElement);
+              const a = document.querySelector('.topnav a.ld-nav-tool');
+              return { tool: a ? getComputedStyle(a).color : null,
+                divider: root.getPropertyValue('--v51-divider').trim(),
+                paper: root.getPropertyValue('--paper').trim() };
+            }""")
+            bg = (13, 23, 38) if mode == "night" else (251, 246, 236)
+            if c["tool"]:
+                cr = contrast(rgb(c["tool"]), bg)
+                check("V", f"V3 {mode} 工具项 ≥4.5", cr >= 4.5, f"{cr:.2f}")
+            dcr = contrast(rgb(c["divider"]), bg)
+            check("V", f"V8 {mode} 分隔线 ≥3", dcr >= 3, f"{dcr:.2f} {c['divider']}")
+            bcr = contrast(rgb(c["divider"]), (255, 253, 248) if mode == "light" else bg)
+            check("V", f"V9 {mode} 空态按钮边框 ≥3", bcr >= 3, f"{bcr:.2f}")
+            ctx.close()
+
+        # V4 390 全整数（课页与工具页）
+        for page in [x for x in PAGES if x != "index.html"]:
+            ctx, pg, external, errors = new_page(browser, 390, 844)
+            pg.goto(BASE + page, wait_until="load")
+            pg.wait_for_timeout(700)
+            d = pg.evaluate(MEASURE)
+            check("V", f"V4 {page}@390 文本字号全整数", not d["allFrac"], str(d["allFrac"]))
+            ctx.close()
+
+        # V5 空态/错误态同一按钮
+        ctx, pg, external, errors = new_page(browser, 1280, 900)
+        pg.route("**/notes/data/manifest.js", lambda r: r.abort())
+        pg.goto(BASE + "progress.html", wait_until="load")
+        pg.wait_for_timeout(900)
+        retry = pg.evaluate("""() => { const e = document.querySelector('.sr-retry'), c = getComputedStyle(e);
+          return { fs: c.fontSize, br: c.borderRadius, h: e.getBoundingClientRect().height,
+            color: c.color, bg: c.backgroundColor, border: c.borderColor }; }""")
+        check("V", "V5 progress 重试 12px", retry["fs"] == "12px", retry["fs"])
+        check("V", "V5 progress 重试 36px 高", abs(retry["h"] - 36) < 1, f'{retry["h"]:.0f}')
+        check("V", "V5 progress 重试 3px 圆角", retry["br"] == "3px", retry["br"])
+        check("V", "V7 progress 重试去金", not is_gold(retry["color"]) and not is_gold(retry["bg"]), f'{retry["color"]} / {retry["bg"]}')
+        ctx.close()
+
+        # V6 390 圆角/阴影（含伪元素）
+        for w, h in WIDTHS:
+            d = data[("sample/L0-01.html", w)]
+            check("V", f"V6 L0-01@{w} 圆角 ≤3（含伪元素）", len(d["radii"]) <= 3, str(d["radii"]))
+            check("V", f"V6 L0-01@{w} 阴影 ≤2（含伪元素）", len(d["shadows"]) <= 2, str([x[:24] for x in d["shadows"]]))
+            check("V", f"V6 L0-01@{w} 图卡不超外层面板", d["figR"] <= d["panelR"], f'{d["figR"]}/{d["panelR"]}')
+
+        # V7 金色泄漏（dir / sol::before / 重试）
+        ctx, pg, external, errors = new_page(browser, 1280, 900)
+        pg.goto(BASE + "vol2/L1-02.html", wait_until="load")
+        pg.wait_for_timeout(600)
+        leaks = pg.evaluate("""() => { const d = document.querySelector('.lesson-nav .dir');
+          const s = document.querySelector('details.sol summary');
+          return { dir: d ? getComputedStyle(d).color : null,
+            sol: s ? getComputedStyle(s, '::before').color : null }; }""")
+        check("V", "V7 上下课方向去金", leaks["dir"] and not is_gold(leaks["dir"]), str(leaks["dir"]))
+        check("V", "V7 解答展开号去金", leaks["sol"] and not is_gold(leaks["sol"]), str(leaks["sol"]))
+        ctx.close()
+
+        # C2/C5 顶栏 aria 与占位语
+        ctx, pg, external, errors = new_page(browser, 390, 844)
+        pg.goto(BASE + "sample/L0-01.html", wait_until="load")
+        pg.wait_for_timeout(600)
+        labels = pg.evaluate("""() => {
+          const t = document.querySelector('.top-tools summary');
+          const o = document.querySelector('.topnav .ld-lesson-off');
+          return { tools: t ? t.getAttribute('aria-label') : null,
+            off: o ? o.getAttribute('aria-label') : null };
+        }""")
+        check("V", "C5 工具菜单 aria 简化", labels["tools"] == "工具菜单", str(labels["tools"]))
+        check("V", "C5 无上一课占位语", "本页没有上一课" in (labels["off"] or ""), str(labels["off"]))
+        ctx.close()
+
+        # C3 静态 meta 与脚本 IDLE_META
+        ctx, pg, external, errors = new_page(browser, 1280, 900, no_js=True)
+        pg.goto(BASE + "search.html", wait_until="load")
+        static_meta = pg.inner_text("#meta")
+        check("V", "C3 禁用 JS 静态 meta 只留事实", static_meta.strip() == "全书 178 节课，索引收录 1280 个小节", static_meta)
+        ctx.close()
+        ctx, pg, external, errors = new_page(browser, 1280, 900)
+        pg.goto(BASE + "search.html", wait_until="load")
+        pg.wait_for_timeout(700)
+        js_meta = pg.inner_text("#meta")
+        check("V", "C3 脚本补检索提示", "输入关键词后开始检索" in js_meta, js_meta)
+        pg.fill("#q", "的")
+        pg.wait_for_timeout(900)
+        hit_meta = pg.inner_text("#meta")
+        check("V", "C5 搜索结果用「条」", re.search(r"找到 \d+ 条", hit_meta) is not None, hit_meta)
+        ph = pg.get_attribute("#q", "placeholder")
+        check("V", "C5 示例省略号六点", ph.rstrip().endswith("……"), ph)
+        ctx.close()
+
+        # C1/C4 文案
+        ctx, pg, external, errors = new_page(browser, 1280, 900)
+        pg.goto(BASE + "search.html", wait_until="load")
+        pg.wait_for_timeout(500)
+        pg.fill("#q", "zzzzqqq")
+        pg.wait_for_timeout(800)
+        stext = pg.inner_text(".sr-empty")
+        check("V", "C1 search 空态去掉清空提示", stext.startswith("没有找到匹配的小节。换个词试试。") and "清空搜索框" not in stext, stext)
+        ctx.close()
+        ctx, pg, external, errors = new_page(browser, 1280, 900)
+        pg.goto(BASE + "spec.html", wait_until="load")
+        pg.wait_for_timeout(400)
+        spec = pg.evaluate("""() => { const p = [...document.querySelectorAll('p')].find(x => x.textContent.includes('顶部课节导航')); return p ? p.textContent.trim() : ''; }""")
+        check("V", "C4 spec 顶栏说明已更新", "三件一组" in spec and "aria-current" in spec, spec)
+        check("V", "C4 spec 删除旧表述", not any(x in spec for x in ("两位数字", "当前课反白", "六节")), spec)
         ctx.close()
 
         # ---------- G. 交互回归 ----------

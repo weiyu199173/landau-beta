@@ -13,6 +13,7 @@
   --v51-radius-card:3px 14px 3px 3px;
   --v51-radius-panel:4px 18px 4px 4px;
   --v51-radius-control:3px;
+  --v51-divider:#5f7086;
   --v51-shadow:0 26px 62px -44px #000, inset 0 1px #ffffff0f;
   --v51-hair:1px solid var(--ap-line);
 }
@@ -953,6 +954,7 @@ html:root article.lesson .fig-swipe{
 /* ---------- E1 非公式字号收口 ------------------------------------------ */
 @media screen{
   /* 1280 档位：12 / 14 / 16 / 18 / 20 / 24 / 45（7 档） */
+  html:root body{font-size:18px}
   html:root article.lesson{font-size:18px}
   html:root article.lesson>p:first-of-type{font-size:18px}
   html:root .lesson-head .standfirst{font-size:18px;margin:0 0 16px}
@@ -970,6 +972,8 @@ html:root article.lesson .fig-swipe{
   html:root article.lesson .seg button,
   html:root .lesson-nav .dir,
   html:root article.lesson sup.note-no{font-size:12px}
+  html:root .lesson-nav .dir{color:var(--muted);font-weight:400}
+  html:root details.sol summary::before{color:var(--muted)}
   html:root .lesson-nav .to{font-size:16px}
   html:root article.lesson .note-card,
   html:root article.lesson .note-card :is(p,li,dd){font-size:14px}
@@ -1009,10 +1013,17 @@ html:root article.lesson .fig-swipe{
     width:1px;
     height:20px;
     margin:0 7px;
-    background:var(--ap-line);
+    background:var(--v51-divider);
   }
+  html:root .topbar .brand span,
+  html:root .topbar .topnav a,
+  html:root .topbar .topnav span.ld-lesson-off,
+  html:root .topbar .top-sections>summary,
+  html:root .topbar .top-tools>summary,
+  html:root .topbar .theme-toggle{font-size:12px}
+  html:root .topbar .top-sections-panel a{font-size:12px}
   html:root .topbar .topnav a.ld-nav-tool:not([aria-current]){color:#9fb0c4}
-  html:root[data-mode="light"] .topbar .topnav a.ld-nav-tool:not([aria-current]){color:#6b7a8a}
+  html:root[data-mode="light"] .topbar .topnav a.ld-nav-tool:not([aria-current]){color:#5f6f80}
   html:root .topbar .topnav a.ld-nav-tool:not([aria-current]):hover{color:#ffe0af}
   html:root[data-mode="light"] .topbar .topnav a.ld-nav-tool:not([aria-current]):hover{color:#7a5a22}
 }
@@ -1069,6 +1080,10 @@ html:root article.lesson .fig-swipe{
 
 /* ---------- E4 材质：圆角 ≤3、同页阴影 ≤2、浅色无纯黑 --------------- */
 @media screen{
+  html:root:not([data-embedded]) body:not([data-embedded]):not([data-v5-observatory]) article.lesson .lesson-head:before{
+    border-radius:var(--v51-radius-control);
+    box-shadow:none;
+  }
   html:root article.lesson .term,
   html:root article.lesson .gloss-jump,
   html:root article.lesson :is(.btn,.wbtn){border-radius:var(--v51-radius-control)}
@@ -1086,6 +1101,7 @@ html:root article.lesson .fig-swipe{
   html:root article.lesson .tag{border-radius:var(--v51-radius-control)}
   html:root[data-mode="light"]{
     --v51-shadow:0 18px 40px -34px #4a3c28,inset 0 1px #fff;
+    --v51-divider:#8a7a62;
   }
   html:root[data-mode="light"] article.lesson,
   html:root[data-mode="light"] .topbar{box-shadow:var(--v51-shadow)}
@@ -1127,7 +1143,7 @@ html:root article.lesson .fig-swipe{
     letter-spacing:.04em;
     color:var(--ink);
     background:#ffffff0a;
-    border:1px solid var(--ap-line);
+    border:1px solid var(--v51-divider);
     border-radius:var(--v51-radius-control);
     cursor:pointer;
   }
@@ -1138,9 +1154,18 @@ html:root article.lesson .fig-swipe{
 
 /* ---------- E5 金色收敛：只留当前位置 / 图式编号 / 节序号 ------------- */
 @media screen{
-  html:root .lede::first-letter{color:inherit}
+  /* V2：取消首字下沉放大，恢复普通首字（不按字符判断） */
+  html:root .lede::first-letter{
+    float:none;
+    font-size:inherit;
+    line-height:inherit;
+    padding:0;
+    font-weight:inherit;
+    color:inherit;
+  }
   html:root .lesson-head .byline b{color:var(--ink-2)}
-  html:root .topbar .brand span{color:var(--muted)}
+  html:root .topbar .brand span,
+  html:root[data-mode="light"] .topbar .brand span{color:var(--muted)}
   html:root .topbar .theme-toggle,
   html:root .topbar .iv-back,
   html:root .topbar .top-sections>summary,
@@ -1182,4 +1207,19 @@ html:root article.lesson .fig-swipe{
   html:root .lab-stage{padding:16px 10px 8px}
   html:root .lab-foot{padding:16px 13px}
   html:root .lesson-head h1{font-size:36px;line-height:1.32}
+  /* V6：390 圆角收敛到 3 值；图卡不得比外层面板更圆 */
+  html:root{
+    --v51-radius-card:3px 12px 3px 3px;
+    --v51-radius-panel:4px 12px 4px 4px;
+  }
+  html:root article.lesson{border-radius:4px 12px 4px 4px}
+  html:root body{font-size:17px}
+}
+@media screen and (max-width:480px){
+  html:root .topbar .topnav a,
+  html:root .topbar .topnav span.ld-lesson-off,
+  html:root .topbar .top-sections>summary,
+  html:root .topbar .top-tools>summary,
+  html:root .topbar .theme-toggle{font-size:11px}
+  html:root .foot{font-size:11px}
 }

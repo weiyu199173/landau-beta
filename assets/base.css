@@ -116,10 +116,6 @@ h1{
 .lesson ul,.lesson ol{margin:0 0 1.2em; padding-left:1.4em}
 .lesson li{margin:.35em 0}
 .lesson li::marker{color:var(--teal)}
-.lede::first-letter{
-  float:left; font-size:3.3em; line-height:.86; padding:.08em .12em 0 0; color:var(--teal);
-  font-weight:700;
-}
 blockquote{
   margin:1.6em 0; padding:.2em 0 .2em 1.2em; border-left:3px solid var(--teal);
   color:var(--ink-2); font-size:17px;

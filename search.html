@@ -13,7 +13,7 @@
 .sr-page .intro{font-size:16.5px;line-height:1.8;color:var(--ink-2);margin:0 0 22px}
 .sr-box{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);background:var(--page);padding:10px 14px}
 .sr-box input{flex:1;border:0;outline:0;background:transparent;font-family:var(--sans);font-size:16px;color:var(--ink)}
-.sr-meta{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin:10px 0 16px}
+.sr-meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:10px 0 16px}
 .sr-item{display:block;padding:12px 2px;border-bottom:1px solid var(--rule-soft);color:var(--ink);border-left:0;border-right:0;border-top:0}
 .sr-item:hover{background:var(--term)}
 .sr-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
@@ -46,9 +46,9 @@
   <p class="intro">按标题、节名与正文片段检索，结果直接跳到对应小节。索引由 178 节正文生成，不收录公式源码。</p>
   <label class="sr-box">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;color:var(--muted)"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
-    <input id="q" type="search" placeholder="输入关键词：拉格朗日 / 光锥 / 度规 / 双摆 …" autocomplete="off" aria-label="搜索全书">
+    <input id="q" type="search" placeholder="输入关键词：拉格朗日 / 光锥 / 度规 / 双摆 ……" autocomplete="off" aria-label="搜索全书">
   </label>
-  <p class="sr-meta" id="meta" aria-live="polite">全书 178 节课，索引收录 1280 个小节；输入关键词后开始检索</p>
+  <p class="sr-meta" id="meta" aria-live="polite">全书 178 节课，索引收录 1280 个小节</p>
   <div id="out"></div>
   <noscript><p class="sr-empty">搜索需要启用 JavaScript 才能加载索引；课节页内可用浏览器查找（Ctrl／⌘+F）。</p></noscript>
 </main>
@@ -132,8 +132,8 @@
       if(s) hits.push({d:d, s:s});
     });
     hits.sort(function(a,b){ return b.s - a.s || a.d.v - b.d.v || a.d.l.localeCompare(b.d.l); });
-    meta.textContent = '找到 ' + hits.length + ' 处' + (hits.length > 80 ? '，显示前 80 处' : '');
-    if(!hits.length){ out.innerHTML = '<p class="sr-empty">没有找到匹配的小节。换个词试试，或清空搜索框重新开始。</p>'; return; }
+    meta.textContent = '找到 ' + hits.length + ' 条' + (hits.length > 80 ? '，显示前 80 条' : '');
+    if(!hits.length){ out.innerHTML = '<p class="sr-empty">没有找到匹配的小节。换个词试试。</p>'; return; }
     hits.slice(0,80).forEach(function(h){
       var d = h.d;
       var a = document.createElement('a');
