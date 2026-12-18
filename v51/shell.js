@@ -381,9 +381,81 @@
         }
       }
       updateToolsLabel();
+      navGroups();
     } finally {
       syncing = false;
     }
+  }
+
+  /* 7b. 顶栏分组：课节组与工具组之间留一处可见分隔（仅桌面宽度） */
+  function navGroups() {
+    var bar = document.querySelector('.topbar');
+    var nav = bar && bar.querySelector('.topnav');
+    if (!nav) return;
+    var as = nav.querySelectorAll('a');
+    var firstTool = null;
+    for (var j = 0; j < as.length; j++) {
+      var a = as[j];
+      if (isToolLink(a)) {
+        a.classList.add('ld-nav-tool');
+        a.classList.remove('ld-nav-lesson');
+        if (!firstTool) firstTool = a;
+      } else {
+        a.classList.add('ld-nav-lesson');
+        a.classList.remove('ld-nav-tool');
+      }
+    }
+    var old = nav.querySelectorAll('.ld-nav-sep');
+    var keep = !mqTools.matches && firstTool && firstTool.previousElementSibling &&
+      firstTool.previousElementSibling.classList.contains('ld-nav-sep');
+    for (var i = old.length - 1; i >= 0; i--) {
+      if (keep && old[i] === firstTool.previousElementSibling) continue;
+      old[i].parentNode.removeChild(old[i]);
+    }
+    if (keep) return;
+    if (mqTools.matches || !firstTool || !firstTool.previousElementSibling) return;
+    var sep = document.createElement('span');
+    sep.className = 'ld-nav-sep';
+    sep.setAttribute('aria-hidden', 'true');
+    nav.insertBefore(sep, firstTool);
+  }
+
+  /* 7c. 空态主行动：搜索/符号无结果时只给一个「清空搜索」按钮 */
+  function emptyActions() {
+    var main = document.querySelector('main.sr-page, main.symbols-page');
+    if (!main) return;
+    var input = main.querySelector('input[type="search"]');
+    if (!input) return;
+    var empty = main.querySelector('.sr-empty, .sym-empty');
+    var stale = main.querySelectorAll('.ld-empty-action');
+    for (var s = stale.length - 1; s >= 0; s--) {
+      if (!empty || stale[s].parentNode !== empty) stale[s].parentNode.removeChild(stale[s]);
+    }
+    if (!empty) return;
+    var hasPrimary = main.querySelector('.sr-retry, .prog-retry');
+    if (hasPrimary || !input.value.trim()) return;
+    if (empty.querySelector('.ld-empty-action')) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ld-empty-action';
+    btn.textContent = '清空搜索';
+    btn.addEventListener('click', function () {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      try { input.focus(); } catch (err) {}
+    });
+    empty.appendChild(btn);
+  }
+
+  function watchEmpty() {
+    var main = document.querySelector('main.sr-page, main.symbols-page');
+    if (!main || !window.MutationObserver) return;
+    var timer = 0;
+    new MutationObserver(function () {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(emptyActions, 0);
+    }).observe(main, { childList: true, subtree: true, characterData: true });
+    emptyActions();
   }
 
   /* 8. 横向滚动状态：图与公式在还有右侧内容时给渐隐，滚动到底自动撤掉 */
@@ -533,12 +605,15 @@
     figureHeads();
     navLabels();
     lessonNav();
+    navGroups();
     sectionMenu();
     readProgress();
     syncTools();
+    watchEmpty();
     /* paper.js / landau-pack.js 在 DOMContentLoaded 里补入口，晚一拍再收一次 */
     window.setTimeout(syncTools, 0);
     window.setTimeout(syncTools, 200);
+    window.setTimeout(navGroups, 240);
     refreshScroll();
     if (window.MutationObserver) {
       var nav = document.querySelector('.topbar .topnav');

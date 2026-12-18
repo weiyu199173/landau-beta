@@ -648,3 +648,51 @@ html:root .probe-page p{margin:0 0 .8em}
   html:root :is(tr,img,.sr-item,.pstat){break-inside:avoid}
   html:root img{max-width:100%!important;height:auto}
 }
+
+/* ==========================================================================
+   20261218-09 打磨轮：工具页对齐课页的字阶、圆角与金色语义
+   ========================================================================== */
+@media screen{
+  /* 字阶：12 / 14 / 16 / 20 */
+  html:root .progress-page h1{font-size:40px}
+  html:root .prog-vol h2,
+  html:root .ptitle{font-size:16px}
+  html:root :is(.prog-chip,.pstats,.pstat,.prog-vol h2 span,
+    .sr-h,.sym-count,.sym-vol-title,.nm-note .id,.nm-log){font-size:12px}
+  html:root .sr-title{font-size:16px}
+  html:root .symbol-table{font-size:16px}
+  html:root body.tool-page article.lesson>p.prog-status,
+  html:root .prog-empty{font-size:14px}
+
+  /* 圆角：控件/输入 4px，胶囊仍为 999px，最多两个值 */
+  html:root :is(.sr-box,.sym-search,main.spec .sw,.symbol-table,.sr-item,.prow){border-radius:4px}
+  html:root main.nm :is(.btn,.wbtn,button,input,select,textarea){border-radius:4px}
+  html:root .symbol-table td.sym-empty{padding:18px 18px 0!important}
+  html:root :is(.sr-box,.sym-search):focus-within{
+    box-shadow:none;
+    outline:2px solid var(--ap-gold);
+    outline-offset:2px;
+  }
+  html:root[data-mode="light"] :is(main.spec,main.sr-page,main.symbols-page,main.nm){
+    box-shadow:var(--v51-shadow);
+  }
+  html:root main.spec .sw{overflow:hidden}
+
+  /* 金色只留当前位置、图/式编号、节序号；课号、状态、徽标回到文字色 */
+  html:root .pcode{color:var(--ink-2)}
+  html:root .prog-chip b{color:var(--ink)}
+  html:root .prog-chip.reading b{color:var(--ink)}
+  html:root .pstat.reading{background:#123a3f;border-color:#5f9c92;color:#b9efec}
+  html:root[data-mode="light"] .pstat.reading{background:#d9e9e7;border-color:#a9c9c5;color:#1f5c5f}
+  html:root .sr-badge{color:var(--muted)}
+  html:root .sym-first{color:inherit}
+  html:root .sym-vol-title{color:var(--muted)}
+  html:root .nm-log,
+  html:root .nm-note .id{color:var(--ink-2)}
+  html:root[data-mode="light"] .nm-note .id{color:#3b4b5d}
+}
+
+@media screen and (max-width:480px){
+  /* 390 端标题落到整数 px，与课页同一做法 */
+  html:root body.tool-page :is(main.spec,main.sr-page,main.symbols-page,main.nm,.theme-head) h1{font-size:32px}
+}
