@@ -69,6 +69,164 @@
     }
   }
 
+  /* 6b. 课页顶栏：上一课 / 当前课 / 下一课
+     数据只取页内已有的 .lesson-nav 链接，不新增请求；当前课号取自 URL。 */
+  var LESSON_PATH = /\/(?:sample|vol\d+)\/(L\d+-\d+)\.html$/;
+
+  function lessonCodeOf(href) {
+    if (!href) return '';
+    var m = /(?:^|\/)(L\d+-\d+)\.html(?:[?#].*)?$/.exec(href);
+    return m ? m[1] : '';
+  }
+
+  function lessonNavModel() {
+    var m = LESSON_PATH.exec(location.pathname);
+    if (!m) return null;
+    var model = { code: m[1], prev: null, next: null };
+    var nav = document.querySelector('.lesson-nav');
+    if (!nav) return model;
+    var as = nav.querySelectorAll('a[href]');
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i];
+      var cls = a.className || '';
+      if (/(?:^|\s)next(?:\s|$)/.test(cls)) {
+        if (!model.next) model.next = a;
+      } else if (!model.prev) {
+        model.prev = a;
+      }
+    }
+    return model;
+  }
+
+  function lessonItem(role, source, label) {
+    var href = source ? source.getAttribute('href') : '';
+    var isIndex = /(?:^|\/)index\.html(?:[?#].*)?$/.test(href || '');
+    var node;
+    if (href) {
+      node = document.createElement('a');
+      node.href = href;
+      node.setAttribute('data-ld-lesson', role);
+      node.textContent = isIndex ? '卷目录' : label;
+      node.setAttribute('aria-label', isIndex ? '返回本卷目录' : label + '：' + (lessonCodeOf(href) || href));
+      node.title = isIndex ? '返回本卷目录' : node.getAttribute('aria-label');
+    } else {
+      node = document.createElement('span');
+      node.className = 'ld-lesson-off';
+      node.setAttribute('data-ld-lesson', role);
+      node.setAttribute('aria-disabled', 'true');
+      node.textContent = label;
+      node.title = role === 'prev' ? '已是本卷第一课' : '已是本卷最后一课';
+    }
+    return node;
+  }
+
+  function lessonNav() {
+    var bar = document.querySelector('.topbar');
+    var nav = bar && bar.querySelector('.topnav');
+    var model = lessonNavModel();
+    if (!nav || !model || nav.getAttribute('data-ld-lesson') === '1') return;
+    nav.setAttribute('data-ld-lesson', '1');
+
+    var as = Array.prototype.slice.call(nav.querySelectorAll('a'));
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i];
+      var text = (a.textContent || '').trim();
+      var href = a.getAttribute('href') || '';
+      /* 旧顶栏的 01–06 只是硬编码的邻近课号，换成全站一致的上一课/当前课/下一课 */
+      if (/^\d{1,2}$/.test(text) && /L\d+-\d+\.html(?:[?#].*)?$/.test(href)) {
+        a.parentNode.removeChild(a);
+        continue;
+      }
+      if (a.getAttribute('aria-current') === 'page') a.removeAttribute('aria-current');
+    }
+
+    var frag = document.createDocumentFragment();
+    frag.appendChild(lessonItem('prev', model.prev, '上一课'));
+
+    var cur = document.createElement('a');
+    cur.href = location.pathname.split('/').pop() || '';
+    cur.textContent = model.code;
+    cur.setAttribute('data-ld-lesson', 'current');
+    cur.setAttribute('aria-current', 'page');
+    cur.title = '当前课 ' + model.code;
+    frag.appendChild(cur);
+
+    frag.appendChild(lessonItem('next', model.next, '下一课'));
+    nav.insertBefore(frag, nav.firstChild);
+  }
+
+  /* 6c. 本课小节：复用页内 h2[id]，浮层不占排版、开合不改变 scrollHeight */
+  function sectionMenu() {
+    var bar = document.querySelector('.topbar');
+    var article = document.querySelector('article.lesson');
+    if (!bar || !article || bar.querySelector('.top-sections')) return;
+    var heads = article.querySelectorAll('h2[id]');
+    if (!heads.length) return;
+
+    var box = document.createElement('details');
+    box.className = 'top-sections';
+    var sum = document.createElement('summary');
+    sum.setAttribute('aria-label', '本课小节：共 ' + heads.length + ' 节');
+    sum.innerHTML = '<span class="ld-sec-long">本课小节</span>' +
+      '<span class="ld-sec-short" aria-hidden="true">小节</span>';
+    box.appendChild(sum);
+
+    var panel = document.createElement('nav');
+    panel.className = 'top-sections-panel';
+    panel.setAttribute('aria-label', '本课小节');
+    var list = document.createElement('ol');
+    for (var i = 0; i < heads.length; i++) {
+      var h = heads[i];
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      var title = (h.textContent || '').replace(/\s+/g, ' ').trim();
+      a.href = '#' + h.id;
+      a.setAttribute('data-ld-section', h.id);
+      a.textContent = title;
+      a.title = title;
+      li.appendChild(a);
+      list.appendChild(li);
+    }
+    panel.appendChild(list);
+    box.appendChild(panel);
+    bar.insertBefore(box, bar.querySelector('.theme-toggle') || bar.querySelector('.readbar') || null);
+
+    panel.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[data-ld-section]') : null;
+      if (!a) return;
+      var id = a.getAttribute('data-ld-section');
+      var target = document.getElementById(id);
+      if (!target) return;
+      /* 复用 scroll-padding-top 定位；用 instant 避免验收与低动效下等平滑滚动 */
+      e.preventDefault();
+      box.open = false;
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      try {
+        target.scrollIntoView({ block: 'start', behavior: 'instant' });
+      } catch (err) {
+        location.hash = '#' + id;
+      }
+      try { history.replaceState(null, '', '#' + id); } catch (err) {}
+      try { target.focus({ preventScroll: true }); } catch (err) {}
+    });
+  }
+
+  /* 6d. 阅读进度条：所有课页都由外壳驱动，宽比 = 已滚比例 */
+  function readProgress() {
+    var bar = document.querySelector('.topbar .readbar i');
+    if (!bar) return;
+    function upd() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      var pct = max > 0 ? Math.min(1, Math.max(0, (h.scrollTop || 0) / max)) : 0;
+      bar.style.width = (pct * 100).toFixed(3) + '%';
+    }
+    document.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    window.addEventListener('load', upd);
+    upd();
+  }
+
   /* 7. 窄屏工具入口：把 搜索 / 符号 / 笔记 从横滚条里收进一个可见的「工具」菜单 */
   var mqTools = window.matchMedia ? window.matchMedia('(max-width:760px)') : { matches: false };
   var toolsEl = null, toolsPanel = null, syncing = false;
@@ -76,7 +234,7 @@
   function isToolLink(a) {
     if (a.hasAttribute('data-ld-nav') || a.hasAttribute('data-global-nav')) return true;
     var href = a.getAttribute('href') || '';
-    return /(?:^|\/)(?:search|symbols)\.html(?:[?#].*)?$/.test(href) ||
+    return /(?:^|\/)(?:search|symbols|progress)\.html(?:[?#].*)?$/.test(href) ||
       /(?:^|\/)notes\/manage\.html(?:[?#].*)?$/.test(href);
   }
 
@@ -88,7 +246,7 @@
 
   function toolRank(a) {
     var t = (a.textContent || '').trim();
-    return t === '搜索' ? 0 : (t === '符号' ? 1 : (t === '笔记' ? 2 : (t === '目录' ? 3 : 4)));
+    return t === '搜索' ? 0 : (t === '符号' ? 1 : (t === '笔记' ? 2 : (t === '进度' ? 3 : (t === '目录' ? 4 : 5))));
   }
 
   function hrefKey(a) {
@@ -339,6 +497,9 @@
     brandName();
     figureHeads();
     navLabels();
+    lessonNav();
+    sectionMenu();
+    readProgress();
     syncTools();
     /* paper.js / landau-pack.js 在 DOMContentLoaded 里补入口，晚一拍再收一次 */
     window.setTimeout(syncTools, 0);
@@ -353,7 +514,15 @@
       if (toolsEl && toolsEl.open && !toolsEl.contains(e.target)) toolsEl.open = false;
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && toolsEl && toolsEl.open) {
+      if (e.key !== 'Escape') return;
+      var sections = document.querySelector('.topbar .top-sections');
+      if (sections && sections.open) {
+        sections.open = false;
+        var secSum = sections.querySelector('summary');
+        if (secSum) { try { secSum.focus({ preventScroll: true }); } catch (err) {} }
+        return;
+      }
+      if (toolsEl && toolsEl.open) {
         toolsEl.open = false;
         var sum = toolsEl.querySelector('summary');
         if (sum) { try { sum.focus({ preventScroll: true }); } catch (err) {} }

@@ -13,7 +13,7 @@
   var html = document.documentElement;
   var panel = null, scrim = null, closeBtn = null, titleEl = null, bodyEl = null;
   var open = false, lastFocus = null;
-  var savedScroll = 0;
+  var savedScroll = null;
   var mq = window.matchMedia ? window.matchMedia('(max-width:899px)') : { matches: false };
 
   function isMobile() { return !!mq.matches; }
@@ -146,6 +146,28 @@
     more.style.display = list.children.length ? '' : 'none';
   }
 
+  /* 立即滚动，不受 html{scroll-behavior:smooth} 影响 */
+  function scrollToY(y) {
+    var prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y);
+    html.style.scrollBehavior = prev;
+  }
+
+  /* 手机底部弹层会盖住屏幕下半段：把被点的词抬到弹层上方（验收线 8px，
+     目标留 10px）。面板是覆盖式浮层，这一步只滚动页面，不改变正文排版。 */
+  function revealTerm(trigger) {
+    if (!panel) return;
+    var sheetTop = window.innerHeight - panel.offsetHeight;
+    var r = trigger.getBoundingClientRect();
+    var gap = sheetTop - r.bottom;
+    /* 目标留 10px，吸收滚动取整与小数像素 */
+    if (gap >= 10) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var y = (window.scrollY || window.pageYOffset || 0) + (10 - gap);
+    scrollToY(Math.max(0, Math.min(max, y)));
+  }
+
   function openTerm(trigger) {
     if (!trigger) return;
     buildPanel();
@@ -160,6 +182,7 @@
     } catch (e) {}
     if (isMobile()) {
       savedScroll = window.scrollY || window.pageYOffset || 0;
+      revealTerm(trigger);
       html.classList.add('gloss-lock');
     }
     open = true;
@@ -177,8 +200,9 @@
     panel.setAttribute('aria-hidden', 'true');
     panel.style.transform = '';
     panel.style.transition = '';
-    if (isMobile() && savedScroll) {
-      window.scrollTo(0, savedScroll);
+    if (isMobile() && savedScroll != null) {
+      scrollToY(savedScroll);
+      savedScroll = null;
     }
     clearHash();
     if (restoreFocus && lastFocus && document.contains(lastFocus)) {

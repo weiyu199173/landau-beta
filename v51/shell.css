@@ -171,7 +171,8 @@ html:root[data-mode="light"]{
   }
   html:root[data-mode="light"] .topbar .brand span{color:#8a6a30}
 
-  html:root .topbar .topnav{gap:2px}
+  html:root .topbar .topnav{gap:2px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  html:root .topbar .topnav::-webkit-scrollbar{display:none}
   html:root .topbar .topnav a{
     display:inline-flex;
     align-items:center;
@@ -198,7 +199,93 @@ html:root[data-mode="light"]{
   html:root[data-mode="light"] .topbar .topnav a:hover{color:#7a5a22;background:#00000006}
   html:root[data-mode="light"] .topbar .topnav a[aria-current="page"]{color:#fffdf8;background:#8a6a30}
 
-  html:root .topbar .readbar{height:1px;background:transparent}
+  /* 上一课 / 当前课 / 下一课：源链接缺失时保留占位，不伪造 href */
+  html:root .topbar .topnav span.ld-lesson-off{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    min-width:34px;
+    padding:0 9px;
+    font-family:var(--ap-mono);
+    font-size:12px;
+    letter-spacing:.04em;
+    color:#7d8b9c;
+    border-radius:6px;
+    opacity:.55;
+    cursor:not-allowed;
+  }
+  html:root[data-mode="light"] .topbar .topnav span.ld-lesson-off{color:#93a0ad}
+
+  /* 本课小节：顶栏浮层入口，面板绝对定位，开合不改变文档高度 */
+  html:root .topbar .top-sections{position:relative;flex:none}
+  html:root .topbar .top-sections>summary{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:44px;
+    min-height:44px;
+    padding:0 12px;
+    font-family:var(--ap-mono);
+    font-size:11.5px;
+    letter-spacing:.08em;
+    color:var(--ap-gold);
+    background:#0d1726b8;
+    border:1px solid #a68a5f;
+    border-radius:24px;
+    list-style:none;
+    cursor:pointer;
+  }
+  html:root .topbar .top-sections>summary::-webkit-details-marker{display:none}
+  html:root .topbar .top-sections[open]>summary{color:#1a1409;background:#f0d4a4;border-color:#f0d4a4}
+  html:root[data-mode="light"] .topbar .top-sections>summary{color:#7a5a22;background:#fffdf7;border-color:#cdb98f}
+  html:root[data-mode="light"] .topbar .top-sections[open]>summary{color:#fffdf8;background:#8a6a30;border-color:#8a6a30}
+  html:root .topbar .top-sections>summary:focus-visible{outline:2px solid var(--ap-gold);outline-offset:2px}
+  html:root .topbar .top-sections .ld-sec-short{display:none}
+  html:root .topbar .top-sections-panel{
+    position:absolute;
+    top:calc(100% + 6px);
+    right:0;
+    z-index:70;
+    width:min(22rem,calc(100vw - 24px));
+    max-height:min(70vh,520px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:6px;
+    background:linear-gradient(158deg,#111c2bf7,#0b1421f2);
+    border:1px solid var(--ap-line);
+    border-radius:6px;
+    box-shadow:0 18px 40px -24px #000;
+  }
+  html:root[data-mode="light"] .topbar .top-sections-panel{background:#fffdf8f7}
+  html:root .topbar .top-sections-panel ol{list-style:none;margin:0;padding:0;counter-reset:ldsec}
+  html:root .topbar .top-sections-panel li+li{margin-top:1px}
+  html:root .topbar .top-sections-panel a{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    min-height:36px;
+    padding:7px 8px;
+    font-family:var(--sans);
+    font-size:12.5px;
+    line-height:1.55;
+    color:#c3d2e2;
+    border-radius:4px;
+  }
+  html:root .topbar .top-sections-panel a::before{
+    counter-increment:ldsec;
+    content:counter(ldsec,decimal-leading-zero);
+    flex:none;
+    font-family:var(--ap-mono);
+    font-size:10px;
+    color:var(--ap-gold);
+  }
+  html:root .topbar .top-sections-panel a:hover{color:#ffe0af;background:#ffffff0a}
+  html:root .topbar .top-sections-panel a:focus-visible{outline:2px solid var(--ap-gold);outline-offset:-2px}
+  html:root[data-mode="light"] .topbar .top-sections-panel a{color:#3b4b5d}
+  html:root[data-mode="light"] .topbar .top-sections-panel a:hover{color:#7a5a22;background:#00000006}
+
+  html:root .topbar .readbar{height:2px;background:transparent}
   html:root .topbar .readbar i{background:linear-gradient(90deg,#eacd9e00,#eacd9e,#a7e1e7)}
   html:root .topbar .theme-toggle,
   html:root .topbar .iv-back{
@@ -671,8 +758,12 @@ html:root[data-mode="light"]{
   html:root .topbar .brand::before{width:18px;height:17px}
   html:root .topbar .top-tools>summary{min-width:32px;min-height:38px;padding:0 5px;font-size:10px;letter-spacing:0}
   html:root .topbar .theme-toggle{min-width:34px;min-height:38px;padding:0 5px;font-size:10px}
+  html:root .topbar .top-sections>summary{min-width:40px;min-height:38px;padding:0 5px;font-size:10px;letter-spacing:0}
+  html:root .topbar .top-sections .ld-sec-long{display:none}
+  html:root .topbar .top-sections .ld-sec-short{display:inline}
   html:root .topbar .topnav{gap:0}
   html:root .topbar .topnav a{min-width:24px;padding-inline:2px;font-size:10.5px;justify-content:center}
+  html:root .topbar .topnav span.ld-lesson-off{min-width:24px;padding-inline:2px;font-size:10.5px}
 }
 
 /* ---------- 12b. 触控目标下限 ------------------------------------------ */

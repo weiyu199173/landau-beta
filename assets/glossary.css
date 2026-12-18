@@ -29,15 +29,9 @@
 .term[data-cat="P"]:hover{ background:color-mix(in srgb, var(--term) 70%, transparent); }
 .term:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
 
-/* ---------- 桌面：左侧折页面板，正文右移让位 ---------- */
-main.wrap{ transition:padding-left .3s var(--ease); }
-html.gloss-open{ overflow-anchor:none; }
-html.gloss-open main.wrap{ padding-left:calc(var(--gloss-w) + 28px); }
-/* 面板打开后正文区变窄，浮动边注不再向右侧出血，避免横向滚动 */
-@media (min-width:1200px){
-  html.gloss-open .note-card,
-  html.gloss-open .side{ margin-right:0; }
-}
+/* ---------- 桌面：左侧折页面板，覆盖在正文之上，不改变正文排版 ---------- */
+/* 与公式卡一致：开卡前后 article.lesson 的宽度与 scrollHeight 都不变，
+   被点的 .term 不会因为重排而移动。 */
 
 .gloss-scrim{
   position:fixed; inset:0; z-index:85;
@@ -221,8 +215,6 @@ html.gloss-open .gloss-panel{
 
 /* ---------- 手机：底部弹出面板 ---------- */
 @media (max-width:899px){
-  html.gloss-open main.wrap{ padding-left:28px; }
-
   .gloss-scrim{ display:block; }
   html.gloss-open .gloss-scrim{ opacity:1; pointer-events:auto; }
 

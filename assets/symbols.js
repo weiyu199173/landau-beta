@@ -43,7 +43,7 @@
   function emptyTable() {
     var t = document.createElement('table');
     t.className = 'symbol-table';
-    t.innerHTML = '<tbody><tr><td colspan="5" class="sym-empty">没有匹配的符号。换个词试试，或清空搜索框看全部。</td></tr></tbody>';
+    t.innerHTML = '<tbody><tr><td colspan="5" class="sym-empty">没有找到匹配的符号。换个词试试，或清空搜索框看全部。</td></tr></tbody>';
     return t;
   }
 
