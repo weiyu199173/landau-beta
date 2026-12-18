@@ -503,7 +503,7 @@ def main() -> None:
                 check("E5", f"浅色金色文字 ≥4.5（{key}）", cr >= 4.5, f"{cr:.2f}")
         if d["off"]:
             cr = contrast(rgb(d["off"]), (255, 253, 248))
-            check("E5", "浅色禁用文字 ≥3", cr >= 3, f"{cr:.2f}")
+            check("E5", "浅色禁用文字 ≥4.5", cr >= 4.5, f"{cr:.2f}")
         ctx.close()
 
         # ---------- V. V1–V9 视觉审校必修 ----------
